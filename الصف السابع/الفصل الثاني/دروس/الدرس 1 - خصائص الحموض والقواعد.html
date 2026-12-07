@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 1: خصائص الحموض والقواعد | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:24px 0 40px}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+
+.litlab,.circ-wrap,.rx-wrap,.rain-wrap,.cave-wrap,.st-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.litlab,.circ-wrap,.rx-wrap,.rain-wrap,.cave-wrap,.st-wrap{grid-template-columns:1fr}}
+.solpick{display:flex;flex-wrap:wrap;gap:6px}
+canvas{max-width:100%;display:block}
+.ion-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin-top:6px}
+.ion-legend span{display:inline-flex;align-items:center;gap:6px}
+.ion-legend i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.uses{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.use{border:1.5px solid var(--line);border-radius:14px;padding:10px;background:#fff;cursor:pointer;text-align:center;transition:.15s}
+.use:hover,.use.on{border-color:var(--teal);background:#eefaf8}
+.use .ic{font-size:30px}
+.usepanel{margin-top:12px;border-radius:14px;padding:14px;background:#f7f9fd;border:1px solid var(--line);min-height:70px}
+.hz{display:flex;gap:14px;align-items:center}
+.ghs{width:74px;height:74px;flex:0 0 auto}
+.order li{cursor:pointer}
+.meter{height:22px;border-radius:11px;background:linear-gradient(90deg,#9ad0f5 0%,#bfe8c9 30%,#bfe8c9 70%,#f6b3ac 100%);position:relative;margin:8px 0 2px}
+.meter i{position:absolute;top:-4px;width:6px;height:30px;border-radius:3px;background:var(--navy);transition:left .5s}
+#acidTbl{table-layout:fixed}#acidTbl select{width:100%;font-size:13px;padding:3px 2px}#acidTbl td,#acidTbl th{padding:5px 4px}
+.meterlbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الفصل الثاني · الوحدة 6: الحموض والقواعد</div><div class="ttl">الدرس 1: خصائص الحموض والقواعد</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 6 · الدرس الأول · كتاب الطالب ص 10 إلى 16</div>
+  <h1>خصائص الحموض والقواعد</h1>
+  <p><b>الفكرة الرئيسة:</b> تُعدّ الحموض والقواعد من المركبات الكيميائية التي لها أهمية في حياتنا؛ فهي توجد في المواد الغذائية، وتدخل في كثير من الصناعات الكيميائية المختلفة.</p>
+  <div class="tags"><span class="tag">📘 الجزء 1: الحموض</span><span class="tag">📗 الجزء 2: القواعد</span><span class="tag">🧪 7 محاكاة تفاعلية</span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><path d="M38 8h24v6h-4v26l22 40a8 8 0 0 1-7 12H27a8 8 0 0 1-7-12l22-40V14h-4z" fill="none" stroke="#fff" stroke-width="3"/></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: الحموض<small>خصائصها، أثرها، استخداماتها</small></button><button type="button" data-p="p2">الجزء 2: القواعد<small>خصائصها، استخداماتها، مراجعة الدرس</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc">
+  <a href="#a1">تمهيد</a><a href="#a2">حولنا</a><a href="#a3">خصائص الحموض</a><a href="#a4">أثر الحموض في المواد</a><a href="#a5">المطر الحمضي</a><a href="#a6">الكهوف</a><a href="#a7">استخدامات الحموض</a><a href="#a8">خلاصة الجزء 1</a>
+</nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>تمهيد: أتأمّل الصورة</h2>
+  <p>تختلف الثمار في ألوانها وطعمها؛ لاحتوائها على مركبات كيميائية تُكسبها تلك الخصائص، وتتميّز الحمضيات مثل الليمون والبرتقال بطعمها اللاذع.</p>
+  <div class="q" id="poll">
+    <div class="qt">ما سبب الطعم اللاذع للحمضيات؟ اختر توقّعك:</div>
+    <button class="chip" data-v="فيها سكر كثير" type="button">فيها سكر كثير</button>
+    <button class="chip" data-v="فيها مركبات تسمّى الحموض" type="button">فيها مركبات تسمّى الحموض</button>
+    <button class="chip" data-v="فيها ملح" type="button">فيها ملح</button>
+    <div class="fb" id="pollfb"></div>
+  </div>
+  <h3>نتاجات التعلّم</h3>
+  <ul>
+    <li>أتعرّف بعض المواد الحمضية والقاعدية التي أستخدمها في حياتي اليومية.</li>
+    <li>أتعرّف بعض خصائص الحموض والقواعد، مثل: الطعم، والملمس، وتأثيرها في الجلد.</li>
+    <li>أستقصي تأثير محاليل الحموض والقواعد في لون ورقة تبّاع الشمس.</li>
+    <li>أذكر بعض استخدامات الحموض والقواعد.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> الحمض <span class="en">Acid</span> · القاعدة <span class="en">Base</span> · مضادات الحموضة <span class="en">Antacids</span></p>
+  <div class="note">قبل هذا الدرس نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D8%B3%D8%AA%D9%83%D8%B4%D8%A7%D9%81%D9%8A%20-%20%D9%88%D8%B1%D9%82%20%D8%AA%D8%A8%D8%A7%D8%B9%20%D8%A7%D9%84%D8%B4%D9%85%D8%B3.html"><b>نشاط أستكشف: تصنيف المحاليل إلى حمضية وقاعدية</b></a> إن لم تكن نفّذته.</div>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>الحموض والقواعد حولنا <span class="book">ص 10</span></h2>
+  <p>توجد الحموض والقواعد في كثير من المواد التي أستخدمها في حياتي اليومية؛ فمثلًا إذا كان أحد العصائر مثل عصير الفراولة جزءًا من وجبتي الغذائية فإنني أتناول حمضًا، وعند استخدامي الصابون لغسل يديّ فإنني أستخدم مادة قاعدية.</p>
+  <p><b>نشاط:</b> توقّع نوع كل مادة، ثم انقر البطاقة لتتأكّد.</p>
+  <div class="flips">
+    <div class="flip"><span class="ic">🍓</span><div class="front">عصير الفراولة</div><div class="back"><span class="badge acid">حمض</span>يحتوي حموضًا تعطيه طعمه اللاذع قليلًا.</div></div>
+    <div class="flip"><span class="ic">🍋</span><div class="front">عصير الليمون</div><div class="back"><span class="badge acid">حمض</span>فيه حمض الستريك وحمض الأسكوربيك (فيتامين C).</div></div>
+    <div class="flip"><span class="ic">🫙</span><div class="front">الخلّ</div><div class="back"><span class="badge acid">حمض</span>يتكوّن من حمض الأسيتيك.</div></div>
+    <div class="flip"><span class="ic">🔋</span><div class="front">بطارية السيارة</div><div class="back"><span class="badge acid">حمض</span>فيها حمض الكبريتيك؛ فالحموض لا توجد في الأغذية فقط.</div></div>
+    <div class="flip"><span class="ic">🧼</span><div class="front">الصابون</div><div class="back"><span class="badge base">قاعدة</span>يدخل في صناعته هيدروكسيد الصوديوم.</div></div>
+    <div class="flip"><span class="ic">🧴</span><div class="front">سائل تنظيف الأطباق</div><div class="back"><span class="badge base">قاعدة</span>مواد التنظيف تحتوي مواد قاعدية.</div></div>
+    <div class="flip"><span class="ic">💊</span><div class="front">دواء حموضة المعدة</div><div class="back"><span class="badge base">قاعدة</span>يحتوي هيدروكسيد المغنيسيوم (مضاد حموضة).</div></div>
+    <div class="flip"><span class="ic">🧂</span><div class="front">محلول ملح الطعام</div><div class="back"><span class="badge neu">متعادل</span>ليس حمضيًا ولا قاعديًا.</div></div>
+  </div>
+  <h3>هل كل الحموض والقواعد آمنة؟</h3>
+  <p>تتفاوت الحموض والقواعد في خطورتها؛ فمنها ما هو آمن للاستخدام بشكل مباشر كالموجود في المواد الغذائية، ومنها ما يُعدّ <b>حارقًا وكاويًا للجلد</b>، كحمض الهيدروكلوريك <span class="chem">HCl</span> وهيدروكسيد الصوديوم <span class="chem">NaOH</span> المستخدمين في المختبرات؛ لذا يجب التعامل معها بحذر شديد. وتُستخدم الرموز والملصقات للتحذير من خطورتها.</p>
+  <div class="hz">
+    <svg class="ghs" viewBox="0 0 100 100"><rect x="15" y="15" width="70" height="70" transform="rotate(45 50 50)" fill="#fff" stroke="#d6453d" stroke-width="7"/><path d="M30 38 h14 v6 h-14z M56 38 h14 v6 h-14z" fill="#222"/><path d="M36 46 l-2 8 M62 46 l-2 8" stroke="#222" stroke-width="3"/><rect x="28" y="58" width="16" height="6" fill="#222"/><path d="M56 64 h16 l-3 6 h-10z" fill="#222"/></svg>
+    <p style="margin:0">رمز <b>المادة الكاوية (الأكّالة)</b>: سائل يتلف سطحًا ويدًا. إذا رأيته على عبوة فالمادة تُتلف الجلد والأسطح عند ملامستها، ويلزم ارتداء القفازات والنظارة الواقية.</p>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق</div><div id="chk2"></div></div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>خصائص الحموض <span class="book">ص 11</span></h2>
+  <p><span class="kw">الحموض</span> <span class="en">Acids</span> مركّبات ذات طعم حمضي (لاذع)، وهي تغيّر لون ورقة تبّاع الشمس الزرقاء إلى اللون الأحمر، وتوصل محاليلها التيار الكهربائي. ويمكنني معرفة الحموض من أسمائها؛ إذ تبدأ أسماؤها بكلمة <b>حمض</b>، مثل حمض الهيدروكلوريك.</p>
+  <div class="warn"><b>⚠ تذكّر:</b> لا نتذوّق المواد في المختبر أبدًا لنعرف نوعها. نستخدم <b>الكواشف</b> مثل ورق تبّاع الشمس.</div>
+  <h3>🧪 محاكاة: أثر المحاليل في ورق تبّاع الشمس</h3>
+  <div class="litlab lab">
+    <svg id="litsvg" class="svgbox" viewBox="0 0 360 300">
+      <defs><linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#dfe9f7"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#dfe9f7"/></linearGradient></defs>
+      <rect x="0" y="270" width="360" height="30" fill="#cfd8e6"/>
+      <path d="M90 120 h180 v135 a15 15 0 0 1 -15 15 h-150 a15 15 0 0 1 -15 -15z" fill="url(#glass)" stroke="#9fb0c8" stroke-width="3"/>
+      <path id="liq" d="M93 170 h174 v85 a12 12 0 0 1 -12 12 h-150 a12 12 0 0 1 -12 -12z" fill="#fff3b0" opacity=".85"/>
+      <text id="beakerlbl" x="180" y="250" text-anchor="middle" font-size="14" fill="#3d4a66">اختر محلولًا</text>
+      <g id="stripR" transform="translate(140,20)"><rect width="26" height="150" rx="3" fill="#e0574f" stroke="#a63a33"/><rect id="wetR" y="150" width="26" height="0" rx="3" fill="#e0574f"/></g>
+      <g id="stripB" transform="translate(194,20)"><rect width="26" height="150" rx="3" fill="#4a7fd8" stroke="#2c56a0"/><rect id="wetB" y="150" width="26" height="0" rx="3" fill="#4a7fd8"/></g>
+      <text x="153" y="14" text-anchor="middle" font-size="12" fill="#a63a33">حمراء</text><text x="207" y="14" text-anchor="middle" font-size="12" fill="#2c56a0">زرقاء</text>
+    </svg>
+    <div>
+      <b>1) اختر المحلول:</b>
+      <div class="solpick" id="litpick"></div>
+      <b style="display:block;margin-top:10px">2) اغمس الورقتين:</b>
+      <div class="btnrow"><button class="btn" id="dip" type="button">اغمس الورقتين ⬇</button><button class="btn ghost" id="litreset" type="button">ورق جديد</button></div>
+      <div class="readout"><div class="m">الورقة الحمراء: <b id="rR">—</b></div><div class="m">الورقة الزرقاء: <b id="rB">—</b></div></div>
+      <div class="note" id="litconc" style="display:none"></div>
+    </div>
+  </div>
+  <table class="data" id="littable"><thead><tr><th>المحلول</th><th>الورقة الحمراء</th><th>الورقة الزرقاء</th><th>النوع</th></tr></thead><tbody></tbody></table>
+  <div class="elite"><b>⭐ إثراء: لماذا نستخدم الورقتين معًا؟</b> الورقة الحمراء تكشف القاعدة فقط، والزرقاء تكشف الحمض فقط. فلو بقيت الحمراء حمراء لما عرفنا: هل المحلول حمضي أم متعادل؟ لذلك نستخدم الاثنتين لنميّز بين ثلاث حالات.</div>
+  <div id="q3a"></div>
+
+  <h3>🔌 محاكاة: هل توصل محاليل الحموض التيار الكهربائي؟</h3>
+  <p>نصل مصباحًا وأميتر (جهاز يقيس شدة التيار) ببطارية وقطبين، ثم نغمس القطبين في محاليل لها <b>التركيز نفسه</b>.</p>
+  <div class="circ-wrap lab">
+    <svg id="circ" class="svgbox" viewBox="0 0 380 300">
+      <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff59d" stop-opacity="1"/><stop offset="1" stop-color="#ffeb3b" stop-opacity="0"/></radialGradient></defs>
+      <path d="M130 160 V40 H70" fill="none" stroke="#444" stroke-width="3"/>
+      <path d="M250 160 V40 H330 V110" fill="none" stroke="#444" stroke-width="3"/>
+      <path d="M70 40 V110" fill="none" stroke="#444" stroke-width="3"/>
+      <g transform="translate(50,110)"><rect width="40" height="70" rx="6" fill="#2b2f3a"/><rect x="12" y="-8" width="16" height="8" fill="#888"/><text x="20" y="42" fill="#fff" font-size="13" text-anchor="middle">6V</text></g>
+      <circle id="glowc" cx="190" cy="40" r="0" fill="url(#glow)"/>
+      <g transform="translate(190,40)"><circle r="16" id="bulb" fill="#eee" stroke="#777" stroke-width="2"/><path d="M-6 4 q6 -12 12 0" stroke="#777" fill="none" stroke-width="1.6"/></g>
+      <g transform="translate(330,135)"><circle r="26" fill="#fff" stroke="#444" stroke-width="3"/><text y="-6" text-anchor="middle" font-size="13" font-weight="700">A</text><line id="needle" x1="0" y1="10" x2="0" y2="-14" stroke="#d6453d" stroke-width="3" stroke-linecap="round" transform="rotate(-60 0 10)"/></g>
+      <path d="M330 161 V250 H70 V180" fill="none" stroke="#444" stroke-width="3"/>
+      <path d="M100 150 h180 v110 a12 12 0 0 1 -12 12 h-156 a12 12 0 0 1 -12 -12z" fill="#eef4fc" stroke="#9fb0c8" stroke-width="3"/>
+      <path id="cliq" d="M103 185 h174 v75 a10 10 0 0 1 -10 10 h-154 a10 10 0 0 1 -10 -10z" fill="#cfe4ff" opacity=".8"/>
+      <rect x="124" y="150" width="12" height="100" fill="#333"/><rect x="244" y="150" width="12" height="100" fill="#333"/>
+      <g id="ions"></g>
+    </svg>
+    <div>
+      <b>اختر المحلول:</b>
+      <div class="solpick" id="cpick"></div>
+      <div class="readout"><div class="m">شدة التيار: <b id="amp">0</b> <span class="en">mA</span></div><div class="m">المصباح: <b id="bulbtxt">مطفأ</b></div></div>
+      <div class="note" id="cnote">اختر محلولًا لتبدأ.</div>
+    </div>
+  </div>
+  <table class="data" id="ctable"><thead><tr><th>المحلول</th><th>النوع</th><th>التيار <span class="en">(mA)</span></th><th>إضاءة المصباح</th></tr></thead><tbody></tbody></table>
+  <div id="q3b"></div>
+  <div class="chk"><div class="h">✔ أتحقّق</div><div id="chk3"></div></div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>أثر الحموض في المواد المختلفة <span class="book">ص 11</span></h2>
+  <p>تسبّب الحموض تآكل بعض المواد، ومنها الفلزات والأقمشة والورق والجلد؛ لذا توصف بأنها <span class="kw">آكلة</span> <span class="en">Corrosive</span>.</p>
+  <h3>🧪 محاكاة: نضيف حمض الهيدروكلوريك المخفّف إلى مواد مختلفة</h3>
+  <div class="rx-wrap lab">
+    <canvas id="rxc" width="360" height="300"></canvas>
+    <div>
+      <b>الحمض:</b>
+      <div class="solpick" id="rxacid"></div>
+      <b style="display:block;margin-top:8px">المادة المضافة:</b>
+      <div class="solpick" id="rxsolid"></div>
+      <label style="display:block;margin-top:8px"><b>تركيز الحمض:</b> <span id="concv">1.0</span> <span class="en">mol/L</span></label>
+      <input type="range" class="slider" id="conc" min="0.2" max="2" step="0.1" value="1">
+      <div class="readout"><div class="m">معدل الفقاعات: <b id="rate">0</b> /ث</div></div>
+      <b style="display:block;margin-top:8px">اختبر الغاز الناتج <span class="book">إثراء</span>:</b>
+      <div class="btnrow"><button class="btn sm ghost" id="tSplint" type="button">🔥 عود ثقاب مشتعل</button><button class="btn sm ghost" id="tLime" type="button">🥛 ماء الجير</button></div>
+      <div class="note" id="rxnote">اختر مادة لتبدأ التفاعل.</div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: ماذا يحدث كيميائيًا؟</b>
+    <div class="eq">فلز + حمض ← ملح + غاز الهيدروجين<br><span class="f" style="font-size:16px">Mg + 2HCl → MgCl₂ + H₂↑</span></div>
+    <div class="eq">كربونات (الطباشير، الرخام) + حمض ← ملح + ماء + ثاني أكسيد الكربون<br><span class="f" style="font-size:16px">CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑</span></div>
+    ولا تتفاعل كل الفلزات مع الحموض المخفّفة؛ فالنحاس والذهب والفضة لا تتفاعل، ولهذا صُنعت منها الحليّ والعملات قديمًا.
+  </div>
+  <div id="q4"></div>
+  <div class="note"><b>🔗 الربط بالتاريخ:</b> يعود الفضل إلى أبي الكيمياء العربي <b>جابر بن حيّان</b> في استخدام التجارب العلمية؛ إذ حضّر <b>ماء الذهب</b> <span class="en">Aqua Regia</span>، وهو مزيج من حمض الهيدروكلوريك <span class="chem">HCl</span> وحمض النيتريك <span class="chem">HNO₃</span>، واستخدمه في فصل الذهب عن الفضة. ويُنسب إليه اكتشاف حمض الكبريتيك <span class="chem">H₂SO₄</span> الذي أسماه <b>زيت الزاج</b>.</div>
+  <div id="q4b"></div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>المطر الحمضي <span class="book">ص 11</span></h2>
+  <p>يتآكل الصخر الجيري بفعل <span class="kw">المطر الحمضي</span> <span class="en">Acid rain</span>، الذي يتكوّن من تفاعل غازات ناتجة عن احتراق مشتقات النفط، كغاز ثاني أكسيد الكبريت <span class="chem">SO₂</span> وغاز ثاني أكسيد النيتروجين <span class="chem">NO₂</span>، مع الماء. فعند سقوطه على المباني المكوّنة من الصخر الجيري والرملي والرخام فإنه يذيب أجزاء منها، ويتصاعد غاز <span class="chem">CO₂</span>، فتصبح المباني مشوّهة.</p>
+  <div class="note">⭐ <b>إثراء:</b> نقيس حموضة المطر برقم يُسمّى <b>الرقم الهيدروجيني</b> <span class="en">(pH)</span> ستدرسه في الدرس الثاني. يكفيك الآن: <b>كلما قلّ الرقم زادت الحموضة</b>. المطر الطبيعي رقمه نحو 5.6.</div>
+  <div class="rain-wrap lab">
+    <svg id="rainsvg" class="svgbox" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="#dbe8f6"/><g id="smog"></g>
+      <ellipse id="cloud" cx="240" cy="50" rx="110" ry="32" fill="#c9d3df"/><g id="drops"></g>
+      <g transform="translate(20,170)"><rect x="0" y="40" width="90" height="70" fill="#6b7690"/><rect x="14" y="0" width="14" height="45" fill="#4a5368"/><rect x="50" y="10" width="14" height="35" fill="#4a5368"/><g id="smoke"></g></g>
+      <g transform="translate(230,150)"><rect x="20" y="118" width="100" height="12" fill="#9aa3ad"/><rect x="40" y="100" width="60" height="18" fill="#d8d4ca"/><path id="statue" d="" fill="#efece4" stroke="#b9b3a3" stroke-width="1.5"/><g id="face"><circle cx="64" cy="24" r="2.4" fill="#7d776a"/><circle cx="78" cy="24" r="2.4" fill="#7d776a"/><path d="M64 34 q7 5 14 0" stroke="#7d776a" stroke-width="2" fill="none"/></g></g>
+      <path d="M0 280 q100 -20 200 0 t200 0 V300 H0z" id="lake" fill="#5d9bd6"/><text id="fish" x="90" y="296" font-size="14">🐟 🐟 🐟</text>
+    </svg>
+    <div>
+      <label><b>انبعاثات الغازات من احتراق الوقود:</b> <span id="emv">20</span>%</label>
+      <input type="range" class="slider" id="em" min="0" max="100" value="20">
+      <label><b>عدد السنوات:</b> <span id="yrv">0</span> سنة</label>
+      <input type="range" class="slider" id="yr" min="0" max="100" value="0">
+      <div class="readout"><div class="m">رقم المطر الهيدروجيني: <b id="phv">5.6</b></div><div class="m">الحموضة مقارنة بالمطر الطبيعي: <b id="xv">1</b>×</div><div class="m">تآكل تمثال الرخام: <b id="erv">0</b>%</div></div>
+      <div class="note" id="rainnote"></div>
+    </div>
+  </div>
+  <h3>⭐ حلّل البيانات</h3>
+  <p>الجدول الآتي <b>بيانات افتراضية</b> لمحطة رصد قرب منطقة صناعية ركّبت مصانعها مرشّحات للغازات عام 2000:</p>
+  <table class="data"><thead><tr><th>السنة</th><th>1990</th><th>1995</th><th>2000</th><th>2005</th><th>2010</th><th>2015</th><th>2020</th><th>2025</th></tr></thead>
+  <tbody><tr><th>انبعاثات <span class="chem">SO₂</span> (ألف طن)</th><td>120</td><td>125</td><td>118</td><td>70</td><td>42</td><td>30</td><td>24</td><td>20</td></tr>
+  <tr><th>رقم المطر الهيدروجيني</th><td>4.2</td><td>4.1</td><td>4.2</td><td>4.6</td><td>4.9</td><td>5.1</td><td>5.2</td><td>5.3</td></tr></tbody></table>
+  <canvas id="chart" width="440" height="320" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:12px"></canvas>
+  <div id="q5"></div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>الكهوف والمغارات <span class="book">ص 11</span></h2>
+  <p>تتشكّل الكهوف والمغارات بفعل المطر الحمضي؛ فعندما يتساقط على الصخر الجيري يذيب كربونات الكالسيوم <span class="chem">CaCO₃</span> فيه، ويسبّب تآكل أجزاء من الصخر، كما في <b>مغارة برقش</b> في الأردن.</p>
+  <div class="cave-wrap lab">
+    <svg id="cave" class="svgbox" viewBox="0 0 400 280"></svg>
+    <div>
+      <label><b>الزمن:</b> <span id="ctv">0</span> سنة</label>
+      <input type="range" class="slider" id="ct" min="0" max="100" value="0">
+      <div class="readout"><div class="m">طول أطول هابط: <b id="stl">0</b> سم</div><div class="m">حجم الفراغ: <b id="cvol">0</b>%</div></div>
+      <div class="note" id="cnote">حرّك المؤشر لترى ما يحدث عبر آلاف السنين.</div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ إثراء:</b> تقطر المياه المحمّلة بالكالسيوم من سقف الكهف، فتترسّب كربونات الكالسيوم من جديد مكوّنة <b>الهوابط</b> المتدلّية من السقف و<b>الصواعد</b> النامية من الأرض. ينمو الهابط بمعدل نحو 0.13 ملّيمتر في السنة تقريبًا (يختلف من كهف لآخر).</div>
+  <div id="q6"></div>
+</section>
+
+<section class="sec" id="a7">
+  <h2><span class="num">7</span>استخدامات الحموض <span class="book">ص 12</span></h2>
+  <p>انقر كل مجال لتكتشف الحموض المستخدمة فيه:</p>
+  <div class="uses" id="acidUses"></div>
+  <div class="usepanel" id="acidPanel">اختر مجالًا من الأعلى.</div>
+  <div class="note"><b>من الأردن ⭐:</b> في المجمع الصناعي في العقبة يُصنع حمض الكبريتيك، ويُستخدم لتحويل صخر الفوسفات الأردني إلى حمض الفوسفوريك والأسمدة.</div>
+  <div class="chk"><div class="h">✔ أتحقّق: أنظّم جدولًا للحموض في المواد المألوفة لديّ واستخداماتها</div>
+    <table class="data" id="acidTbl"><thead><tr><th>اسم الحمض</th><th>استخدامه</th><th>مثال عليه</th></tr></thead><tbody></tbody></table>
+    <div class="btnrow"><button class="btn sm" id="acidTblChk" type="button">تحقّق من الجدول</button></div><div class="fb" id="acidTblFb"></div>
+  </div>
+  <h3>🎨 الربط بالفن: النقش على النحاس</h3>
+  <p>يعتمد النقش على بعض الأواني والقطع النحاسية على تأثير الحمض في المادة التي صُنعت منها. رتّب خطوات النقش بالنقر عليها بالترتيب الصحيح:</p>
+  <ol class="steps order" id="etch"></ol>
+  <div class="btnrow"><button class="btn sm ghost" id="etchReset" type="button">ابدأ من جديد</button></div>
+  <div class="fb" id="etchFb"></div>
+</section>
+
+<section class="sec" id="a8">
+  <h2><span class="num">8</span>خلاصة الجزء 1</h2>
+  <div class="terms">
+    <div class="term"><b style="color:var(--acid)">الحموض</b>: طعمها لاذع، تحوّل ورق تبّاع الشمس الأزرق إلى الأحمر، توصل محاليلها الكهرباء، تبدأ أسماؤها بكلمة «حمض».</div>
+    <div class="term"><b>آكلة</b>: تُتلف الفلزات والأقمشة والورق والجلد.</div>
+    <div class="term"><b>المطر الحمضي</b>: ينتج عن غازات احتراق الوقود (SO₂ و NO₂) مع الماء، ويُتلف المباني ويكوّن الكهوف.</div>
+    <div class="term"><b>استخداماتها</b>: الغذاء، الأسمدة، البلاستيك، البطاريات، تنظيف الأواني، تسميد التربة.</div>
+  </div>
+  <div id="q8"></div>
+  <div class="btnrow" style="justify-content:center;margin-top:16px"><button class="btn" type="button" onclick="showPart('p2')">انتقل إلى الجزء 2: القواعد ←</button></div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc">
+  <a href="#b1">خصائص القواعد</a><a href="#b2">استخدامات القواعد</a><a href="#b3">مضادات الحموضة</a><a href="#b4">سرّ الأيونات</a><a href="#b5">صنّف وتحدَّ</a><a href="#b6">مراجعة الدرس</a>
+</nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>خصائص القواعد <span class="book">ص 13</span></h2>
+  <p><b>نشاط سريع:</b> هذه أسماء ثماني مواد. صنّفها في مجموعتين حسب التشابه في طريقة كتابة اسمها:</p>
+  <div id="nameSort"></div>
+  <p><span class="kw">القواعد</span> <span class="en">Bases</span> مركّبات ذات طعم <b>مُرّ</b>، ملمسها <b>صابوني</b>، ومحاليلها تغيّر لون ورقة تبّاع الشمس <b>الحمراء إلى اللون الأزرق</b>، وتوصل محاليلها التيار الكهربائي. ويمكنني معرفة القواعد من اسمها؛ فمعظم القواعد تبدأ أسماؤها بكلمة <b>هيدروكسيد</b> يتبعها اسم العنصر، مثل: هيدروكسيد الصوديوم <span class="chem">NaOH</span> وهيدروكسيد الكالسيوم <span class="chem">Ca(OH)₂</span>. وهي مواد خطرة كاوية للجلد.</p>
+  <div class="grid2">
+    <div class="term" style="background:#fff8f7"><b style="color:var(--acid)">الحموض</b><br>طعم لاذع · تحوّل الأزرق إلى أحمر · توصل الكهرباء · «حمض ...»</div>
+    <div class="term" style="background:#f6f9ff"><b style="color:var(--base)">القواعد</b><br>طعم مُرّ · ملمس صابوني · تحوّل الأحمر إلى أزرق · توصل الكهرباء · «هيدروكسيد ...»</div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق</div><div id="chkB1"></div></div>
+  <div class="note"><b>🔎 أبحث:</b> في طريقة عمل ورقة كاشف من منقوع الملفوف البنفسجي، لاستخدامها في التمييز بين الحمض والقاعدة، وأصمّم تجربة للكشف عن حمضية أو قاعدية محاليل أستخدمها في حياتي اليومية. (ستتعمّق في الكواشف في الدرس الثاني.)</div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>استخدامات القواعد <span class="book">ص 14</span></h2>
+  <div class="uses" id="baseUses"></div>
+  <div class="usepanel" id="basePanel">اختر مجالًا من الأعلى.</div>
+  <h3>قواعد أخرى ⭐</h3>
+  <div class="flips">
+    <div class="flip"><div class="front">هيدروكسيد الكالسيوم</div><div class="back">تكليس الجدران، وصناعة الإسمنت.</div></div>
+    <div class="flip"><div class="front">محلول النشادر (هيدروكسيد الأمونيوم)</div><div class="back">صناعة الأسمدة الكيماوية.</div></div>
+    <div class="flip"><div class="front">هيدروكسيد البوتاسيوم</div><div class="back">استصلاح الأراضي الحامضية، ومبيد للأعشاب والفطريات.</div></div>
+    <div class="flip"><div class="front">هيدروكسيد الباريوم</div><div class="back">صناعة السيراميك.</div></div>
+    <div class="flip"><div class="front">هيدروكسيد الليثيوم</div><div class="back">صناعة شحوم تشحيم السيارات.</div></div>
+  </div>
+  <div class="chk"><div class="h">✔ سؤال الكتاب</div><div id="soilQ"></div></div>
+  <div id="sortUses"></div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>مضادات الحموضة <span class="book">ص 15</span></h2>
+  <p>يوجد في المعدة <b>حمض الهيدروكلوريك</b> الذي يُسهم في هضم الطعام. ويعاني بعض الأشخاص زيادة الحموضة في المعدة، فيصف لهم الطبيب <span class="kw">مضادات الحموضة</span> <span class="en">Antacids</span>، وهي مواد قاعدية تتفاعل مع الحمض في المعدة وتعادله (أي تزيل من تأثيره الحمضي)، ما يخفّف أعراض سوء الهضم الحمضي. ويدخل <b>هيدروكسيد المغنيسيوم</b> في تركيب مضادات الحموضة.</p>
+  <h3>🩺 محاكاة: المعدة ومضاد الحموضة</h3>
+  <div class="st-wrap lab">
+    <svg id="stom" class="svgbox" viewBox="0 0 300 260">
+      <path id="stomPath" d="M110 20 C 110 60 60 70 60 130 C 60 200 130 235 190 220 C 250 205 260 150 230 120 C 205 95 170 110 160 80 C 155 60 160 40 160 20" fill="#f7d6d0" stroke="#c46a5d" stroke-width="5"/>
+      <clipPath id="stc"><path d="M110 20 C 110 60 60 70 60 130 C 60 200 130 235 190 220 C 250 205 260 150 230 120 C 205 95 170 110 160 80 C 155 60 160 40 160 20"/></clipPath>
+      <rect id="acidLvl" x="40" y="160" width="240" height="100" fill="#e0574f" opacity=".55" clip-path="url(#stc)"/>
+      <g id="stBub" clip-path="url(#stc)"></g>
+      <text id="stFace" x="150" y="150" text-anchor="middle" font-size="34">🙂</text>
+    </svg>
+    <div>
+      <b>كمية الحمض في المعدة:</b>
+      <div class="meter" dir="ltr"><i id="mtr" style="left:45%"></i></div>
+      <div class="meterlbl" dir="ltr"><span>قليلة جدًا</span><span>طبيعية</span><span>زائدة (حموضة)</span></div>
+      <div class="btnrow"><button class="btn sm ghost" id="meal" type="button">🍔 وجبة دسمة حارة</button><button class="btn sm" id="tab" type="button">💊 قرص مضاد حموضة</button><button class="btn sm ghost" id="wait" type="button">⏳ مرور ساعتين</button></div>
+      <div class="readout"><div class="m">أقراص مأخوذة: <b id="tabN">0</b></div></div>
+      <div class="note" id="stNote">المعدة في وضعها الطبيعي.</div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ إثراء:</b> تفاعل الحمض مع القاعدة يُسمّى <b>التعادل</b>: <div class="eq">حمض + قاعدة ← ملح + ماء<br><span class="f" style="font-size:16px">Mg(OH)₂ + 2HCl → MgCl₂ + 2H₂O</span></div> ومن المهم استشارة الطبيب واتّباع تعليماته في تناول العلاج والأطعمة المناسبة؛ فالإفراط في مضادات الحموضة يقلّل الحمض اللازم للهضم.</div>
+  <div class="chk"><div class="h">✔ أتحقّق</div><div id="chkB3"></div></div>
+  <div class="note">الآن نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%85%D8%B3%D8%AD%D9%88%D9%82%20%D8%A7%D9%84%D8%AE%D8%A8%D9%8A%D8%B2.html"><b>تجربة الدرس: الكشف عن حمضية أو قاعدية مسحوق الخبيز</b></a>.</div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>⭐ سرّ الحموض والقواعد: الأيونات <span class="book">إثراء خارج الكتاب</span></h2>
+  <p>لماذا تتشابه الحموض كلها في خصائصها، وكذلك القواعد؟ قدّم العالم السويدي <b>سفانتي أرهينيوس</b> عام 1887 تفسيرًا: عندما يذوب الحمض في الماء يتفكّك إلى جسيمات مشحونة تسمّى <b>أيونات</b>، ومنها دائمًا أيون الهيدروجين <span class="chem">H⁺</span>. وعندما تذوب القاعدة في الماء تُنتج أيون الهيدروكسيد <span class="chem">OH⁻</span>. والأيونات المتحركة هي التي تنقل التيار الكهربائي في المحلول.</p>
+  <div class="lab">
+    <div class="btnrow" id="ionpick"></div>
+    <canvas id="ionc" width="420" height="300" style="width:100%;background:#f3f8ff;border-radius:12px"></canvas>
+    <div class="ion-legend" id="ionleg"></div>
+    <div class="btnrow"><button class="btn" id="dissolve" type="button">أذِب في الماء 💧</button><button class="btn ghost" id="ionreset" type="button">إعادة</button></div>
+    <div class="note" id="ionnote"></div>
+  </div>
+  <div id="q7"></div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">5</span>صنّف وتحدَّ</h2>
+  <div id="sort1"></div>
+  <h3>⭐ تحدي التميز: القوارير المجهولة</h3>
+  <p>ثلاث قوارير فقدت ملصقاتها: <b>A</b> و<b>B</b> و<b>C</b>. إحداها حمض الهيدروكلوريك المخفّف، والثانية محلول هيدروكسيد الصوديوم المخفّف، والثالثة محلول سكر:</p>
+  <table class="data"><thead><tr><th>القارورة</th><th>تبّاع الشمس الأحمر</th><th>تبّاع الشمس الأزرق</th><th>المصباح</th><th>شريط مغنيسيوم</th></tr></thead>
+  <tbody><tr><td><b>A</b></td><td>يبقى أحمر</td><td>يبقى أزرق</td><td>لا يضيء</td><td>لا تغيّر</td></tr>
+  <tr><td><b>B</b></td><td>يبقى أحمر</td><td>يصبح أحمر</td><td>يضيء بقوة</td><td>فقاعات غاز</td></tr>
+  <tr><td><b>C</b></td><td>يصبح أزرق</td><td>يبقى أزرق</td><td>يضيء بقوة</td><td>لا تغيّر</td></tr></tbody></table>
+  <div id="q9"></div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">6</span>مراجعة الدرس <span class="book">ص 16</span></h2>
+  <p class="lead">أسئلة الكتاب: اكتب إجابتك أولًا ثم قارنها بالإجابة النموذجية.</p>
+  <div id="rev"></div>
+  <h3>اختر الإجابة الصحيحة <span class="book">من مراجعة الوحدة</span></h3>
+  <div id="revMcq"></div>
+  <div class="note"><b>🏠 تطبيق العلوم:</b> أقرأ بطاقات المعلومات الملصقة على بعض المنتجات الموجودة في منزلي، وأبحث في مكوّناتها من حموض وقواعد، وإرشادات السلامة في التعامل معها. أكتب تقريرًا وأناقشه مع زملائي/زميلاتي في الصف.</div>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="terms">
+    <div class="term"><b>الحمض</b> <span class="en">Acid</span>: مركّب طعمه لاذع، يحوّل لون ورقة تبّاع الشمس الزرقاء إلى الأحمر، وتوصل محاليله التيار الكهربائي.</div>
+    <div class="term"><b>القاعدة</b> <span class="en">Base</span>: مركّب طعمه مُرّ وملمسه صابوني، يحوّل لون ورقة تبّاع الشمس الحمراء إلى الأزرق، وتوصل محاليله التيار الكهربائي.</div>
+    <div class="term"><b>مضادات الحموضة</b> <span class="en">Antacids</span>: مواد قاعدية تتفاعل مع الحمض في المعدة وتعادله، فتخفّف أعراض سوء الهضم الحمضي.</div>
+  </div>
+  <div class="nextnav">
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D8%B3%D8%AA%D9%83%D8%B4%D8%A7%D9%81%D9%8A%20-%20%D9%88%D8%B1%D9%82%20%D8%AA%D8%A8%D8%A7%D8%B9%20%D8%A7%D9%84%D8%B4%D9%85%D8%B3.html"><small>نشاط</small><b>أستكشف: تصنيف المحاليل</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%85%D8%B3%D8%AD%D9%88%D9%82%20%D8%A7%D9%84%D8%AE%D8%A8%D9%8A%D8%B2.html"><small>تجربة الدرس</small><b>الكشف عن مسحوق الخبيز</b></a>
+  </div>
+</section>
+</div>
+<div class="footer">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+/* ---------- parts ---------- */
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2') showPart('p2');
+
+/* ---------- poll ---------- */
+$$('#poll .chip').forEach(c=>c.onclick=()=>{ $$('#poll .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); const v=c.dataset.v, fb=$('#pollfb');
+  fb.className='fb show '+(v.includes('الحموض')?'ok':'no'); fb.innerHTML= v.includes('الحموض')?'<b>صحيح.</b> سبب الطعم اللاذع للحمضيات وجود مركبات تُسمّى <b>الحموض</b>؛ لذا يُطلق على الليمون والبرتقال اسم الحمضيات.':'توقّع جيد، لكن السبب الحقيقي هو وجود مركبات تُسمّى <b>الحموض</b>؛ لذا يُطلق على الليمون والبرتقال اسم الحمضيات.'; });
+
+/* ---------- أتحقق ص10 ---------- */
+LX.open('#chk2',[{q:'لماذا يجب الحذر عند استخدام هيدروكسيد الصوديوم؟',lvl:1,a:'لأنه يُعدّ <b>حارقًا وكاويًا للجلد</b>.'}]);
+
+/* ---------- Litmus sim ---------- */
+const SOL=[
+ {id:'lemon',n:'عصير الليمون',ph:2.3,c:'#f5ec9a',cond:.35},
+ {id:'vinegar',n:'الخلّ',ph:2.8,c:'#f4efe1',cond:.22},
+ {id:'hcl',n:'حمض الهيدروكلوريك المخفّف',ph:1,c:'#eef6ff',cond:1},
+ {id:'salt',n:'محلول ملح الطعام',ph:7,c:'#f2f6fb',cond:.85},
+ {id:'sugar',n:'محلول السكر',ph:7,c:'#fbf8ee',cond:0},
+ {id:'dist',n:'ماء مقطّر',ph:7,c:'#eaf3ff',cond:0},
+ {id:'soap',n:'محلول الصابون',ph:10,c:'#f3f0ff',cond:.4},
+ {id:'naoh',n:'هيدروكسيد الصوديوم المخفّف',ph:13,c:'#eef6ff',cond:.95}
+];
+const RED='#e0574f', BLUE='#4a7fd8';
+function litColors(ph){ let r=RED,b=BLUE,rn='تبقى حمراء',bn='تبقى زرقاء'; if(ph>=8.3){r=BLUE;rn='تصبح زرقاء';} if(ph<=4.5){b=RED;bn='تصبح حمراء';} return [r,b,rn,bn]; }
+function kindOf(ph){ return ph<6.5?'حمضي':ph>7.5?'قاعدي':'متعادل'; }
+let curSol=null, dipped=false; const tested={};
+SOL.forEach(s=>{const b=document.createElement('button'); b.className='chip'; b.textContent=s.n; b.type='button'; b.onclick=()=>{ $$('#litpick .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); curSol=s; resetStrips(); $('#liq').setAttribute('fill',s.c); $('#beakerlbl').textContent=s.n.length>16?s.n.slice(0,16)+'…':s.n; }; $('#litpick').appendChild(b);});
+function setStrip(g,y){ $(g).setAttribute('transform', $(g).getAttribute('transform').replace(/translate\(([\d.]+),[\d.-]+\)/,'translate($1,'+y+')')); }
+function resetStrips(){ dipped=false; setStrip('#stripR',20); setStrip('#stripB',20); ['#wetR','#wetB'].forEach(w=>{$(w).setAttribute('height',0);$(w).setAttribute('y',150);}); $('#rR').textContent='—'; $('#rB').textContent='—'; $('#litconc').style.display='none'; }
+$('#litreset').onclick=resetStrips;
+$('#dip').onclick=()=>{
+  if(!curSol){LX.toast('اختر محلولًا أولًا');return;} if(dipped){LX.toast('اضغط «ورق جديد» قبل اختبار آخر');return;}
+  dipped=true; const [rc,bc,rn,bn]=litColors(curSol.ph); const t0=performance.now();
+  (function anim(t){ const p=Math.min(1,(t-t0)/700); const y=20+p*70; setStrip('#stripR',y); setStrip('#stripB',y);
+    if(p<1) requestAnimationFrame(anim); else { const t1=performance.now(); (function col(t){ const q=Math.min(1,(t-t1)/900); ['#wetR','#wetB'].forEach((w,i)=>{ $(w).setAttribute('y',70); $(w).setAttribute('height',80); $(w).setAttribute('fill', LX.mix(i?BLUE:RED, i?bc:rc, q)); }); if(q<1) requestAnimationFrame(col); else done(); })(t1); } })(t0);
+  function done(){ $('#rR').textContent=rn; $('#rB').textContent=bn; const k=kindOf(curSol.ph); const nc=$('#litconc'); nc.style.display='block'; nc.innerHTML='الاستنتاج: المحلول <b>'+k+'</b>.'+(k==='متعادل'?' لم تتغيّر أيٌّ من الورقتين.':'');
+    if(!tested[curSol.id]){ tested[curSol.id]=1; const tr=document.createElement('tr'); tr.innerHTML='<td>'+curSol.n+'</td><td><span class="swatch" style="background:'+rc+'"></span> '+rn+'</td><td><span class="swatch" style="background:'+bc+'"></span> '+bn+'</td><td><b style="color:'+(k==='حمضي'?'var(--acid)':k==='قاعدي'?'var(--base)':'var(--neutral)')+'">'+k+'</b></td>'; $('#littable tbody').appendChild(tr);} }
+};
+LX.quiz('#q3a',[
+ {q:'غُمست ورقتا تبّاع الشمس في محلول، فبقيت الحمراء حمراء وأصبحت الزرقاء حمراء. المحلول:',o:['حمضي','قاعدي','متعادل','لا يمكن الحكم'],a:0,lvl:2,why:'الحمض يغيّر لون ورقة تبّاع الشمس الزرقاء إلى الأحمر.'},
+ {q:'استخدم طالب ورقة تبّاع شمس حمراء فقط، فبقيت حمراء. ماذا يستنتج؟',o:['المحلول حمضي بالتأكيد','المحلول متعادل بالتأكيد','المحلول ليس قاعديًا، فقد يكون حمضيًا أو متعادلًا','المحلول قاعدي'],a:2,lvl:3,why:'الورقة الحمراء تكشف القواعد فقط، فيلزم اختبار آخر بالورقة الزرقاء.'}
+]);
+
+/* ---------- Conductivity ---------- */
+const CSOL=['dist','sugar','salt','hcl','vinegar','lemon','naoh','soap'].map(id=>SOL.find(s=>s.id===id));
+let cAnim=null, ionsArr=[], cLevel=0; const ctested={};
+CSOL.forEach(s=>{const b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=s.n; b.onclick=()=>{ $$('#cpick .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); setCond(s); }; $('#cpick').appendChild(b);});
+function setCond(s){
+  cLevel=s.cond; const mA=Math.round(s.cond*180*(0.97+Math.random()*0.06)); $('#amp').textContent=s.cond?mA:0;
+  $('#needle').setAttribute('transform','rotate('+(-60+120*s.cond)+' 0 10)');
+  $('#bulb').setAttribute('fill', s.cond>0.05? LX.mix('#eeeeee','#fff176',Math.min(1,s.cond*1.1)):'#eee'); $('#glowc').setAttribute('r', s.cond>0.05? 20+50*s.cond:0);
+  const bt=s.cond>.7?'يضيء بقوة':s.cond>.15?'يضيء بضعف':'مطفأ'; $('#bulbtxt').textContent=bt; $('#cliq').setAttribute('fill',s.c);
+  const notes={dist:'الماء المقطّر نقي تقريبًا، فلا يوصل التيار.',sugar:'محلول السكر لا يوصل التيار الكهربائي.',salt:'محلول الملح متعادل لكنه يوصل الكهرباء! إذن التوصيل وحده لا يكفي لتمييز الحمض أو القاعدة.',hcl:'محلول الحمض يوصل التيار الكهربائي بقوة.',vinegar:'الخلّ يوصل التيار، لكن بضعف. (⭐ لأنه حمض ضعيف.)',lemon:'عصير الليمون يوصل التيار بضعف. (⭐ حمض ضعيف.)',naoh:'محلول القاعدة يوصل التيار الكهربائي بقوة.',soap:'محلول الصابون (قاعدي) يوصل التيار.'};
+  $('#cnote').innerHTML=notes[s.id];
+  ionsArr=[]; const n=Math.round(s.cond*26); for(let i=0;i<n;i++) ionsArr.push({x:110+Math.random()*160,y:195+Math.random()*68,s:Math.random()<.5});
+  if(!ctested[s.id]){ctested[s.id]=1; const tr=document.createElement('tr'); tr.innerHTML='<td>'+s.n+'</td><td>'+kindOf(s.ph)+'</td><td>'+(s.cond?mA:0)+'</td><td>'+bt+'</td>'; $('#ctable tbody').appendChild(tr);}
+  if(!cAnim) cAnim=requestAnimationFrame(ionLoop);
+}
+function ionLoop(){ const g=$('#ions'); let h=''; ionsArr.forEach(o=>{ o.x+=(o.s?1:-1)*0.6*cLevel+(Math.random()-.5)*.6; o.y+=(Math.random()-.5)*.8; if(o.x<108) o.x=272; if(o.x>272) o.x=108; o.y=Math.max(192,Math.min(266,o.y)); h+='<circle cx="'+o.x.toFixed(1)+'" cy="'+o.y.toFixed(1)+'" r="4" fill="'+(o.s?'#d6453d':'#2f6fd6')+'" opacity=".85"/>'; }); g.innerHTML=h; cAnim=requestAnimationFrame(ionLoop); }
+LX.quiz('#q3b',[
+ {q:'أيّ المحاليل الآتية لا يوصل التيار الكهربائي؟',o:['محلول السكر','محلول ملح الطعام','محلول هيدروكسيد الصوديوم','حمض الهيدروكلوريك المخفّف'],a:0,why:'محلول السكر لا يوصل الكهرباء.'},
+ {q:'محلول الملح يوصل الكهرباء ولا يغيّر لون ورقتي تبّاع الشمس. ماذا نستنتج؟',o:['محلول الملح حمض','التوصيل الكهربائي وحده لا يكفي لمعرفة إن كان المحلول حمضًا أو قاعدة','ورق تبّاع الشمس تالف','الملح قاعدة'],a:1,lvl:3,why:'محاليل الحموض والقواعد والأملاح كلها توصل الكهرباء، لذلك نحتاج الكاشف للتمييز.'}
+]);
+LX.open('#chk3',[{q:'أذكر خصائص الحمض.',lvl:1,a:'مركّبات لها طعم حمضي (لاذع)، تغيّر لون ورقة تبّاع الشمس الزرقاء إلى اللون الأحمر، ومحاليلها موصلة للتيار الكهربائي، والصناعية منها كاوية للجلد وتُتلف بعض المواد.'}]);
+
+/* ---------- Reaction sim ---------- */
+const ACIDS=[{id:'hcl',n:'حمض الهيدروكلوريك',k:1},{id:'vin',n:'الخلّ',k:.25}];
+const SOLIDS=[{id:'mg',n:'شريط مغنيسيوم',r:1,gas:'H2',col:'#c9ccd2'},{id:'chalk',n:'مسحوق الطباشير (صخر جيري)',r:.8,gas:'CO2',col:'#ffffff'},{id:'caco3',n:'رقائق رخام',r:.55,gas:'CO2',col:'#f2f2ee'},{id:'zn',n:'حبيبات خارصين',r:.45,gas:'H2',col:'#9aa3ad'},{id:'cu',n:'قطعة نحاس',r:0,gas:null,col:'#c47a3a'}];
+let rxA=ACIDS[0], rxS=null, bubbles=[], rate=0, testFx=null, solidLeft=1;
+function mkPick(host,arr,cb,first){ arr.forEach((o,i)=>{const b=document.createElement('button'); b.className='chip'+(first&&i===0?' on':''); b.type='button'; b.textContent=o.n; b.onclick=()=>{ $$(host+' .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); cb(o); }; $(host).appendChild(b);}); }
+mkPick('#rxacid',ACIDS,o=>{rxA=o;solidLeft=1;updRx();},true);
+mkPick('#rxsolid',SOLIDS,o=>{rxS=o;solidLeft=1;testFx=null;updRx();});
+$('#conc').oninput=()=>{ $('#concv').textContent=(+$('#conc').value).toFixed(1); updRx(); };
+function updRx(){ if(!rxS) return; const c=+$('#conc').value; rate=rxS.r*rxA.k*c*14; $('#rate').textContent=rate.toFixed(0);
+  let m= !rxS.gas ? 'لا تظهر فقاعات: النحاس لا يتفاعل مع الحموض المخفّفة.' : 'تتصاعد فقاعات غاز ويتآكل '+(rxS.id==='mg'?'شريط المغنيسيوم':rxS.id==='zn'?'الخارصين':'الصخر')+' تدريجيًا: للحمض أثر في المادة.';
+  if(rxA.id==='vin'&&rxS.gas) m+=' ⭐ التفاعل مع الخلّ أبطأ؛ لأنه حمض ضعيف.'; $('#rxnote').innerHTML=m; }
+$('#tSplint').onclick=()=>{ if(!rxS){LX.toast('اختر مادة أولًا');return;} testFx={t:'splint',at:performance.now()};
+  $('#rxnote').innerHTML = rxS.gas==='H2'? '<b>فرقعة!</b> يحترق الغاز بصوت فرقعة: إنه غاز <b>الهيدروجين</b> <span class="chem">H₂</span>.' : rxS.gas==='CO2' ? 'انطفأ عود الثقاب! جرّب ماء الجير لتتأكّد من نوع الغاز.' : 'لا يوجد غاز لنختبره.'; };
+$('#tLime').onclick=()=>{ if(!rxS){LX.toast('اختر مادة أولًا');return;} testFx={t:'lime',at:performance.now()};
+  $('#rxnote').innerHTML = rxS.gas==='CO2'? 'تعكّر ماء الجير وأصبح حليبيًا: الغاز هو <b>ثاني أكسيد الكربون</b> <span class="chem">CO₂</span>.' : rxS.gas==='H2' ? 'لم يتعكّر ماء الجير؛ الغاز ليس CO₂. جرّب عود الثقاب.' : 'لا يوجد غاز لنختبره.'; };
+const rx=$('#rxc'), cx=rx.getContext('2d'); let lastT=performance.now(), acc=0;
+function rxLoop(t){ const dt=Math.min(50,t-lastT)/1000; lastT=t; const W=360,H=300; cx.clearRect(0,0,W,H);
+  cx.save(); cx.lineWidth=3; cx.strokeStyle='#9fb0c8'; cx.beginPath(); cx.moveTo(130,40); cx.lineTo(130,240); cx.arc(180,240,50,Math.PI,0,true); cx.lineTo(230,40); cx.stroke();
+  cx.fillStyle= rxA.id==='vin'?'rgba(244,236,214,.9)':'rgba(205,226,255,.85)'; cx.beginPath(); cx.moveTo(133,120); cx.lineTo(133,240); cx.arc(180,240,47,Math.PI,0,true); cx.lineTo(227,120); cx.closePath(); cx.fill();
+  if(rxS){ if(rxS.gas) solidLeft=Math.max(.25,solidLeft-dt*rate*0.0012); cx.fillStyle=rxS.col; cx.strokeStyle='#777'; cx.lineWidth=1.5;
+    if(rxS.id==='mg'){ const h=110*solidLeft; cx.fillRect(176,282-h,9,h); cx.strokeRect(176,282-h,9,h);} else if(rxS.id==='cu'){ cx.fillRect(160,262,40,14); cx.strokeRect(160,262,40,14);} else if(rxS.id==='chalk'){ cx.beginPath(); cx.ellipse(180,280,40*solidLeft+6,9*solidLeft+3,0,0,7); cx.fill(); cx.stroke(); } else { for(let i=0;i<7;i++){ const s=9*solidLeft+3; cx.beginPath(); cx.arc(150+i*10,276-(i%2)*8,s,0,7); cx.fill(); cx.stroke(); } } }
+  if(rxS&&rxS.gas){ acc+=dt*rate; while(acc>1){acc--; bubbles.push({x:150+Math.random()*60,y:268+Math.random()*10,r:2+Math.random()*3.5,v:40+Math.random()*50});} }
+  cx.strokeStyle='rgba(60,90,140,.7)'; cx.lineWidth=1.2; bubbles.forEach(b=>{b.y-=b.v*dt; b.x+=(Math.random()-.5)*0.8; b.r+=dt*0.6; cx.beginPath(); cx.arc(b.x,b.y,b.r,0,7); cx.stroke();}); bubbles=bubbles.filter(b=>b.y>122); cx.restore();
+  if(testFx){ const e=(t-testFx.at)/1000;
+    if(testFx.t==='splint'){ cx.save(); cx.strokeStyle='#8b5a2b'; cx.lineWidth=5; cx.beginPath(); cx.moveTo(250,0); cx.lineTo(195,32); cx.stroke(); const lit=!(rxS&&rxS.gas==='CO2'&&e>.4); if(lit){ cx.fillStyle='rgba(255,140,0,.9)'; cx.beginPath(); cx.ellipse(192,28,6,10,-.6,0,7); cx.fill(); }
+      if(rxS&&rxS.gas==='H2'&&e<.6){ cx.fillStyle='rgba(255,220,80,'+(0.8-e)+')'; cx.beginPath(); cx.arc(180,40,20+e*90,0,7); cx.fill(); cx.fillStyle='#d6453d'; cx.font='bold 24px Tahoma'; cx.fillText('!بوب',150,25); } cx.restore(); if(e>3) testFx=null; }
+    if(testFx&&testFx.t==='lime'){ cx.save(); const cloudy=(rxS&&rxS.gas==='CO2')?Math.min(1,e/1.5):0; cx.strokeStyle='#9fb0c8'; cx.lineWidth=3; cx.beginPath(); cx.moveTo(230,60); cx.lineTo(290,60); cx.lineTo(290,150); cx.stroke(); cx.strokeRect(265,150,50,90); cx.fillStyle=LX.mix('#e6f3ff','#f7f7f2',cloudy); cx.globalAlpha=.6+cloudy*.4; cx.fillRect(267,175,46,63); cx.globalAlpha=1; cx.fillStyle='#3d4a66'; cx.font='13px Tahoma'; cx.fillText('ماء الجير',262,262); cx.restore(); if(e>6) testFx=null; } }
+  requestAnimationFrame(rxLoop); }
+requestAnimationFrame(rxLoop);
+LX.quiz('#q4',[
+ {q:'وُضع شريط مغنيسيوم في حمض الهيدروكلوريك المخفّف، فتصاعدت فقاعات وصغر الشريط تدريجيًا. ماذا يدلّ ذلك؟',o:['الحمض لا يؤثر في الفلزات','للحمض أثر في الفلز؛ إذ يعمل على تآكله','الشريط يذوب في الماء فقط','المغنيسيوم قاعدة'],a:1,lvl:2,why:'للحموض تأثير في المواد؛ إذ تعمل على تآكلها، ولذلك توصف بأنها آكلة.'},
+ {q:'⭐ ماذا يحدث لمعدل تصاعد الفقاعات عند زيادة تركيز الحمض؟',o:['يقلّ','يزداد','لا يتغيّر','يتوقّف التفاعل'],a:1,lvl:3,why:'جسيمات حمض أكثر تصطدم بسطح المادة في كل ثانية، فيزداد معدل التفاعل.'}
+]);
+LX.quiz('#q4b',[{q:'ماء الذهب الذي حضّره جابر بن حيّان مزيج من:',o:['حمض الهيدروكلوريك وحمض النيتريك','حمض الكبريتيك والماء','هيدروكسيد الصوديوم وحمض الخليك','حمض الستريك وحمض الفوليك'],a:0,why:'ماء الذهب (Aqua Regia) مزيج من HCl و HNO₃، واستخدمه في فصل الذهب عن الفضة.'}]);
+
+/* ---------- acid rain ---------- */
+const em=$('#em'), yr=$('#yr');
+function statuePath(e){ const k=e*14; return `M${44+k*0.6} 100 Q${40+k} 70 ${50+k*0.5} 52 Q${56+k*0.3} 44 58 40 Q${50+k*0.5} 28 ${56+k*0.4} ${14+k*0.5} Q71 ${2+k} ${86-k*0.4} ${14+k*0.5} Q${92-k*0.5} 28 84 40 Q${86-k*0.3} 44 ${92-k*0.5} 52 Q${102-k} 70 ${98-k*0.6} 100Z`; }
+function rainUpd(){ const e=+em.value, y=+yr.value; $('#emv').textContent=e; $('#yrv').textContent=y;
+  const ph=5.6-1.8*Math.pow(e/100,0.85); const x=Math.pow(10,5.6-ph); $('#phv').textContent=ph.toFixed(1); $('#xv').textContent=x<10?x.toFixed(1):Math.round(x);
+  const er=Math.min(1,0.0005*x*y); $('#erv').textContent=Math.round(er*100);
+  $('#statue').setAttribute('d',statuePath(er)); $('#face').setAttribute('opacity',Math.max(0,1-er*2.2)); $('#statue').setAttribute('fill',LX.mix('#efece4','#bdb6a4',er));
+  $('#cloud').setAttribute('fill',LX.mix('#c9d3df','#7c7f70',e/100)); $('#smog').innerHTML='<rect width="400" height="300" fill="#8a8466" opacity="'+(e/100*0.25)+'"/>';
+  $('#lake').setAttribute('fill',LX.mix('#5d9bd6','#7fa39a',Math.min(1,(5.6-ph)/1.8*(0.3+y/100))));
+  const fishN = ph>5 ? 3 : ph>4.5 ? (y>30?2:3) : ph>4.2 ? (y>20?1:2) : (y>10?0:1); $('#fish').textContent=fishN? Array(fishN).fill('🐟').join(' '):'';
+  $('#rainnote').innerHTML= ph>5.4?'المطر قريب من الطبيعي، والأثر في المباني ضئيل.': ph>4.8?'مطر حمضي خفيف: مع السنين تبدأ تفاصيل تماثيل الرخام بالتآكل.':'مطر حمضي شديد: يتآكل الرخام بسرعة، وتتضرّر الأشجار، وتزداد حموضة البحيرات فتموت الأسماك.';
+  let s=''; const puffs=Math.round(e/12); for(let i=0;i<puffs;i++){ s+=`<circle cx="${21+(i%2)*36+i*3}" cy="${-8-i*9}" r="${6+i*1.3}" fill="#555" opacity="${0.5-i*0.04}"/>`; } $('#smoke').innerHTML=s; }
+em.oninput=rainUpd; yr.oninput=rainUpd; rainUpd();
+let dropsArr=[]; for(let i=0;i<40;i++) dropsArr.push({x:140+Math.random()*220,y:80+Math.random()*190,v:2+Math.random()*2});
+(function rl(){ const ph=+$('#phv').textContent; const col=LX.mix('#4a7fd8','#c7a23a',Math.min(1,(5.6-ph)/1.8)); let h=''; dropsArr.forEach(d=>{ d.y+=d.v; if(d.y>280){d.y=80;d.x=140+Math.random()*220;} h+=`<line x1="${d.x}" y1="${d.y}" x2="${d.x-1.5}" y2="${d.y+7}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`; }); $('#drops').innerHTML=h; requestAnimationFrame(rl); })();
+(function(){ const c=$('#chart'), x=c.getContext('2d'); const yrs=[1990,1995,2000,2005,2010,2015,2020,2025], so=[120,125,118,70,42,30,24,20], ph=[4.2,4.1,4.2,4.6,4.9,5.1,5.2,5.3];
+ const L=40,R=395,T=34,B=262; x.font='12px Tahoma';
+ x.strokeStyle='#dfe4ee'; for(let i=0;i<=5;i++){ const yy=B-(B-T)*i/5; x.beginPath(); x.moveTo(L,yy); x.lineTo(R,yy); x.stroke(); x.fillStyle='#2f6fd6'; x.textAlign='right'; x.fillText(String(i*30),L-6,yy+4); x.fillStyle='#d6453d'; x.textAlign='left'; x.fillText((3.5+i*0.4).toFixed(1),R+6,yy+4); }
+ const px=i=>L+(R-L)*i/7; x.fillStyle='#3d4a66'; x.textAlign='center'; yrs.forEach((y,i)=>x.fillText("'"+String(y).slice(2),px(i),B+18));
+ x.strokeStyle='#2f6fd6'; x.lineWidth=3; x.beginPath(); so.forEach((v,i)=>{const yy=B-(B-T)*v/150; i?x.lineTo(px(i),yy):x.moveTo(px(i),yy);}); x.stroke(); so.forEach((v,i)=>{x.fillStyle='#2f6fd6'; x.beginPath(); x.arc(px(i),B-(B-T)*v/150,4,0,7); x.fill();});
+ x.strokeStyle='#d6453d'; x.beginPath(); ph.forEach((v,i)=>{const yy=B-(B-T)*(v-3.5)/2; i?x.lineTo(px(i),yy):x.moveTo(px(i),yy);}); x.stroke(); ph.forEach((v,i)=>{x.fillStyle='#d6453d'; x.beginPath(); x.arc(px(i),B-(B-T)*(v-3.5)/2,4,0,7); x.fill();});
+ x.setLineDash([5,5]); x.strokeStyle='#999'; x.lineWidth=1.5; x.beginPath(); x.moveTo(px(2),T); x.lineTo(px(2),B); x.stroke(); x.setLineDash([]); x.fillStyle='#666'; x.textAlign='center'; x.fillText('تركيب المرشّحات',px(2),T-8);
+ x.textAlign='left'; x.fillStyle='#2f6fd6'; x.fillText('■ انبعاثات SO₂',L-30,306); x.fillStyle='#d6453d'; x.textAlign='right'; x.fillText('■ رقم المطر الهيدروجيني',R+40,306); })();
+LX.quiz('#q5',[
+ {q:'ما السبب الرئيس لحدوث المطر الحمضي؟',o:['النفايات الناتجة من الطاقة النووية','النفايات الناتجة من مصانع المواد الكيماوية','الغازات الناتجة من احتراق الوقود الأحفوري','الغازات المنبعثة من علب المعطّرات الجوية'],a:2,noShuffle:true,why:'غازات SO₂ و NO₂ الناتجة من احتراق الوقود تتفاعل مع الماء مكوّنة المطر الحمضي. (سؤال من مراجعة الوحدة)'},
+ {q:'⭐ حسب البيانات، ماذا حدث لرقم المطر الهيدروجيني بعد انخفاض الانبعاثات؟',o:['انخفض (زادت الحموضة)','ارتفع (قلّت الحموضة)','بقي ثابتًا','أصبح 7'],a:1,lvl:2,why:'قلّت الانبعاثات فارتفع الرقم، أي قلّت حموضة المطر.'},
+ {q:'⭐ انخفضت الانبعاثات بنحو 83% لكن رقم المطر لم يصل إلى 5.6. التفسير الأرجح:',o:['المرشّحات لا تعمل','ما زالت هناك انبعاثات، منها أكاسيد النيتروجين من السيارات','المطر الطبيعي رقمه 7','الجهاز معطّل'],a:1,lvl:3,why:'ما زالت كمية من SO₂ تنطلق، وعوادم السيارات تُطلق NO₂ لا تزيلها مرشّحات المصانع.'}
+]);
+
+/* ---------- cave ---------- */
+const cave=$('#cave');
+function caveDraw(t){ const years=Math.round(t*100000); $('#ctv').textContent=years.toLocaleString('en-US');
+  const cav=Math.min(1,t*1.6), w=40+cav*270, h=14+cav*130, cxp=200, cy=120;
+  const realLen=Math.max(0,(years-35000))*0.013; $('#stl').textContent=Math.round(realLen).toLocaleString('en-US'); $('#cvol').textContent=Math.round(cav*100);
+  const sl=Math.min(h*0.33, realLen*0.06);
+  let s='<rect width="400" height="280" fill="#c9b48f"/>'; for(let i=0;i<9;i++) s+=`<line x1="0" y1="${20+i*30}" x2="400" y2="${24+i*30}" stroke="#b39d77" stroke-width="2"/>`;
+  s+='<rect width="400" height="14" fill="#7aa35a"/>'; s+=`<path d="M200 14 L196 ${cy-h/2} M204 14 L206 ${cy-h/2}" stroke="#5d9bd6" stroke-width="2" opacity=".8"/>`; s+=`<ellipse cx="${cxp}" cy="${cy}" rx="${w/2}" ry="${h/2}" fill="#3a2f25"/>`;
+  if(sl>1){ [[-0.3,1],[-0.1,0.7],[0.15,0.9],[0.3,0.5]].forEach(([dx,f])=>{ const x0=cxp+dx*w, k=Math.sqrt(Math.max(0,1-Math.pow(dx*2,2))), top=cy-h/2*k, bot=cy+h/2*k, L=sl*f; s+=`<path d="M${x0-5} ${top} L${x0+5} ${top} L${x0} ${top+L}z" fill="#e8dcc4"/><path d="M${x0-7} ${bot} L${x0+7} ${bot} L${x0} ${bot-L*0.6}z" fill="#e8dcc4"/>`; }); }
+  cave.innerHTML=s;
+  $('#cnote').innerHTML= years<5000?'الماء الحمضي يتسرّب عبر الشقوق ويبدأ بإذابة الصخر الجيري ببطء شديد.': years<35000?'تتّسع الشقوق وتتّحد لتكوّن فراغًا، وهو ما زال ممتلئًا بالماء غالبًا.':'امتلأ الكهف بالهواء، فصار الماء يقطر من السقف وتنمو الهوابط والصواعد.'; }
+$('#ct').oninput=()=>caveDraw(+$('#ct').value/100); caveDraw(0);
+LX.quiz('#q6',[
+ {q:'عند سقوط قطرات من عصير الليمون على سطح من الصخر الجيري، ينتج غاز:',o:['H₂','O₂','CO₂','N₂'],a:2,noShuffle:true,why:'الصخر الجيري كربونات الكالسيوم، والحمض مع الكربونات يُطلق CO₂. (سؤال من مراجعة الوحدة)'},
+ {q:'⭐ كم سنة تقريبًا يحتاج هابط ليصل طوله إلى 1 متر بمعدل 0.13 ملم/سنة؟',o:['نحو 130 سنة','نحو 770 سنة','نحو 7700 سنة','نحو 77000 سنة'],a:2,lvl:3,noShuffle:true,why:'1 م = 1000 ملم، و1000 ÷ 0.13 ≈ 7700 سنة. لذلك يُعدّ كسر الهوابط في مغارة برقش ضررًا لا يُصلَح في عمر الإنسان.'}
+]);
+
+/* ---------- uses ---------- */
+function usesUI(host,panel,data){ data.forEach(d=>{ const b=document.createElement('div'); b.className='use'; b.innerHTML='<div class="ic">'+d.ic+'</div><b>'+d.t+'</b>'; b.onclick=()=>{ $$(host+' .use').forEach(x=>x.classList.remove('on')); b.classList.add('on'); $(panel).innerHTML=d.body; }; $(host).appendChild(b); }); }
+usesUI('#acidUses','#acidPanel',[
+ {ic:'🥬',t:'في غذائي',body:'<b>حمض الفوليك</b> الضروري لنمو الخلايا متوافر في الخضروات الورقية. و<b>الخلّ</b> يتكوّن من حمض الأسيتيك. وتحتوي الحمضيات كالبرتقال والليمون على <b>حمض الأسكوربيك</b> (فيتامين C)، ويوجد <b>حمض الستريك</b> في البندورة والحمضيات.'},
+ {ic:'🏭',t:'الصناعة',body:'يُستخدم <b>حمض الكبريتيك</b> في صناعة الأسمدة والبلاستيك والبطاريات.'},
+ {ic:'🧽',t:'التنظيف',body:'يُستفاد من <b>حمض الهيدروكلوريك</b> في تنظيف سطوح الأواني.'},
+ {ic:'🌱',t:'الزراعة',body:'يُستخدم <b>حمض النيتريك</b> و<b>حمض الفسفوريك</b> <span class="chem">H₃PO₄</span> في تسميد التربة؛ لتحسين المنتجات الزراعية.'}
+]);
+const ACT=[{n:'حمض الفوليك',u:'نمو الخلايا',e:'الخضروات الورقية'},{n:'حمض الأسيتيك',u:'في الطعام',e:'الخلّ'},{n:'حمض الأسكوربيك',u:'الوقاية من الأمراض',e:'الحمضيات'},{n:'حمض الكبريتيك',u:'الصناعة',e:'بطارية السيارة'},{n:'حمض الفسفوريك وحمض النيتريك',u:'الزراعة',e:'تسميد التربة'}];
+const uOpts=LX.shuffle(ACT.map(a=>a.u)), eOpts=LX.shuffle(ACT.map(a=>a.e));
+ACT.forEach((a,i)=>{ const tr=document.createElement('tr'); tr.innerHTML='<td><b>'+a.n+'</b></td><td><select class="pick" data-a="'+a.u+'"><option value="">—</option>'+uOpts.map(o=>'<option>'+o+'</option>').join('')+'</select></td><td><select class="pick" data-a="'+a.e+'"><option value="">—</option>'+eOpts.map(o=>'<option>'+o+'</option>').join('')+'</select></td>'; $('#acidTbl tbody').appendChild(tr); });
+$('#acidTblChk').onclick=()=>{ let bad=0,empty=0; $$('#acidTbl select').forEach(s=>{ if(!s.value){empty++;return;} const ok=s.value===s.dataset.a; s.classList.toggle('ok',ok); s.classList.toggle('no',!ok); if(!ok) bad++; }); const fb=$('#acidTblFb');
+  if(empty){fb.className='fb show no'; fb.textContent='أكمل الخانات الفارغة ('+empty+').';} else if(bad){fb.className='fb show no'; fb.textContent=bad+' خانات غير صحيحة (باللون الأحمر).';} else {fb.className='fb show ok'; fb.innerHTML='<b>جدول صحيح!</b>';} };
+const ETCH=['أغمس القطعة النحاسية بمادة عازلة مثل الشمع','أحفر النقش المطلوب في طبقة الشمع','أسكب كمية من حمض الهيدروكلوريك في النقش','يعمل الحمض على تآكل سطح النحاس المكشوف','أزيل الشمع فيظهر النقش'];
+function orderUI(listSel,fbSel,steps,okMsg){ let pos=0; const ol=$(listSel); ol.innerHTML=''; $(fbSel).className='fb'; LX.shuffle(steps.map((t,i)=>({t,i}))).forEach(s=>{ const li=document.createElement('li'); li.textContent=s.t; li.onclick=()=>{ if(li.classList.contains('done')) return; if(s.i===pos){ li.classList.add('done'); ol.appendChild(li); pos++; if(pos===steps.length){ const f=$(fbSel); f.className='fb show ok'; f.innerHTML=okMsg; } } else { li.style.background='var(--bad-soft)'; setTimeout(()=>li.style.background='',600); LX.toast('ليست هذه الخطوة التالية'); } }; ol.appendChild(li); }); }
+const etchGo=()=>orderUI('#etch','#etchFb',ETCH,'<b>ترتيب صحيح.</b> الشمع يحمي النحاس من الحمض، فيتآكل النحاس في مكان النقش فقط.'); etchGo(); $('#etchReset').onclick=etchGo;
+LX.quiz('#q8',[
+ {q:'أيّ الحموض الآتية يُستخدم في صناعة البطاريات والأسمدة والبلاستيك؟',o:['حمض الفوليك','حمض الكبريتيك','حمض الأسكوربيك','حمض الستريك'],a:1,why:'حمض الكبريتيك.'},
+ {q:'لماذا توصف الحموض بأنها آكلة؟',o:['لأن طعمها لاذع','لأنها تسبّب تآكل بعض المواد كالفلزات والأقمشة والورق والجلد','لأنها توجد في الطعام','لأنها توصل الكهرباء'],a:1,why:'لأنها تُتلف بعض المواد.'}
+]);
+
+/* ================= PART 2 ================= */
+LX.sorter('#nameSort',{bins:[{id:'a',label:'المجموعة الأولى',color:'#d6453d'},{id:'b',label:'المجموعة الثانية',color:'#2f6fd6'}],
+ items:[{t:'هيدروكسيد الصوديوم',bin:'b'},{t:'حمض الكبريتيك',bin:'a'},{t:'هيدروكسيد البوتاسيوم',bin:'b'},{t:'حمض النيتريك',bin:'a'},{t:'حمض الستريك',bin:'a'},{t:'هيدروكسيد الكالسيوم',bin:'b'},{t:'حمض الهيدروكلوريك',bin:'a'},{t:'هيدروكسيد الليثيوم',bin:'b'}],
+ why:'المواد التي يبدأ اسمها بكلمة <b>حمض</b> هي <b>الحموض</b>، والمواد التي يبدأ اسمها بكلمة <b>هيدروكسيد</b> تُسمّى <b>قواعد</b>.'});
+LX.open('#chkB1',[{q:'ما خصائص القواعد؟',lvl:1,a:'القواعد مركّبات لها طعم مُرّ وملمسها صابوني، تغيّر لون ورقة تبّاع الشمس الحمراء إلى اللون الأزرق، ومحاليلها توصل التيار الكهربائي، وبعضها تبدأ أسماؤها بكلمة هيدروكسيد يتبعها اسم العنصر، وهي كاوية للجلد.'}]);
+usesUI('#baseUses','#basePanel',[
+ {ic:'🧼',t:'التنظيف',body:'تُستخدم بعض القواعد في صناعة مواد التنظيف، ومنها <b>هيدروكسيد الصوديوم</b> الذي يدخل في صناعة الصابون.'},
+ {ic:'🌾',t:'الزراعة',body:'يُضاف <b>أكسيد الكالسيوم</b> و<b>هيدروكسيد الكالسيوم</b> إلى التربة لتقليل حموضتها؛ ما يُحسّن إنتاج المزروعات.'},
+ {ic:'💊',t:'الطب',body:'يدخل <b>هيدروكسيد المغنيسيوم</b> في تركيب <b>مضادات الحموضة</b> التي تعالج زيادة الحموضة في المعدة.'}
+]);
+LX.open('#soilQ',[{q:'ماذا يمكن أن يحدث في تربة مزروعة لنباتات، حموضتها قليلة، إذا أضفت إلى التربة هيدروكسيد الكالسيوم؟',lvl:3,a:'درجة الحموضة المثلى في التربة لمعظم النباتات تكون بين 5.5 و 7.5 (على مقياس الرقم الهيدروجيني). وإضافة هيدروكسيد الكالسيوم (وهو مادة قاعدية) سوف تقلّل حموضة التربة أكثر، ما يؤثر <b>سلبًا</b> في المزروعات.'}]);
+LX.sorter('#sortUses',{title:'طابِق كل قاعدة باستخدامها:',bins:[{id:'c',label:'التنظيف والصناعة',color:'#2f6fd6'},{id:'a',label:'الزراعة',color:'#1f9d55'},{id:'m',label:'الطب',color:'#9c27b0'}],
+ items:[{t:'هيدروكسيد الصوديوم في الصابون',bin:'c'},{t:'هيدروكسيد الكالسيوم للتربة',bin:'a'},{t:'أكسيد الكالسيوم للتربة',bin:'a'},{t:'هيدروكسيد المغنيسيوم',bin:'m'},{t:'هيدروكسيد الباريوم للسيراميك',bin:'c'},{t:'محلول النشادر للأسمدة',bin:'a'}]});
+
+/* stomach */
+let acidL=45, tabs=0, bubs=[];
+function stUpd(msg){ acidL=Math.max(5,Math.min(98,acidL)); $('#mtr').style.left=acidL+'%'; $('#tabN').textContent=tabs;
+  const y=230-acidL*1.3; $('#acidLvl').setAttribute('y',y); $('#acidLvl').setAttribute('fill', acidL>70?'#e0574f':acidL<25?'#9ad0f5':'#f2a37a');
+  $('#stFace').textContent= acidL>70?'😣':acidL<25?'😕':'🙂';
+  $('#stNote').innerHTML= msg || (acidL>70?'<b>حموضة زائدة:</b> إحساس بالحرقة وسوء هضم.': acidL<25?'<b>الحمض قليل جدًا:</b> يضعف هضم البروتينات وقتل الجراثيم. الإفراط في مضادات الحموضة ضارّ!':'كمية الحمض طبيعية، والهضم جيد.'); }
+$('#meal').onclick=()=>{ acidL+=30; stUpd(); };
+$('#tab').onclick=()=>{ tabs++; acidL-=22; for(let i=0;i<14;i++) bubs.push({x:110+Math.random()*90,y:200,v:.6+Math.random()}); stUpd(acidL<25?null:'تفاعل هيدروكسيد المغنيسيوم (قاعدة) مع الحمض في المعدة فعادله وقلّل كميته.'); };
+$('#wait').onclick=()=>{ acidL+= (45-acidL)*0.6; stUpd('مع الوقت تعود المعدة تدريجيًا إلى وضعها الطبيعي.'); };
+(function sb(){ let h=''; bubs.forEach(b=>{ b.y-=b.v; h+=`<circle cx="${b.x}" cy="${b.y}" r="3" fill="none" stroke="#fff" stroke-width="1.2"/>`; }); bubs=bubs.filter(b=>b.y>90); $('#stBub').innerHTML=h; requestAnimationFrame(sb); })();
+stUpd();
+LX.open('#chkB3',[{q:'أذكر تطبيقات على استخدامات القواعد.',lvl:1,a:'صناعة مواد التنظيف (الصابون)، وتقليل حموضة التربة، وتدخل في تركيب مضادات حموضة المعدة.'}]);
+
+/* ions */
+const IONS={ hcl:{n:'حمض الهيدروكلوريك HCl',a:{l:'H',c:'#d6453d'},b:{l:'Cl',c:'#3aa35a'},strong:true,note:'كل جزيئات HCl تفكّكت إلى H⁺ و Cl⁻: حمض قوي، ولذلك يوصل محلوله الكهرباء بقوة.'},
+ ch3:{n:'حمض الأسيتيك (الخلّ)',a:{l:'H',c:'#d6453d'},b:{l:'Ac',c:'#8d6e63'},strong:false,note:'تفكّك عدد قليل فقط من الجزيئات: حمض ضعيف، ولذلك كان التيار ضعيفًا في محاكاة التوصيل.'},
+ naoh:{n:'هيدروكسيد الصوديوم NaOH',a:{l:'OH',c:'#2f6fd6'},b:{l:'Na',c:'#9c27b0'},strong:true,note:'كل وحدات NaOH تفكّكت إلى Na⁺ و OH⁻: قاعدة قوية.'},
+ sug:{n:'السكر',a:null,b:null,strong:false,note:'السكر يذوب جزيئاتٍ متعادلة بلا أيونات، ولذلك لا يوصل محلوله الكهرباء.'} };
+let ionSel='hcl', parts=[], dis=false; const ic=$('#ionc'), ix=ic.getContext('2d');
+Object.entries(IONS).forEach(([k,v],i)=>{const b=document.createElement('button'); b.className='chip'+(i?'':' on'); b.type='button'; b.textContent=v.n; b.onclick=()=>{ $$('#ionpick .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); ionSel=k; resetIons(); }; $('#ionpick').appendChild(b);});
+function resetIons(){ dis=false; parts=[]; for(let i=0;i<10;i++) parts.push({x:150+(i%5)*26,y:120+Math.floor(i/5)*28,vx:0,vy:0,split:false,bx:0,by:0,bvx:0,bvy:0});
+  const v=IONS[ionSel]; $('#ionnote').innerHTML='المادة <b>'+v.n+'</b> قبل الذوبان. اضغط «أذِب في الماء».';
+  $('#ionleg').innerHTML= v.a? '<span><i style="background:'+v.a.c+'"></i>'+(v.a.l==='OH'?'OH⁻ أيون الهيدروكسيد':'H⁺ أيون الهيدروجين')+'</span><span><i style="background:'+v.b.c+'"></i>'+({Cl:'Cl⁻ أيون الكلوريد',Na:'Na⁺ أيون الصوديوم',Ac:'أيون الأسيتات (سالب)'}[v.b.l])+'</span><span><i style="background:#888"></i>جزيء لم يتفكّك</span>' : '<span><i style="background:#f0b429"></i>جزيء سكر متعادل</span>'; }
+$('#ionreset').onclick=resetIons;
+$('#dissolve').onclick=()=>{ if(dis) return; dis=true; const v=IONS[ionSel]; parts.forEach((p,i)=>{ p.vx=(Math.random()-.5)*1.8; p.vy=(Math.random()-.5)*1.8; if(v.a&&(v.strong||i===3)){ p.split=true; p.bx=p.x+10; p.by=p.y; p.bvx=(Math.random()-.5)*1.8; p.bvy=(Math.random()-.5)*1.8; } }); setTimeout(()=>{$('#ionnote').innerHTML=v.note;},900); };
+function circ(x,y,r,c,l){ ix.beginPath(); ix.arc(x,y,r,0,7); ix.fillStyle=c; ix.fill(); if(l){ ix.fillStyle='#fff'; ix.font='bold 10px Tahoma'; ix.textAlign='center'; ix.textBaseline='middle'; ix.fillText(l,x,y); } }
+(function il(){ const W=ic.width,H=ic.height; ix.clearRect(0,0,W,H); const v=IONS[ionSel];
+  parts.forEach(p=>{ if(dis){ p.x+=p.vx; p.y+=p.vy; if(p.x<14||p.x>W-14) p.vx*=-1; if(p.y<14||p.y>H-14) p.vy*=-1; if(p.split){ p.bx+=p.bvx; p.by+=p.bvy; if(p.bx<14||p.bx>W-14) p.bvx*=-1; if(p.by<14||p.by>H-14) p.bvy*=-1; } }
+    if(!v.a){ circ(p.x,p.y,11,'#f0b429',''); return; }
+    if(p.split){ circ(p.x,p.y,v.a.l==='OH'?12:8,v.a.c,v.a.l==='OH'?'OH⁻':'H⁺'); circ(p.bx,p.by,12,v.b.c,v.b.l==='Ac'?'−':v.b.l+(v.b.l==='Na'?'⁺':'⁻')); } else { circ(p.x,p.y,9,'#999',''); circ(p.x+10,p.y,11,'#777',''); } });
+  requestAnimationFrame(il); })();
+resetIons();
+LX.quiz('#q7',[{q:'⭐ هيدروكسيد البوتاسيوم KOH: ماذا تتوقّع أن يحدث لورقة تبّاع الشمس الحمراء في محلوله؟',o:['تبقى حمراء','تصبح زرقاء؛ لأن اسمه يبدأ بهيدروكسيد ويُنتج OH⁻ فهو قاعدة','تذوب الورقة','تصبح خضراء'],a:1,lvl:3,why:'KOH قاعدة تتفكّك إلى K⁺ و OH⁻.'}]);
+
+/* sorter + challenge */
+LX.sorter('#sort1',{title:'صنّف كل خاصية: للحموض، أم للقواعد، أم للاثنين معًا؟',bins:[{id:'a',label:'الحموض',color:'#d6453d'},{id:'b',label:'القواعد',color:'#2f6fd6'},{id:'c',label:'الاثنان معًا',color:'#0b7f72'}],
+ items:[{t:'طعمها لاذع',bin:'a'},{t:'ملمسها صابوني',bin:'b'},{t:'طعمها مُرّ',bin:'b'},{t:'تحوّل تبّاع الشمس الأزرق إلى أحمر',bin:'a'},{t:'تحوّل تبّاع الشمس الأحمر إلى أزرق',bin:'b'},{t:'توصل محاليلها الكهرباء',bin:'c'},{t:'تبدأ أسماؤها بكلمة «حمض»',bin:'a'},{t:'معظمها تبدأ أسماؤها بكلمة «هيدروكسيد»',bin:'b'},{t:'بعضها كاوٍ للجلد',bin:'c'}],
+ why:'التوصيل الكهربائي والخطورة صفتان مشتركتان، فلا تصلحان للتمييز بين الحمض والقاعدة.'});
+LX.quiz('#q9',[
+ {q:'ما محتوى القارورة B؟',o:['حمض الهيدروكلوريك','هيدروكسيد الصوديوم','محلول السكر'],a:0,lvl:2,noShuffle:true,why:'حوّلت الزرقاء إلى حمراء، وأوصلت الكهرباء، وأثّرت في المغنيسيوم.'},
+ {q:'ما محتوى القارورة C؟',o:['حمض الهيدروكلوريك','هيدروكسيد الصوديوم','محلول السكر'],a:1,lvl:2,noShuffle:true,why:'حوّلت الحمراء إلى زرقاء وأوصلت الكهرباء.'},
+ {q:'أيّ اختبار كان كافيًا وحده لتمييز القوارير الثلاث؟',o:['الورقة الحمراء وحدها','المصباح وحده','ورقتا تبّاع الشمس معًا','شريط المغنيسيوم وحده'],a:2,lvl:3,why:'الورقتان معًا تعطيان ثلاث نتائج مختلفة: حمضي، قاعدي، متعادل.'}
+]);
+
+/* review (book p16 + TG answers) */
+LX.open('#rev',[
+ {q:'1. <b>الفكرة الرئيسة:</b> أوضّح أهمية الحموض والقواعد.',lvl:1,a:'توجد الحموض والقواعد في كثير من المواد التي أستخدمها في حياتي اليومية، والحموض ضرورية لجسمي، وتُستخدم بعض الحموض في صناعة الأسمدة والبلاستيك والبطاريات، وتنظيف سطوح الأواني وتسميد التربة. أما القواعد فتُستخدم في صناعة مواد التنظيف، وتقليل حموضة التربة، وتركيب مضادات حموضة المعدة.'},
+ {q:'2. أعدّد (3) أمثلة لحموض و(3) أمثلة لقواعد مألوفة في حياتي اليومية.',lvl:1,a:'<b>حموض:</b> عصير الليمون، عصير البرتقال، الخلّ (وتُقبل أمثلة صحيحة أخرى). <b>قواعد:</b> منقوع القرفة، منقوع الميرمية، مواد التنظيف (وتُقبل أمثلة صحيحة أخرى).'},
+ {q:'3. أقارن بين المحاليل الحمضية والمحاليل القاعدية من حيث: الطعم، والتوصيل الكهربائي.',lvl:2,a:'<b>الحمض:</b> طعمه حامض (لاذع)، ومحلوله موصل للكهرباء. <b>القاعدة:</b> طعمها مُرّ، ومحلولها موصل للكهرباء.'},
+ {q:'4. أفسّر: كيف يمكنني استخدام ورقة تبّاع شمس حمراء للتمييز بين الحمض والقاعدة؟',lvl:2,a:'أضع باستخدام القطّارة قطرة من المادة على ورقة تبّاع شمس حمراء؛ فإذا تغيّر لونها إلى الأزرق تكون المادة قاعدية، وإذا بقي لونها أحمر تكون المادة حمضية. <span class="en">(⭐ ملاحظة للمتميّزين: بقاء اللون أحمر قد يعني أيضًا أن المادة متعادلة، فالأدقّ استخدام الورقة الزرقاء أيضًا.)</span>'},
+ {q:'5. أفسّر ما يأتي: أ. ارتداء النظارة والقفازات الواقية عند تسميد التربة. ب. لا يمكنني التمييز بين الحموض والقواعد بالتذوّق.',lvl:2,a:'أ. لأن المواد المستخدمة في تسميد التربة قد تكون حمضية أو قاعدية، وهي مواد كاوية للجلد، فلا بدّ من ارتداء القفازات والنظارة الواقية للمحافظة على سلامتي. ب. لأن بعضها خطير، وليست جميعها مواد غذائية.'},
+ {q:'6. <b>أصوغ فرضيتي:</b> أنبوبا اختبار، أحدهما يحتوي محلول حمض الهيدروكلوريك والآخر محلول هيدروكسيد الصوديوم، لكن الملصق الذي يحمل اسم كلٍّ منهما مفقود. كيف يمكنني تحديد محتوى كل أنبوب؟',lvl:3,a:'«عند إضافة قطرة من كل من المحلولين إلى ورقة تبّاع شمس زرقاء وأخرى حمراء، فالمادة التي تغيّر لون الورقة الزرقاء إلى الأحمر تكون حمضًا وهي حمض الهيدروكلوريك، والمادة التي تغيّر لون الورقة الحمراء إلى الأزرق تكون قاعدة وهي هيدروكسيد الصوديوم».'},
+ {q:'7. <b>التفكير الناقد:</b> يُنصح بتنظيف الأسنان باستمرار للمحافظة عليها من النخر. أتوقّع سبب حدوث النخر في الأسنان.',lvl:3,a:'بقايا الطعام في الأسنان تتحوّل إلى حموض، تعمل على نخر الأسنان وتسوّسها. وعند تنظيف الأسنان باستمرار بعد تناول الأطعمة أعمل على عدم تكوّن الحموض بإزالتها، وباستخدام المادة القاعدية الموجودة في معجون الأسنان.'}
+]);
+LX.quiz('#revMcq',[
+ {q:'إحدى المواد الآتية تغيّر لون ورقة تبّاع الشمس الحمراء إلى اللون الأزرق:',o:['ملح الطعام','سائل التنظيف','الخلّ','الشاي'],a:1,noShuffle:true,why:'سائل التنظيف قاعدي.'},
+ {q:'الخاصية التي تشترك فيها محاليل الحموض والقواعد هي:',o:['طعمها حامض','ملمسها صابوني','موصلة للتيار الكهربائي','آكلة لبعض الفلزات'],a:2,noShuffle:true,why:'كلاهما توصل محاليله التيار الكهربائي.'},
+ {q:'معظم المواد التي تُستخدم في صناعة مواد التنظيف هي:',o:['قاعدية','حمضية','أملاح','متعادلة'],a:0,noShuffle:true,why:'مثل هيدروكسيد الصوديوم في الصابون.'},
+ {q:'الحمض الذي يُسهم في عملية هضم الطعام في المعدة هو:',o:['حمض النيتريك','حمض الكبريتيك','حمض الهيدروكلوريك','الخلّ'],a:2,noShuffle:true,why:'حمض الهيدروكلوريك في المعدة.'},
+ {q:'رمز «سائل يُتلف يدًا وسطحًا» على ملصق إحدى المواد يشير إلى أنها:',o:['سامّة','قابلة للاشتعال','كاوية للجلد','تسبّب الجروح'],a:2,noShuffle:true,why:'رمز السائل الذي يُتلف اليد والسطح يعني أن المادة كاوية (أكّالة).'},
+ {q:'⭐ المادة «ع» طعمها مُرّ وتدخل في صناعة المنظّفات، والمادة «ل» تُستخدم في النقش على الأواني النحاسية. صنّفهما:',o:['ع حمض، ل قاعدة','ع قاعدة، ل حمض','كلاهما حمض','كلاهما قاعدة'],a:1,lvl:2,noShuffle:true,why:'الطعم المرّ والمنظفات من صفات القواعد، والنقش على النحاس يعتمد على أثر الحمض.'}
+]);
+
+LX.init();
+</script>
+</body>
+</html>
