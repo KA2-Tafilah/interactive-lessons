@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استقصاء علمي: تأثير المطر الحمضي في إنبات البذور | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+
+.labgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.stepbox{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.55}
+.stepbox.cur{opacity:1;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.15)}
+.stepbox.done{opacity:1;border-color:var(--ok);background:var(--ok-soft)}
+.stepbox h4{margin:0 0 4px;font-size:16px}
+.mlv{font-size:20px;font-weight:800;color:var(--navy)}
+.boxes{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:8px;direction:rtl}
+@media (max-width:560px){.boxes{grid-template-columns:repeat(3,1fr)}}
+.box{border:2px solid #c9d3e3;border-radius:12px;background:#fbfcff;padding:6px;text-align:center}
+.box svg{width:100%;display:block}
+.box b{font-size:13px}
+.box small{display:block;color:var(--muted);font-size:12px}
+.box.ctrl{border-style:dashed;border-color:var(--gold)}
+input.num{width:64px;border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;font:inherit;text-align:center}
+input.num.ok{border-color:var(--ok);background:var(--ok-soft)} input.num.no{border-color:var(--bad);background:var(--bad-soft)}
+.dayctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dayctl .big{font-size:22px;font-weight:800;color:var(--navy)}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الوحدة 6 · الدرس 2 · استقصاء علمي</div><div class="ttl">تأثير المطر الحمضي في إنبات البذور</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">استقصاء علمي · المختبر الافتراضي</div>
+  <h1>تأثير المطر الحمضي في إنبات البذور</h1>
+  <p><b>الهدف:</b> أصمّم تجربة لمعرفة تأثير قيمة الرقم الهيدروجيني للمياه في إنبات البذور.</p><p style="opacity:.85;font-size:14px">كتاب الطالب ص 24–25 · كتاب الأنشطة والتمارين ص 11–14</p>
+  <div class="tags"><span class="tag">🧪 الجزء A: تحضير محاليل مخفّفة</span><span class="tag">🌱 الجزء B: إنبات بذور العدس 7 أيام</span><span class="tag">📈 رسم بياني</span><span class="tag">⭐ نقد التصميم</span></div>
+</div></div>
+
+<div class="wrap">
+<nav class="toc"><a href="#s1">السؤال</a><a href="#s2">الجزء A</a><a href="#s3">الفرضية</a><a href="#s4">الجزء B</a><a href="#s5">النتائج</a><a href="#s6">التحليل</a><a href="#s7">نقد التصميم ⭐</a><a href="#s8">التقرير</a></nav>
+
+<section class="sec" id="s1">
+  <h2><span class="num">1</span>سؤال الاستقصاء</h2>
+  <p>تحتاج عملية إنبات البذور إلى الماء الذي تمتصّه الجذور من التربة، ومن أهم مصادره مياه <b>الأمطار</b> التي تُعدّ من المحاليل الحمضية الضعيفة؛ لأنها تحتوي على غاز ثاني أكسيد الكربون <span class="chem">CO<sub>2</sub></span> الذي يتفاعل مع بخار الماء في الهواء الجوي فيتكوّن <b>حمض الكربونيك</b>، وتزداد حمضية ماء المطر بانخفاض قيمة الرقم الهيدروجيني pH.</p>
+  <div class="note"><b>❓ فهل يؤثّر التغيّر في قيمة الرقم الهيدروجيني للمياه في عملية إنبات البذور؟</b></div>
+  <div class="grid2">
+    <div class="term"><b>المواد والأدوات:</b> أنابيب اختبار من الحجم الكبير عدد (5)، حامل أنابيب، مخبار مدرّج سعته 25 mL، علب بلاستيكية في داخل كلٍّ منها طبقة رقيقة من القطن، ماء مقطّر (60 mL)، خلّ أبيض (20 mL)، ملوّن طعام، ماصّة، الكاشف العام أو جهاز pH، 50 بذرة من العدس، ملصقات، أقلام ملوّنة.</div>
+    <div class="term" style="background:#fff8f7;border-color:#f3c2bd"><b style="color:var(--acid)">⚠ إرشادات السلامة:</b> أرتدي النظارات الواقية والقفازات. أحذر عند التعامل مع المحاليل الحمضية، وإذا لامست الجلد أحرص على غسل المنطقة الملوّثة بها مباشرة بالماء. أغسل يديّ عند الانتهاء من العمل.</div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: كم pH المطر؟</b> المطر «النظيف» حمضي قليلًا (pH ≈ 5.6) بسبب حمض الكربونيك. أما <b>المطر الحمضي</b> الحقيقي فقيمة pH له أقلّ من 5.6، وقد تصل إلى 4 أو أقل في المناطق الصناعية؛ بسبب غازات أكاسيد الكبريت والنيتروجين المنبعثة من المصانع ووسائل النقل، وهي تكوّن حموضًا أقوى من حمض الكربونيك.</div>
+</section>
+
+<section class="sec" id="s2">
+  <h2><span class="num">2</span>الجزء A: تحضير محاليل مخفّفة من الخلّ</h2>
+  <div class="labgrid lab">
+    <svg id="rackA" viewBox="0 0 420 280" class="svgbox"></svg>
+    <div>
+      <div class="stepbox cur" id="a1"><h4>1. أجرّب: أضيف 20 mL من الخلّ الأبيض إلى الأنبوب (1)، وأضيف إليه 4 قطرات من ملوّن الطعام</h4>
+        <div>في المخبار: <span class="mlv" id="mlA">0</span> <span class="en">mL</span></div>
+        <div class="btnrow"><button class="btn sm" data-a="5" type="button">+5</button><button class="btn sm" data-a="1" type="button">+1</button><button class="btn sm ghost" data-a="-1" type="button">−1</button><button class="btn sm ghost" id="pourV" type="button">اسكب في الأنبوب (1)</button><button class="btn sm" id="dye" type="button" disabled>🎨 قطرة ملوّن (<span id="dyeN">0</span>/4)</button></div>
+      </div>
+      <div class="stepbox" id="a2"><h4>2. أقيس: أضيف 15 mL من الماء المقطّر إلى كلٍّ من الأنابيب (2–5)</h4>
+        <div class="btnrow"><button class="btn sm" id="water" type="button" disabled>💧 أضِف 15 mL إلى الأنبوب التالي</button></div>
+      </div>
+      <div class="stepbox" id="a3"><h4>3–4. أطبّق: أنقل بالماصّة 5 mL من الأنبوب (1) إلى (2) وأرجّه جيدًا، ثم من (2) إلى (3)... وهكذا</h4>
+        <div class="btnrow"><button class="btn sm" id="xfer" type="button" disabled>🧪 انقل 5 mL إلى الأنبوب التالي</button><button class="btn sm ghost" id="shake" type="button" disabled>🔄 رجّ الأنبوب</button></div>
+      </div>
+      <div class="stepbox" id="a4"><h4>5. أقيس pH لكل محلول في الأنابيب (1–5)</h4>
+        <div class="btnrow"><button class="btn sm" id="measure" type="button" disabled>📟 قِس الأنبوب التالي</button></div>
+      </div>
+      <div class="note" id="obsA">ابدأ بقياس 20 mL من الخلّ.</div>
+    </div>
+  </div>
+  <table class="data" id="tA"><thead><tr><th>رقم أنبوب الاختبار</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+   <tbody><tr><td>الكاشف العام (تقريبي)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>جهاز pH</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+  <div class="fb" id="fbA"></div>
+</section>
+
+<section class="sec" id="s3">
+  <h2><span class="num">3</span>أصوغ فرضيتي (الجزء B)</h2>
+  <p>أصف فيها العلاقة بين قيمة الرقم الهيدروجيني للماء (pH) ومعدّل إنبات البذور:</p>
+  <div class="btnrow" id="hyp" style="flex-direction:column;align-items:stretch">
+    <button class="chip" data-v="up" type="button" style="text-align:start">كلما زادت قيمة الرقم الهيدروجيني للمياه (قلّت حمضيتها) <b>زاد</b> معدّل إنبات البذور.</button>
+    <button class="chip" data-v="down" type="button" style="text-align:start">كلما زادت قيمة الرقم الهيدروجيني للمياه <b>قلّ</b> معدّل إنبات البذور.</button>
+    <button class="chip" data-v="none" type="button" style="text-align:start">قيمة الرقم الهيدروجيني للمياه <b>لا تؤثّر</b> في معدّل إنبات البذور.</button>
+  </div>
+</section>
+
+<section class="sec" id="s4">
+  <h2><span class="num">4</span>الجزء B: تأثير pH الماء في إنبات البذور</h2>
+  <p>رقّمنا العلب (1–5) ووزّعنا بذور العدس بالتساوي (10 بذور في كل علبة). أضِف إلى كل علبة 5 mL من محلول الأنبوب الذي يحمل رقمها، ثم راقب العلب يوميًّا مدّة أسبوع.</p>
+  <label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="ctrlOn"> <span>⭐ أضِف علبة سادسة <b>ضابطة</b> فيها ماء مقطّر فقط (pH = 7) <small style="color:var(--muted)">(ليست في الكتاب: فكّر لماذا قد تفيد)</small></span></label>
+  <div class="lab">
+    <div class="boxes" id="boxes"></div>
+    <div class="btnrow"><button class="btn" id="addSol" type="button" disabled>💧 أضِف المحاليل إلى العلب</button></div>
+    <div class="dayctl"><button class="btn" id="nextDay" type="button" disabled>☀ اليوم التالي</button><span>اليوم: <span class="big" id="day">0</span> / 7</span><span style="color:var(--muted);font-size:14px">البذرة التي ظهر لها جذر = نبتت 🌱</span></div>
+  </div>
+  <div class="note" id="obsB">أكمل الجزء A أولًا لتحضير المحاليل.</div>
+</section>
+
+<section class="sec" id="s5">
+  <h2><span class="num">5</span>أنظّم ملاحظاتي في جدول</h2>
+  <p>عدد البذور التي حدث لها إنبات في كل علبة (يمتلئ يوميًّا من مراقبتك):</p>
+  <table class="data" id="tB"></table>
+  <h3>بعد اليوم السابع: عُدّ بنفسك</h3>
+  <p>انظر إلى العلب في اليوم السابع، وعُدّ البذور التي ظهرت لها جذور، ثم احسب النسبة المئوية: <span class="eq" style="display:block;padding:4px 10px;margin:6px 0">النسبة المئوية = (عدد البذور المنبتة ÷ 10) × 100%</span></p>
+  <table class="data" id="tPct"></table>
+  <div class="btnrow"><button class="btn sm" id="chkPct" type="button" disabled>تحقّق من العدّ والحساب</button></div>
+  <div class="fb" id="fbPct"></div>
+  <h3>📈 أمثّل البيانات: النسبة المئوية للإنبات مقابل pH</h3>
+  <svg id="graph" viewBox="0 0 420 260" class="svgbox" style="background:#fff;border:1px solid var(--line);border-radius:12px"></svg>
+</section>
+
+<section class="sec" id="s6">
+  <h2><span class="num">6</span>التحليل والاستنتاج</h2>
+  <div id="o1"></div>
+  <h3>2. أضبط المتغيّرات</h3>
+  <div id="qVar"></div>
+  <div id="o3"></div>
+  <div id="qMore"></div>
+  <div id="o7"></div>
+  <div class="note"><b>🗣 أتواصل:</b> أشارك زملائي/زميلاتي نتائجي وتوقّعاتي، وأبيّن سبب الاختلاف إن وُجد.</div>
+</section>
+
+<section class="sec" id="s7">
+  <h2><span class="num">7</span>⭐ نقد التصميم: كيف أجعل الاستقصاء أقوى؟</h2>
+  <div id="qCrit"></div>
+  <div id="oCrit"></div>
+  <p class="lead" style="font-size:14px">النتائج في المحاكاة نموذج تقريبي مبني على السلوك العام للبذور، وتختلف أعدادها في الواقع من مجموعة إلى أخرى.</p>
+</section>
+
+<section class="sec" id="s8">
+  <h2><span class="num">8</span>تقريري</h2>
+  <div class="term" id="report">أكمل الاستقصاء لتظهر هنا خلاصة تقريرك.</div>
+  <div class="btnrow"><button class="btn" id="printBtn" type="button">🖨 اطبع التقرير أو احفظه PDF</button></div>
+  <div class="nextnav">
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%A7%D9%84%D9%83%D9%88%D8%A7%D8%B4%D9%81%20%D9%88%D8%A7%D9%84%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D9%87%D9%8A%D8%AF%D8%B1%D9%88%D8%AC%D9%8A%D9%86%D9%8A.html"><small>الدرس</small><b>الدرس 2: الكواشف والرقم الهيدروجيني</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A7%D9%84%D9%83%D8%A7%D8%B4%D9%81%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85.html"><small>تجربة الدرس 2-2</small><b>استخدام الكاشف العام</b></a>
+  </div>
+</section>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+const UI=['#e5232a','#ee4a2a','#f47a2a','#f9a72b','#f2cf2c','#c9d92e','#8cc63f','#3fae49','#1e9a7a','#1c8fb5','#2a6fbf','#3c4fa8','#5a3e98','#6b2f8a','#5a1f6e'];
+/* weak acid (acetic) model: pH = ½(pKa − log C) */
+const C0=0.83, CONC=[C0,C0/4,C0/16,C0/64,C0/256];
+const PH=CONC.map(c=>0.5*(4.76-Math.log10(c)));
+const DYE='#2f7fd8';
+const A={ml:0,v1:0,dye:0,water:0,x:0,shaken:true,meas:0};
+function rackA(){ let h='<rect x="0" y="250" width="420" height="10" fill="#cfd8e6"/><rect x="20" y="150" width="380" height="12" rx="4" fill="#b9c4d6"/>';
+  const vol=[A.v1,A.water>=1?15:0,A.water>=2?15:0,A.water>=3?15:0,A.water>=4?15:0];
+  // transfers change volumes
+  for(let k=0;k<A.x;k++){ vol[k]-=5; vol[k+1]+=5; }
+  const strength=[A.dye/4,0,0,0,0]; for(let k=0;k<A.x;k++){ strength[k+1]=strength[k]*5/20; }
+  for(let i=0;i<5;i++){ const x=345-i*78; const lvl=vol[i]*4.4; const col=LX.mix('#f4f7fc',DYE,Math.min(1,strength[i]*1.6));
+    h+='<g transform="translate('+x+',30)"><rect width="46" height="210" rx="23" fill="#eef3fb" stroke="#9fb0c8" stroke-width="2.5"/>'+(lvl?'<rect x="3" y="'+(205-lvl)+'" width="40" height="'+lvl+'" rx="20" fill="'+col+'" opacity=".9"/>':'')+'<text x="23" y="-8" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2742">'+(i+1)+'</text>'+(vol[i]?'<text x="23" y="235" text-anchor="middle" font-size="11" fill="#3d4a66">'+vol[i]+' mL</text>':'')+(i<A.meas?'<rect x="8" y="20" width="30" height="16" rx="3" fill="'+UI[Math.round(PH[i])]+'" stroke="rgba(0,0,0,.2)"/>':'')+'</g>'; }
+  $('#rackA').innerHTML=h; }
+rackA();
+function stepA(n){ ['a1','a2','a3','a4'].forEach((id,i)=>{ $('#'+id).classList.toggle('done',i<n); $('#'+id).classList.toggle('cur',i===n); }); }
+$$('#a1 [data-a]').forEach(b=>b.onclick=()=>{ if(A.v1) return; A.ml=Math.max(0,Math.min(25,A.ml+ +b.dataset.a)); $('#mlA').textContent=A.ml; });
+$('#pourV').onclick=()=>{ if(A.v1) return; if(A.ml!==20){ LX.toast(A.ml<20?'المطلوب 20 mL بالضبط':'أكثر من 20 mL؛ أنقِص'); return; } A.v1=20; A.ml=0; $('#mlA').textContent=0; $('#pourV').disabled=true; $('#dye').disabled=false; rackA(); $('#obsA').innerHTML='سكبت 20 mL من الخلّ. أضِف الآن 4 قطرات من ملوّن الطعام.'; };
+$('#dye').onclick=()=>{ A.dye++; $('#dyeN').textContent=A.dye; rackA(); if(A.dye>=4){ $('#dye').disabled=true; stepA(1); $('#water').disabled=false; $('#obsA').innerHTML='الخلّ شفّاف؛ أضفنا الملوّن لنرى التخفيف بأعيننا.'; } };
+$('#water').onclick=()=>{ A.water++; rackA(); if(A.water>=4){ $('#water').disabled=true; stepA(2); $('#xfer').disabled=false; $('#obsA').innerHTML='الآن انقل 5 mL من الأنبوب (1) إلى (2) بالماصّة.'; } };
+$('#xfer').onclick=()=>{ if(!A.shaken){ LX.toast('رُجّ الأنبوب جيدًا أولًا قبل النقل منه'); return; } A.x++; A.shaken=false; rackA(); $('#xfer').disabled=true; $('#shake').disabled=false; $('#obsA').innerHTML='نقلت 5 mL إلى الأنبوب ('+(A.x+1)+'). رُجّه جيدًا ليتجانس المحلول.'; };
+$('#shake').onclick=()=>{ A.shaken=true; $('#shake').disabled=true; if(A.x<4){ $('#xfer').disabled=false; $('#obsA').innerHTML='أحسنت. انقل 5 mL من الأنبوب ('+(A.x+1)+') إلى ('+(A.x+2)+').'; } else { stepA(3); $('#measure').disabled=false; $('#obsA').innerHTML='لاحظ تدرّج اللون: كل أنبوب أفتح من الذي قبله؛ أي أقلّ تركيزًا. قِس pH لكل أنبوب.'; } };
+$('#measure').onclick=()=>{ const i=A.meas++; rackA(); const r=$$('#tA tbody tr'); r[0].children[i+1].innerHTML='<span class="swatch" style="background:'+UI[Math.round(PH[i])]+'"></span> '+Math.round(PH[i]); r[1].children[i+1].textContent=PH[i].toFixed(2);
+  if(A.meas>=5){ $('#measure').disabled=true; stepA(4); $('#obsA').innerHTML='<b>انتهى الجزء A.</b> انتقل إلى الفرضية ثم الجزء B.'; const f=$('#fbA'); f.className='fb show ok'; f.innerHTML='<b>لاحظ:</b> المحاليل مرتّبة من الأكثر حمضية (الأنبوب 1) إلى الأقل حمضية (الأنبوب 5)، فالحمضية تقلّ بزيادة قيمة pH. <br><b>⭐ لاحظ أيضًا:</b> كل نقل خفّف الخلّ 4 مرات، لكن pH ارتفع بنحو 0.3 فقط في كل مرة، لا بدرجة كاملة؛ لأن الخلّ <b>حمض ضعيف</b> يتصرّف بطريقة مختلفة عن حمض الهيدروكلوريك القوي. لذلك يعطي الكاشف العام قيمًا متقاربة، ويظهر الفرق بوضوح بجهاز pH.'; $('#addSol').disabled=false; $('#obsB').textContent='أضِف المحاليل إلى العلب.'; report(); } };
+
+/* ---------- hypothesis ---------- */
+let hyp=''; $$('#hyp .chip').forEach(c=>c.onclick=()=>{ $$('#hyp .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); hyp=c.dataset.v; report(); });
+
+/* ---------- part B: germination model ---------- */
+let seed=7; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+const pG=ph=>0.92/(1+Math.exp(-(ph-3.3)*3));
+let B=null, day=0, ctrl=false;
+function setupB(){ seed=7; const phs=PH.slice(); if(ctrl) phs.push(7);
+  B=phs.map((ph,bi)=>{ const p=pG(ph); const seeds=[]; for(let s=0;s<10;s++){ const g=rnd()<p; const d= g? Math.min(7,2+Math.floor(rnd()*3)+(ph<3.2?2:ph<3.6?1:0)) : 99; seeds.push({d,x:12+(s%5)*19,y:22+Math.floor(s/5)*28}); } return {ph,seeds}; }); }
+function cnt(bi,dd){ return B[bi].seeds.filter(s=>s.d<=dd).length; }
+function drawBoxes(){ const n=ctrl?6:5; $('#boxes').style.setProperty('--n',n);
+  $('#boxes').innerHTML=Array.from({length:n},(_,bi)=>{ const isC=bi===5; let svg='<svg viewBox="0 0 110 80"><rect x="2" y="8" width="106" height="66" rx="8" fill="#fff" stroke="#c9d3e3"/><rect x="6" y="12" width="98" height="58" rx="6" fill="'+(B&&solAdded?'#e9f1fb':'#f7f7f2')+'"/>';
+    if(B) B[bi].seeds.forEach(s=>{ const g=s.d<=day; svg+=(g?'<path d="M'+(s.x+4)+' '+(s.y+3)+' q3 9 -2 16" stroke="#e8e2c8" stroke-width="2.5" fill="none"/>'+(day-s.d>=2?'<path d="M'+(s.x+3)+' '+(s.y-2)+' q-2 -7 4 -10" stroke="#5e9e45" stroke-width="2" fill="none"/><ellipse cx="'+(s.x+8)+'" cy="'+(s.y-12)+'" rx="4" ry="2.4" fill="#6fb34f"/>':''):'')+'<ellipse cx="'+(s.x+4)+'" cy="'+s.y+'" rx="6" ry="4.5" fill="'+(g?'#c99a5a':'#b8864a')+'" stroke="#8a6234" stroke-width=".8"/>'; });
+    svg+='</svg>';
+    return '<div class="box'+(isC?' ctrl':'')+'"><b>'+(isC?'⭐ ضابطة':'العلبة '+(bi+1))+'</b>'+svg+'<small>'+(isC?'ماء مقطّر pH 7':'محلول الأنبوب '+(bi+1))+'</small></div>'; }).join(''); }
+let solAdded=false;
+$('#ctrlOn').onchange=e=>{ if(solAdded){ e.target.checked=ctrl; LX.toast('بدأت التجربة؛ أعد تحميل الصفحة لتغيير التصميم'); return; } ctrl=e.target.checked; setupB(); drawBoxes(); buildTables(); };
+$('#addSol').onclick=()=>{ if(!hyp){ LX.toast('صُغ فرضيتك أولًا (القسم 3)'); location.hash='#s3'; return; } solAdded=true; $('#addSol').disabled=true; $('#ctrlOn').disabled=true; drawBoxes(); $('#nextDay').disabled=false; $('#obsB').innerHTML='أضفت 5 mL من كل محلول إلى العلبة التي تحمل رقمه. راقب العلب يوميًّا.'; };
+$('#nextDay').onclick=()=>{ if(day>=7) return; day++; $('#day').textContent=day; drawBoxes(); fillDay(); if(day>=7){ $('#nextDay').disabled=true; $('#chkPct').disabled=false; $('#obsB').innerHTML='<b>انتهى الأسبوع.</b> عُدّ البذور المنبتة في كل علبة في القسم 5.'; } else $('#obsB').innerHTML='اليوم '+day+': البذرة التي ظهر لها جذر أبيض نبتت.'; report(); };
+function buildTables(){ const n=ctrl?6:5; const hd='<th>اليوم</th>'+Array.from({length:n},(_,i)=>'<th>'+(i===5?'⭐ ضابطة':'العلبة '+(i+1))+'</th>').join('');
+  const days=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع'];
+  $('#tB').innerHTML='<thead><tr>'+hd+'</tr></thead><tbody>'+days.map((d,k)=>'<tr><td>'+d+'</td>'+Array.from({length:n},()=>'<td></td>').join('')+'</tr>').join('')+'</tbody>';
+  $('#tPct').innerHTML='<thead><tr><th>رقم العلبة</th>'+Array.from({length:n},(_,i)=>'<th>'+(i===5?'⭐ ضابطة':i+1)+'</th>').join('')+'</tr></thead><tbody><tr><td>pH</td>'+B.map(b=>'<td>'+b.ph.toFixed(2)+'</td>').join('')+'</tr><tr><td>عدد البذور المنبتة</td>'+B.map((b,i)=>'<td><input class="num" id="n'+i+'" inputmode="numeric"></td>').join('')+'</tr><tr><td>النسبة المئوية %</td>'+B.map((b,i)=>'<td><input class="num" id="p'+i+'" inputmode="numeric"></td>').join('')+'</tr></tbody>'; }
+function fillDay(){ const r=$$('#tB tbody tr')[day-1]; B.forEach((b,i)=>r.children[i+1].textContent=cnt(i,day)); }
+const toNum=v=>parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('%',''));
+let pctOk=false;
+$('#chkPct').onclick=()=>{ let bad=0; B.forEach((b,i)=>{ const c=cnt(i,7); const n=$('#n'+i), p=$('#p'+i); const okN=toNum(n.value)===c, okP=toNum(p.value)===c*10; n.classList.toggle('ok',okN); n.classList.toggle('no',!okN); p.classList.toggle('ok',okP); p.classList.toggle('no',!okP); if(!okN||!okP) bad++; });
+  const f=$('#fbPct'); if(bad){ f.className='fb show no'; f.innerHTML='<b>'+bad+' أعمدة فيها خطأ.</b> عُدّ البذور التي لها جذر في كل علبة (اليوم السابع)، والنسبة = العدد × 10 لأن في كل علبة 10 بذور.'; }
+  else { pctOk=true; f.className='fb show ok'; f.innerHTML='<b>صحيح.</b> انظر إلى الرسم البياني أدناه.'; graph(); } report(); };
+function graph(){ const W=420,H=260,L=48,R=20,T=20,Bt=44; const xs=ph=>L+(ph-2)/(7.2-2)*(W-L-R), ys=v=>H-Bt-(v/100)*(H-T-Bt);
+  let h='<line x1="'+L+'" y1="'+(H-Bt)+'" x2="'+(W-R)+'" y2="'+(H-Bt)+'" stroke="#3d4a66"/><line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-Bt)+'" stroke="#3d4a66"/>';
+  for(let v=0;v<=100;v+=25) h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ys(v)+'" y2="'+ys(v)+'" stroke="#eef1f6"/><text x="'+(L-6)+'" y="'+(ys(v)+4)+'" text-anchor="end" font-size="11" fill="#3d4a66">'+v+'%</text>';
+  for(let p=2;p<=7;p++) h+='<text x="'+xs(p)+'" y="'+(H-Bt+16)+'" text-anchor="middle" font-size="11" fill="#3d4a66">'+p+'</text>';
+  h+='<text x="'+((L+W-R)/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="#0f2742">قيمة pH للمحلول</text><text x="14" y="'+((T+H-Bt)/2)+'" text-anchor="middle" font-size="12" fill="#0f2742" transform="rotate(-90 14 '+((T+H-Bt)/2)+')">نسبة الإنبات</text>';
+  const pts=B.map(b=>[xs(b.ph),ys(cnt(B.indexOf(b),7)*10)]); const main=pts.slice(0,5);
+  h+='<polyline points="'+main.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#0e9f8e" stroke-width="2.5"/>';
+  pts.forEach((p,i)=>h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+(i===5?'#d9a400':'#0e9f8e')+'"/><text x="'+p[0]+'" y="'+(p[1]-9)+'" text-anchor="middle" font-size="10" fill="#0f2742">'+(i===5?'ض':i+1)+'</text>');
+  $('#graph').innerHTML=h; }
+setupB(); drawBoxes(); buildTables();
+(function(){ const W=420,H=260; $('#graph').innerHTML='<text x="'+W/2+'" y="'+H/2+'" text-anchor="middle" font-size="14" fill="#8a96ab">يظهر الرسم بعد التحقّق من العدّ والحساب</text>'; })();
+
+/* ---------- analysis ---------- */
+LX.open('#o1',[{q:'1. أفسّر: استخدامي ملوّن طعام في أنبوب الاختبار (1) في الجزء (A).',lvl:2,a:'لتوضيح الملاحظة؛ لأن محلول الخلّ الأبيض شفّاف، فيختلف لون المحاليل باختلاف التركيز ونرى التخفيف بأعيننا.'}]);
+LX.quiz('#qVar',[
+ {q:'في الجزء (A): المتغيّر المستقل هو ... والمتغيّر التابع هو ...',o:['تركيز الخلّ (مقدار التخفيف) · قيمة pH','قيمة pH · تركيز الخلّ','لون الملوّن · حجم الماء','نوع البذور · قيمة pH'],a:0,lvl:2,noShuffle:true,why:'غيّرنا تركيز الخلّ بالتخفيف، وقِسنا قيمة pH الناتجة. (المضبوط: حجم الماء، وحجم المنقول، ودرجة الحرارة.)'},
+ {q:'في الجزء (B): المتغيّر المستقل هو ... والمتغيّر التابع هو ...',o:['نوع البذور · حجم المحلول','قيمة pH للمحلول المضاف · معدّل إنبات البذور','معدّل الإنبات · قيمة pH','عدد الأيام · نوع العلبة'],a:1,lvl:2,noShuffle:true,why:'غيّرنا pH الماء المضاف، وقِسنا معدّل الإنبات. أما نوع البذور وعددها وحجم المحلول (5 mL) ودرجة الحرارة والضوء فمتغيّرات مضبوطة نثبّتها.'}]);
+LX.open('#o3',[{q:'3. أقدّم دليلًا على حدوث عملية إنبات البذور.',lvl:1,a:'ظهور الجذور للبذور.'},{q:'4. ماذا تمثّل المحاليل التي أضفتها للبذور؟',lvl:1,a:'تمثّل مياه المطر (المطر الحمضي بدرجات حمضية مختلفة).'}]);
+LX.quiz('#qMore',[{q:'6. اعتمادًا على الرسم البياني، ما العلاقة بين قيمة pH للمحلول ونسبة الإنبات؟',o:['كلما زادت قيمة pH (قلّت الحمضية) زادت نسبة الإنبات','كلما زادت قيمة pH قلّت نسبة الإنبات','لا علاقة بينهما','نسبة الإنبات ثابتة'],a:0,lvl:3,noShuffle:true,why:'كلما قلّت قيمة الرقم الهيدروجيني للماء الذي تمتصّه الجذور (زادت حمضيته) قلّ معدّل إنبات البذور، أي إن الحمضية والإنبات بينهما علاقة عكسية.'}]);
+LX.open('#o7',[{q:'7. أُصدر حكمًا عمّا إذا توافقت نتائجي مع فرضيتي أم لا.',lvl:3,a:'ثبت بالتجربة أن الرقم الهيدروجيني يؤثّر في إنبات البذور، وأنه كلما قلّ الرقم الهيدروجيني (زادت حمضية مياه المطر) قلّ معدّل إنبات البذور. فإذا كانت فرضيتي «كلما زادت قيمة pH زاد الإنبات» فقد توافقت النتائج معها.'}]);
+LX.quiz('#qCrit',[
+ {q:'⭐ لماذا تفيد إضافة علبة ضابطة فيها ماء مقطّر (pH = 7)؟',o:['لتزيد عدد البذور فقط','لتعرف نسبة إنبات البذور في الظروف العادية فتقارن بها أثر الحمضية؛ فلو لم تنبت بذور العلبة الضابطة لكان السبب في البذور لا في الحمض','لأن الكتاب يطلبها','لتصبح التجربة أسرع'],a:1,lvl:3,noShuffle:true,why:'العيّنة الضابطة مرجع للمقارنة، كما في تجربة تصنيف الكواشف.'},
+ {q:'⭐ أعلى قيمة pH في الأنابيب نحو 3.6 (كلها حمضية جدًّا)، بينما المطر الحمضي الحقيقي pH له بين 4 و5.6 غالبًا. كيف نجعل الاستقصاء أقرب إلى الواقع؟',o:['نستخدم خلًّا أكثر تركيزًا','نكمل التخفيف إلى أنابيب أخرى حتى نصل إلى قيم pH بين 4 و5.6، ونضيف علبة ماء مقطّر','نستخدم بذورًا أكثر في العلبة الأولى فقط','نوقف التجربة في اليوم الثالث'],a:1,lvl:3,noShuffle:true,why:'الأنابيب الخمسة كلها أكثر حمضية من معظم الأمطار الحمضية؛ فإكمال التخفيف يغطّي المدى الواقعي.'},
+ {q:'⭐ نتائج مجموعتك تختلف قليلًا عن مجموعة زميلك. ما أفضل طريقة لجعل النتيجة موثوقة؟',o:['نعتمد نتيجة المجموعة الأكبر','نكرّر التجربة عدّة مرات (أو نجمع نتائج كل المجموعات) ونحسب المتوسّط','نحذف النتائج المختلفة','نزيد عدد الأيام إلى شهر'],a:1,lvl:3,noShuffle:true,why:'التكرار وحساب المتوسّط يقلّلان أثر الصدفة وأخطاء القياس.'}]);
+LX.open('#oCrit',[{q:'⭐ صمّم بنفسك: كيف تختبر أثر المطر الحمضي في <b>نموّ</b> النبات بعد الإنبات (لا في الإنبات فقط)؟ حدّد المتغيّرات وما ستقيسه.',lvl:3,a:'مثال: أزرع شتلات متشابهة في أصص فيها التربة نفسها، وأسقي كل مجموعة بماء له قيمة pH مختلفة (مثل 4، 5، 5.6، 7 ضابطة) بالكمية نفسها يوميًّا، مدّة 3 أسابيع. <b>المستقل:</b> pH ماء الري. <b>التابع:</b> طول الساق وعدد الأوراق ولونها. <b>المضبوط:</b> نوع النبات، التربة، كمية الماء، الضوء، الحرارة. أكرّر كل معالجة على 3 أصص على الأقل.'}]);
+
+/* ---------- report ---------- */
+function report(){ const hyps={up:'كلما زادت قيمة pH للمياه زاد معدّل إنبات البذور.',down:'كلما زادت قيمة pH للمياه قلّ معدّل إنبات البذور.',none:'قيمة pH للمياه لا تؤثّر في الإنبات.'};
+  $('#report').innerHTML='<b>عنوان الاستقصاء:</b> تأثير المطر الحمضي في إنبات البذور<br><b>الجزء A:</b> '+(A.meas>=5?'قيم pH للأنابيب (1–5): '+PH.map(v=>v.toFixed(2)).join('، ')+'.':'لم يكتمل.')
+  +'<br><b>فرضيتي:</b> '+(hyps[hyp]||'لم أخترها')
+  +'<br><b>الجزء B:</b> '+(day>=7?'نسبة الإنبات بعد 7 أيام: '+B.map((b,i)=>(i===5?'الضابطة':'العلبة '+(i+1))+' '+cnt(i,7)*10+'%').join('، ')+'.':'اليوم '+day+' من 7.')
+  +'<br><b>الاستنتاج:</b> '+(pctOk?'كلما قلّت قيمة pH للماء (زادت حمضيته) قلّ معدّل إنبات البذور. '+(hyp==='up'?'توافقت النتائج مع فرضيتي.':'لم تتوافق النتائج مع فرضيتي.'):'—'); }
+$('#printBtn').onclick=()=>{ report(); window.print(); };
+report();
+LX.init();
+</script>
+</body>
+</html>

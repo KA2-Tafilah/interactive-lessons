@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 2: الكواشف والرقم الهيدروجيني | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+
+.lab2{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+.solpick{display:flex;flex-wrap:wrap;gap:6px}
+.scale{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;direction:ltr;margin:8px 0}
+.scale button{appearance:none;border:0;border-radius:8px;padding:0;height:46px;color:#fff;font-weight:800;font-size:16px;cursor:pointer;position:relative;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.scale button.on{outline:3px solid var(--navy);outline-offset:2px;transform:translateY(-3px)}
+.scale-ic{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;direction:ltr;font-size:clamp(14px,3.4vw,24px);text-align:center}
+.scale-arrows{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);direction:ltr}
+.scale-arrows span{direction:rtl}
+.phpanel{border-radius:14px;padding:12px 14px;background:#f7f9fd;border:1px solid var(--line);min-height:70px;margin-top:8px}
+.gauge{position:relative;height:26px;border-radius:13px;direction:ltr;margin:10px 0 4px}
+.gauge .mk{position:absolute;top:-8px;width:4px;height:42px;background:var(--navy);border-radius:2px;transform:translateX(-2px);transition:left .15s}
+.gauge .mk::after{content:attr(data-v);position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:6px;font-size:12px;padding:1px 6px;white-space:nowrap}
+.gticks{display:flex;justify-content:space-between;direction:ltr;font-size:12px;color:var(--muted)}
+.ind-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.ind{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;text-align:center}
+.ind .sw{height:40px;border-radius:8px;margin:6px 0;border:1px solid rgba(0,0,0,.08);transition:background .25s}
+.ind small{color:var(--muted)}
+.cup{width:100%;max-width:300px;margin:auto;display:block}
+.strip{width:34px;height:120px;border-radius:5px;border:1px solid rgba(0,0,0,.15);margin:auto;background:#f3e6a5;transition:background .6s}
+.chart{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;direction:ltr}
+.chart button{appearance:none;border:2px solid transparent;border-radius:6px;height:38px;cursor:pointer;font-weight:700;font-size:12px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);padding:0}
+.chart button.ok{border-color:#14693a;box-shadow:0 0 0 2px #fff inset}
+.chart button.no{opacity:.35}
+.meterbox{background:#1f2a3a;color:#7cf3c2;font-family:"Courier New",monospace;font-size:34px;border-radius:12px;padding:10px 16px;text-align:center;direction:ltr;letter-spacing:2px}
+.flower{width:180px;height:180px;display:block;margin:auto}
+.blood{height:22px;border-radius:11px;direction:ltr;position:relative;background:linear-gradient(90deg,#f6b3ac 0%,#f6b3ac 35%,#bfe8c9 35%,#bfe8c9 65%,#9ad0f5 65%,#9ad0f5 100%)}
+.blood .mk{position:absolute;top:-6px;width:4px;height:34px;background:var(--navy);border-radius:2px;transform:translateX(-2px)}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.calc input{width:90px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;text-align:center}
+.lab .slider{direction:ltr}
+.big{font-size:22px;font-weight:800;color:var(--navy)}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الفصل الثاني · الوحدة 6: الحموض والقواعد</div><div class="ttl">الدرس 2: الكواشف والرقم الهيدروجيني</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 6 · الدرس الثاني · كتاب الطالب ص 17 إلى 23</div>
+  <h1>الكواشف والرقم الهيدروجيني <span class="en" style="color:#cfe3ff">Indicators and pH</span></h1>
+  <p><b>الفكرة الرئيسة:</b> تُستخدم الكواشف للتمييز بين الحموض والقواعد بطريقة آمنة؛ إذ تتغيّر ألوان هذه الكواشف حسب حمضية المحلول أو قاعديته، ويُعبّر الرقم الهيدروجيني <span class="en" style="color:#cfe3ff">(pH)</span> عن درجة حموضة المحلول أو قاعديته.</p>
+  <div class="tags"><span class="tag">📘 الجزء 1: الكواشف</span><span class="tag">📗 الجزء 2: الرقم الهيدروجيني</span><span class="tag">🧪 8 محاكاة تفاعلية</span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><path d="M38 8h24v6h-4v26l22 40a8 8 0 0 1-7 12H27a8 8 0 0 1-7-12l22-40V14h-4z" fill="none" stroke="#fff" stroke-width="3"/></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: الكواشف<small>الطبيعية والصناعية</small></button><button type="button" data-p="p2">الجزء 2: الرقم الهيدروجيني<small>تدريج pH، الكاشف العام، مراجعة الدرس</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc">
+  <a href="#a1">تمهيد</a><a href="#a2">ما الكاشف؟</a><a href="#a3">كوب الشاي</a><a href="#a4">منقوع الملفوف</a><a href="#a5">الكواشف الصناعية</a><a href="#a6">صنّف</a><a href="#a7">خلاصة الجزء 1</a>
+</nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>تمهيد: كيف أميّز دون أن أتذوّق؟</h2>
+  <p>عرفتُ في الدرس السابق أن بعض محاليل الحموض والقواعد <b>كاوية وحارقة</b>؛ لذا لا يمكنني التمييز بينهما بالتذوّق، لأن ذلك خطر جدًّا.</p>
+  <div class="q" id="poll">
+    <div class="qt">أمامك 3 عبوات بلا ملصقات: خلّ، ماء، سائل تنظيف. هل يمكنك استخدام حاسّة التذوّق لتصنيفها؟</div>
+    <button class="chip" data-v="y" type="button">نعم، أتذوّق قطرة صغيرة</button>
+    <button class="chip" data-v="n" type="button">لا، أبحث عن طريقة آمنة</button>
+    <div class="fb" id="pollfb"></div>
+  </div>
+  <h3>نتاجات التعلّم</h3>
+  <ul>
+    <li>أتعرّف بعض الكواشف الطبيعية والصناعية.</li>
+    <li>أتعرّف مقياس الرقم الهيدروجيني <span class="en">pH</span>.</li>
+    <li>أصنّف بعض محاليل المواد إلى حمضية أو قاعدية أو متعادلة؛ باستخدام الكواشف أو جهاز مقياس الرقم الهيدروجيني.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> الكاشف <span class="en">Indicator</span> · الكاشف الطبيعي <span class="en">Natural Indicator</span> · الكاشف الصناعي <span class="en">Synthetic Indicator</span> · الرقم الهيدروجيني <span class="en">Power of Hydrogen (pH)</span> · الكاشف العام <span class="en">Universal Indicator</span> · جهاز مقياس الرقم الهيدروجيني <span class="en">pH meter</span></p>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>ما الكاشف؟ <span class="book">ص 17</span></h2>
+  <p>للتمييز بين الحموض والقواعد بصورة آمنة تُستخدم موادّ تُسمّى <span class="kw">الكواشف</span> <span class="en">Indicators</span>، وهي <b>موادّ يتغيّر لونها تبعًا لنوع المحلول الذي تكون فيه</b>.</p>
+  <div class="grid2">
+    <div class="term"><b>🌿 كواشف طبيعية</b> <span class="en">Natural Indicators</span><br>موادّ تُستخلص من موادّ طبيعية، مثل أوراق الشاي، والملفوف البنفسجي، وبتلات الورد الجوري.</div>
+    <div class="term"><b>🏭 كواشف صناعية</b> <span class="en">Synthetic Indicators</span><br>موادّ تُحضَّر صناعيًّا ويتغيّر لونها تبعًا لنوع المحلول الذي تُضاف إليه، وبعضها على صورة أوراق، مثل أوراق تبّاع الشمس الحمراء والزرقاء.</div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: لماذا يتغيّر لون الكاشف؟</b> جزيء الكاشف يمكن أن يوجد في <b>شكلين</b>: شكل في الوسط الحمضي وشكل آخر في الوسط القاعدي، ولكل شكل لون مختلف لأنه يمتصّ ألوانًا مختلفة من الضوء. فإذا تغيّر الوسط تحوّل الجزيء من شكل إلى آخر فتغيّر اللون الذي نراه. الصبغة المسؤولة عن ألوان الملفوف البنفسجي وبتلات الورد تُسمّى <b>الأنثوسيانين</b> <span class="en">Anthocyanin</span>.</div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>كوب الشاي: كاشف في مطبخك <span class="book">ص 17</span></h2>
+  <p>عند إعدادي كوبًا من الشاي وإضافة قطرات من عصير الليمون أو أوراق الميرمية إليه ألاحظ تغيّر لون الشاي؛ إذ يُعدّ الشاي من الكواشف الطبيعية.</p>
+  <div class="lab2 lab">
+    <svg class="cup" viewBox="0 0 300 230">
+      <ellipse cx="150" cy="212" rx="120" ry="12" fill="#d6dde9"/>
+      <path d="M60 60 h170 l-14 130 a20 20 0 0 1 -20 18 h-102 a20 20 0 0 1 -20 -18z" fill="#fff" stroke="#9fb0c8" stroke-width="4"/>
+      <path d="M230 90 q45 5 35 45 q-8 30 -42 30" fill="none" stroke="#9fb0c8" stroke-width="8"/>
+      <path id="tea" d="M66 80 h158 l-12 108 a16 16 0 0 1 -16 14 h-102 a16 16 0 0 1 -16 -14z" fill="#b8641f"/>
+      <g id="drops"></g>
+    </svg>
+    <div>
+      <div class="btnrow"><button class="btn sm" id="addLemon" type="button">🍋 أضِف قطرات ليمون</button><button class="btn sm" id="addSage" type="button">🌿 أضِف أوراق ميرمية</button><button class="btn sm ghost" id="teaReset" type="button">كوب جديد</button></div>
+      <div class="readout"><div class="m">لون الشاي: <b id="teaState">طبيعي</b></div></div>
+      <div class="note" id="teaNote" style="display:none"></div>
+    </div>
+  </div>
+  <div class="chk"><div class="h">✔ أتوقّع ثم أتحقّق</div><div id="chkTea"></div></div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>منقوع الملفوف البنفسجي <span class="book">ص 17 · الشكل 11</span></h2>
+  <p>يتغيّر لون منقوع الملفوف البنفسجي إلى <b style="color:#d8243f">اللون الأحمر</b> عند إضافة مادة تأثيرها حمضي إليه، بينما يتغيّر لونه بوجه عام إلى <b style="color:#3a6fc0">اللون الأزرق</b> عند إضافة مادة تأثيرها قاعدي إليه.</p>
+  <h3>🧪 محاكاة: أضِف المحلول إلى منقوع الملفوف</h3>
+  <div class="lab2 lab">
+    <svg viewBox="0 0 320 260" class="svgbox">
+      <rect x="0" y="236" width="320" height="24" fill="#cfd8e6"/>
+      <g id="tubes"></g>
+    </svg>
+    <div>
+      <b>اختر محلولًا ثم انقر «أضِف قطرات»:</b>
+      <div class="solpick" id="cabPick"></div>
+      <div class="btnrow"><button class="btn" id="cabAdd" type="button">💧 أضِف قطرات إلى الأنبوب التالي</button><button class="btn ghost" id="cabReset" type="button">أنابيب جديدة</button></div>
+      <div class="note" id="cabNote">الأنبوب الأول على اليمين <b>عينة ضابطة</b>: منقوع ملفوف فقط، نقارن به ألوان الأنابيب الأخرى.</div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: منقوع الملفوف «أذكى» من تبّاع الشمس!</b> لاحظ في المحاكاة أن لون المنقوع لا يتغيّر إلى لونين فقط، بل إلى طيف من الألوان: أحمر في الحموض القوية، ووردي ثم بنفسجي قرب التعادل، ثم أزرق، ثم <b>أخضر وأصفر</b> في القواعد القوية جدًّا. أي إنه لا يخبرنا بنوع المحلول فحسب، بل يعطينا فكرة عن <b>درجة</b> حمضيته أو قاعديته. وهذه هي الفكرة التي سنبني عليها في الجزء 2.</div>
+  <div class="note">🔬 نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D8%A7%D9%84%D9%83%D9%88%D8%A7%D8%B4%D9%81.html"><b>تجربة: تصنيف الكواشف</b></a> لتقارن بنفسك بين منقوع الملفوف (طبيعي) وورق تبّاع الشمس (صناعي).</div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>الكواشف الصناعية <span class="book">ص 18 · الشكل 12</span></h2>
+  <p>تُعرف <span class="kw">الكواشف الصناعية</span> <span class="en">Synthetic Indicators</span> بأنها موادّ تُحضَّر صناعيًّا، ويتغيّر لونها تبعًا لنوع المحلول الذي تُضاف إليه، وبعضها يوجد على صورة أوراق، مثل أوراق تبّاع الشمس الحمراء والزرقاء.</p>
+  <div class="grid2">
+    <div class="term"><b>ورقة تبّاع الشمس الزرقاء</b><br>تتحوّل إلى <b style="color:#d6453d">الأحمر</b> في المحلول الحمضي.</div>
+    <div class="term"><b>ورقة تبّاع الشمس الحمراء</b><br>تتحوّل إلى <b style="color:#2c56a0">الأزرق</b> في المحلول القاعدي.</div>
+  </div>
+  <div class="note"><b>💡 معلومة إضافية (دليل المعلم):</b> ورق تبّاع الشمس من الكواشف الصناعية؛ إذ تُستخلص صبغته من كائنات حية تُسمّى <b>الأشنات</b> (فطر يعيش مع طحلب معيشة تكافلية)، ثم تُعالَج بطرائق صناعية لتكون على شكل أوراق.</div>
+  <h3>🔎 أبحث: كواشف صناعية أخرى <span class="book">ص 19</span></h3>
+  <p>ابحث في مصادر المعرفة الموثوقة عن كواشف صناعية أخرى، ثم انقر البطاقة لتقارن بما وجدت:</p>
+  <div class="flips">
+    <div class="flip"><span class="ic">🩷</span><div class="front">الفينولفثالين</div><div class="back">عديم اللون في المحاليل الحمضية والمتعادلة، ويصبح <b style="color:#d63384">ورديًّا</b> في المحاليل القاعدية.</div></div>
+    <div class="flip"><span class="ic">🟠</span><div class="front">الميثيل البرتقالي</div><div class="back"><b style="color:#d6453d">أحمر</b> في المحاليل الحمضية القوية، و<b style="color:#d9a400">أصفر</b> في المحاليل القاعدية والمتعادلة.</div></div>
+    <div class="flip"><span class="ic">🌈</span><div class="front">الكاشف العام</div><div class="back">مزيج من عدّة كواشف، يعطي لونًا مختلفًا لكل قيمة pH. سنتعرّفه في الجزء 2.</div></div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: كل كاشف له «مدى» يتغيّر فيه لونه.</b> الفينولفثالين لا يتغيّر لونه إلا عندما يصبح المحلول قاعديًّا بوضوح (pH أكبر من 8 تقريبًا)، والميثيل البرتقالي يتغيّر لونه في وسط حمضي (pH بين 3 و4.5 تقريبًا). لذلك قد يعطي كاشفان نتيجتين «مختلفتين» للمحلول نفسه! فمحلول قيمة pH له 6 يجعل الميثيل البرتقالي أصفر (كالقاعدة) ويبقي الفينولفثالين عديم اللون (كالحمض)، مع أنه في الحقيقة حمضي ضعيف. فالكاشف الواحد لا يكفي دائمًا.</div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 18</span></div><div id="chkTypes"></div></div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>صنّف الكواشف</h2>
+  <div id="indSort"></div>
+  <div id="q6"></div>
+</section>
+
+<section class="sec" id="a7">
+  <h2><span class="num">7</span>خلاصة الجزء 1</h2>
+  <div class="terms">
+    <div class="term"><b>الكاشف</b>: مادة يتغيّر لونها تبعًا لنوع المحلول الذي تكون فيه.</div>
+    <div class="term"><b>الكاشف الطبيعي</b>: يُستخلص من موادّ طبيعية، مثل الشاي والملفوف البنفسجي وبتلات الورد الجوري.</div>
+    <div class="term"><b>الكاشف الصناعي</b>: يُحضَّر صناعيًّا، مثل ورق تبّاع الشمس.</div>
+  </div>
+  <div id="q7"></div>
+  <div class="btnrow" style="justify-content:center;margin-top:16px"><button class="btn" type="button" onclick="showPart('p2')">انتقل إلى الجزء 2: الرقم الهيدروجيني ←</button></div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc">
+  <a href="#b1">الرقم الهيدروجيني</a><a href="#b2">مختبر pH</a><a href="#b3">10 أضعاف ⭐</a><a href="#b4">الربط بالصحة</a><a href="#b5">الكاشف العام</a><a href="#b6">جهاز pH</a><a href="#b7">تطبيق الرياضيات</a><a href="#b8">القرطاسيا</a><a href="#b9">مراجعة الدرس</a>
+</nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>الرقم الهيدروجيني <span class="en">pH</span> <span class="book">ص 19 · الشكل 13</span></h2>
+  <p><b>نشاط سريع:</b> هل تكفي ورقة تبّاع الشمس لتعرف أيّ المحلولين <b>أكثر</b> حمضية: الخلّ أم حمض المعدة؟ <button class="btn sm ghost" type="button" id="whyPh">فكّر ثم انقر</button></p>
+  <div class="fb" id="whyPhFb"></div>
+  <p><span class="kw">الرقم الهيدروجيني</span> <span class="en">Power of Hydrogen (pH)</span> مقياس لحمضية المحاليل أو قاعديتها، ويُعبَّر عنه بتدريج رقمي يتراوح من <b>(0 إلى 14)</b>، ويُطلق عليه <b>تدريج الرقم الهيدروجيني</b> <span class="en">The pH Scale</span>.</p>
+  <div class="grid3">
+    <div class="term" style="border-color:#f3c2bd"><b style="color:var(--acid)">محاليل حمضية</b><br>قيم pH لها من 0 إلى أقلّ من 7. والأقرب إلى 0 هي الأكثر حمضية.</div>
+    <div class="term" style="border-color:#bfe8c9"><b style="color:#2f8a4a">محاليل متعادلة</b><br>قيمة pH لها تساوي 7، لا حمضية ولا قاعدية، مثل الماء النقي.</div>
+    <div class="term" style="border-color:#bcd3f5"><b style="color:var(--base)">محاليل قاعدية</b><br>قيم pH لها أكبر من 7. وكلما اقتربت من 14 تكون أكثر قاعدية.</div>
+  </div>
+  <h3>🧪 تدريج الرقم الهيدروجيني التفاعلي: انقر أي رقم</h3>
+  <div class="scale-ic" id="scIc"></div>
+  <div class="scale" id="sc"></div>
+  <div class="scale-arrows"><span>← تزداد حمضية المحلول</span><span>تزداد قاعدية المحلول →</span></div>
+  <div class="phpanel" id="scPanel">انقر رقمًا على التدريج لترى المادة وتصنيفها.</div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 19</span></div><div id="chkPh"></div></div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>مختبر pH: كيف «ترى» الكواشف المختلفة المحلول نفسه؟ ⭐</h2>
+  <p>حرّك المؤشّر لتغيّر قيمة pH للمحلول، ولاحظ لون كل كاشف. أيّ الكواشف يعطيك معلومات أكثر؟</p>
+  <div class="lab">
+    <input type="range" class="slider" id="phSl" min="0" max="14" step="0.1" value="7">
+    <div class="readout"><div class="m">قيمة pH: <b id="phV">7.0</b></div><div class="m">التصنيف: <b id="phK">متعادل</b></div></div>
+    <div class="ind-row" id="indRow"></div>
+  </div>
+  <div id="q2b"></div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>⭐ إثراء: كل خطوة على التدريج = 10 أضعاف</h2>
+  <div class="elite"><b>⭐ سرّ تدريج pH:</b> التدريج ليس عاديًّا مثل المسطرة! فالمحلول الذي قيمة pH له <b>3</b> أكثر حمضية من محلول قيمة pH له <b>4</b> بـ <b>10 مرات</b>، ومن محلول قيمة pH له <b>5</b> بـ 10 × 10 = <b>100 مرة</b>. وكلما قلّت قيمة pH بمقدار 1 زادت الحمضية 10 أضعاف. (يُعرِّف الكيميائيون pH رياضيًّا بأنه سالب لوغاريتم تركيز أيونات الهيدرونيوم <span class="chem">pH = −log[H<sub>3</sub>O<sup>+</sup>]</span>، وستدرسها في صفوف لاحقة.)</div>
+  <div class="calc">
+    <span>المحلول أ: pH =</span><select class="pick" id="la"></select>
+    <span>المحلول ب: pH =</span><select class="pick" id="lb"></select>
+  </div>
+  <div class="phpanel" id="logOut"></div>
+  <div id="q3b"></div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>الربط بالصحة: pH دمي <span class="book">ص 20</span></h2>
+  <p>تتراوح قيمة الرقم الهيدروجيني في دم الإنسان بين <b>(7.35 – 7.45)</b>، فإذا كانت قيمته أعلى أو أقلّ من ذلك لا يستطيع الجسم تأدية وظائفه بكفاءة.</p>
+  <div class="lab">
+    <input type="range" class="slider" id="bSl" min="7.0" max="7.8" step="0.01" value="7.40">
+    <div class="blood"><i class="mk" id="bMk"></i></div>
+    <div class="gticks"><span>7.0</span><span>7.35</span><span>7.45</span><span>7.8</span></div>
+    <div class="readout"><div class="m">pH الدم: <b id="bV">7.40</b></div><div class="m">الحالة: <b id="bK">طبيعي</b></div></div>
+  </div>
+  <div class="elite"><b>⭐ إثراء:</b> لاحظ أن المدى الطبيعي ضيّق جدًّا (0.1 فقط)، ومع ذلك فالدم <b>قاعدي قليلًا</b> (أكبر من 7). يُسمّى انخفاض pH الدم عن 7.35 <b>الحُماض</b>، وارتفاعه عن 7.45 <b>القُلاء</b>. ويحافظ الجسم على هذا المدى بالتنفّس (طرد غاز ثاني أكسيد الكربون) وبعمل الكُلى.</div>
+  <div id="qBlood"></div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">5</span>الكاشف العام <span class="en">Universal Indicator</span> <span class="book">ص 20 · الشكل 14/أ</span></h2>
+  <p><span class="kw">الكاشف العام</span> مزيج من عدّة كواشف، يكون في صورة سائل أو أشرطة ورقية، ويُستخدم في <b>تقدير قيمة الرقم الهيدروجيني</b> للمحلول الحمضي أو القاعدي. ويُرفق مع الكاشف العام <b>دليل ألوان قياسي</b> يكون ملصقًا على العلبة التي يوجد فيها.</p>
+  <p><b>كيف أستخدمه؟</b> أغمس شريط الكاشف العام الورقي في المحلول، وألاحظ تغيّر لونه، وأقارنه بأقرب ألوان مشابهة له في الدليل القياسي المثبّت على العلبة، فتكون قيمة pH هي الرقم المثبّت مقابل اللون في الدليل.</p>
+  <h3>🎯 تحدّي القراءة: ما قيمة pH؟</h3>
+  <div class="lab2 lab">
+    <div style="text-align:center"><div class="strip" id="uiStrip"></div><div style="margin-top:6px"><b id="uiName">—</b></div></div>
+    <div>
+      <div class="btnrow"><button class="btn" id="uiDip" type="button">اغمس شريطًا في عيّنة جديدة</button></div>
+      <p style="margin:4px 0">قارن لون الشريط بالدليل القياسي، ثم انقر اللون الأقرب:</p>
+      <div class="chart" id="uiChart"></div>
+      <div class="readout"><div class="m">المحاولة: <b id="uiR">0 / 5</b></div><div class="m">صحيح من أول مرة: <b id="uiS">0</b></div></div>
+      <div class="fb" id="uiFb"></div>
+    </div>
+  </div>
+  <div class="note">🔬 نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A7%D9%84%D9%83%D8%A7%D8%B4%D9%81%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85.html"><b>تجربة: استخدام الكاشف العام</b></a> لتقيس pH لسبعة محاليل وتصنّفها.</div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">6</span>جهاز مقياس الرقم الهيدروجيني <span class="en">pH meter</span> <span class="book">ص 20 · الشكل 14/ب</span></h2>
+  <p>يمكن استخدام جهاز خاص لقياس قيمة الرقم الهيدروجيني يُسمّى <span class="kw">جهاز مقياس الرقم الهيدروجيني</span> <span class="en">pH meter</span>؛ وهو جهاز يُستخدم في المختبرات وفي العديد من الصناعات الكيميائية التي تعتمد على حمضية المحاليل أو قاعديتها، ويُستخدم أيضًا في قياس الرقم الهيدروجيني لمياه الشرب وماء المطر لتحديد مدى تأثيره في المباني والنباتات.</p>
+  <div class="lab2 lab">
+    <div>
+      <b>اختر عيّنة وقِسها بالطريقتين:</b>
+      <div class="solpick" id="mPick"></div>
+    </div>
+    <div>
+      <div class="meterbox" id="mDisp">--.--</div>
+      <div class="readout"><div class="m">الكاشف العام: <b id="mUI">—</b></div><div class="m">جهاز pH: <b id="mPM">—</b></div></div>
+    </div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 20</span></div><div id="chkMeter"></div></div>
+</section>
+
+<section class="sec" id="b7">
+  <h2><span class="num">7</span>تطبيق الرياضيات <span class="book">ص 22</span></h2>
+  <p>مستعينًا بقيم pH على تدريج الرقم الهيدروجيني في الشكل (13)، أحسب مقدار الرقم الهيدروجيني لمحلول ما، إذا علمت بأن مقداره <b>يقلّ عن مِثلَي الرقم الهيدروجيني للماء بثلاثة أمثال الرقم الهيدروجيني لثمرة ليمون</b>.</p>
+  <div class="btnrow"><button class="btn sm ghost" type="button" id="mathHint">💡 تلميح: ما قيمة pH للماء وللّيمون في الشكل (13)؟</button></div>
+  <div class="fb" id="mathHintFb"></div>
+  <div class="calc"><span>pH المحلول =</span><input id="mathIn" inputmode="decimal" placeholder="؟"><button class="btn sm" id="mathChk" type="button">تحقّق</button></div>
+  <div class="fb" id="mathFb"></div>
+</section>
+
+<section class="sec" id="b8">
+  <h2><span class="num">8</span>الإثراء والتوسّع: أزهار نبات القرطاسيا <span class="book">ص 23 · الشكل 15</span></h2>
+  <p>تختلف ألوان أزهار نبات القرطاسيا تبعًا لدرجة حموضة التربة، وقد استفاد المزارعون من هذه الظاهرة في إنتاج هذا النبات بألوان أزهار مختلفة؛ وذلك بإضافة موادّ تعمل على تغيير قيمة الرقم الهيدروجيني للتربة التي ينبت فيها، فيغيّرون لونها من الزهري إلى الأزرق بناءً على امتصاص النبتة للمادة المضافة.</p>
+  <div class="lab2 lab">
+    <svg class="flower" viewBox="0 0 200 200" id="flw"></svg>
+    <div>
+      <b>حرّك المؤشّر لتغيّر pH التربة:</b>
+      <input type="range" class="slider" id="hySl" min="4.5" max="8" step="0.1" value="6.2">
+      <div class="readout"><div class="m">pH التربة: <b id="hyV">6.2</b></div><div class="m">التربة: <b id="hyK">حمضية</b></div><div class="m">لون الأزهار: <b id="hyC">بنفسجي</b></div></div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: ما السرّ العلمي؟</b> أزهار القرطاسيا ليست كاشفًا بنفسها، لكن صبغتها (الأنثوسيانين) تتّحد مع أيونات <b>الألمنيوم</b> فتصبح زرقاء. وفي <b>التربة الحمضية</b> يذوب الألمنيوم الموجود في التربة فتمتصّه النبتة وتصبح أزهارها <b style="color:#3a6fc0">زرقاء</b>، أما في <b>التربة القاعدية</b> فلا يذوب الألمنيوم فتبقى الأزهار <b style="color:#d4508f">زهرية</b>. لذلك يضيف المزارعون كبريتات الألمنيوم أو الكبريت لجعل الأزهار زرقاء، ويضيفون الجير (مادة قاعدية) لجعلها زهرية.</div>
+  <div class="note">🌱 نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1%20%D8%B9%D9%84%D9%85%D9%8A%20-%20%D8%A7%D9%84%D9%85%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AD%D9%85%D8%B6%D9%8A%20%D9%88%D8%A5%D9%86%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%B0%D9%88%D8%B1.html"><b>استقصاء علمي: تأثير المطر الحمضي في إنبات البذور</b></a> لتصمّم تجربتك بنفسك.</div>
+  <div class="note"><b>🔎 أبحث:</b> في مصادر المعرفة المتاحة عن الموادّ التي يمكنني إضافتها للتربة لإنتاج أزهار القرطاسيا ذات اللون الزهري أو الأزرق، وأتعاون مع زملائي/زميلاتي على زراعة أزهار القرطاسيا بألوانها المختلفة في حديقة مدرستي.</div>
+</section>
+
+<section class="sec" id="b9">
+  <h2><span class="num">9</span>مراجعة الدرس <span class="book">ص 22</span></h2>
+  <div id="revOpen"></div>
+  <h3>صنّف المحاليل حسب قيم pH <span class="book">سؤال 2</span></h3>
+  <div id="revSort"></div>
+  <h3>صواب أم خطأ؟ <span class="book">سؤال 3</span></h3>
+  <div id="revTF"></div>
+  <div id="revOpen2"></div>
+  <h3>اختبر نفسك</h3>
+  <div id="revMcq"></div>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="terms">
+    <div class="term"><b>الكاشف</b> <span class="en">Indicator</span>: مادة يتغيّر لونها تبعًا لنوع المحلول الذي تكون فيه.</div>
+    <div class="term"><b>الكاشف الطبيعي</b> <span class="en">Natural Indicator</span>: مادة تُستخلص من موادّ طبيعية، مثل أوراق الشاي والملفوف البنفسجي وبتلات الورد الجوري.</div>
+    <div class="term"><b>الكاشف الصناعي</b> <span class="en">Synthetic Indicator</span>: مادة تُحضَّر صناعيًّا ويتغيّر لونها تبعًا لنوع المحلول، مثل أوراق تبّاع الشمس.</div>
+    <div class="term"><b>الرقم الهيدروجيني</b> <span class="en">pH</span>: مقياس لحمضية المحاليل أو قاعديتها، يُعبَّر عنه بتدريج رقمي من 0 إلى 14.</div>
+    <div class="term"><b>الكاشف العام</b> <span class="en">Universal Indicator</span>: مزيج من عدّة كواشف يُستخدم في تقدير قيمة الرقم الهيدروجيني للمحلول.</div>
+    <div class="term"><b>جهاز مقياس الرقم الهيدروجيني</b> <span class="en">pH meter</span>: جهاز يقيس قيمة pH بدقّة أكبر من الكاشف العام.</div>
+  </div>
+  <div class="nextnav">
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D8%A7%D9%84%D9%83%D9%88%D8%A7%D8%B4%D9%81.html"><small>تجربة الدرس 2-1</small><b>تصنيف الكواشف</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A7%D9%84%D9%83%D8%A7%D8%B4%D9%81%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85.html"><small>تجربة الدرس 2-2</small><b>استخدام الكاشف العام</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1%20%D8%B9%D9%84%D9%85%D9%8A%20-%20%D8%A7%D9%84%D9%85%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AD%D9%85%D8%B6%D9%8A%20%D9%88%D8%A5%D9%86%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%B0%D9%88%D8%B1.html"><small>استقصاء علمي</small><b>تأثير المطر الحمضي في إنبات البذور</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2') showPart('p2');
+
+/* ---------- shared colour models ---------- */
+const UI=['#e5232a','#ee4a2a','#f47a2a','#f9a72b','#f2cf2c','#c9d92e','#8cc63f','#3fae49','#1e9a7a','#1c8fb5','#2a6fbf','#3c4fa8','#5a3e98','#6b2f8a','#5a1f6e'];
+const CAB=[[0,'#c8102e'],[2,'#d8243f'],[3,'#e0457b'],[4,'#c95aa6'],[5.5,'#9b4ea8'],[7,'#6c4a9e'],[8,'#4a5fb5'],[9,'#3a7fb8'],[10,'#2f9a8a'],[11,'#3aa65a'],[12,'#7ab83a'],[13,'#c8c43a'],[14,'#e0c93a']];
+function interp(tbl,x){ for(let i=0;i<tbl.length-1;i++){ const [a,ca]=tbl[i],[b,cb]=tbl[i+1]; if(x<=b) return LX.mix(ca,cb,Math.max(0,(x-a)/(b-a))); } return tbl[tbl.length-1][1]; }
+const uiColor=ph=>{ const i=Math.floor(ph), t=ph-i; return i>=14?UI[14]:LX.mix(UI[i],UI[i+1],t); };
+const cabColor=ph=>interp(CAB,ph);
+const kind=ph=>ph<6.95?'حمضي':ph>7.05?'قاعدي':'متعادل';
+const kindCls=ph=>ph<6.95?'acid':ph>7.05?'base':'neu';
+
+/* ---------- poll ---------- */
+$$('#poll .chip').forEach(c=>c.onclick=()=>{ $$('#poll .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); const fb=$('#pollfb'); const ok=c.dataset.v==='n';
+  fb.className='fb show '+(ok?'ok':'no'); fb.innerHTML= ok?'<b>أحسنت.</b> لا نتذوّق المواد أبدًا؛ لأن بعض محاليل الحموض والقواعد كاوية وحارقة. والطريقة الآمنة هي استخدام <b>الكواشف</b>.':'<b>خطر!</b> سائل التنظيف قاعدي وقد يكون كاويًا، وفي المختبر قد تكون العبوة حمضًا قويًّا. لا يمكن التمييز بالتذوّق لأن ذلك خطر جدًّا؛ نستخدم <b>الكواشف</b> بدلًا منه.'; });
+
+/* ---------- tea ---------- */
+const TEA0='#b8641f'; let teaPh=0;
+function teaDraw(){ const c= teaPh<0? LX.mix(TEA0,'#f0c46b',Math.min(1,-teaPh/3)) : LX.mix(TEA0,'#4a2409',Math.min(1,teaPh/3)); $('#tea').setAttribute('fill',c);
+  $('#teaState').textContent= teaPh===0?'طبيعي': teaPh<0?'أفتح':'أغمق';
+  const n=$('#teaNote'); if(teaPh===0){n.style.display='none';return;} n.style.display='block';
+  n.innerHTML= teaPh<0?'عصير الليمون مادة تأثيرها <b>حمضي</b>، تغيّر لون الشاي فتجعل لونه <b>فاتحًا</b>.':'أوراق الميرمية مادة تأثيرها <b>قاعدي</b> (حسب كتاب الطالب)، تغيّر لون الشاي فتجعل لونه <b>غامقًا</b>.'; }
+function drop(col){ const g=$('#drops'); const d=document.createElementNS('http://www.w3.org/2000/svg','circle'); d.setAttribute('cx',120+Math.random()*60); d.setAttribute('cy',20); d.setAttribute('r',6); d.setAttribute('fill',col); g.appendChild(d); let y=20; const t=setInterval(()=>{y+=6; d.setAttribute('cy',y); if(y>86){clearInterval(t); d.remove();}},16); }
+$('#addLemon').onclick=()=>{ if(teaPh>0){LX.toast('ابدأ بكوب جديد لتكون المقارنة عادلة');return;} drop('#f3e27a'); setTimeout(()=>{teaPh=Math.max(-3,teaPh-1); teaDraw();},300); };
+$('#addSage').onclick=()=>{ if(teaPh<0){LX.toast('ابدأ بكوب جديد لتكون المقارنة عادلة');return;} drop('#6f8f4e'); setTimeout(()=>{teaPh=Math.min(3,teaPh+1); teaDraw();},300); };
+$('#teaReset').onclick=()=>{teaPh=0;teaDraw();};
+LX.quiz('#chkTea',[{q:'لماذا يُعدّ الشاي كاشفًا طبيعيًّا؟',o:['لأنه مشروب ساخن','لأن لونه يتغيّر تبعًا لنوع المادة المضافة إليه، ويُستخلص من مادة طبيعية','لأنه حمضي دائمًا','لأنه يُحضَّر في المصانع'],a:1,lvl:1,why:'الكاشف مادة يتغيّر لونها تبعًا لنوع المحلول، والشاي يُستخلص من أوراق نبات الشاي.'}]);
+
+/* ---------- cabbage tubes ---------- */
+const CABSOL=[{n:'الخلّ الأبيض',s:'خلّ',ph:2.8},{n:'عصير الليمون',s:'ليمون',ph:2.2},{n:'ماء مقطّر',s:'ماء',ph:7},{n:'محلول مسحوق الخبيز',s:'خبيز',ph:8.6},{n:'سائل غسل اليدين',s:'سائل يدين',ph:9.6},{n:'منظّف الزجاج',s:'منظّف',ph:11},{n:'⭐ هيدروكسيد الصوديوم المخفّف',s:'NaOH',ph:13.2},{n:'⭐ حمض الهيدروكلوريك المخفّف',s:'HCl',ph:1}];
+let cabSel=null, cabN=0; const TX=[30,90,150,210,270];
+function tubeSVG(i,col,lbl){ return '<g transform="translate('+(TX[i]-18)+',40)"><rect x="0" y="0" width="36" height="180" rx="18" fill="#eef3fb" stroke="#9fb0c8" stroke-width="2.5"/><rect x="3" y="70" width="30" height="105" rx="15" fill="'+col+'"/><text x="18" y="200" text-anchor="middle" font-size="11" fill="#3d4a66">'+lbl+'</text></g>'; }
+function cabReset(){ cabN=1; $('#tubes').innerHTML=tubeSVG(0,cabColor(7),'ضابطة')+[1,2,3,4].map(i=>'<g transform="translate('+(TX[i]-18)+',40)"><rect x="0" y="0" width="36" height="180" rx="18" fill="#f6f8fc" stroke="#c9d3e3" stroke-width="2" stroke-dasharray="4 3"/></g>').join(''); $('#cabNote').innerHTML='الأنبوب الأول على اليمين <b>عينة ضابطة</b>: منقوع ملفوف فقط، نقارن به ألوان الأنابيب الأخرى.'; }
+// RTL visual: index 0 at right
+TX.reverse();
+CABSOL.forEach(s=>{const b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=s.n; b.onclick=()=>{$$('#cabPick .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); cabSel=s;}; $('#cabPick').appendChild(b);});
+$('#cabAdd').onclick=()=>{ if(!cabSel){LX.toast('اختر محلولًا أولًا');return;} if(cabN>4){LX.toast('امتلأت الأنابيب؛ انقر «أنابيب جديدة»');return;}
+  const i=cabN++; const g=document.createElementNS('http://www.w3.org/2000/svg','g'); $('#tubes').appendChild(g);
+  let t=0; const target=cabColor(cabSel.ph), from=cabColor(7); const short=cabSel.s;
+  const an=setInterval(()=>{ t+=.08; g.innerHTML=tubeSVG(i,LX.mix(from,target,Math.min(1,t)),short); if(t>=1){clearInterval(an);} },30);
+  const k=kind(cabSel.ph); $('#cabNote').innerHTML='<b>'+cabSel.n.replace('⭐ ','')+'</b>: تغيّر لون المنقوع <span class="swatch" style="background:'+target+'"></span> ⇐ المحلول <b>'+k+'</b>.'+(cabSel.ph>12?' <b>⭐ لاحظ:</b> في القواعد القوية جدًّا يصبح المنقوع أخضر مائلًا للأصفر، لا أزرق.':cabSel.ph>9.9?' <b>⭐ لاحظ:</b> اللون مائل إلى الأخضر؛ فالمحلول قاعدي أقوى من مسحوق الخبيز.':''); };
+$('#cabReset').onclick=cabReset; cabReset();
+
+/* ---------- types check ---------- */
+LX.open('#chkTypes',[{q:'ما أنواع الكواشف؟ أذكر مثالًا على كلٍّ منها.',lvl:1,a:'<b>صناعية</b>، مثل ورق تبّاع الشمس. <b>طبيعية</b>، مثل محلول الشاي ومنقوع الملفوف البنفسجي.'}]);
+
+/* ---------- sorter ---------- */
+LX.sorter('#indSort',{title:'صنّف الكواشف الآتية حسب مصدرها:',bins:[{id:'n',label:'🌿 كواشف طبيعية',color:'#2f8a4a'},{id:'s',label:'🏭 كواشف صناعية',color:'#2f6fd6'}],
+ items:[{t:'الشاي',bin:'n'},{t:'منقوع الملفوف البنفسجي',bin:'n'},{t:'بتلات الورد الجوري',bin:'n'},{t:'ورق تبّاع الشمس',bin:'s'},{t:'الكاشف العام',bin:'s'},{t:'⭐ الفينولفثالين',bin:'s'},{t:'⭐ الميثيل البرتقالي',bin:'s'},{t:'⭐ الكركم',bin:'n'}],
+ why:'الطبيعية تُستخلص من موادّ طبيعية (نباتات)، والصناعية تُحضَّر صناعيًّا. الكركم نبات يصبح لونه أحمر مائلًا إلى البني في القواعد.'});
+LX.quiz('#q6',[{q:'⭐ طالب أضاف محلولًا مجهولًا إلى ورقة تبّاع شمس زرقاء فبقيت زرقاء. ماذا يمكنه أن يستنتج بثقة؟',o:['المحلول قاعدي','المحلول متعادل','المحلول ليس حمضيًّا (قد يكون قاعديًّا أو متعادلًا)','المحلول حمضي ضعيف'],a:2,lvl:3,noShuffle:true,why:'الورقة الزرقاء تكشف الحمض فقط. بقاؤها زرقاء يعني أن المحلول ليس حمضيًّا، لكنه قد يكون قاعديًّا أو متعادلًا؛ لذا يلزمه اختبار الورقة الحمراء أيضًا.'}]);
+LX.quiz('#q7',[
+ {q:'المادة التي يتغيّر لونها تبعًا لنوع المحلول الذي تكون فيه تُسمّى:',o:['الحمض','الكاشف','القاعدة','الملح'],a:1,noShuffle:true,why:'هذا تعريف الكاشف.'},
+ {q:'عند إضافة مادة تأثيرها حمضي إلى منقوع الملفوف البنفسجي يتغيّر لونه إلى:',o:['الأزرق','الأخضر','الأحمر','الأصفر'],a:2,noShuffle:true,why:'يتغيّر منقوع الملفوف إلى الأحمر في الحموض، وإلى الأزرق بوجه عام في القواعد.'},
+ {q:'عند إضافة أوراق الميرمية إلى الشاي يصبح لونه:',o:['فاتحًا','غامقًا','لا يتغيّر','أحمر'],a:1,noShuffle:true,why:'أوراق الميرمية تأثيرها قاعدي فتجعل لون الشاي غامقًا.'}
+]);
+
+/* ---------- pH scale (fig 13) ---------- */
+const FIG=[['🔋','البطارية (حمض البطارية)'],['🫃','حمض المعدة'],['🍋','الليمون'],['🫙','الخلّ'],['🍅','البندورة'],['☕','القهوة'],['🥛','الحليب'],['💧','الماء العذب'],['🌊','ماء البحر'],['🧁','مسحوق الخبيز'],['💊','مضادّ الحموضة'],['⚗️','محلول الأمونيا'],['🧼','الصابون'],['🧴','المبيّض'],['🚿','منظّف (مسلّك) أنابيب التصريف']];
+FIG.forEach((f,i)=>{ $('#scIc').insertAdjacentHTML('beforeend','<span title="'+f[1]+'">'+f[0]+'</span>'); const b=document.createElement('button'); b.type='button'; b.style.background=UI[i]; b.textContent=i; b.onclick=()=>{ $$('#sc button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); const k=kind(i);
+  const cmp= i<7? '⭐ أكثر حمضية من الماء النقي بنحو <b>'+Math.pow(10,7-i).toLocaleString('en')+'</b> مرة.' : i>7? '⭐ أكثر قاعدية من الماء النقي بنحو <b>'+Math.pow(10,i-7).toLocaleString('en')+'</b> مرة.' : 'لا حمضي ولا قاعدي.';
+  $('#scPanel').innerHTML='<span style="font-size:28px">'+f[0]+'</span> <b>'+f[1]+'</b> · pH = <b>'+i+'</b> · <span class="badge '+kindCls(i)+'" style="padding:1px 10px;border-radius:999px">'+k+'</span><br>'+cmp; }; $('#sc').appendChild(b); });
+$('#whyPh').onclick=()=>{ const f=$('#whyPhFb'); f.className='fb show ok'; f.innerHTML='<b>لا تكفي.</b> كلاهما يحوّل الورقة الزرقاء إلى الأحمر، فورقة تبّاع الشمس تخبرنا <b>بنوع</b> المحلول فقط، ولا تخبرنا <b>بدرجة</b> حمضيته. لذلك نحتاج إلى مقياس رقمي هو <b>الرقم الهيدروجيني pH</b>.'; };
+LX.quiz('#chkPh',[{q:'ما المقصود بالرقم الهيدروجيني pH؟',o:['مقياس لدرجة حرارة المحاليل','مقياس لحمضية المحاليل أو قاعديتها يُعبَّر عنه بتدريج رقمي من 0 إلى 14','كاشف طبيعي','عدد ذرات الهيدروجين في المحلول'],a:1,lvl:1,why:'الرقم الهيدروجيني مقياس لحمضية المحاليل أو قاعديتها، بتدريج رقمي يتراوح من 0 إلى 14.'},
+ {q:'أيّ المواد الآتية في الشكل (13) هي الأكثر حمضية؟',o:['الخلّ (pH = 3)','حمض المعدة (pH = 1)','البندورة (pH = 4)','الليمون (pH = 2)'],a:1,lvl:2,noShuffle:true,why:'كلما اقتربت قيمة pH من 0 زادت الحمضية.'}]);
+
+/* ---------- pH lab: indicators side by side ---------- */
+const INDS=[
+ {n:'ورقة تبّاع الشمس الزرقاء',src:'صناعي',f:ph=>ph<=4.5?'#d6453d':ph<8.3?LX.mix('#d6453d','#4a7fd8',(ph-4.5)/3.8):'#4a7fd8'},
+ {n:'ورقة تبّاع الشمس الحمراء',src:'صناعي',f:ph=>ph<=4.5?'#d6453d':ph<8.3?LX.mix('#d6453d','#4a7fd8',(ph-4.5)/3.8):'#4a7fd8',red:true},
+ {n:'منقوع الملفوف البنفسجي',src:'طبيعي',f:cabColor},
+ {n:'⭐ الفينولفثالين',src:'صناعي',f:ph=>ph<8.2?'#fbfbfb':ph<10?LX.mix('#fbe3ef','#d63384',(ph-8.2)/1.8):'#d63384'},
+ {n:'⭐ الميثيل البرتقالي',src:'صناعي',f:ph=>ph<3.1?'#d6453d':ph<4.4?LX.mix('#d6453d','#f2c230',(ph-3.1)/1.3):'#f2c230'},
+ {n:'الكاشف العام',src:'صناعي',f:uiColor}];
+INDS.forEach((d,i)=>$('#indRow').insertAdjacentHTML('beforeend','<div class="ind"><b style="font-size:14px">'+d.n+'</b><div class="sw" id="sw'+i+'"></div><small>'+d.src+'</small></div>'));
+function phLab(){ const ph=+$('#phSl').value; $('#phV').textContent=ph.toFixed(1); $('#phK').textContent=kind(ph);
+  INDS.forEach((d,i)=>{ let c; if(i===0) c= ph<=4.5?'#d6453d':'#4a7fd8'; else if(i===1) c= ph>=8.3?'#4a7fd8':'#d6453d'; else c=d.f(ph); $('#sw'+i).style.background=c; }); }
+$('#phSl').oninput=phLab; phLab();
+LX.quiz('#q2b',[{q:'⭐ حرّك المؤشّر من pH = 9 إلى pH = 13. أيّ كاشف يميّز بين هذين المحلولين بوضوح أكبر؟',o:['ورقتا تبّاع الشمس','الكاشف العام ومنقوع الملفوف','الميثيل البرتقالي','لا يمكن لأيّ كاشف التمييز بينهما'],a:1,lvl:3,why:'ورقتا تبّاع الشمس والميثيل البرتقالي تعطي اللون نفسه للمحلولين، أما الكاشف العام ومنقوع الملفوف فيتغيّر لونهما تدريجيًّا مع قيمة pH، فيميّزان درجة القاعدية.'},
+ {q:'⭐ محلول قيمة pH له 6. ماذا يُظهر الميثيل البرتقالي والفينولفثالين؟',o:['أحمر ووردي','أصفر وعديم اللون','أحمر وعديم اللون','أصفر ووردي'],a:1,lvl:3,noShuffle:true,why:'الميثيل البرتقالي يصبح أصفر فوق pH 4.4 تقريبًا، والفينولفثالين يبقى عديم اللون تحت 8.2؛ فكلاهما لا يكشف أن المحلول حمضي ضعيف، ولهذا نحتاج الكاشف العام أو جهاز pH.'}]);
+
+/* ---------- log ---------- */
+for(let i=0;i<=14;i++){ $('#la').insertAdjacentHTML('beforeend','<option'+(i===3?' selected':'')+'>'+i+'</option>'); $('#lb').insertAdjacentHTML('beforeend','<option'+(i===5?' selected':'')+'>'+i+'</option>'); }
+function logUpd(){ const a=+$('#la').value,b=+$('#lb').value; const o=$('#logOut');
+  if(a===b){o.innerHTML='للمحلولين الدرجة نفسها من الحمضية/القاعدية.';return;}
+  const lo=Math.min(a,b), hi=Math.max(a,b), f=Math.pow(10,hi-lo); const who=a<b?'أ':'ب';
+  o.innerHTML='المحلول <b>'+who+'</b> (pH = '+lo+') أكثر حمضية من الآخر بـ <span class="big">'+f.toLocaleString('en')+'</span> مرة <span class="en">(10<sup>'+(hi-lo)+'</sup>)</span>'+(lo>=7?'، أي إن الآخر أكثر قاعدية بالمقدار نفسه.':'.'); }
+$('#la').onchange=$('#lb').onchange=logUpd; logUpd();
+LX.quiz('#q3b',[{q:'⭐ عصير الليمون pH = 2، والقهوة pH = 5. كم مرة يزيد عصير الليمون في حمضيته على القهوة؟',o:['3 مرات','30 مرة','1000 مرة','100 مرة'],a:2,lvl:3,noShuffle:true,why:'الفرق 3 درجات، وكل درجة = 10 أضعاف: 10 × 10 × 10 = 1000.'}]);
+
+/* ---------- blood ---------- */
+function bUpd(){ const v=+$('#bSl').value; $('#bV').textContent=v.toFixed(2); $('#bMk').style.left=((v-7)/0.8*100)+'%'; $('#bK').textContent= v<7.35?'⭐ حُماض: أقلّ من الطبيعي':v>7.45?'⭐ قُلاء: أعلى من الطبيعي':'طبيعي'; $('#bK').style.color= v<7.35?'var(--acid)':v>7.45?'var(--base)':'#2f8a4a'; }
+$('#bSl').oninput=bUpd; bUpd();
+LX.open('#qBlood',[{q:'ما الأسباب التي تؤدّي إلى تغيّر قيمة pH في دم الإنسان؟',lvl:3,a:'من الأسباب: ارتفاع نسبة غاز ثاني أكسيد الكربون في الدم نتيجة خلل في عملية التنفّس، وكذلك حالات مرضية مختلفة منها أمراض الكلى. (دليل المعلم)'}]);
+
+/* ---------- UI reading game ---------- */
+const SAMP=[['عصير الليمون',2],['الخلّ',3],['البندورة',4],['القهوة',5],['الحليب',6],['ماء مقطّر',7],['ماء البحر',8],['محلول مسحوق الخبيز',9],['مضادّ الحموضة',10],['محلول الأمونيا',11],['محلول الصابون',12],['المبيّض',13],['حمض المعدة',1]];
+let uiCur=null, uiRound=0, uiScore=0, uiTries=0, uiDone=true; const uiUsed=[];
+UI.forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.style.background=c; b.textContent=i; b.onclick=()=>{ if(uiDone||!uiCur){LX.toast('اغمس شريطًا في عيّنة أولًا');return;} uiTries++;
+  const fb=$('#uiFb'); if(i===uiCur[1]){ b.classList.add('ok'); uiDone=true; if(uiTries===1){uiScore++;} $('#uiS').textContent=uiScore; fb.className='fb show ok'; fb.innerHTML='<b>صحيح.</b> pH '+uiCur[0]+' ≈ '+i+' ⇐ محلول <b>'+kind(i)+'</b>.'+(uiRound>=5?' انتهى التحدي: '+uiScore+' / 5. انقر لتبدأ من جديد.':'');
+    if(uiRound>=5){ if(uiScore===5) LX.toast('🏆 قراءة ممتازة!'); uiRound=0; }
+  } else { b.classList.add('no'); fb.className='fb show no'; fb.innerHTML= Math.abs(i-uiCur[1])===1?'قريب جدًّا! دقّق في اللون مرة أخرى.':'ليس هذا اللون. قارن لون الشريط بالدليل بعناية.'; } }; $('#uiChart').appendChild(b); });
+$('#uiDip').onclick=()=>{ if(uiRound===0){uiScore=0; uiUsed.length=0; $('#uiS').textContent=0;} let s; do{ s=SAMP[Math.floor(Math.random()*SAMP.length)]; }while(uiUsed.includes(s[0])); uiUsed.push(s[0]); uiCur=s; uiRound++; uiTries=0; uiDone=false; $('#uiR').textContent=uiRound+' / 5'; $('#uiName').textContent=s[0];
+  $$('#uiChart button').forEach(b=>b.classList.remove('ok','no')); $('#uiFb').className='fb'; const st=$('#uiStrip'); st.style.transition='none'; st.style.background='#f3e6a5'; requestAnimationFrame(()=>{ st.style.transition='background .8s'; st.style.background='linear-gradient(#f3e6a5 0 25%,'+UI[s[1]]+' 25% 100%)'; }); };
+
+/* ---------- pH meter ---------- */
+const MS=[['عصير الليمون',2.31],['الخلّ',2.87],['الحليب',6.62],['ماء الصنبور',7.48],['ماء المطر',5.62],['محلول مسحوق الخبيز',8.35],['محلول الصابون',10.12]];
+MS.forEach(s=>{const b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=s[0]; b.onclick=()=>{ $$('#mPick .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); const d=$('#mDisp'); let k=0; const t=setInterval(()=>{ k++; d.textContent=(s[1]+(Math.random()-.5)*(1.2/k)).toFixed(2); if(k>12){clearInterval(t); d.textContent=s[1].toFixed(2);} },70); $('#mUI').innerHTML='<span class="swatch" style="background:'+UI[Math.round(s[1])]+'"></span> تقريبًا '+Math.round(s[1]); $('#mPM').textContent=s[1].toFixed(2); }; $('#mPick').appendChild(b);});
+LX.open('#chkMeter',[{q:'أفسّر: يُعدّ جهاز مقياس الرقم الهيدروجيني أكثر دقة من الكاشف العام.',lvl:2,a:'لأنه يحدّد درجة حمضية المحلول بقيمة رقمية دقيقة (بالأجزاء العشرية)، ومدى ملاءمة استخدامه في مجال ما، بينما الكاشف العام <b>يقدّر</b> القيمة بمقارنة اللون بالعين فيعطي رقمًا صحيحًا تقريبيًّا.'}]);
+
+/* ---------- math ---------- */
+$('#mathHint').onclick=()=>{ const f=$('#mathHintFb'); f.className='fb show ok'; f.innerHTML='من الشكل (13): pH للماء = <b>7</b>، وpH لليمون = <b>2</b>. «مِثلا» الماء = 2 × 7، و«ثلاثة أمثال» الليمون = 3 × 2.'; };
+let mathFirst=true;
+$('#mathChk').onclick=()=>{ const v=parseFloat(($('#mathIn').value||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))); const f=$('#mathFb');
+  if(v===8){ f.className='fb show ok'; f.innerHTML='<b>صحيح.</b> <span class="eq"><span class="f">pH = 2 × 7 − 3 × 2 = 14 − 6 = 8</span></span> فالمحلول <b>قاعدي</b> ضعيف، مثل ماء البحر في الشكل (13).'; }
+  else { mathFirst=false; f.className='fb show no'; f.innerHTML='ليست هذه. اكتب المعادلة: (2 × pH الماء) − (3 × pH الليمون).'; } };
+
+/* ---------- hydrangea ---------- */
+function flower(col){ let s=''; const pts=[[100,70],[70,95],[130,95],[85,130],[115,130],[100,100],[60,60],[140,60],[100,145]]; pts.forEach((p,i)=>{ for(let k=0;k<4;k++){ const a=k*Math.PI/2+i; s+='<ellipse cx="'+(p[0]+Math.cos(a)*9)+'" cy="'+(p[1]+Math.sin(a)*9)+'" rx="9" ry="6" transform="rotate('+(k*90+i*20)+' '+(p[0]+Math.cos(a)*9)+' '+(p[1]+Math.sin(a)*9)+')" fill="'+col+'" stroke="rgba(0,0,0,.12)"/>'; } s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#fff6c8"/>'; });
+  $('#flw').innerHTML='<path d="M100 150 v45" stroke="#4f8a3a" stroke-width="6"/><ellipse cx="70" cy="180" rx="28" ry="10" fill="#5e9e45" transform="rotate(-20 70 180)"/><ellipse cx="130" cy="182" rx="28" ry="10" fill="#5e9e45" transform="rotate(20 130 182)"/>'+s; }
+function hyUpd(){ const v=+$('#hySl').value; $('#hyV').textContent=v.toFixed(1); $('#hyK').textContent= v<6.95?'حمضية':v>7.05?'قاعدية':'متعادلة';
+  const t=Math.max(0,Math.min(1,(v-5.2)/(7.2-5.2))); const col= t<.5? LX.mix('#3f6fd1','#8a5cc2',t*2) : LX.mix('#8a5cc2','#e06aa6',(t-.5)*2); $('#hyC').textContent= t<.3?'أزرق':t<.7?'بنفسجي':'زهري'; flower(col); }
+$('#hySl').oninput=hyUpd; hyUpd();
+
+/* ---------- review ---------- */
+LX.open('#revOpen',[{q:'1. <b>الفكرة الرئيسة:</b> أوضّح: تُستخدم الكواشف للتمييز بين الحموض والقواعد.',lvl:1,a:'لأن الكواشف موادّ يتغيّر لونها تبعًا لنوع المحلول الذي تكون فيه؛ فيختلف لونها في المحلول الحمضي عن لونها في المحلول القاعدي.'}]);
+LX.sorter('#revSort',{title:'صنّف المحاليل الآتية إلى حمضية أو قاعدية أو متعادلة، بناءً على قيم pH:',bins:[{id:'a',label:'حمضي',color:'#d6453d'},{id:'n',label:'متعادل',color:'#2f8a4a'},{id:'b',label:'قاعدي',color:'#2f6fd6'}],
+ items:[{t:'المحلول أ: pH = 3',bin:'a'},{t:'المحلول ب: pH = 8',bin:'b'},{t:'المحلول ج: pH = 7',bin:'n'},{t:'⭐ pH = 6.9',bin:'a'},{t:'⭐ pH = 12.5',bin:'b'},{t:'⭐ pH = 0',bin:'a'}],why:'أقلّ من 7 حمضي، 7 متعادل، أكبر من 7 قاعدي.'});
+LX.quiz('#revTF',[
+ {q:'3أ. المحاليل الأكثر حمضية؛ قيم pH لها تقترب من 7.',o:['صحيحة','غير صحيحة'],a:1,noShuffle:true,lvl:2,why:'غير صحيحة: الأكثر حمضية تقترب قيمها من 0.'},
+ {q:'3ب. المحاليل الأكثر قاعدية؛ قيم pH لها أكبر من 7.',o:['صحيحة','غير صحيحة'],a:0,noShuffle:true,lvl:2,why:'صحيحة.'},
+ {q:'3ج. يمكن تحديد الرقم الهيدروجيني للمحلول باستخدام ورقة تبّاع الشمس.',o:['صحيحة','غير صحيحة'],a:1,noShuffle:true,lvl:2,why:'غير صحيحة: ورقة تبّاع الشمس تحدّد نوع المحلول (حمضي أو قاعدي) فقط، ولا تحدّد قيمة pH.'}]);
+LX.open('#revOpen2',[{q:'4. <b>التفكير الناقد:</b> عند اختبار عيّنة من الحليب باستخدام ورقة تبّاع الشمس الزرقاء بقي لونها أزرق، وعند ترك الحليب لمدّة من الزمن وإعادة الاختبار وُجد أن لون ورقة تبّاع الشمس الزرقاء تحوّل إلى اللون الأحمر. ما توقّعاتك للتغيّرات التي حدثت للحليب؟',lvl:3,a:'في البداية بقيت الورقة زرقاء، فالحليب الطازج لم يكن حمضيًّا بدرجة تكفي لتغيير لونها. وعند تركه مدّة من الزمن حدث فيه تفاعل فتحوّل إلى مادة <b>حمضية</b>، لذلك تغيّر لون الورقة الزرقاء إلى الأحمر. <br><b>⭐ إثراء:</b> تحوّل البكتيريا سكّر الحليب (اللاكتوز) إلى <b>حمض اللاكتيك</b>، فتنخفض قيمة pH ويفسد الحليب (يتخثّر)، وهذه الفكرة نفسها تُستخدم في صناعة اللبن (الزبادي).'}]);
+LX.quiz('#revMcq',[
+ {q:'محلول قيمة pH له 11، يُصنَّف على أنه:',o:['حمضي قوي','متعادل','قاعدي','حمضي ضعيف'],a:2,noShuffle:true,why:'أكبر من 7 فهو قاعدي.'},
+ {q:'الكاشف الذي يُستخدم لتقدير قيمة pH للمحلول هو:',o:['ورق تبّاع الشمس الأحمر','ورق تبّاع الشمس الأزرق','الكاشف العام','الشاي'],a:2,noShuffle:true,why:'الكاشف العام مزيج من عدّة كواشف ويُرفق معه دليل ألوان قياسي.'},
+ {q:'الأداة الأكثر دقة في قياس قيمة pH هي:',o:['الكاشف العام','جهاز مقياس الرقم الهيدروجيني','منقوع الملفوف البنفسجي','ورق تبّاع الشمس'],a:1,noShuffle:true,why:'جهاز pH يعطي قيمة رقمية دقيقة.'},
+ {q:'تتراوح قيمة pH في دم الإنسان الطبيعي بين:',o:['6.35 – 6.45','7.00 – 7.10','7.35 – 7.45','8.35 – 8.45'],a:2,noShuffle:true,why:'وفق كتاب الطالب ص 20.'},
+ {q:'⭐ مزارع يريد أن تصبح أزهار القرطاسيا في حديقته زرقاء. ماذا يضيف إلى التربة؟',o:['مادة قاعدية مثل الجير','مادة تجعل التربة حمضية مثل كبريتات الألمنيوم','ماء مقطّرًا فقط','ملح الطعام'],a:1,lvl:3,noShuffle:true,why:'في التربة الحمضية يذوب الألمنيوم وتمتصّه النبتة فتصبح أزهارها زرقاء.'},
+ {q:'⭐ أضاف طالب ماءً مقطّرًا إلى محلول حمضي قيمة pH له 2 فخفّفه. ماذا تتوقّع لقيمة pH بعد التخفيف؟',o:['تقلّ عن 2','تبقى 2','تزداد قليلًا وتقترب من 7 دون أن تتجاوزها','تصبح أكبر من 7'],a:2,lvl:3,noShuffle:true,why:'التخفيف يقلّل حمضية المحلول فترتفع قيمة pH نحو 7، لكن الماء لا يحوّل الحمض إلى قاعدة.'}
+]);
+
+LX.init();
+</script>
+</body>
+</html>
