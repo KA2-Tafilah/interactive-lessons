@@ -217,8 +217,8 @@ body{overflow-x:hidden}
   <div class="labgrid lab">
     <svg id="bench" viewBox="0 0 400 330" class="svgbox"></svg>
     <div>
-      <div class="stepbox cur" id="st1"><h4>1. ألاحظ: أرقّم الأنابيب (1–3)، وأضع في كل منها 5 mL من منقوع الملفوف</h4>
-        <div class="btnrow"><button class="btn sm" id="fill" type="button">🧪 أضِف 5 mL إلى الأنبوب التالي</button></div>
+      <div class="stepbox cur" id="st1"><h4>1. ألاحظ: أرقّم الأنابيب (1–3)، وأضع في كل منها <bdi>5 mL</bdi> من منقوع الملفوف</h4>
+        <div class="btnrow"><button class="btn sm" id="fill" type="button">🧪 أضِف <bdi>5 mL</bdi> إلى الأنبوب التالي</button></div>
         <div style="font-size:14px;color:var(--muted)">الأنبوب (1) يبقى <b>عيّنة ضابطة</b> للتجربة.</div>
       </div>
       <div class="stepbox" id="st2"><h4>2. أجرّب: أضيف قطرة من الخلّ الأبيض إلى الأنبوب (2)</h4>
@@ -408,7 +408,7 @@ function draw(){ const lv=[S.fill>=1?80:0,S.fill>=2?80:0,S.fill>=3?80:0];
 draw();
 function step(n){ ['st1','st2','st3','st4','st6'].forEach((id,i)=>{ const e=$('#'+id); e.classList.toggle('done',i<n); e.classList.toggle('cur',i===n); }); }
 function anim(key,target,done){ let t=0; const from=VIOLET; const iv=setInterval(()=>{ t+=.07; S[key]=LX.mix(from,target,Math.min(1,t)); draw(); if(t>=1){clearInterval(iv); done&&done();} },30); }
-$('#fill').onclick=()=>{ if(S.fill>=3) return; S.fill++; draw(); $('#obs').innerHTML='أضفت 5 mL إلى الأنبوب ('+S.fill+'). لون المنقوع: <b>بنفسجي</b> <span class="swatch" style="background:'+VIOLET+'"></span>'; if(S.fill===3){ $('#fill').disabled=true; $('#vin2').disabled=false; step(1);} };
+$('#fill').onclick=()=>{ if(S.fill>=3) return; S.fill++; draw(); $('#obs').innerHTML='أضفت <bdi>5 mL</bdi> إلى الأنبوب ('+S.fill+'). لون المنقوع: <b>بنفسجي</b> <span class="swatch" style="background:'+VIOLET+'"></span>'; if(S.fill===3){ $('#fill').disabled=true; $('#vin2').disabled=false; step(1);} };
 $('#vin2').onclick=()=>{ $('#vin2').disabled=true; anim('t2',cab(2.8),()=>{ $('#obs').innerHTML='<b>الأنبوب (2):</b> تغيّر لون المنقوع من البنفسجي إلى <b style="color:#d8243f">الأحمر</b> مقارنةً بالعيّنة الضابطة.'; $('#soap3').disabled=false; step(2); }); };
 $('#soap3').onclick=()=>{ $('#soap3').disabled=true; anim('t3',cab(8.6),()=>{ $('#obs').innerHTML='<b>الأنبوب (3):</b> تغيّر لون المنقوع من البنفسجي إلى <b style="color:#3a6fc0">الأزرق</b> مقارنةً بالعيّنة الضابطة.'; $('#vinR').disabled=$('#vinB').disabled=false; step(3); }); };
 function litDrop(k,col,msg,next){ S.lit[k]=col; draw(); $('#'+k).disabled=true; $('#obs').innerHTML=msg; next(); }
@@ -435,7 +435,7 @@ $('#chkRec').onclick=()=>{ let bad=0, empty=0; Object.keys(ANS).forEach(id=>{ co
 LX.quiz('#qVar',[
  {q:'المتغيّر <b>المستقل</b> في التجربة (الذي غيّرته بنفسي) هو:',o:['نوع المحلول المضاف: حمض أو قاعدة','لون الكاشف','حجم منقوع الملفوف','عدد أنابيب الاختبار'],a:0,lvl:2,noShuffle:true,why:'غيّرنا المحلول المضاف (الخلّ الحمضي أو سائل غسل اليدين القاعدي).'},
  {q:'المتغيّر <b>التابع</b> (الذي لاحظته وقِسته) هو:',o:['نوع المحلول','لون الكواشف الطبيعية والصناعية','درجة الحرارة','حجم القطرة'],a:1,lvl:2,noShuffle:true,why:'لاحظنا تغيّر لون منقوع الملفوف وورق تبّاع الشمس.'},
- {q:'⭐ أيّ مما يأتي يجب <b>تثبيته</b> (متغيّر مضبوط) لتكون المقارنة عادلة؟',o:['نوع المحلول المضاف','حجم المنقوع في كل أنبوب (5 mL) وعدد القطرات المضافة','لون الكاشف بعد الإضافة','لا شيء'],a:1,lvl:3,noShuffle:true,why:'نثبّت الحجم وعدد القطرات حتى يكون الفرق في اللون سببه نوع المحلول فقط.'}]);
+ {q:'⭐ أيّ مما يأتي يجب <b>تثبيته</b> (متغيّر مضبوط) لتكون المقارنة عادلة؟',o:['نوع المحلول المضاف','حجم المنقوع في كل أنبوب (<bdi>5 mL</bdi>) وعدد القطرات المضافة','لون الكاشف بعد الإضافة','لا شيء'],a:1,lvl:3,noShuffle:true,why:'نثبّت الحجم وعدد القطرات حتى يكون الفرق في اللون سببه نوع المحلول فقط.'}]);
 const CMP=['c1','c2','c3','c4','c5','c6'];
 $('#chkCmp').onclick=()=>{ let bad=0,empty=0; CMP.forEach(id=>{const s=$('#'+id); if(!s.value){empty++;return;} const ok=s.value==='ok'; s.classList.toggle('ok',ok); s.classList.toggle('no',!ok); if(!ok)bad++;});
   const f=$('#cmpFb'); if(empty){f.className='fb show no'; f.innerHTML='أكمل الخانات الفارغة.'; return;}

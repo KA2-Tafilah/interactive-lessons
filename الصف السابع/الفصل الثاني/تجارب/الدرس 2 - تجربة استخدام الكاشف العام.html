@@ -218,7 +218,7 @@ body{overflow-x:hidden}
       <div class="stepbox cur" id="st1"><h4>1. أرقّم الكؤوس (1–7)، وأثبّت على كلٍّ منها ملصقًا باسم المادة</h4>
         <div class="btnrow"><button class="btn sm" id="lbl" type="button">🏷 ألصِق الملصق التالي</button></div>
       </div>
-      <div class="stepbox" id="st2"><h4>2. أطبّق: أضيف 5 mL من كل مادة إلى الكأس المخصّصة لها باستخدام المخبار المدرّج</h4>
+      <div class="stepbox" id="st2"><h4>2. أطبّق: أضيف <bdi>5 mL</bdi> من كل مادة إلى الكأس المخصّصة لها باستخدام المخبار المدرّج</h4>
         <div>في المخبار: <span class="mlv" id="ml">0</span> <span class="en">mL</span> · الكأس: <b id="mlB">—</b></div>
         <div class="btnrow"><button class="btn sm" data-a="1" type="button" disabled>+1</button><button class="btn sm" data-a="2" type="button" disabled>+2</button><button class="btn sm ghost" data-a="-1" type="button" disabled>−1</button><button class="btn sm ghost" id="pour" type="button" disabled>اسكب في الكأس</button></div>
       </div>
@@ -254,7 +254,7 @@ body{overflow-x:hidden}
 
 <section class="sec" id="s6">
   <h2><span class="num">6</span>⭐ التجربة الموسّعة: ماذا يحدث عند التخفيف؟</h2>
-  <p>أخذنا 10 mL من محلول حمض الهيدروكلوريك المخفّف (pH = 1)، وفي كل مرة ننقل <b>1 mL</b> منه إلى <b>9 mL</b> ماء مقطّر (تخفيف 10 مرات). نقيس pH بالكاشف العام <b>وبجهاز pH</b>.</p>
+  <p>أخذنا <bdi>10 mL</bdi> من محلول حمض الهيدروكلوريك المخفّف (pH = 1)، وفي كل مرة ننقل <b>1 mL</b> منه إلى <b>9 mL</b> ماء مقطّر (تخفيف 10 مرات). نقيس pH بالكاشف العام <b>وبجهاز pH</b>.</p>
   <div class="labgrid lab">
     <svg id="dil" viewBox="0 0 420 200" class="svgbox"></svg>
     <div>
@@ -391,9 +391,9 @@ function draw(){ let h='<rect x="0" y="300" width="420" height="10" fill="#cfd8e
   $('#bench').innerHTML=h; }
 draw();
 function step(n){ ['st1','st2','st3'].forEach((id,i)=>{ const e=$('#'+id); e.classList.toggle('done',i<n); e.classList.toggle('cur',i===n); }); }
-$('#lbl').onclick=()=>{ if(st.lab>=7) return; st.lab++; draw(); $('#obs').innerHTML='الكأس ('+st.lab+'): <b>'+M[st.lab-1].n+'</b>'; if(st.lab===7){ $('#lbl').disabled=true; step(1); $$('#st2 button').forEach(b=>b.disabled=false); $('#mlB').textContent=M[0].n; $('#obs').innerHTML='قِس 5 mL بالضبط لكل مادة ثم اسكبها في كأسها.'; } };
+$('#lbl').onclick=()=>{ if(st.lab>=7) return; st.lab++; draw(); $('#obs').innerHTML='الكأس ('+st.lab+'): <b>'+M[st.lab-1].n+'</b>'; if(st.lab===7){ $('#lbl').disabled=true; step(1); $$('#st2 button').forEach(b=>b.disabled=false); $('#mlB').textContent=M[0].n; $('#obs').innerHTML='قِس <bdi>5 mL</bdi> بالضبط لكل مادة ثم اسكبها في كأسها.'; } };
 $$('#st2 [data-a]').forEach(b=>b.onclick=()=>{ st.ml=Math.max(0,Math.min(10,st.ml+ +b.dataset.a)); $('#ml').textContent=st.ml; });
-$('#pour').onclick=()=>{ if(st.ml!==5){ LX.toast(st.ml<5?'الكمية أقل من 5 mL':'الكمية أكثر من 5 mL؛ أنقِص'); return; } st.fill++; st.ml=0; $('#ml').textContent=0; draw();
+$('#pour').onclick=()=>{ if(st.ml!==5){ LX.toast(st.ml<5?'الكمية أقل من <bdi>5 mL</bdi>':'الكمية أكثر من <bdi>5 mL</bdi>؛ أنقِص'); return; } st.fill++; st.ml=0; $('#ml').textContent=0; draw();
   if(st.fill<7){ $('#mlB').textContent=M[st.fill].n; $('#obs').innerHTML='أحسنت. التالي: <b>'+M[st.fill].n+'</b>. ⚠ اغسل المخبار بالماء المقطّر بين المواد.'; }
   else { $$('#st2 button').forEach(b=>b.disabled=true); $('#mlB').textContent='تمّ'; step(2); st.cur=0; $('#curM').textContent=M[0].n; $('#dropB').disabled=false; $('#obs').innerHTML='ابدأ بعصير الليمون: ضع قطرة على ورقة الكاشف العام.'; } };
 UI.forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.style.background=c; b.textContent=i; b.onclick=()=>pick(i,b); $('#chart').appendChild(b); });

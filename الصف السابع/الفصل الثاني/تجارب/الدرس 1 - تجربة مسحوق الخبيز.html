@@ -213,7 +213,7 @@ canvas{max-width:100%;display:block}
   <div class="labgrid lab">
     <canvas id="bench" width="400" height="340"></canvas>
     <div>
-      <div class="stepbox cur" id="st1"><h4>الخطوة 1: قِس 50 mL من الماء بالمخبار المدرّج</h4>
+      <div class="stepbox cur" id="st1"><h4>الخطوة 1: قِس <bdi>50 mL</bdi> من الماء بالمخبار المدرّج</h4>
         <div>في المخبار: <span class="mlv" id="ml">0</span> <span class="en">mL</span></div>
         <div class="btnrow"><button class="btn sm" data-a="10" type="button">+10</button><button class="btn sm" data-a="5" type="button">+5</button><button class="btn sm" data-a="1" type="button">+1</button><button class="btn sm ghost" data-a="-1" type="button">−1</button></div>
         <button class="btn sm ghost" id="pour" type="button">اسكب في الكأس</button>
@@ -255,7 +255,7 @@ canvas{max-width:100%;display:block}
     <div>
       <b>المسحوق:</b>
       <div class="btnrow" id="pw"><button class="chip on" data-v="bs" type="button">مسحوق الخبيز (بيكربونات الصوديوم)</button><button class="chip" data-v="bp" type="button">البيكنج باودر التجاري</button></div>
-      <b>السائل (50 mL):</b>
+      <b>السائل (<bdi>50 mL</bdi>):</b>
       <div class="btnrow" id="lq"><button class="chip on" data-v="cold" type="button">ماء بارد <span class="en">20°C</span></button><button class="chip" data-v="hot" type="button">ماء ساخن <span class="en">70°C</span></button><button class="chip" data-v="vin" type="button">خلّ</button></div>
       <div class="btnrow"><button class="btn" id="run" type="button">▶ نفّذ وسجّل</button></div>
       <div class="readout"><div class="m">حجم الغاز بعد دقيقة: <b id="gas">0</b> <span class="en">mL</span></div><div class="m">الورقة الحمراء: <b id="exR">—</b></div><div class="m">الورقة الزرقاء: <b id="exB">—</b></div></div>
@@ -377,7 +377,7 @@ const S={ml:0, beaker:0, powder:false, stirred:false, fizz:0, stripR:null, strip
 const cv=$('#bench'), x=cv.getContext('2d'); let bubbles=[], grains=[];
 function setStep(n){ [1,2,3].forEach(i=>{ const el=$('#st'+i); el.classList.toggle('done',i<n); el.classList.toggle('cur',i===n); }); }
 $$('#st1 [data-a]').forEach(b=>b.onclick=()=>{ if(S.beaker) return; S.ml=Math.max(0,Math.min(100,S.ml+(+b.dataset.a))); $('#ml').textContent=S.ml; });
-$('#pour').onclick=()=>{ if(S.beaker) return; if(S.ml!==50){ LX.toast(S.ml<50?'الكمية أقل من 50 mL':'الكمية أكثر من 50 mL. أنقص منها'); return; } S.beaker=50; S.ml=0; $('#ml').textContent=0; setStep(2); $('#addP').disabled=false; $('#obs').innerHTML='سُكب 50 mL من الماء في الكأس. أضِف الآن مسحوق الخبيز.'; };
+$('#pour').onclick=()=>{ if(S.beaker) return; if(S.ml!==50){ LX.toast(S.ml<50?'الكمية أقل من <bdi>50 mL</bdi>':'الكمية أكثر من <bdi>50 mL</bdi>. أنقص منها'); return; } S.beaker=50; S.ml=0; $('#ml').textContent=0; setStep(2); $('#addP').disabled=false; $('#obs').innerHTML='سُكب <bdi>50 mL</bdi> من الماء في الكأس. أضِف الآن مسحوق الخبيز.'; };
 $('#addP').onclick=()=>{ if(S.powder) return; S.powder=true; for(let i=0;i<70;i++) grains.push({x:185+Math.random()*30,y:40-Math.random()*60,v:2+Math.random()*2,settled:false}); $('#stir').disabled=false; $('#addP').disabled=true;
   setTimeout(()=>{ $('#obs').innerHTML='أُضيف المسحوق. حرّك المحلول حتى يذوب.'; },900); };
 $('#stir').onclick=()=>{ if(S.stirred) return; S.stirred=true; S.stirT=performance.now(); $('#stir').disabled=true; setStep(3); $('#dipR').disabled=false; $('#dipB').disabled=false; $('#obs').innerHTML='ذاب معظم المسحوق. اغمس الآن ورقتي تبّاع الشمس.'; };
@@ -418,7 +418,7 @@ LX.open('#open5',[
  {q:'<b>أُقارن</b> بين تغيّر لون الورقتين: لماذا لم تتغيّر الورقة الزرقاء؟',lvl:2,a:'الورقة الزرقاء تتغيّر (إلى الأحمر) في المحاليل <b>الحمضية</b> فقط. وبما أن المحلول قاعدي فقد بقيت زرقاء. لو استخدمنا الزرقاء وحدها لما عرفنا هل المحلول قاعدي أم متعادل.'}
 ]);
 LX.quiz('#q5',[
- {q:'لماذا قسنا حجم الماء بالمخبار المدرّج بدقة (50 mL)؟',o:['لأن الماء غالٍ','لكي يمكن تكرار التجربة ومقارنة نتائجها مع نتائج زملائي','لأن الكأس لا تتسع لأكثر','لا يهم الحجم أبدًا'],a:1,lvl:2,why:'القياس الدقيق يجعل التجربة قابلة للتكرار والمقارنة، وهذا أساس العمل العلمي.'},
+ {q:'لماذا قسنا حجم الماء بالمخبار المدرّج بدقة (<bdi>50 mL</bdi>)؟',o:['لأن الماء غالٍ','لكي يمكن تكرار التجربة ومقارنة نتائجها مع نتائج زملائي','لأن الكأس لا تتسع لأكثر','لا يهم الحجم أبدًا'],a:1,lvl:2,why:'القياس الدقيق يجعل التجربة قابلة للتكرار والمقارنة، وهذا أساس العمل العلمي.'},
  {q:'ما الذي يجعل محلول مسحوق الخبيز قاعديًا؟',o:['لأنه يحتوي حمض الستريك','لأنه بيكربونات الصوديوم، وهي ملح تأثيره قاعدي','لأن الماء قاعدي','لأنه يحتوي سكرًا'],a:1,lvl:2,why:'ليست محاليل الأملاح كلها متعادلة؛ فمحلول بيكربونات الصوديوم تأثيره قاعدي.'}
 ]);
 /* ---------- extended ---------- */
