@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 4: تطبيقات على انعكاس الضوء | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+
+.lab2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+svg{direction:ltr}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate}
+.dg{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.calc input,.calc select{width:110px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;text-align:center;direction:ltr;background:#fff}
+.calc select{direction:rtl;width:auto}
+.prob{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdff;margin:8px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.mirtxt{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:8px 0}
+.mirtxt .side{flex:1;min-width:140px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;text-align:center;font-size:30px;font-weight:800;color:var(--navy);overflow:hidden;white-space:nowrap}
+.mirtxt .glass{width:8px;border-radius:4px;background:linear-gradient(90deg,#9cc4e8,#e9f4ff,#9cc4e8)}
+.mirtxt .side.img span{display:inline-block;transform:scaleX(-1);opacity:.8}
+.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+@media (max-width:560px){.chars{grid-template-columns:1fr}}
+.chars .cc{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;text-align:center}
+.chars .cc small{display:block;color:var(--muted);font-size:12px}
+.chars .cc b{font-size:17px}
+.chars .cc.r b{color:var(--ok)}.chars .cc.v b{color:#8a5cc8}
+.pgroup{margin:6px 0}
+.pgroup .lbl{font-size:14px;color:var(--muted);margin-inline-end:6px}
+table.data select{border:1.5px solid var(--line);border-radius:8px;padding:3px 4px;font:inherit;font-size:14px;background:#fff}
+table.data select.ok{border-color:var(--ok);background:var(--ok-soft)}table.data select.no{border-color:var(--bad);background:var(--bad-soft)}
+table.data td.given{background:#f3f6fb;font-weight:700;color:var(--navy)}
+.optsvg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:560px){.optsvg{grid-template-columns:repeat(2,1fr)}}
+.optsvg button{appearance:none;border:2px solid var(--line);border-radius:12px;background:#fff;padding:4px;cursor:pointer}
+.optsvg button.ok{border-color:var(--ok);background:var(--ok-soft)}.optsvg button.no{border-color:var(--bad);background:var(--bad-soft)}
+.stepsvg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+ol.exs{margin:6px 0;padding-inline-start:22px}
+ol.exs li{opacity:.35;transition:.3s}
+ol.exs li.on{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:4px}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الفصل الثاني · الوحدة 7: الضوء</div><div class="ttl">الدرس 4: تطبيقات على انعكاس الضوء</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 7 · الدرس الثاني · كتاب الطالب ص 41 إلى 51</div>
+  <h1>تطبيقات على انعكاس الضوء <span class="en" style="color:#cfe3ff">Applications on the Reflection of Light</span></h1>
+  <p><b>الفكرة الرئيسة:</b> يُعدّ انعكاس الضوء خاصية مهمة تعتمد عليها العديد من التطبيقات العملية، فبسببه تتكوّن الأخيلة للأجسام في المرايا. وتعتمد صفات الخيال على نوع المرآة وبُعد الجسم عنها.</p>
+  <div class="tags"><span class="tag">🪞 الجزء 1: أنواع المرايا</span><span class="tag">✏️ الجزء 2: تكوّن الأخيلة ورسمها</span><span class="tag">🔬 مختبر رسم الأخيلة</span><span class="tag">🧮 قانون المرايا العام</span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><path d="M70 10 Q45 50 70 90" fill="none" stroke="#fff" stroke-width="4"/><g stroke="#fff" stroke-width="2.5"><path d="M8 30H62M8 50H58M8 70H62"/><path d="M62 30L30 50M58 50H30M62 70L30 50" stroke-dasharray="4 3"/></g></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: أنواع المرايا<small>المستوية والكروية، البؤرة، التطبيقات</small></button><button type="button" data-p="p2">الجزء 2: تكوّن الأخيلة<small>قواعد الرسم، الأمثلة، قانون المرايا، المراجعة</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc">
+  <a href="#a1">تمهيد</a><a href="#a2">المرايا المستوية</a><a href="#a3">رسم الخيال في المرآة المستوية</a><a href="#a4">المرايا الكروية</a><a href="#a5">البؤرة والبُعد البؤري</a><a href="#a6">تطبيقات المرايا</a><a href="#a7">خلاصة الجزء 1</a>
+</nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>تمهيد: لماذا تُكتب كلمة «إسعاف» مقلوبة؟</h2>
+  <p>لعلّك لاحظت أن كلمة <b>AMBULANCE</b> على مقدّمة سيارات الإسعاف تُكتب بحروف معكوسة. لماذا يفعلون ذلك؟</p>
+  <div class="q" id="poll">
+    <div class="qt">ما السبب في رأيك؟</div>
+    <button class="chip" data-v="a" type="button">خطأ في الطباعة تكرّر في كل العالم</button>
+    <button class="chip" data-v="b" type="button">ليقرأها السائق الذي أمامها صحيحة في مرآة سيارته</button>
+    <button class="chip" data-v="c" type="button">لتبدو الكلمة أكبر</button>
+    <div class="fb" id="pollfb"></div>
+  </div>
+  <h3>نتاجات التعلّم</h3>
+  <ul>
+    <li>أستقصي صفات الأخيلة المتكوّنة للأجسام في المرآة المستوية والمرايا الكروية عمليًّا.</li>
+    <li>أرسم مخطّطات الأشعة للتوصّل إلى صفات الأخيلة في المرايا.</li>
+    <li>أستنتج العلاقات الرياضية التي تربط بُعد الخيال وبُعد الجسم والبُعد البؤري للمرايا الكروية.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> المرايا المستوية <span class="en">Plane Mirrors</span> · المرايا الكروية <span class="en">Spherical Mirrors</span> · الخيال الحقيقي <span class="en">Real Image</span> · الخيال الوهمي <span class="en">Virtual Image</span> · المرآة المحدّبة <span class="en">Convex Mirror</span> · المرآة المقعّرة <span class="en">Concave Mirror</span> · المحور الرئيس <span class="en">Principal Axis</span> · مركز التكوّر <span class="en">Center of Curvature</span> · قطب المرآة <span class="en">Mirror Pole</span> · البؤرة <span class="en">Focal Point</span></p>
+  <div class="term"><b>أنواع المرايا</b> <span class="en">Types of Mirrors</span>: تُعدّ المرايا من السطوح المصقولة التي ينعكس الضوء عنها انعكاسًا منتظمًا. وعند وضع جسم أمام مرآة، فسيتكوّن له خيال تعتمد صفاته على نوع المرآة وبُعد الجسم عنها. والمرايا نوعان: <span class="kw">المرايا المستوية</span> <span class="en">Plane Mirrors</span>، و<span class="kw">المرايا الكروية</span> <span class="en">Spherical Mirrors</span>.</div>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>المرايا المستوية <span class="book">ص 41 · الشكل 5</span></h2>
+  <p>المرايا المستوية سطوح مستوية غير منحنية، وملساء ومصقولة. فإذا وقفتُ أمام مرآة مستوية سيتكوّن لي خيال؛ لأن الأشعة الضوئية الساقطة على جسمي ينعكس جزء منها وتنتشر في كل الاتجاهات، وعند وصولها إلى سطح المرآة تنعكس عنها انعكاسًا منتظمًا فيتكوّن خيالي في المرآة.</p>
+  <div class="term"><b>صفات الخيال في المرآة المستوية:</b> <b>معتدل</b>، و<b>مقلوب جانبيًّا</b>، و<b>مساوٍ للجسم في أبعاده</b>، ويكون <b>بُعده عن المرآة مساويًا لبُعد الجسم عنها</b>، وهو خيال <b>وهمي</b>.</div>
+  <h3>جرّب: المقلوب جانبيًّا</h3>
+  <p>اكتب كلمة (عربية أو إنجليزية) وشاهد كيف تظهر في المرآة المستوية:</p>
+  <div class="calc"><input id="wIn" value="AMBULANCE" style="width:200px;direction:auto"><button class="chip" type="button" data-w="AMBULANCE">AMBULANCE</button><button class="chip" type="button" data-w="إسعاف">إسعاف</button><button class="chip" type="button" data-w="MOM">MOM</button><button class="chip" type="button" data-w="bdpq">bdpq</button></div>
+  <div class="mirtxt"><div class="side" id="wObj"></div><div class="glass"></div><div class="side img" id="wImg"></div></div>
+  <p style="font-size:14px;color:var(--muted)">يمين الجسم يصبح يسار الخيال، وأعلاه يبقى أعلى؛ لذلك نقول: معتدل ومقلوب جانبيًّا.</p>
+  <div class="elite"><b>⭐ تحدٍّ:</b> أيّ الكلمات الآتية تبدو في المرآة <b>كما هي تمامًا</b> إذا كُتبت بحروف كبيرة: <span class="en">MOM</span>، <span class="en">TOYOTA</span>، <span class="en">BOB</span>؟ جرّبها في المربّع أعلاه، ثم فسّر: ما الشرط الذي يجب أن يتحقّق في حروف الكلمة وفي ترتيبها؟</div>
+  <div class="chk"><div class="h">✔ أتحقّق: أذكر صفات الخيال المتكوّن للجسم في المرآة المستوية</div><div id="chkPlane"></div></div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>رسم الخيال في المرآة المستوية <span class="book">ص 42 · الشكل 6</span></h2>
+  <p>يمكن رسم الخيال المتكوّن لجسم في المرآة المستوية بإسقاط شعاعين من نقطة على الجسم نحو المرآة، ثم رسم الأشعة المنعكسة لكلٍّ منهما حسب قانونَي الانعكاس. ولأن الأشعة المنعكسة <b>لا تلتقي</b>، نرسم امتداد كلٍّ منهما خلف المرآة؛ فيتكوّن خيال النقطة في مكان التقاء امتدادات الأشعة المنعكسة. وبالمثل يتكوّن خيال لبقية نقاط الجسم فنرى خيال الجسم كاملًا.</p>
+  <div class="lab2 lab">
+    <svg id="plane" viewBox="0 0 640 300" class="svgbox" style="touch-action:none;cursor:grab"></svg>
+    <div>
+      <b>اسحب القلم ✏️ لتقرّبه من المرآة أو تبعده:</b>
+      <input type="range" class="slider" id="plSl" min="4" max="20" value="12" step="0.5">
+      <div class="readout"><div class="m">بُعد الجسم عن المرآة: <b class="dg" id="plX">12 cm</b></div><div class="m">بُعد الخيال عن المرآة: <b class="dg" id="plY">12 cm</b></div></div>
+      <div class="readout"><div class="m">طول الجسم: <b class="dg">4 cm</b></div><div class="m">طول الخيال: <b class="dg">4 cm</b></div></div>
+      <div class="legend"><span><i style="background:#d6453d"></i>شعاع 1</span><span><i style="background:#2f6fd6"></i>شعاع 2</span><span><i style="background:repeating-linear-gradient(90deg,#555 0 4px,transparent 4px 7px)"></i>امتداد خلف المرآة</span></div>
+    </div>
+  </div>
+  <div class="term" style="margin-top:10px">يُعدّ <span class="kw">الخيال وهميًّا</span> <span class="en">Virtual Image</span>؛ لأنه نتج من التقاء <b>امتدادات</b> الأشعة المنعكسة، فلا يتكوّن على حاجز.</div>
+  <p>وللمرايا المستوية تطبيقات كثيرة، منها استخدامها في المنازل والسيارات، وفي تركيب العديد من الأجهزة مثل الكاميرا والمقراب الفلكي (التلسكوب) ومنظار الأفق (البيرسكوب).</p>
+  <div class="note">🔎 جرّب تصميم «ممرّ ضوئي» بمرآتين مستويتين في <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1%20%D8%B9%D9%84%D9%85%D9%8A%20-%20%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85%20%D9%81%D9%8A%20%D9%85%D8%B3%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B6%D9%88%D8%A1.html"><b>الاستقصاء العلمي: التحكّم في مسار الضوء</b></a>، وهي فكرة منظار الأفق نفسها.</div>
+  <div class="elite"><b>⭐ إثراء: كم يجب أن يكون طول المرآة لأرى نفسي كاملًا؟</b>
+    <div id="halfQ"></div>
+  </div>
+  <div id="q3"></div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>المرايا الكروية <span class="book">ص 43 · الشكلان 7 و8</span></h2>
+  <p>المرايا الكروية يمثّل سطحها العاكس جزءًا من سطح كرة مصقولة، وهي نوعان:</p>
+  <div class="grid2">
+    <div class="term"><b>المرايا المحدّبة</b> <span class="en">Convex Mirrors</span>: سطحها العاكس هو <b>السطح الخارجي</b> للكرة المصقولة، و<b>تُفرّق</b> الأشعة الساقطة عليها.</div>
+    <div class="term"><b>المرايا المقعّرة</b> <span class="en">Concave Mirrors</span>: سطحها العاكس هو <b>السطح الداخلي</b> لكرة مصقولة جوفاء، و<b>تُجمّع</b> الأشعة الساقطة عليها.</div>
+  </div>
+  <div class="lab2 lab">
+    <svg id="sph" viewBox="0 0 400 300" class="svgbox"></svg>
+    <div>
+      <b>اختر نوع المرآة:</b>
+      <div class="seg"><button class="chip on" type="button" data-s="cc">مقعّرة</button><button class="chip" type="button" data-s="cv">محدّبة</button></div>
+      <b>انقر مكوّنًا لتتعرّفه:</b>
+      <div class="seg"><button class="chip" type="button" data-k="C">مركز التكوّر (م)</button><button class="chip" type="button" data-k="A">المحور الرئيس</button><button class="chip" type="button" data-k="P">قطب المرآة</button><button class="chip" type="button" data-k="S">السطح العاكس</button></div>
+      <div class="note" id="sphInfo">المرآة الكروية «قطعة» مقصوصة من كرة. انقر أحد المكوّنات.</div>
+    </div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق</div><div id="chkSph"></div></div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>البؤرة والبُعد البؤري <span class="book">ص 44 · الشكل 9</span></h2>
+  <p>عند سقوط أشعة مستقيمة موازية للمحور الرئيس على السطح العاكس لمرآة <b>مقعّرة</b>؛ فإنها تنعكس عنها متجمّعة في نقطة واحدة تُسمّى <span class="kw">البؤرة</span> <span class="en">Focal Point</span>، وتوصف البؤرة بأنها <b>حقيقية</b>؛ لأن أشعة الضوء المنعكسة الأصلية تجمّعت فيها.</p>
+  <p>أمّا عند سقوطها على مرآة <b>محدّبة</b>؛ فإنها تتشتّت مبتعدة عن بعضها، وتتجمّع <b>امتدادات</b> هذه الأشعة في البؤرة. وتوصف البؤرة بأنها <b>وهمية</b>؛ لأن امتدادات الأشعة المنعكسة هي التي تجمّعت فيها. ويُسمّى بُعد البؤرة عن المرآة <span class="kw">البُعد البؤري</span> <span class="en">(f)</span>.</p>
+  <div class="lab2 lab">
+    <svg id="foc" viewBox="0 0 600 300" class="svgbox"></svg>
+    <div>
+      <div class="seg"><button class="chip on" type="button" data-f="cc">مرآة مقعّرة</button><button class="chip" type="button" data-f="cv">مرآة محدّبة</button></div>
+      <b>⭐ غيّر نصف قطر الكرة (نصف قطر التكوّر):</b>
+      <input type="range" class="slider" id="fcSl" min="12" max="40" value="30" step="2">
+      <div class="readout"><div class="m">نصف قطر التكوّر: <b class="dg" id="fcR">30 cm</b></div><div class="m">البُعد البؤري f: <b class="dg" id="fcF">15 cm</b></div></div>
+      <div class="readout"><div class="m">نوع البؤرة: <b id="fcT">حقيقية</b></div></div>
+      <div class="note" id="fcNote"></div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: علاقة البُعد البؤري بمركز التكوّر.</b> حرّك المؤشّر وراقب الرقمين: البؤرة تقع دائمًا في <b>منتصف</b> المسافة بين قطب المرآة ومركز تكوّرها، أي <span class="chem">f = R ÷ 2</span>. فالمرآة الأكثر انحناءً (نصف قطرها أصغر) تكون بؤرتها أقرب إليها.
+    <br><b>وأمر آخر لطلبة التميز:</b> هذه العلاقة دقيقة للأشعة القريبة من المحور فقط؛ أمّا الأشعة البعيدة عن المحور في المرآة الكروية فتلتقي في نقاط أقرب قليلًا إلى المرآة، وتُسمّى هذه الظاهرة <b>الزيغ الكروي</b>. لذلك تُصنع مرايا المقاريب الكبيرة والأطباق اللاقطة على شكل <b>قطع مكافئ</b> لتتجمّع الأشعة كلّها في نقطة واحدة تمامًا.</div>
+  <div class="chk"><div class="h">✔ أتحقّق: أقارن بين البؤرة الحقيقية والبؤرة الوهمية</div><div id="chkFoc"></div></div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>تطبيقات المرايا الكروية <span class="book">ص 44 – 45 · الشكل 10 · الربط بالصناعة</span></h2>
+  <div class="grid2">
+    <div class="term">🦷 يستخدم طبيب الأسنان <b>المرآة المقعّرة</b> في بعض أدواته لإظهار صورة <b>مكبّرة</b> للسنّ ليتمكّن من فحصه بدقّة.</div>
+    <div class="term">🚗 تُستخدم <b>المرايا المحدّبة</b> على جوانب السيارات لإظهار <b>أكبر مساحة ممكنة</b> للسائق، كما تُستخدم في الطرق المنحنية لتُظهر الجانب غير المرئي منها.</div>
+  </div>
+  <h3>الربط بالصناعة: المصابيح الأمامية للسيارات</h3>
+  <p>تُستخدم المرايا المقعّرة في المصابيح الأمامية للسيارات؛ إذ يوضع المصباح في <b>بؤرة</b> المرآة المقعّرة، وعند إضاءة المصباح تنتشر منه أشعة ضوئية في الاتجاهات جميعها، فتعمل المرآة المقعّرة على عكس الأشعة الساقطة عليها على شكل <b>حزمة متوازية</b> وتوجّهها نحو الطريق. حرّك المصباح وراقب الحزمة:</p>
+  <div class="lab2 lab">
+    <svg id="lamp" viewBox="0 0 600 300" class="svgbox"></svg>
+    <div>
+      <b>بُعد المصباح عن المرآة:</b>
+      <input type="range" class="slider" id="lpSl" min="4" max="22" value="15" step="0.5">
+      <div class="readout"><div class="m">بُعد المصباح: <b class="dg" id="lpV">15 cm</b></div><div class="m">البُعد البؤري: <b class="dg">10 cm</b></div></div>
+      <div class="readout"><div class="m">شكل الحزمة: <b id="lpT">—</b></div></div>
+      <div class="note" id="lpNote"></div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: الفرن الشمسي.</b> تُستخدم مرايا مقعّرة عملاقة لعكس أشعة الشمس (وهي أشعة متوازية تقريبًا) وتجميعها في نقطة مركزية، وقد تصل درجة حرارة تلك النقطة إلى <bdi>3500 °C</bdi>، فتُستخدم الطاقة في توليد الكهرباء وصهر الحديد. لاحظ أنه <b>عكس</b> فكرة مصباح السيارة: هناك الضوء يخرج من البؤرة فيصبح متوازيًا، وهنا يدخل متوازيًا فيتجمّع في البؤرة؛ لأن مسار الضوء <b>قابل للانعكاس</b>.</div>
+  <h3>صنّف التطبيقات حسب نوع المرآة المستخدمة</h3>
+  <div id="sortUse"></div>
+  <div class="elite"><b>⭐ لماذا يُكتب على مرآة السيارة الجانبية: «الأجسام في المرآة أقرب ممّا تبدو»؟</b><div id="carQ"></div></div>
+</section>
+
+<section class="sec" id="a7">
+  <h2><span class="num">7</span>خلاصة الجزء 1</h2>
+  <div class="flips">
+    <div class="flip"><div class="ic">🪞</div><div class="front">المرآة المستوية <small style="font-weight:400;color:var(--muted)">(انقر)</small></div><div class="back">خيالها: معتدل، مقلوب جانبيًّا، مساوٍ للجسم، بُعده = بُعد الجسم، وهمي.</div></div>
+    <div class="flip"><div class="ic">🥣</div><div class="front">المقعّرة <small style="font-weight:400;color:var(--muted)">(انقر)</small></div><div class="back">سطحها العاكس داخلي، تُجمّع الأشعة، بؤرتها حقيقية.</div></div>
+    <div class="flip"><div class="ic">🔮</div><div class="front">المحدّبة <small style="font-weight:400;color:var(--muted)">(انقر)</small></div><div class="back">سطحها العاكس خارجي، تُفرّق الأشعة، بؤرتها وهمية.</div></div>
+    <div class="flip"><div class="ic">📍</div><div class="front">مكوّنات المرآة الكروية <small style="font-weight:400;color:var(--muted)">(انقر)</small></div><div class="back">مركز التكوّر (م)، المحور الرئيس، قطب المرآة، البؤرة (ب)، البُعد البؤري (f).</div></div>
+  </div>
+  <div id="q7"></div>
+  <div class="btnrow" style="justify-content:center;margin-top:16px"><button class="btn" type="button" onclick="showPart('p2')">انتقل إلى الجزء 2: تكوّن الأخيلة ←</button></div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc">
+  <a href="#b1">قواعد المرآة المقعّرة</a><a href="#b2">قواعد المرآة المحدّبة</a><a href="#b3">مختبر رسم الأخيلة</a><a href="#b4">الأمثلة المحلولة</a><a href="#b5">توقّع ثم تحقّق</a><a href="#b6">تطبيق الرياضيات</a><a href="#b7">مراجعة الدرس</a>
+</nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>تكوّن الأخيلة في المرايا الكروية: المرآة المقعّرة <span class="book">ص 45 · الشكل 11</span></h2>
+  <p>لرسم الأخيلة المتكوّنة لجسم في المرايا الكروية وتحديد صفاته، أستخدم مخطّط الأشعة الضوئية متّبعًا القواعد الآتية. انقر كل قاعدة لترى الشعاع:</p>
+  <div class="lab2 lab">
+    <svg id="rc" viewBox="0 0 600 280" class="svgbox"></svg>
+    <div>
+      <div class="seg" style="flex-direction:column">
+        <button class="chip on" type="button" data-r="1">1. الشعاع الساقط موازيًا للمحور الرئيس للمرآة، ينعكس عن سطحها مارًّا بالبؤرة.</button>
+        <button class="chip" type="button" data-r="2">2. الشعاع الساقط مارًّا بالبؤرة، ينعكس عن المرآة موازيًا للمحور الرئيس.</button>
+        <button class="chip" type="button" data-r="3">3. الشعاع الساقط مارًّا بمركز التكوّر، ينعكس على نفسه.</button>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>الربط بالصناعة:</b> تُستخدم المرايا المقعّرة في المصابيح الأمامية للسيارات؛ فالمصباح في البؤرة، والأشعة الخارجة منه تنعكس موازية للمحور (القاعدة 2 نفسها).</div>
+  <div class="chk"><div class="h">✔ أتحقّق: كيف ينعكس الشعاع الساقط المارّ في بؤرة المرآة المقعّرة؟</div><div id="chkRc"></div></div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>المرآة المحدّبة <span class="book">ص 46 · الشكل 12</span></h2>
+  <div class="lab2 lab">
+    <svg id="rv" viewBox="0 0 600 280" class="svgbox"></svg>
+    <div>
+      <div class="seg" style="flex-direction:column">
+        <button class="chip on" type="button" data-r="1">1. الشعاع الساقط موازيًا للمحور الرئيس للمرآة، ينعكس بحيث يمرّ امتداده بالبؤرة.</button>
+        <button class="chip" type="button" data-r="3">2. الشعاع الساقط بحيث يمرّ امتداده بمركز التكوّر، ينعكس على نفسه.</button>
+        <button class="chip" type="button" data-r="2">⭐ قاعدة إضافية: الشعاع الساقط متّجهًا نحو البؤرة، ينعكس موازيًا للمحور الرئيس.</button>
+      </div>
+      <p style="font-size:14px;color:var(--muted)">الخطوط المتقطّعة امتدادات وهمية خلف المرآة، لا يمرّ فيها ضوء حقيقي.</p>
+    </div>
+  </div>
+  <div class="term">يكون الخيال المتكوّن للجسم في المرآة الكروية <b>حقيقيًّا أو وهميًّا</b>، <b>معتدلًا أو مقلوبًا</b>، <b>مكبّرًا أو مصغّرًا أو مساويًا</b> للجسم في أبعاده، وهذا يعتمد على <b>بُعد الجسم عن المرآة</b> (ونوعها).</div>
+  <div class="chk"><div class="h">✔ أتحقّق: كيف ينعكس الشعاع الساقط على مرآة محدّبة إذا كان امتداده مارًّا بمركز تكوّرها؟</div><div id="chkRv"></div></div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>مختبر رسم الأخيلة</h2>
+  <p>هنا يرسم البرنامج مخطّط الأشعة كاملًا. <b>اسحب الجسم ✏️</b> أو استخدم الأزرار، وراقب كيف تتغيّر صفات الخيال. (البُعد البؤري <bdi>10 cm</bdi>، وطول الجسم <bdi>3 cm</bdi>.)</p>
+  <div class="seg" id="labType"><button class="chip on" type="button" data-t="concave">مرآة مقعّرة</button><button class="chip" type="button" data-t="convex">مرآة محدّبة</button><button class="chip" type="button" data-t="plane">مرآة مستوية</button></div>
+  <svg id="lab" viewBox="0 0 640 300" class="svgbox" style="touch-action:none;cursor:grab"></svg>
+  <input type="range" class="slider" id="labSl" min="2" max="30" value="25" step="0.5" style="direction:ltr" aria-label="بُعد الجسم">
+  <div class="seg" id="labPre"></div>
+  <div class="seg"><label><input type="checkbox" class="rayT" value="1" checked> <span style="color:#d6453d">■</span> الشعاع الموازي</label><label><input type="checkbox" class="rayT" value="2" checked> <span style="color:#2f6fd6">■</span> شعاع البؤرة</label><label><input type="checkbox" class="rayT" value="3"> <span style="color:#0e9f8e">■</span> شعاع مركز التكوّر</label></div>
+  <div class="readout"><div class="m">موضع الجسم: <b id="labPos">—</b></div><div class="m">بُعد الجسم x: <b class="dg" id="labX">—</b></div><div class="m">بُعد الخيال y: <b class="dg" id="labY">—</b></div></div>
+  <div class="chars" id="labChars"></div>
+  <div class="note" id="labNote"></div>
+  <div class="elite"><b>⭐ اكتشف بنفسك (حرّك الجسم ببطء في المرآة المقعّرة من بعيد نحو المرآة):</b>
+    <ul style="margin:4px 0">
+      <li>عند أيّ موضع يتحوّل الخيال من مصغّر إلى مكبّر؟</li>
+      <li>عند أيّ موضع «يختفي» الخيال؟ ولماذا؟</li>
+      <li>عند أيّ موضع ينقلب الخيال من حقيقي مقلوب إلى وهمي معتدل؟</li>
+      <li>في المرآة المحدّبة: هل يمكن أن تحصل على خيال حقيقي أو مكبّر مهما حرّكت الجسم؟</li>
+    </ul>
+    <div id="labQ"></div>
+  </div>
+  <div class="note">🧪 نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D8%AE%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%AA%D9%83%D9%88%D9%86%20%D9%84%D8%AC%D8%B3%D9%85%20%D9%81%D9%8A%20%D9%85%D8%B1%D8%A2%D8%A9%20%D9%85%D9%82%D8%B9%D8%B1%D8%A9.html"><b>تجربة الدرس: الخيال المتكوّن لجسم في مرآة مقعّرة</b></a> بالشمعة والحاجز على المنضدة الضوئية الافتراضية.</div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>الأمثلة المحلولة <span class="book">ص 47 – 49</span></h2>
+  <div class="prob" id="ex1"><b>مثال 1:</b> في الرسم المجاور، أرسم الخيال المتكوّن للجسم في المرآة المقعّرة، وأحدّد صفاته.
+    <svg viewBox="0 0 640 300" class="svgbox" id="ex1s"></svg>
+    <ol class="exs">
+      <li>أُسقط شعاعًا من رأس الجسم على المرآة موازيًا للمحور الرئيس؛ فينعكس مارًّا بالبؤرة.</li>
+      <li>أُسقط شعاعًا من رأس الجسم على المرآة مارًّا بالبؤرة؛ فينعكس موازيًا للمحور الرئيس.</li>
+      <li>يكون موقع خيال رأس الجسم عند موقع التقاء الشعاعين المنعكسين، وأُسقط منه خطًّا عموديًّا على المحور الرئيس لرسم الخيال.</li>
+      <li><b>الخيال: مكبّر، مقلوب، حقيقي.</b> (يمكن استقباله على حاجز، كما في صورة الشمعة.)</li>
+    </ol>
+    <div class="btnrow"><button class="btn sm" type="button" data-ex="1">الخطوة التالية ←</button><button class="btn sm ghost" type="button" data-exr="1">من البداية</button></div>
+  </div>
+  <div class="prob" id="ex2"><b>مثال 2:</b> أُكمل الرسم المجاور برسم الخيال المتكوّن للجسم في المرآة المقعّرة، وأحدّد صفاته.
+    <svg viewBox="0 0 640 300" class="svgbox" id="ex2s"></svg>
+    <ol class="exs">
+      <li>أُسقط شعاعًا من رأس الجسم على المرآة موازيًا للمحور الرئيس؛ فينعكس مارًّا بالبؤرة.</li>
+      <li>أُسقط شعاعًا من رأس الجسم على المرآة وكأنه قادم من البؤرة؛ فينعكس موازيًا للمحور الرئيس.</li>
+      <li>لا يلتقي الشعاعان المنعكسان؛ لذا أرسم امتداد كلٍّ منهما خلف المرآة.</li>
+      <li>يكون موقع خيال رأس الجسم عند التقاء امتدادَي الشعاعين، وأُسقط منه خطًّا عموديًّا على المحور الرئيس.</li>
+      <li><b>طول الخيال أكبر من طول الجسم: مكبّر. اتجاهه باتجاه الجسم: معتدل. تكوّن من التقاء الامتدادات: وهمي.</b> (كصورة البطريق في المرآة.)</li>
+    </ol>
+    <div class="btnrow"><button class="btn sm" type="button" data-ex="2">الخطوة التالية ←</button><button class="btn sm ghost" type="button" data-exr="2">من البداية</button></div>
+  </div>
+  <div class="prob" id="ex3"><b>مثال 3:</b> بناءً على الرسم المجاور، أرسم الخيال المتكوّن للجسم في المرآة المحدّبة، وأحدّد صفاته.
+    <svg viewBox="0 0 640 300" class="svgbox" id="ex3s"></svg>
+    <ol class="exs">
+      <li>أُسقط شعاعًا من رأس الجسم على المرآة موازيًا للمحور الرئيس؛ فينعكس بحيث يمرّ امتداده في البؤرة.</li>
+      <li>أُسقط شعاعًا من رأس الجسم على المرآة نحو البؤرة؛ فينعكس عن سطح المرآة موازيًا للمحور الرئيس.</li>
+      <li>لا يلتقي الشعاعان المنعكسان؛ لذا أرسم امتداد كلٍّ منهما.</li>
+      <li>يكون موقع خيال رأس الجسم عند التقاء امتدادَي الشعاعين، وأُسقط منه خطًّا عموديًّا على المحور الرئيس.</li>
+      <li><b>الخيال: مصغّر، معتدل، وهمي.</b> (كصورة الكرة في المرآة المحدّبة.)</li>
+    </ol>
+    <div class="btnrow"><button class="btn sm" type="button" data-ex="3">الخطوة التالية ←</button><button class="btn sm ghost" type="button" data-exr="3">من البداية</button></div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق: أصف الخيال المتكوّن لجسم موضوع أمام مرآة محدّبة</div><div id="chkEx"></div></div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">5</span>⭐ توقّع ثم تحقّق: ارسم في دفترك أولًا</h2>
+  <p>يظهر لك جسم أمام مرآة. ارسم مخطّط الأشعة في دفترك، ثم اختر صفات الخيال، وبعدها اعرض الرسم الصحيح لتقارن.</p>
+  <div class="prob">
+    <div id="prQ" style="font-weight:700"></div>
+    <svg viewBox="0 0 640 300" class="svgbox" id="prS"></svg>
+    <div class="pgroup"><span class="lbl">النوع:</span><button class="chip" type="button" data-g="a" data-v="r">حقيقي</button><button class="chip" type="button" data-g="a" data-v="v">وهمي</button><button class="chip" type="button" data-g="a" data-v="n">لا يتكوّن خيال</button></div>
+    <div class="pgroup"><span class="lbl">الاتجاه:</span><button class="chip" type="button" data-g="b" data-v="i">مقلوب</button><button class="chip" type="button" data-g="b" data-v="u">معتدل</button></div>
+    <div class="pgroup"><span class="lbl">الحجم:</span><button class="chip" type="button" data-g="c" data-v="M">مكبّر</button><button class="chip" type="button" data-g="c" data-v="m">مصغّر</button><button class="chip" type="button" data-g="c" data-v="e">مساوٍ</button></div>
+    <div class="btnrow"><button class="btn sm" id="prChk" type="button">تحقّق واعرض الرسم</button><button class="btn sm ghost" id="prNew" type="button">حالة جديدة</button></div>
+    <div class="fb" id="prFb"></div>
+    <div class="readout"><div class="m">صحيحة من المحاولة الأولى: <b id="prS1">0</b> / <b id="prN">0</b></div></div>
+  </div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">6</span>تطبيق الرياضيات: قانون المرايا العام <span class="book">ص 51</span></h2>
+  <p><b>أستخدم الأرقام:</b> يُستخدم قانون المرايا العام لتحديد صفات الخيال من دون استخدام الرسم، ويُعبَّر عنه رياضيًّا كما يأتي:</p>
+  <div class="eq"><span class="f">1/f = 1/x + 1/y</span></div>
+  <p>حيث <b>f</b>: البُعد البؤري للمرآة، <b>x</b>: بُعد الجسم عن المرآة، <b>y</b>: بُعد الخيال عن المرآة. مع مراعاة الضوابط الآتية:</p>
+  <div class="grid2">
+    <div class="term">تكون قيمة <b>(f) موجبة</b> للمرآة المقعّرة، و<b>سالبة</b> للمرآة المحدّبة.</div>
+    <div class="term">تكون قيمة <b>(y) موجبة</b> للخيال الحقيقي، و<b>سالبة</b> للخيال الوهمي.</div>
+  </div>
+  <div class="prob"><b>سؤال الكتاب:</b> وُضع جسم على بُعد <bdi>20 cm</bdi> من مرآة، أجد بُعد الخيال عن المرآة وأحدّد صفته (وهمي / حقيقي) مستخدمًا قانون المرايا العام إذا كانت المرآة:
+    <div class="calc">أ) محدّبة بُعدها البؤري <bdi>10 cm</bdi>: &nbsp; y = <input id="bkA" inputmode="decimal" placeholder="?"> cm <select id="bkAt"><option value="">صفته…</option><option value="r">حقيقي</option><option value="v">وهمي</option></select></div>
+    <div class="calc">ب) مقعّرة بُعدها البؤري <bdi>10 cm</bdi>: &nbsp; y = <input id="bkB" inputmode="decimal" placeholder="?"> cm <select id="bkBt"><option value="">صفته…</option><option value="r">حقيقي</option><option value="v">وهمي</option></select></div>
+    <div class="btnrow"><button class="btn sm" id="bkChk" type="button">تحقّق</button><button class="btn sm ghost" id="bkSol" type="button">اعرض الحلّ</button></div>
+    <div class="fb" id="bkFb"></div>
+    <div class="reveal-a" id="bkS"><b>أ) مرآة محدّبة:</b> f = <bdi>−10 cm</bdi><br><span class="chem">1/y = 1/f − 1/x = −1/10 − 1/20 = −3/20</span> ⇐ <span class="chem">y = −20/3 ≈ −6.7 cm</span>؛ الإشارة سالبة: <b>خيال وهمي</b>.<br><b>ب) مرآة مقعّرة:</b> f = <bdi>+10 cm</bdi><br><span class="chem">1/y = 1/10 − 1/20 = 1/20</span> ⇐ <span class="chem">y = 20 cm</span>؛ الإشارة موجبة: <b>خيال حقيقي</b>. (لاحظ أن الجسم هنا في مركز التكوّر لأن <bdi>x = 2f</bdi>، فالخيال في مركز التكوّر أيضًا.)</div>
+  </div>
+  <h3>الآلة الحاسبة للمرايا</h3>
+  <div class="prob">
+    <div class="calc">نوع المرآة: <select id="mcT"><option value="1">مقعّرة</option><option value="-1">محدّبة</option></select> البُعد البؤري: <input id="mcF" value="10" inputmode="decimal"> cm &nbsp; بُعد الجسم x: <input id="mcX" value="30" inputmode="decimal"> cm</div>
+    <div class="readout"><div class="m">f بالإشارة: <b class="dg" id="mcFo">—</b></div><div class="m">y: <b class="dg" id="mcY">—</b></div><div class="m">⭐ التكبير <span class="en">m = −y/x</span>: <b class="dg" id="mcM">—</b></div></div>
+    <div class="note" id="mcN"></div>
+  </div>
+  <h3>تدرّب: مسائل متجدّدة</h3>
+  <div class="prob">
+    <div id="gnQ" style="font-weight:700"></div>
+    <div class="calc">y = <input id="gnIn" inputmode="decimal" placeholder="?"> cm <select id="gnT"><option value="">صفته…</option><option value="r">حقيقي</option><option value="v">وهمي</option></select><button class="btn sm" id="gnChk" type="button">تحقّق</button><button class="btn sm ghost" id="gnNew" type="button">مسألة جديدة</button></div>
+    <div class="fb" id="gnFb"></div>
+    <div class="readout"><div class="m">صحيحة من المحاولة الأولى: <b id="gnS">0</b> / <b id="gnN">0</b></div></div>
+  </div>
+  <div class="elite"><b>⭐ إثراء لطلبة التميز: التكبير.</b> نسبة طول الخيال إلى طول الجسم تُسمّى <b>التكبير</b>، وتُحسب من <span class="chem">m = −y/x</span>. إذا كانت m سالبة فالخيال مقلوب، وإذا كانت موجبة فهو معتدل؛ وإذا كانت قيمتها (من دون إشارة) أكبر من 1 فالخيال مكبّر، وأقل من 1 فهو مصغّر.
+    <div id="magQ"></div>
+  </div>
+</section>
+
+<section class="sec" id="b7">
+  <h2><span class="num">7</span>مراجعة الدرس <span class="book">ص 51</span></h2>
+  <h3>1. الفكرة الرئيسة: أحدّد صفات الخيال المتكوّن لجسم موضوع أمام مرآة مقعّرة</h3>
+  <table class="data" id="revT"><thead><tr><th rowspan="2">موضع الجسم</th><th colspan="3">صفات الخيال</th></tr><tr><th>حقيقي – وهمي</th><th>معتدل – مقلوب</th><th>مكبّر – مصغّر – مساوٍ</th></tr></thead><tbody></tbody></table>
+  <div class="btnrow"><button class="btn sm" id="revChk" type="button">تحقّق من الجدول</button><button class="btn sm ghost" id="revSol" type="button">اعرض الإجابة</button></div>
+  <div class="fb" id="revFb"></div>
+  <h3>2. أستنتج: الشكل يبيّن جسمًا موضوعًا أمام مرآة مستوية. أيّ الأشكال يمثّل خياله؟</h3>
+  <svg viewBox="0 0 300 150" class="svgbox" id="lQ" style="max-width:340px;display:block;margin:auto"></svg>
+  <div class="optsvg" id="lOpts"></div>
+  <div class="fb" id="lFb"></div>
+  <div id="revOpen"></div>
+  <h3>اختبر نفسك</h3>
+  <div id="revMcq"></div>
+  <h3>أسئلة تحاكي الاختبارات الدولية TIMSS (الوحدة 7) <span class="book">كتاب الأنشطة ص 26 – 27</span></h3>
+  <div id="timss"></div>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="terms">
+    <div class="term"><b>المرايا المستوية</b> <span class="en">Plane Mirrors</span>: سطوح مستوية غير منحنية، وملساء ومصقولة.</div>
+    <div class="term"><b>المرايا الكروية</b> <span class="en">Spherical Mirrors</span>: مرايا يمثّل سطحها العاكس جزءًا من سطح كرة مصقولة.</div>
+    <div class="term"><b>المرآة المحدّبة</b> <span class="en">Convex Mirror</span>: سطحها العاكس هو السطح الخارجي للكرة المصقولة، وتُفرّق الأشعة الساقطة عليها.</div>
+    <div class="term"><b>المرآة المقعّرة</b> <span class="en">Concave Mirror</span>: سطحها العاكس هو السطح الداخلي لكرة مصقولة جوفاء، وتُجمّع الأشعة الساقطة عليها.</div>
+    <div class="term"><b>مركز التكوّر (م)</b> <span class="en">Center of Curvature</span>: مركز الكرة التي تُشكّل المرآة جزءًا منها.</div>
+    <div class="term"><b>المحور الرئيس</b> <span class="en">Principal Axis</span>: الخطّ الذي يمتدّ من منتصف سطح المرآة الكروية مارًّا بمركز التكوّر.</div>
+    <div class="term"><b>قطب المرآة</b> <span class="en">Mirror Pole</span>: نقطة تقاطع المحور الرئيس مع سطح المرآة.</div>
+    <div class="term"><b>البؤرة (ب)</b> <span class="en">Focal Point</span>: النقطة التي تتجمّع فيها الأشعة المنعكسة (أو امتداداتها) الناتجة من سقوط أشعة موازية للمحور الرئيس.</div>
+    <div class="term"><b>الخيال الحقيقي</b> <span class="en">Real Image</span>: خيال يتكوّن من التقاء الأشعة المنعكسة نفسها، ويمكن استقباله على حاجز.</div>
+    <div class="term"><b>الخيال الوهمي</b> <span class="en">Virtual Image</span>: خيال يتكوّن من التقاء امتدادات الأشعة المنعكسة، فلا يتكوّن على حاجز.</div>
+  </div>
+  <div class="nextnav">
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D8%AE%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%AA%D9%83%D9%88%D9%86%20%D9%84%D8%AC%D8%B3%D9%85%20%D9%81%D9%8A%20%D9%85%D8%B1%D8%A2%D8%A9%20%D9%85%D9%82%D8%B9%D8%B1%D8%A9.html"><small>تجربة الدرس</small><b>الخيال المتكوّن لجسم في مرآة مقعّرة</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1%20%D8%B9%D9%84%D9%85%D9%8A%20-%20%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85%20%D9%81%D9%8A%20%D9%85%D8%B3%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B6%D9%88%D8%A1.html"><small>استقصاء علمي</small><b>التحكّم في مسار الضوء</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2') showPart('p2');
+const n1=v=>(Math.round(v*10)/10).toString();
+const cm=v=>n1(v)+' cm';
+const num=s=>parseFloat(String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('−','-').replace(',','.'));
+const COL={1:'#d6453d',2:'#2f6fd6',3:'#0e9f8e',g:'#e8a317'};
+
+/* ================= drawing engine ================= */
+function defs(p){ let s='<defs>'; [['r','#d6453d'],['b','#2f6fd6'],['t','#0e9f8e'],['g','#e8a317']].forEach(([k,c])=>{ s+='<marker id="'+p+k+'" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+c+'"/></marker>'; }); return s+'</defs>'; }
+const MK={'#d6453d':'r','#2f6fd6':'b','#0e9f8e':'t','#e8a317':'g'};
+const f1=v=>(+v).toFixed(1);
+function L(x1,y1,x2,y2,c,w,ex){ return '<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" stroke="'+c+'" stroke-width="'+(w||2)+'" '+(ex||'')+'/>'; }
+function A(p,x1,y1,x2,y2,c,w){ const mx=(x1+x2)/2,my=(y1+y2)/2; return '<polyline points="'+f1(x1)+','+f1(y1)+' '+f1(mx)+','+f1(my)+' '+f1(x2)+','+f1(y2)+'" fill="none" stroke="'+c+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round" marker-mid="url(#'+p+MK[c]+')"/>'; }
+function D(x1,y1,x2,y2,c){ return L(x1,y1,x2,y2,c,1.5,'stroke-dasharray="6 5" opacity=".85"'); }
+function toEdge(x,y,dx,dy,W,H){ let t=1e9; if(dx>1e-9)t=Math.min(t,(W-x)/dx); if(dx<-1e-9)t=Math.min(t,-x/dx); if(dy>1e-9)t=Math.min(t,(H-y)/dy); if(dy<-1e-9)t=Math.min(t,-y/dy); if(t>1e8) t=0; return [x+dx*t,y+dy*t]; }
+function dashTo(x0,y0,dx,dy,xe,W,H){ if(Math.abs(dx)<1e-9) return ''; const t=(xe-x0)/dx; if(t<=0) return ''; let e=[x0+dx*t,y0+dy*t]; const c=toEdge(x0,y0,dx,dy,W,H); if(Math.hypot(c[0]-x0,c[1]-y0)<Math.hypot(e[0]-x0,e[1]-y0)) e=c; return e; }
+function pencil(x,yb,yt,op,dash){ const dir=yt<yb?-1:1, len=Math.abs(yt-yb); if(len<2) return ''; const tip=Math.min(14,len*.35), w=5; const yj=yt-dir*tip; const y1=Math.min(yb,yj), y2=Math.max(yb,yj); const st=dash?' stroke-dasharray="3 2"':'';
+  return '<g opacity="'+(op||1)+'"><rect x="'+f1(x-w)+'" y="'+f1(y1)+'" width="'+(2*w)+'" height="'+f1(y2-y1)+'" fill="#f5b92e" stroke="#9a6a00" stroke-width="1"'+st+'/><polygon points="'+f1(x-w)+','+f1(yj)+' '+f1(x+w)+','+f1(yj)+' '+f1(x)+','+f1(yt)+'" fill="#f3d7a6" stroke="#9a6a00" stroke-width="1"'+st+'/><circle cx="'+f1(x)+'" cy="'+f1(yt-dir*2.5)+'" r="2" fill="#333"/><rect x="'+f1(x-w)+'" y="'+f1(dir<0?yb-5:yb)+'" width="'+(2*w)+'" height="5" fill="#e88aa2"/></g>'; }
+function solve(type,f,u){ if(type==='plane') return {v:-u,m:1}; const F=type==='concave'?f:-f; if(Math.abs(u-F)<1e-6) return {v:Infinity,m:Infinity}; const v=1/(1/F-1/u); return {v,m:-v/u}; }
+function mirrorShape(type,P,AY,mh){ const k=type==='concave'?16:type==='convex'?-16:0; let s='';
+  // hatch behind (right side)
+  for(let y=AY-mh+6;y<=AY+mh-4;y+=9){ const t=(y-AY)/mh; const x=P-k*t*t; s+=L(x+2,y,x+9,y-6,'#7d8aa0',1); }
+  s+='<path d="M'+f1(P-k)+' '+f1(AY-mh)+' Q'+f1(P+k)+' '+AY+' '+f1(P-k)+' '+f1(AY+mh)+'" fill="none" stroke="#7fb0e0" stroke-width="6" stroke-linecap="round"/>';
+  s+='<path d="M'+f1(P-k)+' '+f1(AY-mh)+' Q'+f1(P+k)+' '+AY+' '+f1(P-k)+' '+f1(AY+mh)+'" fill="none" stroke="#2c5f93" stroke-width="1.5"/>';
+  return s; }
+function ptLabel(x,AY,t,c){ return '<circle cx="'+f1(x)+'" cy="'+AY+'" r="4" fill="'+(c||'#0f2742')+'"/><text x="'+f1(x)+'" y="'+(AY+20)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+(c||'#0f2742')+'">'+t+'</text>'; }
+/* o: {p,type,f,u,h,W,H,P,sc,rays:[1,2,3],img:true,steps} */
+function diag(o){
+  const W=o.W||640,H=o.H||300,P=o.P||420,AY=H/2,type=o.type,f=o.f||10,sc=o.sc||(P-20)/(3*f),u=o.u,h=o.h||3,p=o.p;
+  const X=c=>P-c*sc; const Fs=type==='concave'?f:-f;
+  const xF=X(Fs), xC=X(2*Fs), xo=X(u), yt=AY-h*sc;
+  const S=solve(type,f,u), v=S.v, m=S.m, virt=v<0, inf=!isFinite(v);
+  const xi=inf?null:X(v), yi=inf?null:AY-h*m*sc;
+  let rays='', ext='', maxC=Math.abs(yt-AY);
+  const R=o.rays||[1,2], showImg=o.img!==false;
+  if(type==='plane'){
+    const q1=yt+30, q2=yt+95;
+    [[q1,COL[1]],[q2,COL[2]]].forEach(([q,c],k)=>{ if(!R.includes(k+1)) return; const dx=P-xo, dy=q-yt; rays+=A(p,xo,yt,P,q,c); const e=toEdge(P,q,-dx,dy,W,H); rays+=A(p,P,q,e[0],e[1],c); if(showImg) ext+=D(P,q,xi,yt,c); maxC=Math.max(maxC,Math.abs(q-AY)); });
+  } else {
+    // ray 1: parallel
+    if(R.includes(1)){ rays+=A(p,xo,yt,P,yt,COL[1]);
+      let dx,dy; if(type==='concave'){dx=xF-P;dy=AY-yt;} else {dx=P-xF;dy=yt-AY;}
+      const e=toEdge(P,yt,dx,dy,W,H); rays+=A(p,P,yt,e[0],e[1],COL[1]);
+      if(type==='convex') ext+=D(P,yt,xF,AY,COL[1]);
+      else if(virt&&showImg){ const d=dashTo(P,yt,-dx,-dy,xi+0.001,W,H); if(d) ext+=D(P,yt,d[0],d[1],COL[1]); }
+    }
+    // ray 2: focal
+    if(R.includes(2) && Math.abs(xo-xF)>0.5){ const y2=yt+(AY-yt)*(P-xo)/(xF-xo); maxC=Math.max(maxC,Math.abs(y2-AY));
+      if(Math.abs(y2-AY)<H/2-4){ rays+=A(p,xo,yt,P,y2,COL[2]); rays+=A(p,P,y2,0,y2,COL[2]);
+        if(type==='convex'){ ext+=D(P,y2,xF,AY,'#9aa7bb'); if(showImg) ext+=D(P,y2,xi,y2,COL[2]); }
+        else if(virt&&showImg) ext+=D(P,y2,Math.min(W,xi),y2,COL[2]); }
+    }
+    // ray 3: centre
+    if(R.includes(3) && Math.abs(xo-xC)>0.5){ const y3=yt+(AY-yt)*(P-xo)/(xC-xo); maxC=Math.max(maxC,Math.abs(y3-AY));
+      if(Math.abs(y3-AY)<H/2-4){ rays+=A(p,xo,yt,P,y3,COL[3]); const dx=type==='concave'?xC-P:P-xC, dy=type==='concave'?AY-y3:y3-AY; const e=toEdge(P,y3,dx,dy,W,H); rays+=A(p,P,y3,e[0],e[1],COL[3]);
+        if(type==='convex') ext+=D(P,y3,xC,AY,'#9aa7bb'); else if(virt&&showImg){ const d=dashTo(P,y3,-dx,-dy,xi,W,H); if(d) ext+=D(P,y3,d[0],d[1],COL[3]); } }
+    }
+  }
+  const mh=Math.min(AY-8,Math.max(o.mh||105,maxC+12));
+  let s=defs(p)+L(0,AY,W,AY,'#8a94a8',1.2);
+  s+=mirrorShape(type,P,AY,mh);
+  if(type!=='plane'){ if(xC>-5&&xC<W+5) s+=ptLabel(xC,AY,'م'); if(xF>-5&&xF<W+5) s+=ptLabel(xF,AY,'ب','#b8322a'); }
+  s+=pencil(xo,AY,yt,1);
+  s+=rays+ext;
+  if(showImg && !o.hidePencil && !inf && xi>-40 && xi<W+40){ s+=pencil(xi,AY,yi,virt?.55:.95,virt); if(o.imgLine) s+=L(xi,AY,xi,yi,'#555',1,'stroke-dasharray="2 3"'); }
+  if(o.lab!==false){ s+='<text x="'+f1(xo)+'" y="'+(h>0?AY+18:AY-8)+'" text-anchor="middle" font-size="12" fill="#3d4a66">الجسم</text>'; if(showImg&&!o.hidePencil&&!inf&&xi>10&&xi<W-10) s+='<text x="'+f1(xi)+'" y="'+f1(yi<AY?yi-6:yi+16)+'" text-anchor="middle" font-size="12" fill="#6b3fa0">الخيال</text>'; }
+  return {svg:s,v,m,virt,inf,xi,yi,sc};
+}
+function charsOf(type,f,u){ const S=solve(type,f,u); if(!isFinite(S.v)) return {none:true}; const real=S.v>0, inv=S.m<0, am=Math.abs(S.m); return {real,inv,size: am>1.02?'M':am<0.98?'m':'e',v:S.v,m:S.m}; }
+const SIZE={M:'مكبّر',m:'مصغّر',e:'مساوٍ للجسم'};
+function posName(type,f,u){ if(type!=='concave') return 'أمام المرآة'; if(Math.abs(u-f)<0.01) return 'في البؤرة'; if(Math.abs(u-2*f)<0.01) return 'في مركز التكوّر'; if(u<f) return 'بين البؤرة والمرآة'; if(u<2*f) return 'بين البؤرة ومركز التكوّر'; return 'بعد مركز التكوّر'; }
+function dragX(svg,W,cb){ let on=false; const go=e=>{ const r=svg.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width*W; cb(x); };
+  svg.addEventListener('pointerdown',e=>{on=true; svg.setPointerCapture(e.pointerId); svg.style.cursor='grabbing'; go(e);}); svg.addEventListener('pointermove',e=>{ if(on) go(e); }); const up=()=>{on=false; svg.style.cursor='grab';}; svg.addEventListener('pointerup',up); svg.addEventListener('pointercancel',up); }
+
+/* ---------- poll ---------- */
+$$('#poll .chip').forEach(c=>c.onclick=()=>{ $$('#poll .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); const f=$('#pollfb'), ok=c.dataset.v==='b'; f.className='fb show '+(ok?'ok':'no'); f.innerHTML=ok?'<b>أحسنت.</b> المرآة المستوية تقلب الخيال <b>جانبيًّا</b>؛ فالكلمة المعكوسة تظهر في مرآة السائق الذي أمام الإسعاف مقروءة بشكل صحيح، فيفسح الطريق بسرعة. ستعرف السبب في هذا الدرس.':'<b>فكّر مرة أخرى:</b> من الذي يحتاج أن يقرأ الكلمة بسرعة؟ وأين يرى سيارة الإسعاف التي خلفه؟'; });
+
+/* ---------- mirror text ---------- */
+function mt(){ const w=$('#wIn').value||' '; $('#wObj').textContent=w; $('#wImg').innerHTML='<span></span>'; $('#wImg span').textContent=w; }
+$('#wIn').oninput=mt; $$('[data-w]').forEach(b=>b.onclick=()=>{ $('#wIn').value=b.dataset.w; mt(); }); mt();
+LX.quiz('#chkPlane',[{q:'أيّ مجموعة تصف خيال جسم في مرآة مستوية وصفًا كاملًا صحيحًا؟',o:['حقيقي، مقلوب، مساوٍ للجسم','وهمي، معتدل، مقلوب جانبيًّا، مساوٍ للجسم، بُعده عن المرآة يساوي بُعد الجسم','وهمي، معتدل، مصغّر، أقرب إلى المرآة من الجسم','حقيقي، معتدل، مكبّر'],a:1,lvl:1,why:'هذه صفات الخيال في المرآة المستوية كما في كتاب الطالب ص 41.'},
+ {q:'⭐ رفعت يدك <b>اليمنى</b> أمام مرآة مستوية. خيالك في المرآة يرفع يده:',o:['اليمنى','اليسرى','لا يرفع يده','الاثنتين'],a:1,lvl:2,noShuffle:true,why:'الخيال مقلوب جانبيًّا: يمينك يظهر يسارًا لخيالك.'}]);
+
+/* ---------- plane mirror diagram ---------- */
+let plU=12;
+function plane(){ const P=330,W=640,H=300,AY=210,sc=12; const xo=P-plU*sc, xi=P+plU*sc, h=4, yt=AY-h*sc, ex=40, ey=yt-8;
+  let s=defs('pl')+L(0,AY,W,AY,'#c9d1df',1)+'<rect x="'+(P-3)+'" y="10" width="6" height="'+(AY-10)+'" fill="#7fb0e0" stroke="#2c5f93"/>';
+  for(let y=16;y<AY;y+=10) s+=L(P+3,y,P+10,y-6,'#7d8aa0',1);
+  s+=pencil(xo,AY,yt,1); s+=pencil(xi,AY,yt,.5,true);
+  // eye at left
+  s+='<g transform="translate('+ex+','+ey+')"><ellipse cx="0" cy="0" rx="16" ry="10" fill="#fff" stroke="#0f2742" stroke-width="2"/><circle cx="4" cy="0" r="5" fill="#2f6fd6"/><circle cx="5" cy="0" r="2" fill="#000"/></g><text x="'+ex+'" y="'+(ey-16)+'" text-anchor="middle" font-size="12" fill="#3d4a66">العين</text>';
+  // ray 1: tip -> mirror -> eye (aim at image)
+  const t1=(P-ex)/(xi-ex); const q1=ey+(yt-ey)*t1;
+  s+=A('pl',xo,yt,P,q1,COL[1])+A('pl',P,q1,ex+18,ey+(q1-ey)*(18/(P-ex))*0+ (ey-q1)*((P-ex-18)/(P-ex)) ,COL[1]);
+  s+=D(P,q1,xi,yt,COL[1]);
+  // ray 2: tip -> lower mirror point -> reflect downward-left
+  const q2=yt+70; const dx=P-xo, dy=q2-yt; const e=toEdge(P,q2,-dx,dy,W,AY); s+=A('pl',xo,yt,P,q2,COL[2])+A('pl',P,q2,e[0],e[1],COL[2])+D(P,q2,xi,yt,COL[2]);
+  // normal + angles for ray 2
+  s+=L(P-60,q2,P,q2,'#555',1,'stroke-dasharray="3 3"');
+  s+='<text x="'+(P-50)+'" y="'+(q2-6)+'" font-size="13" fill="#d6453d">θ</text><text x="'+(P-50)+'" y="'+(q2+16)+'" font-size="13" fill="#2f6fd6">θ\'</text>';
+  // distances
+  s+=L(xo,AY+22,P,AY+22,'#0f2742',1.2)+L(P,AY+22,xi,AY+22,'#6b3fa0',1.2)+'<text x="'+((xo+P)/2)+'" y="'+(AY+40)+'" text-anchor="middle" font-size="13" fill="#0f2742">'+n1(plU)+' cm</text><text x="'+((xi+P)/2)+'" y="'+(AY+40)+'" text-anchor="middle" font-size="13" fill="#6b3fa0">'+n1(plU)+' cm</text>';
+  s+='<text x="'+xo+'" y="'+(AY+58)+'" text-anchor="middle" font-size="12">الجسم</text><text x="'+xi+'" y="'+(AY+58)+'" text-anchor="middle" font-size="12" fill="#6b3fa0">الخيال</text>';
+  $('#plane').innerHTML=s; $('#plX').textContent=cm(plU); $('#plY').textContent=cm(plU); $('#plSl').value=plU; }
+$('#plSl').oninput=()=>{plU=+$('#plSl').value; plane();};
+dragX($('#plane'),640,x=>{ plU=Math.max(4,Math.min(20,Math.round((330-x)/12*2)/2)); plane(); });
+plane();
+LX.open('#halfQ',[{q:'طول أحمد <bdi>160 cm</bdi> وعيناه على ارتفاع <bdi>150 cm</bdi>. ما أقصر مرآة مستوية معلّقة على الجدار تكفي ليرى نفسه كاملًا؟ وأين يجب أن تكون حافّتها السفلية؟ (استعن بقانون الانعكاس: الشعاع من قدميه ينعكس إلى عينيه عند نقطة في منتصف المسافة الرأسية بينهما.)',a:'يكفي نصف طوله: <bdi>80 cm</bdi>. الشعاع القادم من القدمين ينعكس إلى العين من نقطة على ارتفاع <bdi>75 cm</bdi> (نصف <bdi>150 cm</bdi>)، والشعاع القادم من قمّة الرأس (<bdi>160 cm</bdi>) ينعكس إلى العين من ارتفاع <bdi>155 cm</bdi> (منتصف المسافة بين <bdi>150</bdi> و<bdi>160</bdi>). فالمرآة من <bdi>75 cm</bdi> إلى <bdi>155 cm</bdi> وطولها <bdi>80 cm</bdi>. واللافت أن الجواب <b>لا يعتمد على بُعده عن المرآة</b>!',lvl:3}]);
+LX.quiz('#q3',[{q:'وقفتَ على بُعد <bdi>2 m</bdi> من مرآة مستوية، ثم اقتربت منها <bdi>0.5 m</bdi>. كم تصبح المسافة بينك وبين خيالك؟',o:['<bdi>1.5 m</bdi>','<bdi>3 m</bdi>','<bdi>4 m</bdi>','<bdi>2.5 m</bdi>'],a:1,lvl:3,noShuffle:true,why:'بعد الاقتراب: بُعدك عن المرآة <bdi>1.5 m</bdi>، وبُعد الخيال خلفها <bdi>1.5 m</bdi>؛ فالمسافة بينكما <bdi>3 m</bdi>.'},
+ {q:'لماذا لا نستطيع استقبال خيال المرآة المستوية على ورقة نضعها خلف المرآة؟',o:['لأن المرآة تمتصّ الضوء','لأن الخيال وهمي؛ تكوّن من التقاء امتدادات الأشعة المنعكسة لا الأشعة نفسها','لأن الخيال صغير جدًّا','لأن الورقة معتمة'],a:1,lvl:2,why:'لا يصل أي ضوء فعلًا إلى مكان الخيال خلف المرآة.'}]);
+
+/* ---------- spherical parts ---------- */
+let sphT='cc', sphK='';
+function sph(){ const cx=200,cy=150,r=110; let s=defs('sp');
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#c9d1df" stroke-width="2" stroke-dasharray="5 4"/>';
+  const a=40*Math.PI/180; const xR=cx+r*Math.cos(a), yT=cy-r*Math.sin(a), yB=cy+r*Math.sin(a);
+  const arc='M'+f1(xR)+' '+f1(yT)+' A'+r+' '+r+' 0 0 1 '+f1(xR)+' '+f1(yB);
+  s+='<path d="'+arc+'" fill="none" stroke="#2c5f93" stroke-width="5"/>';
+  // reflective surface highlight
+  const hi=sphT==='cc'? 'M'+f1(cx+(r-5)*Math.cos(a))+' '+f1(cy-(r-5)*Math.sin(a))+' A'+(r-5)+' '+(r-5)+' 0 0 1 '+f1(cx+(r-5)*Math.cos(a))+' '+f1(cy+(r-5)*Math.sin(a)) : 'M'+f1(cx+(r+5)*Math.cos(a))+' '+f1(cy-(r+5)*Math.sin(a))+' A'+(r+5)+' '+(r+5)+' 0 0 1 '+f1(cx+(r+5)*Math.cos(a))+' '+f1(cy+(r+5)*Math.sin(a));
+  s+='<path d="'+hi+'" fill="none" stroke="'+(sphK==='S'?'#e8a317':'#8fd3ff')+'" stroke-width="'+(sphK==='S'?6:4)+'"/>';
+  // eye/light side
+  const lx=sphT==='cc'?cx+30:cx+r+70; s+='<text x="'+lx+'" y="40" text-anchor="middle" font-size="13" fill="#3d4a66">'+(sphT==='cc'?'الضوء يأتي من الداخل':'الضوء يأتي من الخارج')+'</text>';
+  for(let k=-1;k<=1;k++){ const y=cy+k*35; if(sphT==='cc') s+=A('sp',cx-10,y,cx+r*Math.cos(Math.asin(k*35/r))-6,y,'#e8a317'); else s+=A('sp',395,y,cx+r*Math.cos(Math.asin(k*35/r))+8,y,'#e8a317'); }
+  s+=L(sphT==='cc'?cx-120:cx-20,cy,395,cy,sphK==='A'?'#d6453d':'#8a94a8',sphK==='A'?2.5:1.2);
+  s+=ptLabel(cx,cy,'م',sphK==='C'?'#d6453d':'#0f2742');
+  s+='<circle cx="'+(cx+r)+'" cy="'+cy+'" r="'+(sphK==='P'?7:4)+'" fill="'+(sphK==='P'?'#d6453d':'#0f2742')+'"/><text x="'+(cx+r+10)+'" y="'+(cy+18)+'" font-size="12">قطب المرآة</text>';
+  s+='<text x="'+(cx+r-6)+'" y="'+(yB+22)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#2c5f93">'+(sphT==='cc'?'مرآة مقعّرة':'مرآة محدّبة')+'</text>';
+  $('#sph').innerHTML=s; }
+const SPI={C:'<b>مركز التكوّر (م)</b> <span class="en">Center of Curvature</span>: مركز الكرة التي تُشكّل المرآة جزءًا منها.',A:'<b>المحور الرئيس</b> <span class="en">Principal Axis</span>: الخطّ الذي يمتدّ من منتصف سطح المرآة الكروية مارًّا بمركز التكوّر.',P:'<b>قطب المرآة</b> <span class="en">Mirror Pole</span>: نقطة تقاطع المحور الرئيس مع سطح المرآة.',S:''};
+$$('[data-s]').forEach(b=>b.onclick=()=>{ $$('[data-s]').forEach(x=>x.classList.remove('on')); b.classList.add('on'); sphT=b.dataset.s; sph(); if(sphK==='S') $('[data-k="S"]').onclick(); });
+$$('[data-k]').forEach(b=>b.onclick=()=>{ $$('[data-k]').forEach(x=>x.classList.remove('on')); b.classList.add('on'); sphK=b.dataset.k; sph(); $('#sphInfo').innerHTML= sphK==='S'?(sphT==='cc'?'<b>السطح العاكس للمقعّرة</b> هو السطح <b>الداخلي</b> لكرة مصقولة جوفاء، فهي «تحتضن» الضوء وتُجمّعه.':'<b>السطح العاكس للمحدّبة</b> هو السطح <b>الخارجي</b> للكرة المصقولة، فهي «تبعثر» الضوء وتُفرّقه.'):SPI[sphK]; });
+sph();
+LX.quiz('#chkSph',[{q:'الملعقة المعدنية اللامعة: وجهها الداخلي (الذي نأكل به) يعمل كأنه مرآة:',o:['مستوية','مقعّرة','محدّبة'],a:1,lvl:2,noShuffle:true,why:'السطح الداخلي المجوّف = مقعّرة، وظهر الملعقة = محدّبة.'},
+ {q:'نقطة تقاطع المحور الرئيس مع سطح المرآة هي:',o:['مركز التكوّر','البؤرة','قطب المرآة','نصف قطر التكوّر'],a:2,lvl:1,why:'تعريف قطب المرآة، ص 43.'}]);
+
+/* ---------- focus demo ---------- */
+let fcT='cc';
+function foc(){ const Rr=+$('#fcSl').value, f=Rr/2, W=600,H=300,P=440,AY=150,sc=8; const X=c=>P-c*sc; const Fs=fcT==='cc'?f:-f, xF=X(Fs), xC=X(2*Fs);
+  let s=defs('fc')+L(0,AY,W,AY,'#8a94a8',1.2)+mirrorShape(fcT==='cc'?'concave':'convex',P,AY,120);
+  [-90,-60,-30,30,60,90].forEach(dy=>{ const y=AY+dy; s+=A('fc',0,y,P,y,'#e8a317');
+    if(fcT==='cc'){ const e=toEdge(P,y,xF-P,AY-y,W,H); s+=A('fc',P,y,e[0],e[1],'#d6453d'); }
+    else { const e=toEdge(P,y,P-xF,y-AY,W,H); s+=A('fc',P,y,e[0],e[1],'#d6453d'); s+=D(P,y,xF,AY,'#d6453d'); } });
+  if(xC>0&&xC<W) s+=ptLabel(xC,AY,'م'); s+=ptLabel(xF,AY,'ب','#b8322a');
+  const a=Math.min(P,xF), b=Math.max(P,xF); s+=L(a,AY+112,b,AY+112,'#0f2742',1.2)+L(a,AY+104,a,AY+120,'#0f2742',1.2)+L(b,AY+104,b,AY+120,'#0f2742',1.2)+'<text x="'+((a+b)/2)+'" y="'+(AY+132)+'" text-anchor="middle" font-size="13">البُعد البؤري f</text>';
+  s+='<text x="20" y="'+(AY-100)+'" font-size="12" fill="#3d4a66">أشعة متوازية</text>';
+  $('#foc').innerHTML=s; $('#fcR').textContent=Rr+' cm'; $('#fcF').textContent=n1(f)+' cm'; $('#fcT').textContent=fcT==='cc'?'حقيقية':'وهمية';
+  $('#fcNote').innerHTML=fcT==='cc'?'الأشعة المنعكسة <b>نفسها</b> تتجمّع في البؤرة أمام المرآة؛ لو وضعت ورقة هناك لتوهّجت بقعة ضوء ساطعة.':'الأشعة المنعكسة تتباعد، و<b>امتداداتها</b> المتقطّعة هي التي تلتقي في بؤرة خلف المرآة؛ لا يصلها ضوء فعلًا.'; }
+$$('[data-f]').forEach(b=>b.onclick=()=>{ $$('[data-f]').forEach(x=>x.classList.remove('on')); b.classList.add('on'); fcT=b.dataset.f; foc(); });
+$('#fcSl').oninput=foc; foc();
+LX.open('#chkFoc',[{q:'أقارن بين البؤرة الحقيقية والبؤرة الوهمية.',a:'<b>البؤرة الحقيقية</b> (في المرآة المقعّرة): تتجمّع فيها الأشعة المنعكسة نفسها الناتجة من سقوط أشعة متوازية، وتقع أمام المرآة. <b>البؤرة الوهمية</b> (في المرآة المحدّبة): تتجمّع فيها امتدادات الأشعة المنعكسة الناتجة من سقوط الأشعة المتوازية، وتقع خلف المرآة. (تُعدّ أشعة الشمس أشعة متوازية.)',lvl:2}]);
+
+/* ---------- headlamp ---------- */
+function lamp(){ const s0=+$('#lpSl').value, f=10, W=600,H=300,P=470,AY=150,sc=18; const X=c=>P-c*sc; const xs=X(s0);
+  let s=defs('lp')+L(0,AY,W,AY,'#c9d1df',1)+mirrorShape('concave',P,AY,125)+ptLabel(X(f),AY,'ب','#b8322a');
+  const v=Math.abs(s0-f)<0.01?Infinity:1/(1/f-1/s0);
+  [-110,-80,-50,-25,25,50,80,110].forEach(dy=>{ const y=AY+dy; s+=A('lp',xs,AY,P,y,'#e8a317');
+    let dx,dyy; if(!isFinite(v)){dx=-1;dyy=0;} else if(v>0){ const xv=X(v); dx=xv-P; dyy=AY-y; } else { const xv=X(v); dx=P-xv; dyy=y-AY; }
+    const e=toEdge(P,y,dx,dyy,W,H); s+=A('lp',P,y,e[0],e[1],'#e8a317'); });
+  s+='<circle cx="'+f1(xs)+'" cy="'+AY+'" r="9" fill="#fff6b0" stroke="#e8a317" stroke-width="2"/><circle cx="'+f1(xs)+'" cy="'+AY+'" r="16" fill="rgba(255,230,110,.35)"/>';
+  $('#lamp').innerHTML=s; $('#lpV').textContent=n1(s0)+' cm';
+  const t=Math.abs(s0-f)<0.01?'متوازية ✔':s0>f?'متقاربة (تتجمّع ثم تتفرّق)':'متباعدة (تنتشر)';
+  $('#lpT').textContent=t;
+  $('#lpNote').innerHTML=Math.abs(s0-f)<0.01?'<b>ممتاز!</b> المصباح في البؤرة تمامًا، فتنعكس الأشعة <b>حزمة متوازية</b> تُضيء الطريق بعيدًا.':s0>f?'المصباح أبعد من البؤرة: تتجمّع الأشعة المنعكسة في نقطة أمام السيارة ثم تتفرّق، فلا تصل بعيدًا.':'المصباح أقرب من البؤرة: تنعكس الأشعة متباعدة فتنتشر ويضعف الضوء بسرعة.'; }
+$('#lpSl').oninput=()=>{ let v=+$('#lpSl').value; if(Math.abs(v-10)<=0.5){v=10; $('#lpSl').value=10;} lamp(); }; lamp();
+LX.sorter('#sortUse',{bins:[{id:'p',label:'مرآة مستوية',color:'#7c8597'},{id:'c',label:'مرآة مقعّرة',color:'#2f6fd6'},{id:'v',label:'مرآة محدّبة',color:'#0e9f8e'}],
+ items:[{t:'منظار الأفق (البيرسكوب)',bin:'p'},{t:'مرآة غرفة الملابس',bin:'p'},{t:'مرآة طبيب الأسنان',bin:'c'},{t:'المصابيح الأمامية للسيارات',bin:'c'},{t:'الفرن الشمسي',bin:'c'},{t:'المرايا الجانبية للسيارات',bin:'v'},{t:'مرايا منعطفات الطرق',bin:'v'},{t:'مرايا المراقبة في زوايا المتاجر',bin:'v'}],
+ why:'المستوية لنقل الضوء وخيال مطابق، والمقعّرة للتكبير أو تجميع الضوء أو إخراجه حزمة متوازية، والمحدّبة لإظهار أوسع مساحة ممكنة.'});
+LX.quiz('#carQ',[{q:'السبب أن المرآة المحدّبة تعطي خيالًا:',o:['مكبّرًا فتبدو السيارة أقرب','مصغّرًا فتبدو السيارة أبعد ممّا هي عليه','مقلوبًا','حقيقيًّا خلف السيارة'],a:1,lvl:3,why:'المحدّبة تعطي خيالًا مصغّرًا معتدلًا وهميًّا؛ والدماغ يحكم على المسافة من الحجم، فيظنّ السيارة الصغيرة بعيدة. هذا ثمن رؤية مساحة أوسع.'}]);
+LX.quiz('#q7',[{q:'نريد تجميع أشعة الشمس في نقطة لإشعال ورقة. أيّ مرآة نستخدم، وأين نضع الورقة؟',o:['محدّبة، في بؤرتها','مقعّرة، في بؤرتها','مستوية، أمامها مباشرة','مقعّرة، في مركز تكوّرها'],a:1,lvl:2,why:'المقعّرة تُجمّع الأشعة المتوازية (أشعة الشمس) في بؤرتها الحقيقية.'},
+ {q:'⭐ مرآة مقعّرة نصف قطر تكوّرها <bdi>24 cm</bdi>. بُعدها البؤري:',o:['<bdi>48 cm</bdi>','<bdi>24 cm</bdi>','<bdi>12 cm</bdi>','<bdi>6 cm</bdi>'],a:2,lvl:3,noShuffle:true,why:'البؤرة في منتصف المسافة بين القطب ومركز التكوّر: <bdi>f = 24 ÷ 2 = 12 cm</bdi>.'}]);
+
+/* ================= PART 2 ================= */
+/* rules demos */
+function ruleDemo(id,type,u,r){ const d=diag({p:id,type,f:10,u,h:3,W:600,H:280,P:400,sc:12,rays:[r],img:false}); $('#'+id).innerHTML=d.svg; }
+let rcR=1, rvR=1;
+$$('#b1 [data-r]').forEach(b=>b.onclick=()=>{ $$('#b1 [data-r]').forEach(x=>x.classList.remove('on')); b.classList.add('on'); rcR=+b.dataset.r; ruleDemo('rc','concave',rcR===3?28:24,rcR); });
+$$('#b2 [data-r]').forEach(b=>b.onclick=()=>{ $$('#b2 [data-r]').forEach(x=>x.classList.remove('on')); b.classList.add('on'); rvR=+b.dataset.r; ruleDemo('rv','convex',18,rvR); });
+ruleDemo('rc','concave',24,1); ruleDemo('rv','convex',18,1);
+LX.quiz('#chkRc',[{q:'الشعاع الساقط المارّ في بؤرة المرآة المقعّرة ينعكس عنها:',o:['مارًّا بمركز التكوّر','موازيًا للمحور الرئيس','على نفسه','مارًّا بالبؤرة مرة أخرى'],a:1,lvl:1,why:'القاعدة 2 (ص 45). وهي عكس القاعدة 1: مسار الضوء قابل للانعكاس.'}]);
+LX.quiz('#chkRv',[{q:'الشعاع الساقط على مرآة محدّبة بحيث يمرّ امتداده بمركز تكوّرها:',o:['ينعكس موازيًا للمحور الرئيس','ينعكس على نفسه','ينعكس مارًّا امتداده بالبؤرة','ينفذ من المرآة'],a:1,lvl:1,why:'لأنه يسقط عموديًّا على سطح المرآة (نصف قطر الكرة عمودي على سطحها)، فزاوية سقوطه صفر.'},
+ {q:'⭐ لماذا ينعكس الشعاع المارّ بمركز التكوّر على نفسه؟',o:['لأن المرآة تمتصّه','لأن نصف قطر الكرة عمودي على سطحها؛ فالشعاع يسقط على العمود المقام وزاوية سقوطه صفر','لأنه أقوى من غيره','لأنه يمرّ بالبؤرة'],a:1,lvl:3,why:'هذا تطبيق مباشر لقانون الانعكاس الثاني الذي درسته في الدرس السابق.'}]);
+
+/* lab */
+let lbT='concave', lbU=25;
+const PRE={concave:[['بعد مركز التكوّر',27],['في مركز التكوّر',20],['بين البؤرة ومركز التكوّر',15],['في البؤرة',10],['بين البؤرة والمرآة',6]],convex:[['بعيد',26],['متوسط',14],['قريب',5]],plane:[['بعيد',26],['متوسط',14],['قريب',5]]};
+function lbPre(){ $('#labPre').innerHTML=''; PRE[lbT].forEach(([n,u])=>{ const b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=n; b.onclick=()=>{lbU=u;lab();}; $('#labPre').appendChild(b); }); }
+function lab(){ const rays=$$('.rayT').filter(c=>c.checked).map(c=>+c.value);
+  const P=lbT==='plane'?330:420, sc=lbT==='plane'?10:13.3;
+  const d=diag({p:'lb',type:lbT,f:10,u:lbU,h:3,W:640,H:300,P,sc,rays,img:true});
+  $('#lab').innerHTML=d.svg; $('#labSl').value=lbU;
+  $('#labX').textContent=cm(lbU); $('#labPos').textContent=posName(lbT,10,lbU);
+  const c=charsOf(lbT,10,lbU);
+  if(c.none){ $('#labY').textContent='∞'; $('#labChars').innerHTML='<div class="cc" style="grid-column:1/-1"><b>لا يتكوّن خيال</b><small>الأشعة المنعكسة متوازية؛ تلتقي في اللانهاية</small></div>'; $('#labNote').innerHTML='الجسم في البؤرة: الأشعة المنعكسة <b>متوازية</b> فلا تلتقي ولا تلتقي امتداداتها؛ نقول إن الخيال «في اللانهاية». (هذه فكرة مصباح السيارة!)'; return; }
+  $('#labY').textContent=(c.v>0?'+':'−')+n1(Math.abs(c.v))+' cm';
+  $('#labChars').innerHTML='<div class="cc '+(c.real?'r':'v')+'"><small>النوع</small><b>'+(c.real?'حقيقي':'وهمي')+'</b></div><div class="cc"><small>الاتجاه</small><b>'+(lbT==='plane'?'معتدل (مقلوب جانبيًّا)':c.inv?'مقلوب':'معتدل')+'</b></div><div class="cc"><small>الحجم</small><b>'+SIZE[c.size]+'</b></div>';
+  let note='';
+  if(lbT==='concave'){ if(lbU>20.01) note='الخيال بين البؤرة ومركز التكوّر. كلّما ابتعد الجسم اقترب الخيال من البؤرة وصغر.'; else if(Math.abs(lbU-20)<0.01) note='الجسم في مركز التكوّر: الخيال في مركز التكوّر أيضًا، مساوٍ للجسم ومقلوب.'; else if(lbU>10) note='الخيال بعد مركز التكوّر، ويكبر كلّما اقترب الجسم من البؤرة. (هكذا تعمل آلة عرض الشرائح.)'; else note='الأشعة المنعكسة تتباعد، فتلتقي <b>امتداداتها</b> خلف المرآة: خيال وهمي معتدل مكبّر (مرآة طبيب الأسنان ومرآة التجميل).'; }
+  else if(lbT==='convex') note='مهما حرّكت الجسم، يبقى الخيال في المرآة المحدّبة <b>وهميًّا معتدلًا مصغّرًا</b>، ويقع بين القطب والبؤرة خلف المرآة.';
+  else note='الخيال على البُعد نفسه خلف المرآة، ومساوٍ للجسم دائمًا.';
+  if(d.xi!==null && (d.xi<0||d.xi>640||d.yi<0||d.yi>300)) note+=' <b>(الخيال بعيد وخارج حدود الرسم.)</b>';
+  $('#labNote').innerHTML=note; }
+$$('#labType .chip').forEach(b=>b.onclick=()=>{ $$('#labType .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); lbT=b.dataset.t; lbPre(); lab(); });
+$$('.rayT').forEach(c=>c.onchange=lab);
+$('#labSl').oninput=()=>{ let v=+$('#labSl').value; if(lbT==='concave'){ if(Math.abs(v-10)<=0.5)v=10; if(Math.abs(v-20)<=0.5)v=20; } lbU=v; lab(); };
+dragX($('#lab'),640,x=>{ const P=lbT==='plane'?330:420, sc=lbT==='plane'?10:13.3; let v=Math.round((P-x)/sc*2)/2; v=Math.max(2,Math.min(30,v)); if(lbT==='concave'){ if(Math.abs(v-10)<=0.5)v=10; if(Math.abs(v-20)<=0.5)v=20; } lbU=v; lab(); });
+lbPre(); lab();
+LX.quiz('#labQ',[{q:'في المرآة المقعّرة، يتحوّل الخيال من مصغّر إلى مكبّر عندما يعبر الجسم:',o:['البؤرة','مركز التكوّر','قطب المرآة'],a:1,lvl:3,noShuffle:true,why:'عند مركز التكوّر يكون الخيال مساويًا للجسم تمامًا؛ أبعد منه مصغّر، وأقرب منه مكبّر.'},
+ {q:'وينقلب الخيال من حقيقي مقلوب إلى وهمي معتدل عندما يعبر الجسم:',o:['البؤرة','مركز التكوّر','قطب المرآة'],a:0,lvl:3,noShuffle:true,why:'عند البؤرة تخرج الأشعة متوازية (لا خيال)، وأقرب منها تتباعد الأشعة فيتكوّن خيال وهمي.'}]);
+
+/* worked examples */
+const EX={1:{type:'concave',u:15,h:3,max:4,steps:[[1],[1,2],[1,2],[1,2]],img:[0,0,1,1]},2:{type:'concave',u:5.5,h:3,max:5,steps:[[1],[1,2],[1,2],[1,2],[1,2]],img:[0,0,0,1,1],ext:[0,0,1,1,1]},3:{type:'convex',u:16,h:4,max:5,steps:[[1],[1,2],[1,2],[1,2],[1,2]],img:[0,0,0,1,1],ext:[0,0,1,1,1]}};
+const exStep={1:0,2:0,3:0};
+function exDraw(k){ const e=EX[k], st=exStep[k]; let svg;
+  if(st===0){ svg=diag({p:'ex'+k,type:e.type,f:10,u:e.u,h:e.h,P:420,sc:13.3,rays:[],img:false}).svg; }
+  else { const i=st-1; const showImg=!!e.img[i]; const d=diag({p:'ex'+k,type:e.type,f:10,u:e.u,h:e.h,P:420,sc:13.3,rays:e.steps[i],img:showImg||!!(e.ext&&e.ext[i]),hidePencil:!showImg,imgLine:showImg});
+    svg=d.svg; }
+  $('#ex'+k+'s').innerHTML=svg; $$('#ex'+k+' ol.exs li').forEach((li,j)=>li.classList.toggle('on',j<st)); }
+$$('[data-ex]').forEach(b=>b.onclick=()=>{ const k=b.dataset.ex; if(exStep[k]<EX[k].max) exStep[k]++; exDraw(k); if(exStep[k]>=EX[k].max) b.disabled=true; });
+$$('[data-exr]').forEach(b=>b.onclick=()=>{ const k=b.dataset.exr; exStep[k]=0; exDraw(k); $('[data-ex="'+k+'"]').disabled=false; });
+[1,2,3].forEach(exDraw);
+LX.quiz('#chkEx',[{q:'الخيال المتكوّن لجسم موضوع أمام مرآة محدّبة دائمًا:',o:['حقيقي، مقلوب، مكبّر','وهمي، معتدل، مصغّر','وهمي، مقلوب، مصغّر','حقيقي، معتدل، مساوٍ'],a:1,lvl:1,why:'أتحقّق ص 49: مصغّر، معتدل، وهمي.'},
+ {q:'⭐ في مثال 2، لو أبعدنا الجسم قليلًا عن المرآة (مع بقائه بين البؤرة والمرآة)، فإن الخيال الوهمي:',o:['يصغر ويقترب','يكبر ويبتعد خلف المرآة','يتحوّل إلى حقيقي فورًا','لا يتغيّر'],a:1,lvl:3,why:'جرّبه في المختبر: كلّما اقترب الجسم من البؤرة كبر الخيال الوهمي وابتعد، حتى يصبح في اللانهاية عند البؤرة.'}]);
+
+/* predict */
+let pr=null, prA={}, prTries=0, prS=0, prN=0;
+function prNew(){ const cases=[['concave',27],['concave',20],['concave',14],['concave',10],['concave',6],['convex',15],['convex',6],['plane',12],['concave',24],['concave',16],['concave',4]];
+  let c; do{ c=cases[Math.floor(Math.random()*cases.length)]; }while(pr && c[0]===pr.type && c[1]===pr.u);
+  pr={type:c[0],u:c[1]}; prA={}; prTries=0; $$('#b5 [data-g]').forEach(b=>b.classList.remove('on','ok','no')); $('#prFb').className='fb';
+  const nm={concave:'مرآة مقعّرة',convex:'مرآة محدّبة',plane:'مرآة مستوية'}[pr.type];
+  $('#prQ').innerHTML=nm+(pr.type==='plane'?'':' بُعدها البؤري <bdi>10 cm</bdi>')+'، والجسم على بُعد <bdi>'+pr.u+' cm</bdi> منها'+(pr.type==='concave'?' ('+posName('concave',10,pr.u)+')':'')+'. ما صفات الخيال؟';
+  $('#prS').innerHTML=diag({p:'pr',type:pr.type,f:10,u:pr.u,h:3,P:pr.type==='plane'?330:420,sc:pr.type==='plane'?10:13.3,rays:[],img:false}).svg; }
+$$('#b5 [data-g]').forEach(b=>b.onclick=()=>{ $$('#b5 [data-g="'+b.dataset.g+'"]').forEach(x=>x.classList.remove('on')); b.classList.add('on'); prA[b.dataset.g]=b.dataset.v; });
+$('#prChk').onclick=()=>{ const c=charsOf(pr.type,10,pr.u); const fb=$('#prFb');
+  let ok; if(c.none) ok=prA.a==='n'; else { if(!prA.a||!prA.b||!prA.c){LX.toast('اختر النوع والاتجاه والحجم');return;} ok=prA.a===(c.real?'r':'v') && prA.b===(c.inv?'i':'u') && prA.c===c.size; }
+  if(!prTries) prN++; prTries++;
+  if(ok){ if(prTries===1) prS++; fb.className='fb show ok'; fb.innerHTML='<b>صحيح!</b> '+(c.none?'الجسم في البؤرة: الأشعة المنعكسة متوازية فلا يتكوّن خيال.':'الخيال '+(c.real?'حقيقي':'وهمي')+'، '+(c.inv?'مقلوب':'معتدل')+'، '+SIZE[c.size]+'.')+' قارن رسمك بالرسم أعلاه.';
+    $('#prS').innerHTML=diag({p:'pr',type:pr.type,f:10,u:pr.u,h:3,P:pr.type==='plane'?330:420,sc:pr.type==='plane'?10:13.3,rays:[1,2,3],img:true,imgLine:true}).svg; }
+  else { fb.className='fb show no'; fb.innerHTML='<b>ليس تمامًا.</b> راجع رسمك: هل طبّقت قاعدتين على الأقل؟ هل التقت الأشعة نفسها أم امتداداتها؟'+(prTries>=2?' <b>تلميح:</b> '+posName(pr.type,10,pr.u)+'.':''); }
+  $('#prS1').textContent=prS; $('#prN').textContent=prN; };
+$('#prNew').onclick=prNew; prNew();
+
+/* book math */
+$('#bkChk').onclick=()=>{ const a=num($('#bkA').value), b=num($('#bkB').value), at=$('#bkAt').value, bt=$('#bkBt').value; const okA=Math.abs(a+6.67)<0.1&&at==='v', okB=Math.abs(b-20)<0.1&&bt==='r'; const f=$('#bkFb');
+  if(okA&&okB){ f.className='fb show ok'; f.innerHTML='<b>ممتاز!</b> أ) <bdi>y ≈ −6.7 cm</bdi> خيال وهمي، ب) <bdi>y = 20 cm</bdi> خيال حقيقي.'; }
+  else { f.className='fb show no'; f.innerHTML=(okA?'أ) صحيح. ':'أ) راجع: للمحدّبة f سالبة (<bdi>−10</bdi>)، و y سالبة تعني وهمي. ')+(okB?'ب) صحيح.':'ب) راجع: <bdi>1/y = 1/f − 1/x</bdi>.'); } };
+$('#bkSol').onclick=()=>$('#bkS').classList.toggle('show');
+function mc(){ const s=+$('#mcT').value, f=num($('#mcF').value), x=num($('#mcX').value); if(!(f>0)||!(x>0)){ $('#mcY').textContent='—'; return; } const F=s*f; $('#mcFo').textContent=(F>0?'+':'−')+n1(Math.abs(F))+' cm';
+  if(Math.abs(x-F)<1e-9){ $('#mcY').textContent='∞'; $('#mcM').textContent='—'; $('#mcN').innerHTML='الجسم في البؤرة: <bdi>1/y = 0</bdi>، أي أن الخيال في اللانهاية (لا يتكوّن خيال).'; return; }
+  const y=1/(1/F-1/x), m=-y/x; $('#mcY').textContent=(y>0?'+':'−')+n1(Math.abs(y))+' cm'; $('#mcM').textContent=(m>0?'+':'−')+(Math.round(Math.abs(m)*100)/100);
+  $('#mcN').innerHTML='الخيال <b>'+(y>0?'حقيقي':'وهمي')+'</b>، <b>'+(m<0?'مقلوب':'معتدل')+'</b>، <b>'+(Math.abs(m)>1.02?'مكبّر':Math.abs(m)<0.98?'مصغّر':'مساوٍ للجسم')+'</b>؛ وطوله يساوي <bdi>'+(Math.round(Math.abs(m)*100)/100)+'</bdi> من طول الجسم.'; }
+['mcT','mcF','mcX'].forEach(i=>$('#'+i).oninput=mc); mc();
+let gn=null,gnT=0,gnS=0,gnN=0;
+function gnNew(){ const s=Math.random()<0.65?1:-1; const f=[5,10,12,15,20][Math.floor(Math.random()*5)]; let x; do{ x=[0.5,0.75,1.5,2,3,4][Math.floor(Math.random()*6)]*f; }while(s<0 && false); x=Math.round(x*10)/10; const F=s*f; const y=1/(1/F-1/x); gn={s,f,x,y}; gnT=0; $('#gnIn').value=''; $('#gnT').value=''; $('#gnFb').className='fb';
+  $('#gnQ').innerHTML='وُضع جسم على بُعد <bdi>'+x+' cm</bdi> من مرآة '+(s>0?'مقعّرة':'محدّبة')+' بُعدها البؤري <bdi>'+f+' cm</bdi>. أجد بُعد الخيال y (اكتب الإشارة) وصفته.'; }
+$('#gnChk').onclick=()=>{ const v=num($('#gnIn').value), t=$('#gnT').value, f=$('#gnFb'); if(isNaN(v)||!t){f.className='fb show no';f.innerHTML='أدخل قيمة y واختر الصفة.';return;} if(!gnT) gnN++; gnT++;
+  const ok=Math.abs(v-gn.y)<=Math.max(0.1,Math.abs(gn.y)*0.01) && t===(gn.y>0?'r':'v');
+  if(ok){ if(gnT===1) gnS++; f.className='fb show ok'; f.innerHTML='<b>صحيح!</b> <span class="chem">1/y = 1/('+(gn.s>0?'':'−')+gn.f+') − 1/'+gn.x+'</span> ⇐ <span class="chem">y ≈ '+(Math.round(gn.y*100)/100)+' cm</span>'; }
+  else { f.className='fb show no'; f.innerHTML='<b>ليست هذه.</b> '+(gnT>=2?'الحلّ: <span class="chem">1/y = 1/f − 1/x</span> مع f '+(gn.s>0?'موجبة':'سالبة')+' ⇐ <span class="chem">y ≈ '+(Math.round(gn.y*100)/100)+' cm</span>، فالخيال '+(gn.y>0?'حقيقي':'وهمي')+'.':'تذكّر إشارة f، ثم اطرح <bdi>1/x</bdi> من <bdi>1/f</bdi>، واقلب الناتج.'); }
+  $('#gnS').textContent=gnS; $('#gnN').textContent=gnN; };
+$('#gnNew').onclick=gnNew; gnNew();
+LX.quiz('#magQ',[{q:'جسم طوله <bdi>2 cm</bdi> على بُعد <bdi>15 cm</bdi> من مرآة مقعّرة بُعدها البؤري <bdi>10 cm</bdi>. طول خياله:',o:['<bdi>1 cm</bdi> معتدل','<bdi>4 cm</bdi> مقلوب','<bdi>2 cm</bdi> مقلوب','<bdi>6 cm</bdi> معتدل'],a:1,lvl:3,noShuffle:true,why:'<bdi>1/y = 1/10 − 1/15 = 1/30</bdi> ⇐ <bdi>y = 30 cm</bdi>، و<bdi>m = −30/15 = −2</bdi>: مقلوب مكبّر مرتين، فطوله <bdi>4 cm</bdi>.'}]);
+
+/* review table */
+const RV=[['بين البؤرة والمرآة',['v','u','M'],[0]],['بين البؤرة ومركز التكوّر',['r','i','M'],[2]],['في مركز التكوّر',['r','i','e'],[]],['بعد مركز التكوّر',['r','i','m'],[1]]];
+const OPT=[[['r','حقيقي'],['v','وهمي']],[['u','معتدل'],['i','مقلوب']],[['M','مكبّر'],['m','مصغّر'],['e','مساوٍ']]];
+RV.forEach((r,i)=>{ const tr=document.createElement('tr'); let h='<th>'+r[0]+'</th>'; r[1].forEach((a,j)=>{ if(r[2].includes(j)){ h+='<td class="given">'+OPT[j].find(o=>o[0]===a)[1]+'</td>'; } else { h+='<td><select data-a="'+a+'"><option value="">—</option>'+OPT[j].map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></td>'; } }); tr.innerHTML=h; $('#revT tbody').appendChild(tr); });
+$('#revChk').onclick=()=>{ const ss=$$('#revT select'); let bad=0,empty=0; ss.forEach(s=>{ if(!s.value){empty++; s.className=''; return;} const ok=s.value===s.dataset.a; s.className=ok?'ok':'no'; if(!ok) bad++; }); const f=$('#revFb'); if(empty){f.className='fb show no';f.innerHTML='أكمل '+empty+' خانات فارغة.';return;} f.className='fb show '+(bad?'no':'ok'); f.innerHTML=bad?bad+' إجابات تحتاج مراجعة (باللون الأحمر). استعن بمختبر رسم الأخيلة.':'<b>ممتاز!</b> الجدول صحيح كلّه.'; };
+$('#revSol').onclick=()=>{ $$('#revT select').forEach(s=>{s.value=s.dataset.a; s.className='ok';}); };
+/* L-shape plane mirror */
+function Lsh(flip,inv,c){ // L in box 0..100 x 0..120 ; mirror at right
+  const pts=[[20,10],[20,100],[70,100]]; const tr=p=>{ let [x,y]=p; if(flip) x=100-x; if(inv) y=110-y; return x+','+y; };
+  return '<polyline points="'+pts.map(tr).join(' ')+'" fill="none" stroke="'+(c||'#e8a317')+'" stroke-width="9" stroke-linejoin="miter" stroke-linecap="square"/>'; }
+$('#lQ').innerHTML='<g transform="translate(60,15)">'+Lsh(false,false)+'</g><rect x="190" y="10" width="6" height="130" fill="#7fb0e0" stroke="#2c5f93"/><text x="80" y="148" font-size="11" text-anchor="middle">الجسم</text><text x="193" y="8" font-size="11" text-anchor="middle">المرآة</text>';
+const LO=[[true,false],[false,false],[false,true],[true,true]]; let lDone=false, lT=0;
+LX.shuffle([0,1,2,3]).forEach(i=>{ const b=document.createElement('button'); b.type='button'; b.innerHTML='<svg viewBox="0 0 100 120" width="100%" height="90"><rect x="0" y="0" width="4" height="120" fill="#7fb0e0"/>'+Lsh(LO[i][0],LO[i][1],'#8a5cc8')+'</svg>'; b.onclick=()=>{ if(lDone) return; lT++; const f=$('#lFb'); if(i===0){ b.classList.add('ok'); lDone=true; f.className='fb show ok'; f.innerHTML='<b>صحيح.</b> الخيال معتدل (الجزء الرأسي يبقى إلى الأعلى)، ومقلوب جانبيًّا (القاعدة التي تتّجه نحو المرآة في الجسم تتّجه نحو المرآة في الخيال أيضًا، فيظهر الشكل معكوسًا يمينًا ويسارًا)، ومساوٍ للجسم، وعلى البُعد نفسه خلف المرآة.'; } else { b.classList.add('no'); f.className='fb show no'; f.innerHTML='ليست هذه. تذكّر: معتدل (لا ينقلب رأسيًّا) ومقلوب جانبيًّا.'; } }; $('#lOpts').appendChild(b); });
+LX.open('#revOpen',[{q:'⭐ صف الخيال في سؤال المرآة المستوية بدقّة، وفسّر لماذا الجزء الأفقي من الشكل يكون في الخيال متّجهًا نحو المرآة أيضًا.',a:'الخيال: معتدل، مقلوب جانبيًّا، مساوٍ للجسم في أبعاده، بُعده عن المرآة يساوي بُعد الجسم عنها، وهمي. كل نقطة في الخيال تقع على الخط العمودي على المرآة المارّ بنقطتها في الجسم وعلى البُعد نفسه خلف المرآة؛ فالنقطة الأقرب إلى المرآة في الجسم (طرف القاعدة) يكون خيالها الأقرب إلى المرآة أيضًا، لذلك تتّجه القاعدة في الخيال نحو المرآة كما في الجسم، فيبدو الشكل معكوسًا يمينًا ويسارًا.',lvl:3}]);
+LX.quiz('#revMcq',[
+ {q:'تنظر طالبة خلال جهاز البيرسكوب (منظار الأفق) المكوّن من مرآتين مستويتين مائلتين بزاوية <bdi>45°</bdi>. مسار الضوء الصحيح من الجسم إلى عينها:',o:['يدخل من الفتحة العليا، ينعكس عن المرآة العليا إلى الأسفل، ثم عن المرآة السفلى إلى العين','يدخل من الفتحة السفلى مباشرة إلى العين','ينفذ من المرآة العليا إلى الأسفل','ينعكس مرة واحدة فقط'],a:0,lvl:2,why:'كل مرآة تغيّر اتجاه الضوء بزاوية <bdi>90°</bdi>؛ فالأولى توجّهه إلى الأسفل والثانية إلى العين.'},
+ {q:'يريد طبيب أسنان صورة مكبّرة معتدلة لسنّ. يضع المرآة المقعّرة بحيث يكون السنّ:',o:['بعد مركز التكوّر','في مركز التكوّر','بين البؤرة والمرآة','في البؤرة'],a:2,lvl:2,noShuffle:true,why:'هذا الموضع الوحيد في المرآة المقعّرة الذي يعطي خيالًا معتدلًا مكبّرًا (وهميًّا).'},
+ {q:'وُضعت شمعة أمام مرآة فتكوّن لها خيال على حاجز، مقلوب ومصغّر. المرآة:',o:['مستوية','محدّبة','مقعّرة والشمعة بعد مركز التكوّر','مقعّرة والشمعة بين البؤرة والمرآة'],a:2,lvl:3,noShuffle:true,why:'الخيال على حاجز = حقيقي، وهذا لا يحدث إلا في المقعّرة؛ ومصغّر يعني أن الجسم بعد مركز التكوّر.'},
+ {q:'⭐ مرآة أعطت لجسم على بُعد <bdi>30 cm</bdi> منها خيالًا وهميًّا على بُعد <bdi>10 cm</bdi> خلفها (y = <bdi>−10 cm</bdi>). نوع المرآة وبُعدها البؤري:',o:['مقعّرة، <bdi>7.5 cm</bdi>','محدّبة، <bdi>15 cm</bdi>','محدّبة، <bdi>7.5 cm</bdi>','مقعّرة، <bdi>15 cm</bdi>'],a:1,lvl:3,noShuffle:true,why:'<bdi>1/f = 1/30 + 1/(−10) = 1/30 − 3/30 = −2/30</bdi> ⇐ <bdi>f = −15 cm</bdi>؛ الإشارة السالبة تعني مرآة محدّبة.'},
+ {q:'⭐ أيّ العبارات الآتية <b>خاطئة</b>؟',o:['الخيال الحقيقي في المرايا يكون دائمًا مقلوبًا','الخيال الوهمي في المرايا يكون دائمًا معتدلًا','المرآة المحدّبة يمكن أن تعطي خيالًا مكبّرًا إذا اقترب الجسم منها كثيرًا','المرآة المستوية تعطي خيالًا وهميًّا دائمًا'],a:2,lvl:3,why:'خيال المرآة المحدّبة مصغّر دائمًا مهما كان موضع الجسم (جرّب ذلك في المختبر).'}]);
+
+LX.quiz('#timss',[
+ {q:'1. الضوء يتحرّك أسرع في:',o:['الهواء','الزجاج','الماء','الفراغ'],a:3,lvl:1,noShuffle:true,why:'سرعة الضوء أكبر ما يمكن في الفراغ <bdi>(3 × 10<sup>8</sup> m/s)</bdi>، وتقلّ في الأوساط المادية.'},
+ {q:'3. سقط الضوء على قميص طالب فظهر قميصه باللون الأزرق؛ لأن القميص:',o:['امتصّ الضوء الأبيض وحوّل معظمه إلى اللون الأزرق','عكس اللون الأزرق وامتصّ بقيّة الألوان','امتصّ فقط اللون الأزرق من الضوء','قام بإشعاع الضوء الأزرق منه'],a:1,lvl:2,noShuffle:true,why:'نرى الجسم بلون الضوء الذي يعكسه.'},
+ {q:'4. شعاع ضوئي يسقط مائلًا على مرآة مستوية رأسية، قادمًا من الأعلى نحو نقطة السقوط. الاتجاه الصحيح للشعاع المنعكس:',o:['يرتدّ مائلًا إلى الأسفل، صانعًا مع العمود المقام زاوية تساوي زاوية السقوط','يرتدّ على نفسه نحو الأعلى','يرتدّ على امتداد العمود المقام أفقيًّا','ينعكس ملاصقًا لسطح المرآة إلى الأسفل'],a:0,lvl:2,noShuffle:true,why:'قانون الانعكاس الثاني: زاوية الانعكاس تساوي زاوية السقوط، والشعاع المنعكس في الجهة الأخرى من العمود المقام.'},
+ {q:'5. وُضعت شمعة على قاعدة ذات خطوط متعامدة، على بُعد 3 مربّعات أمام مرآة مستوية رأسية. أين يظهر انعكاسها؟',o:['على سطح المرآة نفسه','خلف المرآة على بُعد 3 مربّعات، مقابل الشمعة تمامًا','خلف المرآة على بُعد 6 مربّعات','أمام المرآة على بُعد مربّع ونصف'],a:1,lvl:2,noShuffle:true,why:'خيال المرآة المستوية على البُعد نفسه خلفها وعلى الخطّ العمودي نفسه.'},
+ {q:'6. يستطيع شخص في غرفة معتمة أن يرى بوضوح شخصًا آخر في الخارج في النهار، بينما لا يستطيع الشخص في الخارج رؤيته. لماذا؟',o:['لا يوجد ضوء كافٍ ينعكس عن الشخص الذي في داخل الغرفة','لا تستطيع الأشعة الضوئية المرور مرّتين من النافذة','لا يمرّ الضوء الخارجي من النوافذ','أشعة الشمس ليست بشدّة المصادر الأخرى للضوء'],a:0,lvl:3,noShuffle:true,why:'نرى الجسم عندما ينعكس عنه ضوء يصل إلى أعيننا؛ والغرفة المعتمة لا يصل منها ما يكفي من الضوء المنعكس.'},
+ {q:'8. كانت إلهام تنظر من نافذتها في ليلة عاصفة، فشاهدت برقًا ثم سمعت رعدًا بعد ثوانٍ قليلة. لماذا شاهدت البرق قبل سماع الرعد؟',o:['لأن البرق يحدث قبل الرعد','لأن سرعة الضوء أكبر بكثير من سرعة الصوت','لأن العين أسرع من الأذن','لأن الصوت لا ينتقل في الهواء'],a:1,lvl:2,noShuffle:true,why:'يحدثان معًا، لكن الضوء يصل في جزء صغير جدًّا من الثانية، والصوت يحتاج إلى نحو 3 ثوانٍ لكل كيلومتر.'}]);
+LX.init();
+</script>
+</body>
+</html>
