@@ -21,11 +21,13 @@
   }
   send('open');
   if (info.type === 'الرئيسية') return;
+  window.KA2_URL = URL; window.KA2_INFO = info;
+  var fb = document.createElement('script'); fb.src = '/interactive-lessons/feedback.js'; fb.defer = true; document.head.appendChild(fb);
   var used = false;
   function onUse(e) {
     if (used) return;
     var t = e.target && e.target.closest ? e.target.closest('button,input,select,textarea,[draggable],label,.opt') : null;
-    if (!t || t.closest('.parttabs,nav,header,footer')) return;
+    if (!t || t.closest('.parttabs,nav,header,footer,.fb-box,.fb-ov')) return;
     used = true; send('use');
     document.removeEventListener('click', onUse, true); document.removeEventListener('input', onUse, true);
   }
