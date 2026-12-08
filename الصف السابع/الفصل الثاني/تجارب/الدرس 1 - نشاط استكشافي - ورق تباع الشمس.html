@@ -167,6 +167,11 @@ body{overflow-x:hidden}
 .book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
 .chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
 .chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
 
 .bench{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:760px){.bench{grid-template-columns:1fr}}
@@ -205,7 +210,7 @@ body{overflow-x:hidden}
 </div></div>
 
 <div class="wrap">
-<nav class="toc"><a href="#s1">التحضير</a><a href="#s2">التجربة</a><a href="#s3">النتائج</a><a href="#s4">التصنيف</a><a href="#s5">الاستنتاج</a><a href="#s6">لغز التميز</a></nav>
+<nav class="toc"><a href="#s1">التحضير</a><a href="#s2">التجربة</a><a href="#s3">النتائج</a><a href="#s4">التصنيف</a><a href="#s5">الاستنتاج</a><a href="#s6">لغز التميز</a><a href="#s7">تقريري</a></nav>
 
 <section class="sec" id="s1">
   <h2><span class="num">1</span>التحضير</h2>
@@ -265,6 +270,11 @@ body{overflow-x:hidden}
   <div class="mystery" id="mys"></div>
   <div class="btnrow"><button class="btn" id="mysCheck" type="button">تحقّق من إجابتي</button><button class="btn ghost" id="mysNew" type="button">لغز جديد</button></div>
   <div class="fb" id="mysFb"></div>
+</section>
+<section class="sec" id="s7">
+  <h2><span class="num">7</span>تقريري</h2>
+  <div class="term" id="report">سجّل نتائجك في جدول الخطوة 3 لتظهر هنا خلاصة تقريرك.</div>
+  <div class="btnrow"><button class="btn" id="printBtn" type="button">🖨 اطبع التقرير أو احفظه PDF</button></div>
   <div class="nextnav">
     <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D8%AE%D8%B5%D8%A7%D8%A6%D8%B5%20%D8%A7%D9%84%D8%AD%D9%85%D9%88%D8%B6%20%D9%88%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%B9%D8%AF.html"><small>الدرس</small><b>الدرس 1: خصائص الحموض والقواعد</b></a>
     <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%85%D8%B3%D8%AD%D9%88%D9%82%20%D8%A7%D9%84%D8%AE%D8%A8%D9%8A%D8%B2.html"><small>تجربة الدرس</small><b>الكشف عن مسحوق الخبيز</b></a>
@@ -275,6 +285,10 @@ body{overflow-x:hidden}
 
 <script>(function(){
 const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
 const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 LX.$=$; LX.$$=$$;
 let total=0, got=0, answered=0;
@@ -456,6 +470,21 @@ $('#mysCheck').onclick=()=>{ const g={P:$('#gP').value,Q:$('#gQ').value,R:$('#gR
 };
 $('#mysNew').onclick=newMys; newMys();
 LX.init();
+
+/* report */
+function report(){ const r=$('#report'); const N={r:'أحمر',b:'أزرق',p:'بنفسجي'};
+  const rows=S.map(s=>{ const sel=$$('#row-'+s.id+' select'); const a=sel[0].value, b=sel[1].value; if(!a&&!b) return '';
+    const kind = b==='r'?'حمضي': a==='b'?'قاعدي': (a&&b)?'متعادل أو غير واضح':'—';
+    return '<tr><td>'+s.n+'</td><td>'+(N[a]||'—')+'</td><td>'+(N[b]||'—')+'</td><td><b>'+kind+'</b></td></tr>'; }).join('');
+  const ans=$$('#open5 textarea').map(t=>t.value.trim()).filter(Boolean);
+  if(!rows){ r.innerHTML='سجّل نتائجك في جدول الخطوة 3 لتظهر هنا خلاصة تقريرك.'; return; }
+  r.innerHTML='<p><b>نشاط أستكشف: تصنيف المحاليل إلى حمضية وقاعدية</b> (كتاب الأنشطة ص 4 و5)</p>'+
+   '<div style="overflow-x:auto"><table class="data"><thead><tr><th>المحلول</th><th>الورقة الحمراء</th><th>الورقة الزرقاء</th><th>التصنيف</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+   '<p><b>القاعدة:</b> المحلول الحمضي يحوّل الورقة الزرقاء إلى الأحمر، والمحلول القاعدي يحوّل الورقة الحمراء إلى الأزرق.</p>'+
+   (ans.length?'<p><b>استنتاجاتي:</b></p><ul>'+ans.map(a=>'<li>'+a.replace(/</g,'&lt;')+'</li>').join('')+'</ul>':''); }
+document.addEventListener('change',e=>{ if(e.target.matches('select.pick')) report(); });
+document.addEventListener('input',e=>{ if(e.target.closest('#open5')) report(); });
+$('#printBtn').onclick=()=>{ report(); window.print(); };
 </script>
 </body>
 </html>

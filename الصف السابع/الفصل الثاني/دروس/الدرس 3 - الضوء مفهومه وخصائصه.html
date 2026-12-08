@@ -167,6 +167,11 @@ body{overflow-x:hidden}
 .book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
 .chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
 .chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
 
 .lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
 @media (max-width:760px){.lab2{grid-template-columns:1fr}}
@@ -369,7 +374,7 @@ svg text{font-family:"Segoe UI",Tahoma,sans-serif}
 <!-- ================= PART 2 ================= -->
 <div class="part" id="p2">
 <nav class="toc">
-  <a href="#b1">انعكاس الضوء</a><a href="#b2">منتظم وغير منتظم</a><a href="#b3">كيف نرى؟</a><a href="#b4">قانونا الانعكاس</a><a href="#b5">أمثلة محلولة</a><a href="#b6">تدرّب</a><a href="#b7">تحدٍّ ⭐</a><a href="#b8">مراجعة الدرس</a>
+  <a href="#b1">انعكاس الضوء</a><a href="#b2">منتظم وغير منتظم</a><a href="#b3">كيف نرى؟</a><a href="#b4">قانونا الانعكاس</a><a href="#b5">أمثلة محلولة</a><a href="#b6">تدرّب</a><a href="#b7">تحدٍّ ⭐</a><a href="#ws">ورقة العمل (1)</a><a href="#b8">مراجعة الدرس</a>
 </nav>
 
 <section class="sec" id="b1">
@@ -490,8 +495,18 @@ svg text{font-family:"Segoe UI",Tahoma,sans-serif}
   </div>
 </section>
 
+<section class="sec" id="ws">
+  <h2><span class="num">8</span>ورقة العمل (1): خصائص الضوء <span class="book">دليل المعلم · ملحق A8 · 30 دقيقة</span></h2>
+  <h3>السؤال الأول: أختار الإجابة الصحيحة</h3>
+  <div id="ws7Q1"></div>
+  <h3>السؤال الثاني: يمثّل الرسم مخطّطًا لانعكاس شعاع ضوئي. أكتب الرقم الذي يمثّل كلًّا ممّا يأتي</h3>
+  <svg id="ws7S" viewBox="0 0 360 200" class="svgbox" style="max-width:420px;display:block;margin:auto;direction:ltr"></svg>
+  <div id="ws7L"></div>
+  <h3>السؤال الثالث: أكمل مسار الأشعة</h3>
+  <div id="ws7Q3"></div>
+</section>
 <section class="sec" id="b8">
-  <h2><span class="num">8</span>مراجعة الدرس <span class="book">ص 40</span></h2>
+  <h2><span class="num">9</span>مراجعة الدرس <span class="book">ص 40</span></h2>
   <h3>1. الفكرة الرئيسة: أعدّد أقسام الطيف الكهرمغناطيسي <span class="book">سؤال 1</span></h3>
   <div id="revSpec"></div>
   <div id="revOpen"></div>
@@ -533,6 +548,10 @@ svg text{font-family:"Segoe UI",Tahoma,sans-serif}
 
 <script>(function(){
 const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
 const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 LX.$=$; LX.$$=$$;
 let total=0, got=0, answered=0;
@@ -848,6 +867,41 @@ LX.open('#thinkP37',[{q:'إذا كان مقدار الزاوية المحصور�
 LX.open('#revQ4',[{q:'أحدّد زاويتي السقوط والانعكاس على كل سطح عاكس في الشكل أعلاه، وأحسب مقدار كلٍّ منهما.',lvl:3,a:'<b>الشكل الأيسر (مرآتان متعامدتان):</b><br>• على المرآة الرأسية: الشعاع يصنع <bdi>30°</bdi> مع سطحها، فزاوية السقوط الأولى = <bdi>90°</bdi> − <bdi>30°</bdi> = <bdi>60°</bdi>، وزاوية الانعكاس الأولى = <bdi>60°</bdi>.<br>• على المرآة الأفقية: الشعاع المنعكس يصنع <bdi>60°</bdi> مع سطحها، فزاوية السقوط الثانية = <bdi>30°</bdi>، وزاوية الانعكاس الثانية = <bdi>30°</bdi>.<br><b>الشكل الأيمن:</b> الشعاع يسقط عموديًّا على السطح (منطبقًا على العمود المقام)، فزاوية السقوط = زاوية الانعكاس = <bdi>0°</bdi>؛ أي إن الشعاع ينعكس على نفسه.'}]);
 
 LX.init();
+
+/* ---------- ورقة العمل (دليل المعلم) ---------- */
+
+function wsLabel(host,items,opts){ const h=document.querySelector(host); let rows='';
+  items.forEach((it,i)=>{ rows+='<tr><td>'+it[0]+'</td><td><select class="pick" data-a="'+it[1]+'"><option value="">—</option>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select></td></tr>'; });
+  h.innerHTML='<table class="data"><thead><tr><th>الجزء</th><th>رقمه في الرسم</th></tr></thead><tbody>'+rows+'</tbody></table><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">اعرض الإجابة</button></div><div class="fb"></div>';
+  const [chk,sol]=h.querySelectorAll('button'), fb=h.querySelector('.fb'), sels=[...h.querySelectorAll('select')];
+  chk.onclick=()=>{ let bad=0,empty=0; sels.forEach(x=>{ if(!x.value){empty++;return;} const ok=x.value===x.dataset.a; x.classList.toggle('ok',ok); x.classList.toggle('no',!ok); if(!ok)bad++; });
+    fb.className='fb show '+(bad||empty?'no':'ok'); fb.innerHTML= empty?'ما زالت هناك '+empty+' خانات فارغة.': bad? bad+' إجابات غير صحيحة (باللون الأحمر). راجع الرسم وحاول مرة أخرى.':'<b>ممتاز!</b> سمّيت أجزاء الرسم كلها بشكل صحيح.'; };
+  sol.onclick=()=>{ sels.forEach(x=>{x.value=x.dataset.a; x.classList.add('ok'); x.classList.remove('no');}); fb.className='fb show ok'; fb.innerHTML='هذه الإجابة النموذجية من ملحق دليل المعلم.'; };
+}
+
+(function(){
+ let s='<line x1="40" y1="160" x2="320" y2="160" stroke="#5b8fd6" stroke-width="5"/>';
+ for(let x=46;x<320;x+=12) s+='<line x1="'+x+'" y1="163" x2="'+(x-8)+'" y2="173" stroke="#5b8fd6" stroke-width="1.5"/>';
+ s+='<line x1="180" y1="160" x2="180" y2="40" stroke="#3d4a66" stroke-dasharray="5 4"/>';
+ s+='<line x1="80" y1="60" x2="180" y2="160" stroke="#e0457b" stroke-width="2.5"/><path d="M122 102 l12 3 l-3 -12 z" fill="#e0457b"/>';
+ s+='<line x1="180" y1="160" x2="280" y2="60" stroke="#e0457b" stroke-width="2.5"/><path d="M262 78 l3 -12 l-12 3 z" fill="#e0457b"/>';
+ s+='<path d="M160 140 A28 28 0 0 1 180 132" fill="none" stroke="#3d4a66"/><path d="M180 132 A28 28 0 0 1 200 140" fill="none" stroke="#3d4a66"/>';
+ const L=[[28,166,'1'],[70,56,'2'],[166,126,'3'],[184,34,'4'],[196,126,'5'],[288,56,'6']];
+ L.forEach(l=>{ s+='<circle cx="'+l[0]+'" cy="'+(l[1]-5)+'" r="10" fill="#fff" stroke="#0f2a4a"/><text x="'+l[0]+'" y="'+l[1]+'" font-size="13" font-weight="700" text-anchor="middle" fill="#0f2a4a">'+l[2]+'</text>'; });
+ document.querySelector('#ws7S').innerHTML=s;
+ wsLabel('#ws7L',[['سطح عاكس','1'],['زاوية السقوط','3'],['شعاع ساقط','2'],['شعاع منعكس','6'],['زاوية الانعكاس','5'],['العمود المقام','4']],['1','2','3','4','5','6']);
+ LX.quiz('#ws7Q1',[
+  {q:'1. أطبّق قانونَي الانعكاس على السطوح:',lvl:1,o:['الفلزّية فقط','المصقولة فقط','الخشنة فقط','السطوح جميعها'],a:3,why:'قانونا الانعكاس يتحقّقان عند كل نقطة على أي سطح؛ لكن السطح الخشن يعكس الأشعة في اتجاهات مختلفة لأن الأعمدة المقامة عليه في اتجاهات مختلفة.'},
+  {q:'2. يمثّل الشكل تحليلًا للضوء المرئي من الأحمر (أعلى) إلى البنفسجي (أسفل): المنطقة A عند الأحمر، ثم B عند الأصفر، ثم C عند الأخضر، ثم D عند الأزرق والبنفسجي. إذا وُضعت 4 مقاييس درجة حرارة متماثلة في المناطق <bdi>(A, B, C, D)</bdi> لمدّة 5 دقائق، فإن المقياس الذي يسجّل أعلى درجة حرارة هو الموضوع في المنطقة:',lvl:2,o:['D','C','B','A'],a:0,noShuffle:true,why:'<b>إجابة دليل المعلم: D</b>؛ لأن طاقة موجات الضوء تزداد من الأحمر إلى البنفسجي، فالمنطقة القريبة من البنفسجي تحمل موجات أكبر طاقة. <br>⭐ <b>دقّة علمية:</b> في التجربة الحقيقية قد يسجّل المقياس عند الأحمر ارتفاعًا أكبر؛ لأن التسخين يعتمد على مجموع الطاقة الواصلة في كل ثانية لا على طاقة الموجة الواحدة (راجع نشاط «اختلاف موجات الضوء في طاقتها» وتجربة هيرشل).'},
+  {q:'3. شعاع ضوئي يصنع زاوية <bdi>30°</bdi> مع سطح المرآة. زاوية انعكاسه تساوي:',lvl:2,o:['<bdi>15°</bdi>','<bdi>30°</bdi>','<bdi>45°</bdi>','<bdi>60°</bdi>'],a:3,noShuffle:true,why:'زاوية السقوط تُقاس من العمود المقام لا من السطح: <bdi>90° − 30° = 60°</bdi>، وزاوية الانعكاس تساوي زاوية السقوط = <bdi>60°</bdi>.'},
+  {q:'4. زاوية انعكاس الشعاع الضوئي تساوي صفرًا عندما:',lvl:2,o:['تكون زاوية السقوط <bdi>180°</bdi>','تكون زاوية السقوط <bdi>90°</bdi>','يكون الشعاع الساقط عموديًّا على مستوى السطح العاكس','يكون الشعاع الساقط موازيًا لمستوى السطح العاكس'],a:2,why:'الشعاع العمودي ينطبق على العمود المقام، فزاوية سقوطه صفر، وينعكس على نفسه.'},
+  {q:'5. إحدى الأشعة الكهرمغناطيسية الآتية تمتلك أكبر طاقة:',lvl:1,o:['الضوء المرئي','فوق البنفسجية','الأشعة السينية','تحت الحمراء'],a:2,why:'كلما قصر الطول الموجي زادت الطاقة، والأشعة السينية أقصر الأربعة طولًا موجيًّا.'}]);
+ LX.quiz('#ws7Q3',[
+  {q:'أ) شعاع يسقط رأسيًّا إلى أسفل على مرآة مائلة بزاوية <bdi>45°</bdi>، فينعكس أفقيًّا نحو مرآة ثانية مائلة بزاوية <bdi>45°</bdi> أيضًا. كيف يخرج الشعاع من المرآة الثانية؟',lvl:3,o:['رأسيًّا إلى أعلى، موازيًا للشعاع الساقط وبعكس اتجاهه','أفقيًّا في الاتجاه نفسه','رأسيًّا إلى أسفل'],a:0,why:'كل مرآة مائلة بزاوية <bdi>45°</bdi> تُدير الشعاع <bdi>90°</bdi> (زاوية السقوط <bdi>45°</bdi> = زاوية الانعكاس)؛ فبعد مرآتين يدور <bdi>180°</bdi> ويعود موازيًا لمساره.'},
+  {q:'ب) شعاع يسقط بزاوية سقوط <bdi>45°</bdi> على مرآة أفقية داخل زاوية قائمة مكوّنة من مرآتين متعامدتين. كيف يخرج بعد انعكاسه عن المرآتين؟',lvl:3,o:['موازيًا للشعاع الساقط وبعكس اتجاهه','عموديًّا على الشعاع الساقط','لا يخرج أبدًا'],a:0,why:'المرآتان المتعامدتان تعكسان الشعاع إلى الخلف موازيًا لمساره الأصلي؛ وهذه فكرة العاكسات على الدراجات وجوانب الطرق.'},
+  {q:'جـ) شعاع يصنع زاوية <bdi>40°</bdi> مع سطح مرآة مستوية. زاوية الانعكاس تساوي:',lvl:2,o:['<bdi>50°</bdi>','<bdi>40°</bdi>','<bdi>80°</bdi>'],a:0,noShuffle:true,why:'زاوية السقوط = <bdi>90° − 40° = 50°</bdi>، فزاوية الانعكاس = <bdi>50°</bdi>، ويصنع الشعاع المنعكس مع السطح <bdi>40°</bdi>.'}]);
+})();
+
 </script>
 </body>
 </html>

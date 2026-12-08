@@ -167,6 +167,11 @@ body{overflow-x:hidden}
 .book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
 .chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
 .chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
 
 .labgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
 @media (max-width:760px){.labgrid{grid-template-columns:1fr}}
@@ -177,6 +182,7 @@ body{overflow-x:hidden}
 .chart{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;direction:ltr;margin-top:6px}
 .chart button{appearance:none;border:2px solid transparent;border-radius:6px;height:36px;cursor:pointer;font-weight:700;font-size:12px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);padding:0}
 .chart button.no{opacity:.3}
+@media (max-width:520px){.chart{grid-template-columns:repeat(8,1fr);gap:5px}.chart button{height:42px;font-size:15px}}
 .mlv{font-size:22px;font-weight:800;color:var(--navy)}
 .seq{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:8px;border:1.5px dashed var(--line);border-radius:12px;margin:8px 0}
 .meterbox{background:#1f2a3a;color:#7cf3c2;font-family:"Courier New",monospace;font-size:30px;border-radius:12px;padding:8px 14px;text-align:center;direction:ltr;letter-spacing:2px}
@@ -282,6 +288,10 @@ body{overflow-x:hidden}
 
 <script>(function(){
 const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
 const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 LX.$=$; LX.$$=$$;
 let total=0, got=0, answered=0;

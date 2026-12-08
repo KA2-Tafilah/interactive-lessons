@@ -167,6 +167,11 @@ body{overflow-x:hidden}
 .book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
 .chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
 .chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
 
 .lab2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
 @media (max-width:760px){.lab2{grid-template-columns:1fr}}
@@ -362,7 +367,7 @@ ol.exs li.on{opacity:1}
 <!-- ================= PART 2 ================= -->
 <div class="part" id="p2">
 <nav class="toc">
-  <a href="#b1">قواعد المرآة المقعّرة</a><a href="#b2">قواعد المرآة المحدّبة</a><a href="#b3">مختبر رسم الأخيلة</a><a href="#b4">الأمثلة المحلولة</a><a href="#b5">توقّع ثم تحقّق</a><a href="#b6">تطبيق الرياضيات</a><a href="#b7">مراجعة الدرس</a><a href="#b8">الإثراء: الألوان</a><a href="#b9">مراجعة الوحدة 7</a>
+  <a href="#b1">قواعد المرآة المقعّرة</a><a href="#b2">قواعد المرآة المحدّبة</a><a href="#b3">مختبر رسم الأخيلة</a><a href="#b4">الأمثلة المحلولة</a><a href="#b5">توقّع ثم تحقّق</a><a href="#b6">تطبيق الرياضيات</a><a href="#ws">ورقة العمل (2)</a><a href="#b7">مراجعة الدرس</a><a href="#b8">الإثراء: الألوان</a><a href="#b9">مراجعة الوحدة 7</a><a href="#b11">TIMSS</a>
 </nav>
 
 <section class="sec" id="b1">
@@ -508,8 +513,28 @@ ol.exs li.on{opacity:1}
   </div>
 </section>
 
+<section class="sec" id="ws">
+  <h2><span class="num">7</span>ورقة العمل (2): المرايا الكروية <span class="book">دليل المعلم · ملحق A10 · 30 دقيقة</span></h2>
+  <h3>السؤال الأول: أحدّد الشعاع الساقط إذا عرفت الشعاع المنعكس عن مرآة مقعّرة</h3>
+  <div id="ws8Q1"></div>
+  <h3>السؤال الثاني: يمثّل الرسم مخطّطًا لمرآة مقعّرة. أكتب الرقم الذي يمثّل كلًّا ممّا يأتي</h3>
+  <svg id="ws8S" viewBox="0 0 420 240" class="svgbox" style="max-width:460px;display:block;margin:auto;direction:ltr"></svg>
+  <div id="ws8L"></div>
+  <h3>السؤال الثالث: مرآة كروية بُعدها البؤري <bdi>5 cm</bdi>، وُضع جسم على بُعد <bdi>15 cm</bdi> منها. أجد صفات الخيال بالحساب</h3>
+  <div class="prob"><b>أ) المرآة محدّبة:</b>
+    <div class="calc">y = <input id="ws8ya" inputmode="decimal" placeholder="?"> cm</div>
+    <div class="calc">صفات الخيال: <select class="pick" id="ws8ta"><option value="">—</option><option value="r">حقيقي</option><option value="v">وهمي</option></select> <select class="pick" id="ws8oa"><option value="">—</option><option value="u">معتدل</option><option value="i">مقلوب</option></select> <select class="pick" id="ws8sa"><option value="">—</option><option value="b">مكبّر</option><option value="s">مصغّر</option></select></div>
+  </div>
+  <div class="prob"><b>ب) المرآة مقعّرة:</b>
+    <div class="calc">y = <input id="ws8yb" inputmode="decimal" placeholder="?"> cm</div>
+    <div class="calc">صفات الخيال: <select class="pick" id="ws8tb"><option value="">—</option><option value="r">حقيقي</option><option value="v">وهمي</option></select> <select class="pick" id="ws8ob"><option value="">—</option><option value="u">معتدل</option><option value="i">مقلوب</option></select> <select class="pick" id="ws8sb"><option value="">—</option><option value="b">مكبّر</option><option value="s">مصغّر</option></select></div>
+  </div>
+  <div class="btnrow"><button class="btn sm" id="ws8Chk" type="button">تحقّق</button><button class="btn sm ghost" id="ws8Sol" type="button">اعرض الحلّ</button></div>
+  <div class="fb" id="ws8Fb"></div>
+  <div class="reveal-a" id="ws8A"><b>أ) مرآة محدّبة:</b> <bdi>f = −5 cm</bdi>، <bdi>1/y = 1/f − 1/x = −1/5 − 1/15 = −4/15</bdi> ⇐ <bdi>y = −3.75 cm</bdi>؛ الإشارة سالبة: الخيال <b>وهمي، معتدل، مصغّر</b>.<br><b>ب) مرآة مقعّرة:</b> <bdi>f = +5 cm</bdi>، <bdi>1/y = 1/5 − 1/15 = 2/15</bdi> ⇐ <bdi>y = 7.5 cm</bdi>؛ الإشارة موجبة: الخيال <b>حقيقي، مقلوب، مصغّر</b> (الجسم أبعد من مركز التكوّر <bdi>10 cm</bdi>، فيتكوّن الخيال بين البؤرة ومركز التكوّر).</div>
+</section>
 <section class="sec" id="b7">
-  <h2><span class="num">7</span>مراجعة الدرس <span class="book">ص 51</span></h2>
+  <h2><span class="num">8</span>مراجعة الدرس <span class="book">ص 51</span></h2>
   <h3>1. الفكرة الرئيسة: أحدّد صفات الخيال المتكوّن لجسم موضوع أمام مرآة مقعّرة</h3>
   <table class="data" id="revT"><thead><tr><th rowspan="2">موضع الجسم</th><th colspan="3">صفات الخيال</th></tr><tr><th>حقيقي – وهمي</th><th>معتدل – مقلوب</th><th>مكبّر – مصغّر – مساوٍ</th></tr></thead><tbody></tbody></table>
   <div class="btnrow"><button class="btn sm" id="revChk" type="button">تحقّق من الجدول</button><button class="btn sm ghost" id="revSol" type="button">اعرض الإجابة</button></div>
@@ -521,8 +546,6 @@ ol.exs li.on{opacity:1}
   <div id="revOpen"></div>
   <h3>اختبر نفسك</h3>
   <div id="revMcq"></div>
-  <h3>أسئلة تحاكي الاختبارات الدولية TIMSS (الوحدة 7) <span class="book">كتاب الأنشطة ص 26 – 27</span></h3>
-  <div id="timss"></div>
   <h3>المفاهيم والمصطلحات</h3>
   <div class="terms">
     <div class="term"><b>المرايا المستوية</b> <span class="en">Plane Mirrors</span>: سطوح مستوية غير منحنية، وملساء ومصقولة.</div>
@@ -538,7 +561,7 @@ ol.exs li.on{opacity:1}
   </div>
 </section>
 <section class="sec" id="b8">
-  <h2><span class="num">8</span>الإثراء والتوسّع: الألوان <span class="en">Colours</span> <span class="book">ص 52</span></h2>
+  <h2><span class="num">9</span>الإثراء والتوسّع: الألوان <span class="en">Colours</span> <span class="book">ص 52</span></h2>
   <p>ينتج عن امتصاص الأجسام جزءًا من الضوء الساقط عليها، وانعكاس جزء آخر، ظهور الأجسام بألوانها؛ إذ تمتصّ الأجسام ألوانًا معيّنة وتعكس أخرى، محدّدةً لون الجسم حسب لون الضوء المنعكس عنه. توجد أجسام تمتصّ الألوان الساقطة عليها جميعها ولا تعكس أيًّا منها فتبدو <b>سوداء</b>، وتبدو بعض الأجسام <b>بيضاء</b> إذا عكست كل ألوان الضوء الساقط عليها دون امتصاص أي لون. فعند سقوط الضوء الأبيض على ورقة شجر خضراء، فإنها تمتصّ الألوان جميعها باستثناء الأخضر، إذ تعكسه فتبدو خضراء اللون.</p>
   <div class="lab2 lab">
     <svg id="colS" viewBox="0 0 400 230" class="svgbox"></svg>
@@ -557,7 +580,7 @@ ol.exs li.on{opacity:1}
 </section>
 
 <section class="sec" id="b9">
-  <h2><span class="num">9</span>مراجعة الوحدة 7: الضوء <span class="book">ص 55 – 57</span></h2>
+  <h2><span class="num">10</span>مراجعة الوحدة 7: الضوء <span class="book">ص 55 – 57</span></h2>
   <h3>1. أملأ كل فراغ في الجمل الآتية بما يناسبه</h3>
   <div id="uBlank"></div>
   <div class="btnrow"><button class="btn sm" id="uBlankChk" type="button">تحقّق</button></div>
@@ -586,6 +609,11 @@ ol.exs li.on{opacity:1}
     <svg viewBox="0 0 400 260" class="svgbox" id="u12s" style="max-width:460px;display:block;margin:auto"></svg>
     <div class="btnrow"><button class="btn sm ghost" id="u12m" type="button">أ) أستنتج موقع المرآة</button><button class="btn sm ghost" id="u12r" type="button">ب) أقدّم دليلًا: مسار الشعاع إلى عين أحمد</button></div>
     <div class="reveal-a" id="u12a"><b>أ)</b> المرآة هي العمود المنصّف للقطعة الواصلة بين S و i؛ لأن الخيال في المرآة المستوية يقع على الخطّ العمودي على المرآة وعلى البُعد نفسه خلفها. <b>ب)</b> أصل بين i وعين أحمد O بخطّ مستقيم؛ فالنقطة التي يقطع فيها المرآة هي نقطة الانعكاس. الشعاع ينطلق من S إلى هذه النقطة، ثم ينعكس إلى O، وامتداده خلف المرآة يمرّ بالخيال i؛ فيرى أحمد الخيال وكأن الضوء قادم منه.</div></div>
+</section>
+<section class="sec" id="b11">
+  <h2><span class="num">11</span>أسئلة تحاكي الاختبارات الدولية TIMSS <span class="book">كتاب الأنشطة ص 26 – 27</span></h2>
+  <p class="lead">أسئلة بمستوى الاختبارات الدولية على الوحدة 7، والإجابات النموذجية من ملحق دليل المعلم.</p>
+  <div id="timss"></div>
   <div class="nextnav">
     <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D8%AE%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%AA%D9%83%D9%88%D9%86%20%D9%84%D8%AC%D8%B3%D9%85%20%D9%81%D9%8A%20%D9%85%D8%B1%D8%A2%D8%A9%20%D9%85%D9%82%D8%B9%D8%B1%D8%A9.html"><small>تجربة الدرس</small><b>الخيال المتكوّن لجسم في مرآة مقعّرة</b></a>
     <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1%20%D8%B9%D9%84%D9%85%D9%8A%20-%20%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85%20%D9%81%D9%8A%20%D9%85%D8%B3%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B6%D9%88%D8%A1.html"><small>استقصاء علمي</small><b>التحكّم في مسار الضوء</b></a>
@@ -598,6 +626,10 @@ ol.exs li.on{opacity:1}
 
 <script>(function(){
 const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
 const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 LX.$=$; LX.$$=$$;
 let total=0, got=0, answered=0;
@@ -1042,6 +1074,45 @@ let u12M=false,u12R=false; u12(false,false);
 $('#u12m').onclick=()=>{ u12M=true; u12(u12M,u12R); $('#u12a').classList.add('show'); };
 $('#u12r').onclick=()=>{ u12M=true; u12R=true; u12(true,true); $('#u12a').classList.add('show'); };
 LX.init();
+
+/* ---------- ورقة العمل (دليل المعلم) ---------- */
+
+function wsLabel(host,items,opts){ const h=document.querySelector(host); let rows='';
+  items.forEach((it,i)=>{ rows+='<tr><td>'+it[0]+'</td><td><select class="pick" data-a="'+it[1]+'"><option value="">—</option>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select></td></tr>'; });
+  h.innerHTML='<table class="data"><thead><tr><th>الجزء</th><th>رقمه في الرسم</th></tr></thead><tbody>'+rows+'</tbody></table><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">اعرض الإجابة</button></div><div class="fb"></div>';
+  const [chk,sol]=h.querySelectorAll('button'), fb=h.querySelector('.fb'), sels=[...h.querySelectorAll('select')];
+  chk.onclick=()=>{ let bad=0,empty=0; sels.forEach(x=>{ if(!x.value){empty++;return;} const ok=x.value===x.dataset.a; x.classList.toggle('ok',ok); x.classList.toggle('no',!ok); if(!ok)bad++; });
+    fb.className='fb show '+(bad||empty?'no':'ok'); fb.innerHTML= empty?'ما زالت هناك '+empty+' خانات فارغة.': bad? bad+' إجابات غير صحيحة (باللون الأحمر). راجع الرسم وحاول مرة أخرى.':'<b>ممتاز!</b> سمّيت أجزاء الرسم كلها بشكل صحيح.'; };
+  sol.onclick=()=>{ sels.forEach(x=>{x.value=x.dataset.a; x.classList.add('ok'); x.classList.remove('no');}); fb.className='fb show ok'; fb.innerHTML='هذه الإجابة النموذجية من ملحق دليل المعلم.'; };
+}
+
+(function(){
+ let s='<line x1="20" y1="120" x2="400" y2="120" stroke="#3d4a66"/>';
+ s+='<path d="M330 20 Q370 120 330 220" fill="none" stroke="#5b8fd6" stroke-width="5"/>';
+ for(let t=0.06;t<1;t+=0.08){ const x=(1-t)*(1-t)*330+2*(1-t)*t*370+t*t*330, y=(1-t)*(1-t)*20+2*(1-t)*t*120+t*t*220; s+='<line x1="'+(x+3)+'" y1="'+y+'" x2="'+(x+12)+'" y2="'+(y-7)+'" stroke="#5b8fd6" stroke-width="1.5"/>'; }
+ s+='<circle cx="150" cy="120" r="4" fill="#0f2a4a"/><text x="150" y="142" font-size="15" font-weight="700" text-anchor="middle">م</text>';
+ s+='<circle cx="250" cy="120" r="4" fill="#0f2a4a"/><text x="250" y="142" font-size="15" font-weight="700" text-anchor="middle">ب</text>';
+ s+='<line x1="150" y1="78" x2="350" y2="78" stroke="#7a8aa6"/><path d="M150 78 l8 -4 v8 z M350 78 l-8 -4 v8 z" fill="#7a8aa6"/><line x1="150" y1="70" x2="150" y2="116" stroke="#7a8aa6" stroke-dasharray="3 3"/>';
+ s+='<line x1="250" y1="98" x2="350" y2="98" stroke="#7a8aa6"/><path d="M250 98 l8 -4 v8 z M350 98 l-8 -4 v8 z" fill="#7a8aa6"/><line x1="250" y1="92" x2="250" y2="116" stroke="#7a8aa6" stroke-dasharray="3 3"/>';
+ s+='<path d="M300 40 Q320 30 338 44" fill="none" stroke="#0f2a4a"/><path d="M380 150 Q370 128 352 122" fill="none" stroke="#0f2a4a"/><path d="M110 185 Q140 175 148 128" fill="none" stroke="#0f2a4a"/><path d="M210 185 Q240 175 248 128" fill="none" stroke="#0f2a4a"/>';
+ const L=[[388,160,'1'],[292,44,'2'],[250,72,'3'],[300,93,'4'],[204,196,'5'],[104,196,'6']];
+ L.forEach(l=>{ s+='<circle cx="'+l[0]+'" cy="'+(l[1]-5)+'" r="10" fill="#fff" stroke="#0f2a4a"/><text x="'+l[0]+'" y="'+l[1]+'" font-size="13" font-weight="700" text-anchor="middle" fill="#0f2a4a">'+l[2]+'</text>'; });
+ document.querySelector('#ws8S').innerHTML=s;
+ wsLabel('#ws8L',[['سطح عاكس','2'],['البؤرة','5'],['قطب المرآة','1'],['مركز التكوّر','6'],['البُعد البؤري','4'],['بُعد مركز التكوّر','3']],['1','2','3','4','5','6']);
+ LX.quiz('#ws8Q1',[
+  {q:'أ) انعكس شعاع عن مرآة مقعّرة <b>موازيًا للمحور الرئيس</b>. الشعاع الساقط كان:',lvl:2,o:['مارًّا بالبؤرة (ب)','موازيًا للمحور الرئيس','مارًّا بمركز التكوّر (م)'],a:0,why:'الأشعة قابلة للانعكاس في المسار نفسه: الشعاع الساقط مارًّا بالبؤرة ينعكس موازيًا للمحور الرئيس.'},
+  {q:'ب) انعكس شعاع عن مرآة مقعّرة <b>مارًّا بالبؤرة</b>. الشعاع الساقط كان:',lvl:2,o:['موازيًا للمحور الرئيس','مارًّا بالبؤرة','مارًّا بمركز التكوّر'],a:0,why:'الشعاع الساقط موازيًا للمحور الرئيس ينعكس مارًّا بالبؤرة.'},
+  {q:'جـ) انعكس شعاع عن مرآة مقعّرة <b>على نفسه</b>. الشعاع الساقط كان:',lvl:2,o:['مارًّا بمركز التكوّر (م)','مارًّا بالبؤرة','موازيًا للمحور الرئيس'],a:0,why:'الشعاع المارّ بمركز التكوّر يسقط عموديًّا على سطح المرآة (لأنه على امتداد نصف القطر)، فينعكس على نفسه.'}]);
+ const g=id=>document.querySelector(id);
+ g('#ws8Chk').onclick=()=>{ const ya=parseFloat(g('#ws8ya').value), yb=parseFloat(g('#ws8yb').value); let bad=0;
+  const t=(el,ok)=>{ el.classList.toggle('ok',ok); el.classList.toggle('no',!ok); if(!ok) bad++; };
+  t(g('#ws8ya'),Math.abs(ya+3.75)<0.06); t(g('#ws8yb'),Math.abs(yb-7.5)<0.06);
+  t(g('#ws8ta'),g('#ws8ta').value==='v'); t(g('#ws8oa'),g('#ws8oa').value==='u'); t(g('#ws8sa'),g('#ws8sa').value==='s');
+  t(g('#ws8tb'),g('#ws8tb').value==='r'); t(g('#ws8ob'),g('#ws8ob').value==='i'); t(g('#ws8sb'),g('#ws8sb').value==='s');
+  const fb=g('#ws8Fb'); fb.className='fb show '+(bad?'no':'ok'); fb.innerHTML= bad? bad+' خانات غير صحيحة. تذكّر: f سالبة للمحدّبة، وإشارة y تحدّد إن كان الخيال حقيقيًّا أم وهميًّا.':'<b>حلّ صحيح تمامًا!</b>'; };
+ g('#ws8Sol').onclick=()=>g('#ws8A').classList.add('show');
+})();
+
 </script>
 </body>
 </html>

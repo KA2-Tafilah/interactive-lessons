@@ -167,6 +167,11 @@ body{overflow-x:hidden}
 .book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
 .chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
 .chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
 
 .litlab,.circ-wrap,.rx-wrap,.rain-wrap,.cave-wrap,.st-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
 @media (max-width:760px){.litlab,.circ-wrap,.rx-wrap,.rain-wrap,.cave-wrap,.st-wrap{grid-template-columns:1fr}}
@@ -433,7 +438,7 @@ canvas{max-width:100%;display:block}
 <!-- ================= PART 2 ================= -->
 <div class="part" id="p2">
 <nav class="toc">
-  <a href="#b1">خصائص القواعد</a><a href="#b2">استخدامات القواعد</a><a href="#b3">مضادات الحموضة</a><a href="#b4">سرّ الأيونات</a><a href="#b5">صنّف وتحدَّ</a><a href="#b6">مراجعة الدرس</a>
+  <a href="#b1">خصائص القواعد</a><a href="#b2">استخدامات القواعد</a><a href="#b3">مضادات الحموضة</a><a href="#b4">سرّ الأيونات</a><a href="#b5">صنّف وتحدَّ</a><a href="#ws">ورقة العمل (1)</a><a href="#b6">مراجعة الدرس</a>
 </nav>
 
 <section class="sec" id="b1">
@@ -524,8 +529,17 @@ canvas{max-width:100%;display:block}
   <div id="q9"></div>
 </section>
 
+<section class="sec" id="ws">
+  <h2><span class="num">6</span>ورقة العمل (1): حمضية أم قاعدية؟ <span class="book">دليل المعلم · ملحق A2</span></h2>
+  <p class="lead">أتأمّل صور موادّ مألوفة لديّ، وأتوقّع: هل المادة حمضية أم قاعدية؟ ثم أكتب سبب توقّعي، وأقارن توقّعي بالإجابة.</p>
+  <div style="overflow-x:auto"><table class="data" id="ws1T"><thead><tr><th>الصورة</th><th>توقّعي</th><th>السبب</th></tr></thead><tbody></tbody></table></div>
+  <div class="btnrow"><button class="btn sm" id="ws1Chk" type="button">قارن توقّعاتي</button></div>
+  <div class="fb" id="ws1Fb"></div>
+  <h3>أتوصّل إلى المفهومين</h3>
+  <div id="ws1Open"></div>
+</section>
 <section class="sec" id="b6">
-  <h2><span class="num">6</span>مراجعة الدرس <span class="book">ص 16</span></h2>
+  <h2><span class="num">7</span>مراجعة الدرس <span class="book">ص 16</span></h2>
   <p class="lead">أسئلة الكتاب: اكتب إجابتك أولًا ثم قارنها بالإجابة النموذجية.</p>
   <div id="rev"></div>
   <h3>اختر الإجابة الصحيحة <span class="book">من مراجعة الوحدة</span></h3>
@@ -548,6 +562,10 @@ canvas{max-width:100%;display:block}
 
 <script>(function(){
 const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
 const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 LX.$=$; LX.$$=$$;
 let total=0, got=0, answered=0;
@@ -883,6 +901,27 @@ LX.quiz('#revMcq',[
 ]);
 
 LX.init();
+
+/* ---------- ورقة العمل (دليل المعلم) ---------- */
+
+(function(){
+ const W=[['🍋','عصير الليمون','a','طعمه لاذع (حامض)، وهذه من خصائص الحموض.'],
+  ['🧼','الصابون','b','ملمسه زلق وطعمه مرّ، وهذه من خصائص القواعد.'],
+  ['🍅','الطماطم','a','طعمها حامض قليلًا؛ ففيها حموض طبيعية.'],
+  ['🪥','معجون الأسنان','b','يُعادل الحموض التي تُنتجها البكتيريا في الفم؛ فهو قاعدي.'],
+  ['🥛','اللبن','a','طعمه لاذع؛ ففيه حمض اللاكتيك.'],
+  ['🧴','منظّف الأفران والزجاج','b','موادّ التنظيف ملمسها زلق وتزيل الدهون، وأغلبها قواعد.']];
+ const tb=document.querySelector('#ws1T tbody');
+ W.forEach((w,i)=>{ const tr=document.createElement('tr'); tr.innerHTML='<td><span style="font-size:26px">'+w[0]+'</span><br>'+w[1]+'</td><td><select class="pick" data-a="'+w[2]+'"><option value="">—</option><option value="a">حمضية</option><option value="b">قاعدية</option></select></td><td><textarea class="ans" rows="2" placeholder="لماذا؟" style="min-height:48px"></textarea><div class="reveal-a" style="font-size:14px">'+w[3]+'</div></td>'; tb.appendChild(tr); });
+ document.querySelector('#ws1Chk').onclick=()=>{ let bad=0,empty=0; document.querySelectorAll('#ws1T select').forEach(x=>{ if(!x.value){empty++;return;} const ok=x.value===x.dataset.a; x.classList.toggle('ok',ok); x.classList.toggle('no',!ok); if(!ok)bad++; });
+  const fb=document.querySelector('#ws1Fb'); if(empty){fb.className='fb show no'; fb.innerHTML='اختر توقّعك لكل المواد أولًا.'; return;}
+  document.querySelectorAll('#ws1T .reveal-a').forEach(r=>r.classList.add('show'));
+  fb.className='fb show '+(bad?'no':'ok'); fb.innerHTML=(bad?bad+' توقّعات لم تصب. اقرأ السبب تحت كل مادة.':'<b>توقّعات صحيحة كلها!</b> ')+' <b>تذكّر:</b> المأكولات الحامضة غالبًا حموض، ومواد التنظيف غالبًا قواعد؛ لكن لا نتذوّق ولا نلمس الموادّ في المختبر لنعرف نوعها، بل نستخدم الكواشف.'; };
+ LX.open('#ws1Open',[
+  {q:'أتوصّل وأفراد مجموعتي إلى <b>مفهوم الحمض</b> (أكتبه على بطاقة حمراء).',lvl:2,a:'<b>الحمض:</b> مادة طعمها لاذع (حامض)، تتفاعل مع الفلزّات النشطة وتُطلق غاز الهيدروجين، وتتفاعل مع الكربونات وتُطلق غاز ثاني أكسيد الكربون، وتحوّل ورقة تبّاع الشمس الزرقاء إلى اللون الأحمر.'},
+  {q:'أتوصّل وأفراد مجموعتي إلى <b>مفهوم القاعدة</b> (أكتبه على بطاقة زرقاء).',lvl:2,a:'<b>القاعدة:</b> مادة طعمها مرّ وملمسها زلق (صابوني)، وتحوّل ورقة تبّاع الشمس الحمراء إلى اللون الأزرق، وتتفاعل مع الحموض وتُعادلها.'}]);
+})();
+
 </script>
 </body>
 </html>

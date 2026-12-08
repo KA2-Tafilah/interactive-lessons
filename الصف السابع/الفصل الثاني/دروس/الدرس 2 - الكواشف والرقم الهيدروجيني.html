@@ -167,6 +167,11 @@ body{overflow-x:hidden}
 .book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
 .chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
 .chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
 
 .lab2{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
 @media (max-width:760px){.lab2{grid-template-columns:1fr}}
@@ -331,7 +336,7 @@ body{overflow-x:hidden}
 <!-- ================= PART 2 ================= -->
 <div class="part" id="p2">
 <nav class="toc">
-  <a href="#b1">الرقم الهيدروجيني</a><a href="#b2">مختبر pH</a><a href="#b3">10 أضعاف ⭐</a><a href="#b4">الربط بالصحة</a><a href="#b5">الكاشف العام</a><a href="#b6">جهاز pH</a><a href="#b7">تطبيق الرياضيات</a><a href="#b8">القرطاسيا</a><a href="#b9">مراجعة الدرس</a><a href="#b10">مراجعة الوحدة 6</a><a href="#b11">أسئلة TIMSS</a>
+  <a href="#b1">الرقم الهيدروجيني</a><a href="#b2">مختبر pH</a><a href="#b3">10 أضعاف ⭐</a><a href="#b4">الربط بالصحة</a><a href="#b5">الكاشف العام</a><a href="#b6">جهاز pH</a><a href="#b7">تطبيق الرياضيات</a><a href="#b8">القرطاسيا</a><a href="#ws">ورقة العمل (3)</a><a href="#b9">مراجعة الدرس</a><a href="#b10">مراجعة الوحدة 6</a><a href="#b11">أسئلة TIMSS</a>
 </nav>
 
 <section class="sec" id="b1">
@@ -446,8 +451,15 @@ body{overflow-x:hidden}
   <div class="note"><b>🔎 أبحث:</b> في مصادر المعرفة المتاحة عن الموادّ التي يمكنني إضافتها للتربة لإنتاج أزهار القرطاسيا ذات اللون الزهري أو الأزرق، وأتعاون مع زملائي/زميلاتي على زراعة أزهار القرطاسيا بألوانها المختلفة في حديقة مدرستي.</div>
 </section>
 
+<section class="sec" id="ws">
+  <h2><span class="num">9</span>ورقة العمل (3): الرقم الهيدروجيني <span class="book">دليل المعلم · ملحق A6</span></h2>
+  <p class="lead">يمثّل الشكل عددًا من الموادّ وقيم درجة حمضية كلٍّ منها. أدرسه، ثم أجيب عن الأسئلة.</p>
+  <div dir="ltr" style="overflow-x:auto;-webkit-overflow-scrolling:touch"><svg id="ws3S" viewBox="0 0 600 200" class="svgbox" style="direction:ltr;min-width:560px"></svg></div>
+  <div id="ws3Q"></div>
+  <div id="ws3Open"></div>
+</section>
 <section class="sec" id="b9">
-  <h2><span class="num">9</span>مراجعة الدرس <span class="book">ص 22</span></h2>
+  <h2><span class="num">10</span>مراجعة الدرس <span class="book">ص 22</span></h2>
   <div id="revOpen"></div>
   <h3>صنّف المحاليل حسب قيم pH <span class="book">سؤال 2</span></h3>
   <div id="revSort"></div>
@@ -473,7 +485,7 @@ body{overflow-x:hidden}
 </section>
 
 <section class="sec" id="b10">
-  <h2><span class="num">10</span>مراجعة الوحدة 6: الحموض والقواعد <span class="book">ص 26 – 29</span></h2>
+  <h2><span class="num">11</span>مراجعة الوحدة 6: الحموض والقواعد <span class="book">ص 26 – 29</span></h2>
   <p class="lead">أسئلة مراجعة الوحدة كاملةً من كتاب الطالب، مع الإجابات النموذجية من دليل المعلم. حلّ بنفسك أولًا.</p>
   <h3>1. أكتب المفهوم المناسب لكل جملة من الجمل الآتية</h3>
   <div class="q" id="uConcepts"></div>
@@ -492,7 +504,7 @@ body{overflow-x:hidden}
 </section>
 
 <section class="sec" id="b11">
-  <h2><span class="num">11</span>أسئلة تحاكي الاختبارات الدولية TIMSS <span class="book">كتاب الأنشطة ص 15 – 16</span></h2>
+  <h2><span class="num">12</span>أسئلة تحاكي الاختبارات الدولية TIMSS <span class="book">كتاب الأنشطة ص 15 – 16</span></h2>
   <p class="lead">أسئلة بمستوى الاختبارات الدولية، والإجابات النموذجية من ملحق دليل المعلم.</p>
   <div id="tm1"></div>
   <p><b>2.</b> قاس أحد الطلبة قيمة pH لمحلول (X) في أثناء إضافة حجوم مختلفة من المحلول (Y) إليه تدريجيًّا، ومثّل البيانات التي حصل عليها كما في الرسم البياني الآتي:</p>
@@ -506,6 +518,10 @@ body{overflow-x:hidden}
 
 <script>(function(){
 const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
 const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 LX.$=$; LX.$$=$$;
 let total=0, got=0, answered=0;
@@ -802,6 +818,27 @@ LX.open('#tm34',[
  {q:'4. أجرت مجموعة طالبات اختبارات عدّة لـ (3) محاليل لتصنيفها إذا كانت خلًّا أو مادة تنظيف أو ملح طعام؛ وذلك باستخدام (3) أوراق من ورق تبّاع الشمس ذات لون واحد في كل خطوة. وباستخدام مفتاح التصنيف، استطاعت الطالبات تصنيف المحاليل. <b>أصف</b> الخطوات التي قامت بها الطالبات لتصنيف المحاليل إلى خلّ، ومادة تنظيف، وملح طعام.',lvl:3,a:'1) أرقّم أنابيب الاختبار 1، 2، 3 وأضع في كل منها <bdi>2 mL</bdi> من أحد المحاليل.<br>2) أضع قطرة من كل محلول على ورقة تبّاع شمس <b>حمراء</b>، وألاحظ التغيّر في لونها؛ المحلول الذي يغيّر لونها إلى الأزرق هو <b>مادة التنظيف</b>.<br>3) أضيف قطرة من كل من المحلولين الباقيين إلى ورقة تبّاع شمس <b>زرقاء</b>؛ المحلول الذي يغيّر لونها إلى الأحمر هو <b>الخلّ</b>، والمحلول الذي لا يغيّر لون الورقتين الحمراء والزرقاء هو <b>محلول ملح الطعام</b>.<br>(ويمكن البدء بالورقة الزرقاء أولًا بالطريقة نفسها.)'}]);
 
 LX.init();
+
+/* ---------- ورقة العمل (دليل المعلم) ---------- */
+
+(function(){
+ const M=[[1,'🩺','عصارة المعدة'],[2,'🍋','الليمون'],[3,'🍏','التفاح'],[4,'🍅','الطماطم'],[6.5,'🥛','الحليب'],[7,'💧','الماء النقي'],[8.3,'🧂','صودا الخبز'],[10,'🧼','الصابون'],[11,'🧴','الأمونيا'],[13.5,'🧪','منظّف الأفران']];
+ const C=['#e5232a','#ee4a2a','#f47a2a','#f9a72b','#f3d23a','#cfe13a','#8fca3f','#4db34a','#2ea76a','#2d9c9e','#3d86c6','#3f62b4','#4e4aa6','#5e3d98','#6b2f8a'];
+ const X=v=>30+v*38; let s='';
+ C.forEach((c,i)=>{ s+='<rect x="'+(X(i)-17)+'" y="120" width="34" height="30" rx="4" fill="'+c+'"/><text x="'+X(i)+'" y="141" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">'+i+'</text>'; });
+ M.forEach((m,i)=>{ const y=i%2?84:38; s+='<line x1="'+X(m[0])+'" y1="'+(y+12)+'" x2="'+X(m[0])+'" y2="120" stroke="#9fb0c8"/><text x="'+X(m[0])+'" y="'+(y+6)+'" font-size="22" text-anchor="middle">'+m[1]+'</text><text x="'+X(m[0])+'" y="'+(y-16)+'" font-size="13" font-weight="600" text-anchor="middle" fill="#3d4a66">'+m[2]+'</text>'; });
+ s+='<text x="'+X(0)+'" y="178" font-size="14" fill="#c62828">← أكثر حمضية</text><text x="'+X(7)+'" y="178" font-size="14" text-anchor="middle" fill="#2e7d32">متعادل</text><text x="'+X(14)+'" y="178" font-size="14" text-anchor="end" fill="#4e3a9a">أكثر قاعدية →</text>';
+ document.querySelector('#ws3S').innerHTML=s;
+ LX.quiz('#ws3Q',[{q:'1. هل يمكنني استخدام ورقة تبّاع الشمس أو الكواشف الأخرى التي استخدمتها لتحديد المادة <b>الأكثر</b> حمضيةً أو الأكثر قاعديةً؟',lvl:3,
+   o:['لا؛ لأن ورقة تبّاع الشمس يتغيّر لونها إلى الأحمر للحموض جميعها، وإلى الأزرق للقواعد جميعها','نعم؛ فكلما كان الحمض أقوى صار اللون الأحمر أغمق بوضوح','نعم؛ لأن ورقة تبّاع الشمس تُعطي رقمًا لكل مادة'],a:0,
+   why:'ورقة تبّاع الشمس تخبرني بنوع المادة فقط (حمض أو قاعدة)، ولا تخبرني بدرجة حمضيتها؛ لذلك نحتاج إلى مقياس رقمي هو الرقم الهيدروجيني pH.'},
+  {q:'⭐ أيّ المادتين في الشكل أكثر حمضيةً: الطماطم أم الليمون؟ وكم مرّةً تقريبًا؟',lvl:3,o:['الليمون، بنحو 100 مرة','الطماطم، بنحو مرّتين','الليمون، بنحو مرّتين'],a:0,
+   why:'pH الليمون 2 وpH الطماطم 4: الفرق خطوتان، وكل خطوة على التدريج تعني 10 أضعاف؛ فالليمون أكثر حمضية بنحو 10 × 10 = 100 مرة.'}]);
+ LX.open('#ws3Open',[
+  {q:'2. أقترح وأفراد مجموعتي مفهومًا علميًّا يدلّ على ما أراه في الشكل أعلاه.',lvl:2,a:'<b>مقياس درجة الحموضة</b> (الرقم الهيدروجيني pH). فكّر: ماذا تمثّل الأرقام في أسفل الشكل؟ ما أصغر رقم؟ ما أكبر رقم؟ هل يمثّل الشكل تدرّجًا في الأرقام؟'},
+  {q:'3. ألخّص بلغتي المفهوم الذي اقترحته.',lvl:3,a:'<b>مقياس درجة الحموضة:</b> تدرّج رقمي بين (0 – 14) يحدّد درجة الحموضة لمحاليل الموادّ؛ فالمحلول الحمضي تكون قيمته من 0 إلى أقل من 7، وعند 7 يكون متعادلًا (لا يحمل خصائص حمضية ولا قاعدية)، والمحاليل القاعدية لها قيم أكبر من 7.'}]);
+})();
+
 </script>
 </body>
 </html>
