@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 3: الضوء مفهومه وخصائصه | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+
+.lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+.big{font-size:22px;font-weight:800;color:var(--navy)}
+.spec{display:flex;direction:ltr;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:10px 0 4px}
+.spec button{appearance:none;border:0;flex:1;min-width:0;padding:14px 2px;color:#fff;font-weight:700;font-size:13px;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.45);line-height:1.3;touch-action:manipulation}
+.spec button.on{outline:3px solid var(--navy);outline-offset:-3px;filter:brightness(1.1)}
+.spec button.vis{flex:1.25;background:linear-gradient(90deg,#d01818,#f07a10,#f2d40e,#2fb24a,#1c7fd6,#3b2fb0,#7a24b8)}
+.specax{display:flex;justify-content:space-between;direction:ltr;font-size:13px;color:var(--muted)}
+.specax span{direction:rtl}
+.infobox{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;margin-top:10px;min-height:120px}
+.ebar{height:12px;border-radius:6px;background:#e9edf5;overflow:hidden;margin:4px 0 8px}
+.ebar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold),var(--acid));transition:width .35s}
+.wl{height:70px;border-radius:12px;border:1px solid var(--line);transition:background .2s}
+.lab .slider{direction:ltr}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+.dest{display:flex;flex-wrap:wrap;gap:6px}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.calc input{width:110px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;text-align:center;direction:ltr}
+.track{position:relative;height:46px;background:#0f2742;border-radius:12px;overflow:hidden;margin:10px 0}
+.track .ph{position:absolute;top:13px;width:20px;height:20px;border-radius:50%;background:radial-gradient(#fff9c4,#f5c518);box-shadow:0 0 14px #ffe36e;right:8px}
+.track .e1,.track .e2{position:absolute;top:8px;font-size:26px;line-height:1}
+.track .e1{right:6px}.track .e2{left:8px}
+.seeflow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:10px 0}
+.seeflow .st{border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;background:#fff;opacity:.35;transition:.3s;font-size:15px}
+.seeflow .st.on{opacity:1;border-color:var(--teal);background:#e8f7f5}
+.seeflow .ar{color:var(--muted)}
+.ang{font-weight:800}
+.ang.i{color:#d6453d}.ang.r{color:#2f6fd6}
+.prob{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdff;margin:8px 0}
+.dg{direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الفصل الثاني · الوحدة 7: الضوء</div><div class="ttl">الدرس 3: الضوء: مفهومه وخصائصه</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 7 · الدرس الأول · كتاب الطالب ص 32 إلى 40</div>
+  <h1>الضوء: مفهومه وخصائصه <span class="en" style="color:#cfe3ff">Light: Concept and Properties</span></h1>
+  <p><b>الفكرة الرئيسة:</b> للضوء المرئي سلوك وخصائص تميّزه عن غيره من الموجات، وتُسهم في تحسين حياة الإنسان. ويُعدّ انعكاس الضوء من هذه الخصائص.</p>
+  <div class="tags"><span class="tag">💡 الجزء 1: طبيعة الضوء وخصائصه</span><span class="tag">🪞 الجزء 2: انعكاس الضوء</span><span class="tag">🔬 9 محاكاة تفاعلية</span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><circle cx="50" cy="50" r="16" fill="none" stroke="#fff" stroke-width="3"/><g stroke="#fff" stroke-width="3"><path d="M50 8v14M50 78v14M8 50h14M78 50h14M20 20l10 10M70 70l10 10M80 20l-10 10M30 70l-10 10"/></g></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: طبيعة الضوء وخصائصه<small>الطيف، السرعة، الظلال</small></button><button type="button" data-p="p2">الجزء 2: انعكاس الضوء<small>أنواعه، قانوناه، مراجعة الدرس</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc">
+  <a href="#a1">تمهيد</a><a href="#a2">كيف ينتقل الضوء؟</a><a href="#a3">الطيف الكهرمغناطيسي</a><a href="#a4">الضوء المرئي</a><a href="#a5">سرعة الضوء</a><a href="#a6">الخطوط المستقيمة والظلال</a><a href="#a7">شفاف أم معتم؟</a><a href="#a8">الربط بالطب</a><a href="#a9">الضوء والصوت</a><a href="#a10">خلاصة الجزء 1</a>
+</nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>تمهيد: إنترنت من المصباح! <span class="book">ص 32</span></h2>
+  <p>توصّل العلماء إلى تقنية حديثة تستخدم <b>مصابيح ضوئية خاصة</b> لتكون أجهزة إرسال للإنترنت اللاسلكي؛ فأصبح بإمكان ركّاب الطائرات تصفّح الإنترنت باستخدام إشارات تُبَثّ من مصابيح ضوئية على متن الطائرة. يعتمد عمل هذه المصابيح على بثّ موجات الضوء التي تنقل بدورها البيانات إلى أجهزة الاستقبال.</p>
+  <div class="q" id="poll">
+    <div class="qt">بمَ تتشابه موجات الضوء التي تنقل الإنترنت مع ضوء المصباح العادي؟</div>
+    <button class="chip" data-v="a" type="button">لا تشابه بينهما</button>
+    <button class="chip" data-v="b" type="button">كلاهما موجات ضوئية لكنها تختلف في طريقة استخدامها</button>
+    <div class="fb" id="pollfb"></div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: تقنية Li-Fi</b> يُطفئ المصباح ويُشعله ملايين المرات في الثانية بسرعة لا تلاحظها العين؛ فـ«مُضاء» يمثّل الرقم 1 و«مُطفأ» يمثّل 0، وبهذه الطريقة تُرسَل البيانات الرقمية. ولأن الضوء لا ينفذ من الجدران المعتمة فإن هذه الشبكة أكثر أمانًا داخل الغرفة.</div>
+  <h3>نتاجات التعلّم</h3>
+  <ul>
+    <li>أوضّح العلاقة بين الضوء المرئي والإبصار.</li>
+    <li>أوضّح خصائص الموجات الضوئية.</li>
+    <li>أصنّف الانعكاس إلى انعكاس منتظم وانعكاس غير منتظم.</li>
+    <li>أبيّن أهمية الانعكاس المنتظم والانعكاس غير المنتظم في التطبيقات العملية.</li>
+    <li>أستقصي قانونَي الانعكاس بالتجربة عمليًّا.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> موجات كهرمغناطيسية <span class="en">Electromagnetic Waves</span> · الضوء المرئي <span class="en">Visible Light</span> · انعكاس الضوء <span class="en">Light Reflection</span> · انعكاس منتظم <span class="en">Specular Reflection</span> · انعكاس غير منتظم <span class="en">Diffuse Reflection</span></p>
+  <div class="note">🔦 قبل أن تبدأ، نفّذ نشاط <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D8%B3%D8%AA%D9%83%D8%B4%D8%A7%D9%81%D9%8A%20-%20%D8%A7%D8%AE%D8%AA%D9%84%D8%A7%D9%81%20%D9%85%D9%88%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B6%D9%88%D8%A1%20%D9%81%D9%8A%20%D8%B7%D8%A7%D9%82%D8%AA%D9%87%D8%A7.html"><b>أستكشف: اختلاف موجات الضوء في طاقتها</b></a> (ص 33).</div>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>كيف ينتقل الضوء؟ <span class="book">ص 34</span></h2>
+  <p>ينتقل الضوء على شكل <b>موجات</b> تنتشر في الاتجاهات جميعها <b>من دون الحاجة إلى وسط ينقلها</b>، تُسمّى <span class="kw">موجات كهرمغناطيسية</span> <span class="en">Electromagnetic Waves</span>؛ إذ يمكن لموجات الضوء الانتقال في الفضاء الخارجي، فنحن نرى النجوم على الرغم من عدم وجود وسط ينقل ضوءها إلينا.</p>
+  <div class="lab2 lab">
+    <svg id="jar" viewBox="0 0 320 230" class="svgbox"></svg>
+    <div>
+      <p style="margin-top:0">داخل ناقوس زجاجي هاتف يضيء شاشته ويرنّ. نسحب الهواء من الناقوس بمضخّة تفريغ:</p>
+      <input type="range" class="slider" id="airSl" min="0" max="100" value="100">
+      <div class="readout"><div class="m">الهواء داخل الناقوس: <b id="airV">100%</b></div></div>
+      <div class="readout"><div class="m">💡 الضوء: <b id="litV">يصل</b></div><div class="m">🔔 الصوت: <b id="sndV">يصل</b></div></div>
+      <div class="note" id="jarNote">حرّك المؤشّر لتسحب الهواء.</div>
+    </div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق</div><div id="chkJar"></div></div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>الطيف الكهرمغناطيسي <span class="book">ص 34 · الشكل 1</span></h2>
+  <p>تتوزّع الموجات الكهرمغناطيسية على شكل طيف يُسمّى <b>الطيف الكهرمغناطيسي</b>، ينقسم أقسامًا عدّة، منها: الأشعة فوق البنفسجية، والأشعة السينية، والأشعة تحت الحمراء، وموجات المايكروويف، وموجات الراديو، و<span class="kw">الضوء المرئي</span> <span class="en">Visible Light</span> الذي يشتمل على ألوان الطيف، وهو موضوع وحدتنا.</p>
+  <p class="lead">انقر أيّ قسم لتتعرّفه:</p>
+  <div class="spec" id="spec"></div>
+  <div class="specax"><span>⟵ طاقة أقلّ</span><span>طاقة أكبر ⟶</span></div>
+  <div class="infobox" id="specInfo">انقر قسمًا من الطيف.</div>
+  <div class="elite"><b>⭐ إثراء: ما الذي يختلف بين أقسام الطيف؟</b> كل الموجات الكهرمغناطيسية تسير في الفراغ بالسرعة نفسها (سرعة الضوء)، لكنها تختلف في <b>طولها الموجي</b> (المسافة بين قمّتين متتاليتين)، وفي <b>ترددها</b> (عدد الموجات في الثانية). كلّما قصر الطول الموجي زاد التردد وزادت <b>الطاقة</b>؛ لذلك الأشعة السينية وأشعة غاما خطرة على الخلايا الحيّة، بينما موجات الراديو آمنة نسبيًّا. والعلاقة بينها: <span class="chem">c = λ × f</span>.</div>
+  <div class="chk"><div class="h">✔ أتحقّق: أعرّف الموجات الكهرمغناطيسية</div><div id="chkEM"></div></div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>الضوء المرئي: الجزء الذي تراه العين</h2>
+  <p>الضوء المرئي جزء صغير جدًّا من الطيف الكهرمغناطيسي، وهو الجزء الوحيد الذي تستطيع <b>العين</b> الإحساس به. حرّك المؤشّر لتغيّر الطول الموجي:</p>
+  <div class="lab">
+    <div class="wl" id="wlBox"></div>
+    <input type="range" class="slider" id="wlSl" min="300" max="800" value="550">
+    <div class="readout"><div class="m">الطول الموجي: <b id="wlV">550</b> <span class="en">nm</span></div><div class="m">اللون: <b id="wlC">أخضر</b></div><div class="m">الطاقة: <b id="wlE">متوسطة</b></div></div>
+    <div class="ebar"><i id="wlBar"></i></div>
+    <p style="font-size:14px;color:var(--muted);margin:0">النانومتر <span class="en">nm</span> جزء من مليار جزء من المتر.</p>
+  </div>
+  <div id="q4"></div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>خصائص الضوء: السرعة الكبيرة <span class="book">ص 35 · تطبيق الرياضيات ص 40</span></h2>
+  <p>للضوء خصائص عدّة، منها <b>سرعته الكبيرة</b>، وتُعدّ سرعته أكبر سرعة تمكّن العلماء من قياسها؛ فهو يستطيع أن يقطع مسافات كبيرة في مدّة زمنية صغيرة. سرعة الضوء في الفراغ تساوي تقريبًا:</p>
+  <div class="eq"><span class="f">c ≈ 3 × 10<sup>8</sup> m/s</span> &nbsp; أي 300 000 كيلومتر في الثانية الواحدة!</div>
+  <div class="lab">
+    <b>اختر وجهة الضوء:</b>
+    <div class="dest" id="dest"></div>
+    <div class="track"><span class="e1" id="tr1">☀️</span><span class="e2" id="tr2">🌍</span><span class="ph" id="ph"></span></div>
+    <div class="readout"><div class="m">المسافة: <b id="dD">—</b></div><div class="m">الزمن = المسافة ÷ السرعة: <b id="dT">—</b></div></div>
+    <p style="font-size:13px;color:var(--muted);margin:4px 0 0">حركة الفوتون في الشريط مُبطّأة لتتمكّن من رؤيتها.</p>
+  </div>
+  <h3>تطبيق الرياضيات: أحسب بنفسي <span class="book">ص 40 · سؤال 7</span></h3>
+  <div class="prob">أحسب الزمن اللازم لضوء الشمس للوصول إلى الأرض، إذا علمت أن سرعة الضوء <span class="chem">3 × 10<sup>8</sup> m/s</span> تقريبًا، وأن متوسّط بُعد الشمس عن الأرض يساوي <span class="chem">15 × 10<sup>10</sup> m</span>.
+    <div class="calc">الزمن = <input id="sunIn" inputmode="decimal" placeholder="?"> ثانية <button class="btn sm" id="sunChk" type="button">تحقّق</button></div>
+    <div class="fb" id="sunFb"></div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: نرى الماضي!</b> بما أن ضوء الشمس يحتاج إلى نحو 8 دقائق و20 ثانية ليصلنا، فنحن نرى الشمس كما كانت قبل 8 دقائق. وضوء بعض النجوم يحتاج إلى آلاف السنين، لذلك يقيس الفلكيون المسافات بوحدة <b>السنة الضوئية</b>: المسافة التي يقطعها الضوء في سنة كاملة (نحو <span class="chem">9.5 × 10<sup>15</sup> m</span>). وهي وحدة <b>مسافة</b> وليست وحدة زمن.</div>
+  <div id="q5"></div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>ينتقل الضوء في خطوط مستقيمة: الظلال <span class="book">ص 35 · الشكل 2</span></h2>
+  <p>ينتقل الضوء في خطوط مستقيمة؛ فهو يسلك أقصر مسار بين نقطتين (في الوسط المتجانس). ونتيجة لذلك تتكوّن <b>الظلال</b> للأجسام عندما يحجب الجسم <b>المعتم</b> أشعة الضوء عن منطقة معيّنة.</p>
+  <div class="lab2 lab">
+    <svg id="shadow" viewBox="0 0 400 260" class="svgbox"></svg>
+    <div>
+      <b>حرّك الجسم المعتم بين المصباح والشاشة:</b>
+      <input type="range" class="slider" id="objSl" min="90" max="330" value="180">
+      <div class="readout"><div class="m">طول الجسم: <b><bdi>4 cm</bdi></b></div><div class="m">طول الظل: <b id="shV">—</b></div></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="bigSrc"> ⭐ مصدر ضوء كبير (مصباح عريض)</label>
+      <div class="note" id="shNote" style="font-size:15px"></div>
+    </div>
+  </div>
+  <div id="q6"></div>
+</section>
+
+<section class="sec" id="a7">
+  <h2><span class="num">7</span>شفاف أم معتم؟ <span class="book">ص 35</span></h2>
+  <p>ينتقل الضوء عبر الأوساط <b>الشفافة</b>؛ لذا ينفذ الضوء من الزجاج الشفاف، بينما لا ينفذ من الأجسام <b>المعتمة</b>؛ فعند سقوطه عليها فإنها تمتصّ جزءًا منه، وينعكس عن سطحها الجزء المتبقّي منه أيضًا.</p>
+  <div id="sortTr"></div>
+  <div class="elite"><b>⭐ إثراء: الأجسام شبه الشفافة</b> بعض الموادّ، مثل الزجاج المصنفر وورق الزبدة والستائر الرقيقة، ينفذ منها <b>جزء</b> من الضوء لكنه يتشتّت، فلا نرى الأجسام خلفها بوضوح. لاحظ أن الأمر ليس «نعم أو لا»: الماء الصافي شفاف إذا كان قليل العمق، لكن في أعماق البحر العميقة لا يصل ضوء الشمس (بعد نحو <bdi>1000 m</bdi> يسود ظلام تام).</div>
+</section>
+
+<section class="sec" id="a8">
+  <h2><span class="num">8</span>الربط بالطب: الأشعة السينية <span class="book">ص 35</span></h2>
+  <p>تختلف الأشعة السينية <span class="en">X-Rays</span> عن الضوء في بعض خصائصها؛ لذا تُستخدم طبيًّا في مجال التصوير الإشعاعي لتصوير العظام والأسنان، والكشف عن بعض الالتهابات في الأعضاء الداخلية للجسم؛ وذلك بسبب <b>طاقتها العالية</b> التي تمكّنها من اختراق طبقات الجلد للوصول إلى العضو المطلوب.</p>
+  <div class="flips">
+    <div class="flip"><div class="ic">🦴</div><div class="front">لماذا تظهر العظام بيضاء في صورة الأشعة؟</div><div class="back">العظام أكثر كثافة فتمتصّ الأشعة السينية ولا تسمح بمرورها، فلا يصل الإشعاع إلى الفيلم خلفها فيبقى فاتحًا، بينما تنفذ الأشعة من الجلد والعضلات فيسودّ الفيلم.</div></div>
+    <div class="flip"><div class="ic">🦺</div><div class="front">لماذا يرتدي المريض مريولًا من الرصاص؟</div><div class="back">لحماية الأعضاء الأخرى من الأشعة؛ فلهذه الأشعة أضرار بالغة على الجسم إذا تعرّض لها مدّة طويلة، والرصاص يمتصّها.</div></div>
+    <div class="flip"><div class="ic">🚪</div><div class="front">لماذا يخرج فنّي الأشعة من الغرفة؟</div><div class="back">لأنه يتعرّض للأشعة يوميًّا مرّات كثيرة، فيجب الانتباه إلى إرشادات فنّي التصوير لتجنّب أضرارها المتراكمة.</div></div>
+  </div>
+</section>
+
+<section class="sec" id="a9">
+  <h2><span class="num">9</span>أبحث: موجات الضوء وموجات الصوت <span class="book">ص 35</span></h2>
+  <p>تُعدّ موجات الصوت <b>موجات ميكانيكية</b> <span class="en">Mechanical Waves</span>. صنّف العبارات الآتية في المكان المناسب:</p>
+  <div id="sortWav"></div>
+</section>
+
+<section class="sec" id="a10">
+  <h2><span class="num">10</span>خلاصة الجزء 1</h2>
+  <div class="terms">
+    <div class="term"><b>الموجات الكهرمغناطيسية</b>: موجات تنتشر في الاتجاهات جميعها من دون الحاجة إلى وسط ينقلها.</div>
+    <div class="term"><b>الضوء المرئي</b>: جزء من الطيف الكهرمغناطيسي يشتمل على ألوان الطيف، وتحسّ به العين.</div>
+    <div class="term"><b>خصائص الضوء</b>: سرعته الكبيرة، وينتقل في خطوط مستقيمة، وينفذ من الأجسام الشفافة، ولا ينفذ من المعتمة.</div>
+  </div>
+  <div id="q10"></div>
+  <div class="btnrow" style="justify-content:center;margin-top:16px"><button class="btn" type="button" onclick="showPart('p2')">انتقل إلى الجزء 2: انعكاس الضوء ←</button></div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc">
+  <a href="#b1">انعكاس الضوء</a><a href="#b2">منتظم وغير منتظم</a><a href="#b3">كيف نرى؟</a><a href="#b4">قانونا الانعكاس</a><a href="#b5">أمثلة محلولة</a><a href="#b6">تدرّب</a><a href="#b7">تحدٍّ ⭐</a><a href="#b8">مراجعة الدرس</a>
+</nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>انعكاس الضوء <span class="book">ص 36</span></h2>
+  <p>عند سقوط الضوء على سطح ما؛ فإن جزءًا منه يرتدّ عن السطح، ويُسمّى ارتداد الضوء عن سطح ما <span class="kw">انعكاسًا</span> <span class="en">Reflection</span>. وهو نوعان:</p>
+  <div class="grid2">
+    <div class="term"><b>🪞 انعكاس منتظم</b> <span class="en">Specular Reflection</span><br>تنعكس فيه الأشعة الضوئية التي تسقط متوازية عن السطوح العاكسة المصقولة، مثل المرايا، باتجاه واحد متوازية مع بعضها.</div>
+    <div class="term"><b>🪵 انعكاس غير منتظم</b> <span class="en">Diffuse Reflection</span><br>تنعكس فيه الأشعة الضوئية التي تسقط متوازية عن السطوح غير المصقولة، مثل السطوح الخشبية، باتجاهات مختلفة.</div>
+  </div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>مختبر: من المرآة إلى الخشب <span class="book">ص 36 · الشكل 3</span></h2>
+  <div class="lab2 lab">
+    <svg id="rough" viewBox="0 0 400 250" class="svgbox"></svg>
+    <div>
+      <b>خشونة السطح:</b>
+      <input type="range" class="slider" id="rgSl" min="0" max="100" value="0">
+      <div class="readout"><div class="m">السطح: <b id="rgK">مصقول (مرآة)</b></div><div class="m">نوع الانعكاس: <b id="rgT">منتظم</b></div></div>
+      <div class="btnrow"><button class="btn sm ghost" id="rgNew" type="button">🔄 سطح آخر بالخشونة نفسها</button></div>
+      <div class="note" style="font-size:15px">يسبّب الانعكاس المنتظم عن السطوح المصقولة تكوّن <b>صور واضحة</b> للأجسام فيها، أما غير المنتظم فيجعلنا نرى الجسم من <b>كل الاتجاهات</b>.</div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: قانون الانعكاس لا «يتعطّل» على السطح الخشن!</b> كبّر أيّ سطح خشن تجده مكوّنًا من أجزاء صغيرة مائلة باتجاهات مختلفة. كل شعاع يخضع لقانون الانعكاس تمامًا عند نقطة سقوطه، لكن العمود المقام يختلف من نقطة لأخرى؛ لذلك تتبعثر الأشعة. لهذا يقول الكتاب: ينطبق قانونا الانعكاس على الانعكاس المنتظم وغير المنتظم.</div>
+  <h3>أين نحتاج كل نوع؟</h3>
+  <div id="sortUse"></div>
+  <div class="chk"><div class="h">✔ أتحقّق</div><div id="chkKinds"></div></div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>كيف نرى الأجسام؟ <span class="book">ص 36</span></h2>
+  <p>تحدث عملية الإبصار عند وصول الأشعة الضوئية المنعكسة عن الجسم إلى العين، ثم تنتقل رسائل عصبية إلى مراكز محدّدة في الدماغ، حيث تتمّ ترجمة هذه الرسائل إلى صور وأشكال.</p>
+  <div class="lab">
+    <svg id="eyeSvg" viewBox="0 0 420 170" class="svgbox"></svg>
+    <div class="seeflow" id="seeflow">
+      <span class="st">💡 مصدر ضوء</span><span class="ar">←</span><span class="st">🍎 ينعكس عن الجسم</span><span class="ar">←</span><span class="st">👁 يدخل العين</span><span class="ar">←</span><span class="st">⚡ رسائل عصبية</span><span class="ar">←</span><span class="st">🧠 الدماغ يترجمها صورة</span>
+    </div>
+    <div class="btnrow" style="justify-content:center"><button class="btn sm" id="seeGo" type="button">▶ شغّل مسار الإبصار</button><button class="btn sm ghost" id="seeOld" type="button">ماذا اعتقد العلماء القدماء؟</button></div>
+    <div class="note" id="seeNote" style="display:none"></div>
+  </div>
+  <div class="note"><b>🔎 أبحث:</b> فسّر العالم العربي المسلم <b>الحسن بن الهيثم</b> كيفية حدوث الرؤية مخالفًا بتفسيره اعتقادات العلماء السابقين. أُعدّ تقريرًا عن تفسير ابن الهيثم وتفسير العلماء السابقين لكيفية حدوث الرؤية، وأناقش زملائي/زميلاتي فيه.</div>
+  <div class="chk"><div class="h">✔ أتحقّق: ما نوعا الانعكاس؟</div><div id="chkSee"></div></div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>قانونا الانعكاس <span class="book">ص 37 – 38 · الشكل 4</span></h2>
+  <p>عند ارتداد الضوء عن سطح عاكس يظهر: <b style="color:#d6453d">الشعاع الساقط</b>، و<b style="color:#2f6fd6">الشعاع المنعكس</b>، و<b>العمود المقام</b>: خطّ وهمي عمودي على السطح العاكس عند نقطة السقوط.</p>
+  <ul>
+    <li><span class="ang i">زاوية السقوط θ<sub>i</sub></span>: الزاوية المحصورة بين الشعاع الساقط والعمود المقام على السطح العاكس عند نقطة السقوط، ويُرمز لها بالرمز θ (ثيتا).</li>
+    <li><span class="ang r">زاوية الانعكاس θ<sub>r</sub></span>: الزاوية المحصورة بين الشعاع المنعكس والعمود المقام على السطح العاكس عند نقطة السقوط.</li>
+  </ul>
+  <div class="lab2 lab">
+    <svg id="refl" viewBox="0 0 400 270" class="svgbox" style="touch-action:none"></svg>
+    <div>
+      <b>اسحب مصدر الليزر 🔴 أو استخدم المؤشّر:</b>
+      <input type="range" class="slider" id="thSl" min="0" max="85" value="35">
+      <div class="readout"><div class="m">زاوية السقوط: <b class="ang i dg" id="thI"><bdi>35°</bdi></b></div><div class="m">زاوية الانعكاس: <b class="ang r dg" id="thR"><bdi>35°</bdi></b></div></div>
+      <div class="readout"><div class="m">الزاوية بين الشعاع الساقط والمرآة: <b id="thM" class="dg"><bdi>55°</bdi></b></div><div class="m">الزاوية بين الشعاعين: <b id="thB" class="dg"><bdi>70°</bdi></b></div></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="showN" checked> أظهِر العمود المقام والزوايا</label>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="term"><b>قانون الانعكاس الأول</b>: الشعاع الساقط والشعاع المنعكس والعمود المقام على السطح العاكس عند نقطة السقوط، تقع جميعها في <b>مستوى واحد</b> عمودي على السطح العاكس.</div>
+    <div class="term"><b>قانون الانعكاس الثاني</b>: زاوية السقوط تساوي زاوية الانعكاس. <span class="chem">θ<sub>i</sub> = θ<sub>r</sub></span></div>
+  </div>
+  <div class="warn"><b>انتبه! خطأ شائع:</b> زاوية السقوط تُقاس من <b>العمود المقام</b> وليس من سطح المرآة. فإذا صنع الشعاع زاوية <bdi>30°</bdi> مع سطح المرآة فإن زاوية سقوطه <bdi>60°</bdi>.</div>
+  <div class="note">🧪 نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%86%D9%85%D8%B0%D8%AC%D8%A9%20%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%20%D8%A7%D9%84%D8%A7%D9%86%D8%B9%D9%83%D8%A7%D8%B3.html"><b>تجربة الدرس: نمذجة قانونَي الانعكاس</b></a> بالليزر والمنقلة في المختبر الافتراضي.</div>
+  <div class="chk"><div class="h">✔ أتحقّق</div><div id="chkLaw"></div></div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">5</span>أمثلة محلولة <span class="book">ص 39</span></h2>
+  <div class="prob"><b>مثال 1:</b> سقط شعاع ضوئي على مرآة مستوية بحيث صنع مع سطحها زاوية <b><bdi>60°</bdi></b>. أ) أحدّد زاوية الانعكاس على الشكل. ب) أجد مقدار كلٍّ من زاوية السقوط وزاوية الانعكاس.
+    <div class="btnrow"><button class="btn sm ghost" data-ex="1" type="button">اعرض الحلّ خطوة بخطوة</button></div>
+    <div class="reveal-a" id="ex1"><b>الحل:</b> أ) أرسم عمودًا مقامًا على السطح العاكس عند نقطة السقوط، فتكون زاوية الانعكاس محصورة بينه وبين الشعاع المنعكس.<br>ب) زاوية السقوط: <span class="chem">θ<sub>i</sub> = <bdi>90°</bdi> − <bdi>60°</bdi> = <bdi>30°</bdi></span><br>وبتطبيق قانون الانعكاس الثاني: <span class="chem">θ<sub>r</sub> = θ<sub>i</sub> = <bdi>30°</bdi></span><div class="btnrow"><button class="btn sm" type="button" onclick="setTheta(30)">اعرضه على المحاكاة ↑</button></div></div>
+  </div>
+  <div class="prob"><b>مثال 2:</b> صنع الشعاع الساقط زاوية مقدارها <b><bdi>135°</bdi></b> مع سطح المرآة (مقيسة من الجهة الأخرى). أحدّد زاوية السقوط وزاوية الانعكاس وأجد مقدارهما.
+    <div class="btnrow"><button class="btn sm ghost" data-ex="2" type="button">اعرض الحلّ خطوة بخطوة</button></div>
+    <div class="reveal-a" id="ex2"><b>الحل:</b> أرسم عمودًا مقامًا عند نقطة السقوط؛ فالعمود يصنع <bdi>90°</bdi> مع المرآة، وتكون زاوية السقوط الجزء الباقي من الزاوية <bdi>135°</bdi>:<br><span class="chem">θ<sub>i</sub> = <bdi>135°</bdi> − <bdi>90°</bdi> = <bdi>45°</bdi></span><br>وبتطبيق قانون الانعكاس الثاني: <span class="chem">θ<sub>r</sub> = θ<sub>i</sub> = <bdi>45°</bdi></span><div class="btnrow"><button class="btn sm" type="button" onclick="setTheta(45)">اعرضه على المحاكاة ↑</button></div></div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق: ما نصّ قانون الانعكاس الثاني؟</div><div id="chkLaw2"></div></div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">6</span>تدرّب: مسائل متجدّدة</h2>
+  <p>في كل مرة تنقر «مسألة جديدة» تظهر مسألة مختلفة. حلّها في دفترك ثم أدخل الناتج (بالدرجات):</p>
+  <div class="prob" id="gen"><div id="genQ" style="font-weight:700"></div>
+    <div class="calc">الإجابة: <input id="genIn" inputmode="decimal" placeholder="?"> ° <button class="btn sm" id="genChk" type="button">تحقّق</button><button class="btn sm ghost" id="genNew" type="button">مسألة جديدة</button></div>
+    <div class="fb" id="genFb"></div>
+    <div class="readout"><div class="m">صحيحة من المحاولة الأولى: <b id="genS">0</b> / <b id="genN">0</b></div></div>
+  </div>
+</section>
+
+<section class="sec" id="b7">
+  <h2><span class="num">7</span>⭐ تحدٍّ لطلبة التميز: مرآتان وزاوية مضاعفة</h2>
+  <h3>أ) مرآتان متعامدتان: العاكس الركني</h3>
+  <div class="lab2 lab">
+    <svg id="corner" viewBox="0 0 360 260" class="svgbox"></svg>
+    <div>
+      <b>غيّر زاوية الشعاع الداخل:</b>
+      <input type="range" class="slider" id="cnSl" min="20" max="50" value="40">
+      <div class="readout"><div class="m">زاوية الشعاع مع المرآة الأفقية: <b id="cnV" class="dg"><bdi>40°</bdi></b></div></div>
+      <div id="qCorner"></div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ تطبيق حقيقي:</b> ترك روّاد الفضاء على سطح القمر عواكس مكوّنة من ثلاث مرايا متعامدة. يُطلق العلماء نبضة ليزر من الأرض فترتدّ إلى المكان نفسه الذي جاءت منه، ومن زمن الذهاب والعودة يحسبون بُعد القمر بدقّة سنتيمترات. والفكرة نفسها في «عيون القطط» على الطرق والعواكس الخلفية للدرّاجات.</div>
+  <h3>ب) ماذا يحدث إذا دوّرنا المرآة؟</h3>
+  <div class="lab2 lab">
+    <svg id="rot" viewBox="0 0 360 250" class="svgbox"></svg>
+    <div>
+      <b>دوّر المرآة بزاوية α:</b>
+      <input type="range" class="slider" id="rtSl" min="-20" max="20" value="0">
+      <div class="readout"><div class="m">زاوية دوران المرآة α: <b id="rtA" class="dg"><bdi>0°</bdi></b></div><div class="m">مقدار دوران الشعاع المنعكس: <b id="rtB" class="dg"><bdi>0°</bdi></b></div></div>
+      <div id="qRot"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="b8">
+  <h2><span class="num">8</span>مراجعة الدرس <span class="book">ص 40</span></h2>
+  <h3>1. الفكرة الرئيسة: أعدّد أقسام الطيف الكهرمغناطيسي <span class="book">سؤال 1</span></h3>
+  <div id="revSpec"></div>
+  <div id="revOpen"></div>
+  <h3>أستخدم الأرقام: أحدّد زاويتي السقوط والانعكاس <span class="book">سؤال 4</span></h3>
+  <div id="revAng"></div>
+  <h3>أصنّف الانعكاسات عن سطوح الأجسام <span class="book">سؤال 5</span></h3>
+  <div id="revSort"></div>
+  <div id="revOpen2"></div>
+  <h3>اختبر نفسك</h3>
+  <div id="revMcq"></div>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="terms">
+    <div class="term"><b>الموجات الكهرمغناطيسية</b> <span class="en">Electromagnetic Waves</span>: موجات تنتشر في الاتجاهات جميعها من دون الحاجة إلى وسط ينقلها.</div>
+    <div class="term"><b>الضوء المرئي</b> <span class="en">Visible Light</span>: قسم من الطيف الكهرمغناطيسي يشتمل على ألوان الطيف.</div>
+    <div class="term"><b>انعكاس الضوء</b> <span class="en">Light Reflection</span>: ارتداد الضوء عن سطح ما.</div>
+    <div class="term"><b>الانعكاس المنتظم</b> <span class="en">Specular Reflection</span>: تنعكس فيه الأشعة الساقطة متوازية عن السطوح المصقولة باتجاه واحد متوازية.</div>
+    <div class="term"><b>الانعكاس غير المنتظم</b> <span class="en">Diffuse Reflection</span>: تنعكس فيه الأشعة الساقطة متوازية عن السطوح غير المصقولة باتجاهات مختلفة.</div>
+  </div>
+  <div class="nextnav">
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D8%B3%D8%AA%D9%83%D8%B4%D8%A7%D9%81%D9%8A%20-%20%D8%A7%D8%AE%D8%AA%D9%84%D8%A7%D9%81%20%D9%85%D9%88%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B6%D9%88%D8%A1%20%D9%81%D9%8A%20%D8%B7%D8%A7%D9%82%D8%AA%D9%87%D8%A7.html"><small>أستكشف</small><b>اختلاف موجات الضوء في طاقتها</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%86%D9%85%D8%B0%D8%AC%D8%A9%20%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%20%D8%A7%D9%84%D8%A7%D9%86%D8%B9%D9%83%D8%A7%D8%B3.html"><small>تجربة الدرس</small><b>نمذجة قانونَي الانعكاس</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2') showPart('p2');
+const R=Math.PI/180;
+const ln=(x1,y1,x2,y2,c,w,extra)=>'<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+c+'" stroke-width="'+(w||2)+'" '+(extra||'')+'/>';
+const arrowDefs='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker><marker id="ahR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d6453d"/></marker><marker id="ahB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fd6"/></marker><marker id="ahY" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e8a317"/></marker></defs>';
+
+/* ---------- poll ---------- */
+$$('#poll .chip').forEach(c=>c.onclick=()=>{ $$('#poll .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); const f=$('#pollfb'); f.className='fb show '+(c.dataset.v==='b'?'ok':'no'); f.innerHTML=c.dataset.v==='b'?'<b>أحسنت.</b> كلاهما موجات ضوئية تنتشر في الاتجاهات جميعها، لكن ضوء الإنترنت يُشغَّل ويُطفأ بسرعة كبيرة جدًّا لنقل البيانات.':'<b>فكّر مرة أخرى:</b> كلاهما صادر عن مصباح، فكلاهما موجات ضوئية؛ الاختلاف في طريقة استخدامها لنقل البيانات.'; });
+
+/* ---------- bell jar ---------- */
+function jar(){ const a=+$('#airSl').value; $('#airV').textContent=a+'%';
+  let s='<rect x="30" y="200" width="260" height="14" rx="4" fill="#9aa7bb"/><path d="M60 200 V70 a100 60 0 0 1 200 0 V200" fill="rgba(160,200,240,'+(0.08+a/100*0.22)+')" stroke="#7d93b2" stroke-width="3"/><path d="M160 10v-0" />';
+  s+='<rect x="145" y="120" width="30" height="56" rx="6" fill="#222"/><rect x="149" y="126" width="22" height="40" rx="2" fill="#8fd3ff"/>';
+  for(let k=0;k<6;k++){const ang=(-60+k*24)*R; s+=ln(160+Math.cos(ang)*25,140+Math.sin(ang)*25,160+Math.cos(ang)*150,140+Math.sin(ang)*150,'#f5c518',2,'opacity=".8" stroke-dasharray="6 5"');}
+  const op=a/100; for(let k=1;k<=3;k++){ s+='<path d="M'+(185+k*12)+' '+(130-k*8)+' q'+(10+k*3)+' '+(18+k*6)+' 0 '+(36+k*12)+'" fill="none" stroke="#d6453d" stroke-width="3" opacity="'+op+'"/>'; }
+  s+='<rect x="282" y="203" width="26" height="8" fill="#9aa7bb"/><rect x="300" y="188" width="18" height="30" rx="4" fill="#5b6b82"/>';
+  $('#jar').innerHTML=s;
+  $('#litV').textContent='يصل'; $('#sndV').textContent= a>60?'يصل':a>5?'يضعف':'لا يصل';
+  $('#jarNote').innerHTML= a<=5?'<b>الآن الناقوس شبه مفرّغ:</b> ما زلنا نرى الشاشة مضيئة، لكننا لا نسمع الرنين. الضوء لا يحتاج إلى وسط، أما الصوت فيحتاج إلى وسط ينقله.':'حرّك المؤشّر حتى الصفر لتسحب الهواء كله.';
+}
+$('#airSl').oninput=jar; jar();
+LX.quiz('#chkJar',[{q:'نرى ضوء النجوم البعيدة، ولا نسمع أصوات الانفجارات على سطح الشمس. لماذا؟',o:['لأن الضوء أسرع من الصوت فقط','لأن الضوء موجات كهرمغناطيسية لا تحتاج إلى وسط، أما الصوت فيحتاج إلى وسط ولا يوجد وسط في الفضاء','لأن الشمس بعيدة جدًّا','لأن الصوت يمتصّه الغلاف الجوي'],a:1,lvl:2,why:'الفضاء الخارجي شبه فارغ من المادة؛ فالضوء ينتقل فيه، والصوت لا ينتقل.'}]);
+
+/* ---------- spectrum ---------- */
+const SP=[
+ {n:'موجات الراديو',en:'Radio Waves',c:'#6d7f95',e:8,wl:'أطول من <bdi>1 m</bdi> تقريبًا',u:'البثّ الإذاعي والتلفزيوني، والاتصالات اللاسلكية.'},
+ {n:'المايكروويف',en:'Microwaves',c:'#5b8a9e',e:22,wl:'من <bdi>1 mm</bdi> إلى <bdi>1 m</bdi> تقريبًا',u:'أفران المايكروويف، وشبكات الهاتف الخلوي والواي فاي، والرادار.'},
+ {n:'تحت الحمراء',en:'Infrared',c:'#a63c2c',e:38,wl:'من <bdi>750 nm</bdi> إلى <bdi>1 mm</bdi> تقريبًا',u:'الشعور بالدفء من الشمس والمدفأة، وأجهزة التحكّم عن بُعد، وكاميرات الرؤية الليلية والحرارية.'},
+ {n:'الضوء المرئي',en:'Visible Light',c:'',vis:1,e:52,wl:'من <bdi>380 nm</bdi> إلى <bdi>750 nm</bdi> تقريبًا',u:'الإبصار، والإضاءة، والتصوير، وتقنية نقل الإنترنت بالضوء. وهو الجزء الوحيد الذي تراه العين.'},
+ {n:'فوق البنفسجية',en:'Ultraviolet',c:'#6a2bb0',e:68,wl:'من <bdi>10 nm</bdi> إلى <bdi>380 nm</bdi> تقريبًا',u:'تعقيم الأدوات وتنقية المياه، وتكوين فيتامين D في الجلد. والتعرّض الزائد لها يسبّب حروق الجلد.'},
+ {n:'الأشعة السينية',en:'X-Rays',c:'#3c3f8f',e:84,wl:'من <bdi>0.01 nm</bdi> إلى <bdi>10 nm</bdi> تقريبًا',u:'تصوير العظام والأسنان، وفحص الحقائب في المطارات.'},
+ {n:'أشعة غاما',en:'Gamma Rays',c:'#23264f',e:100,wl:'أقصر من <bdi>0.01 nm</bdi>',u:'علاج بعض الأورام وتعقيم الأدوات الطبية. تصدر عن المواد المشعّة، وهي أخطر أقسام الطيف.'}];
+SP.forEach((b,i)=>{ const x=document.createElement('button'); x.type='button'; x.innerHTML=b.n; if(b.vis) x.className='vis'; else x.style.background=b.c; x.onclick=()=>{ $$('#spec button').forEach(z=>z.classList.remove('on')); x.classList.add('on'); $('#specInfo').innerHTML='<div class="big">'+b.n+' <span class="en">'+b.en+'</span></div><div><b>الطول الموجي:</b> <span>'+b.wl+'</span></div><div style="margin-top:4px"><b>الطاقة:</b></div><div class="ebar"><i style="width:'+b.e+'%"></i></div><div><b>من استخداماتها:</b> '+b.u+'</div>'; }; $('#spec').appendChild(x); });
+LX.quiz('#chkEM',[{q:'ما الموجات الكهرمغناطيسية؟',o:['موجات تحتاج إلى وسط مادي لتنتقل فيه','موجات تنتشر في الاتجاهات جميعها من دون الحاجة إلى وسط ينقلها','موجات الصوت فقط','موجات تنتقل في الماء فقط'],a:1,lvl:1,why:'تعريف كتاب الطالب ص 34.'},
+ {q:'⭐ رتّب الآتية تصاعديًّا حسب الطاقة: الأشعة السينية، موجات الراديو، الضوء المرئي.',o:['الراديو، المرئي، السينية','السينية، المرئي، الراديو','المرئي، الراديو، السينية','الراديو، السينية، المرئي'],a:0,lvl:3,noShuffle:true,why:'كلّما قصر الطول الموجي زادت الطاقة: الراديو (الأطول) ثم المرئي ثم السينية (الأقصر).'}]);
+
+/* ---------- visible slider ---------- */
+function wlColor(w){ let r=0,g=0,b=0; if(w>=380&&w<440){r=-(w-440)/60;b=1;} else if(w<490){g=(w-440)/50;b=1;} else if(w<510){g=1;b=-(w-510)/20;} else if(w<580){r=(w-510)/70;g=1;} else if(w<645){r=1;g=-(w-645)/65;} else if(w<=750){r=1;} let f= w<380||w>750?0: w<420?0.3+0.7*(w-380)/40 : w>700?0.3+0.7*(750-w)/50 : 1; const h=v=>Math.round(255*Math.pow(v*f,0.8)).toString(16).padStart(2,'0'); return '#'+h(r)+h(g)+h(b); }
+function wlName(w){ return w<380?'غير مرئي (فوق البنفسجية)':w<450?'بنفسجي':w<495?'أزرق':w<570?'أخضر':w<590?'أصفر':w<620?'برتقالي':w<=750?'أحمر':'غير مرئي (تحت الحمراء)'; }
+function wl(){ const w=+$('#wlSl').value; $('#wlV').textContent=w; const nm=wlName(w); $('#wlC').textContent=nm; const vis=w>=380&&w<=750; $('#wlBox').style.background= vis?wlColor(w):'repeating-linear-gradient(45deg,#1b2433,#1b2433 10px,#253045 10px,#253045 20px)'; const e=(800-w)/500; $('#wlBar').style.width=(8+e*92)+'%'; $('#wlE').textContent= e>0.6?'أعلى':e>0.35?'متوسطة':'أقلّ'; }
+$('#wlSl').oninput=wl; wl();
+LX.quiz('#q4',[{q:'حرّك المؤشّر: أيّ ألوان الضوء المرئي يحمل طاقة أكبر؟',o:['الأحمر','الأصفر','البنفسجي','كلها متساوية'],a:2,lvl:2,noShuffle:true,why:'البنفسجي أقصر الألوان المرئية طولًا موجيًّا، فهو الأعلى طاقة، ويليه في الطيف غير المرئي الأشعة فوق البنفسجية.'}]);
+
+/* ---------- speed of light ---------- */
+const C=3e8; const DST=[{n:'🌙 الأرض ← القمر',d:3.84e8,a:'🌍',b:'🌙'},{n:'☀️ الشمس ← الأرض',d:1.5e11,a:'☀️',b:'🌍'},{n:'🔴 الأرض ← المريخ (أقرب مسافة)',d:5.5e10,a:'🌍',b:'🔴'},{n:'🏙 عمّان ← العقبة',d:3.3e5,a:'🏙',b:'⛵'}];
+function sci(x){ const e=Math.floor(Math.log10(x)); const m=x/Math.pow(10,e); return '<span class="chem">'+(+m.toFixed(2))+' × 10<sup>'+e+'</sup> m</span>'; }
+function tfmt(t){ if(t<0.01) return (t*1000).toFixed(2)+' ملّي ثانية'; if(t<60) return t.toFixed(2)+' ثانية'; const m=Math.floor(t/60), s=Math.round(t%60); return t.toFixed(0)+' ثانية ≈ '+m+' دقيقة و'+s+' ثانية'; }
+let anim=null;
+DST.forEach((d,i)=>{ const b=document.createElement('button'); b.className='chip'; b.type='button'; b.innerHTML=d.n; b.onclick=()=>{ $$('#dest .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); $('#tr1').textContent=d.a; $('#tr2').textContent=d.b; const t=d.d/C; $('#dD').innerHTML=sci(d.d); $('#dT').textContent=tfmt(t); const ph=$('#ph'); const W=ph.parentElement.clientWidth-40; const dur=Math.min(6000,Math.max(600,Math.log10(t*1000+1)*1400)); const t0=performance.now(); cancelAnimationFrame(anim); const st=(n)=>{ const p=Math.min(1,(n-t0)/dur); ph.style.right=(8+p*W)+'px'; if(p<1) anim=requestAnimationFrame(st); }; anim=requestAnimationFrame(st); }; $('#dest').appendChild(b); });
+$('#sunChk').onclick=()=>{ const v=parseFloat(($('#sunIn').value||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',','.')); const f=$('#sunFb'); if(isNaN(v)){f.className='fb show no';f.innerHTML='أدخل رقمًا.';return;} if(Math.abs(v-500)<=5){ f.className='fb show ok'; f.innerHTML='<b>صحيح!</b> <span class="chem">t = d ÷ v = (15 × 10<sup>10</sup>) ÷ (3 × 10<sup>8</sup>) = 5 × 10<sup>2</sup> = 500 s</span> أي نحو 8 دقائق و20 ثانية.'; } else { f.className='fb show no'; f.innerHTML='<b>ليست هذه.</b> تذكّر: الزمن = المسافة ÷ السرعة. اقسم 15 على 3، ثم اطرح الأُسّين: 10 − 8.'; } };
+LX.quiz('#q5',[{q:'⭐ إذا انطفأت الشمس فجأة (افتراضًا)، متى سنلاحظ ذلك على الأرض؟',o:['فورًا في اللحظة نفسها','بعد نحو 8 دقائق','بعد يوم كامل','لن نلاحظ ذلك أبدًا'],a:1,lvl:3,noShuffle:true,why:'آخر ضوء خرج من الشمس قبل انطفائها يحتاج إلى نحو <bdi>500 s</bdi> (8 دقائق و20 ثانية) ليصلنا، فنبقى نراها طوال هذه المدّة.'}]);
+
+/* ---------- shadows ---------- */
+function shadow(){ const xo=+$('#objSl').value, big=$('#bigSrc').checked; const SX=30,SY=130, SCR=370, oh=40, oy1=SY-oh/2, oy2=SY+oh/2;
+  let s=arrowDefs+'<rect x="'+SCR+'" y="10" width="10" height="240" fill="#e7ecf4" stroke="#9fb0c8"/>';
+  const srcs= big?[SY-28,SY+28]:[SY];
+  const proj=(sy,oy)=> sy+(oy-sy)*(SCR-SX)/(xo-SX);
+  // light region
+  if(!big){ const t=proj(SY,oy1), b=proj(SY,oy2);
+    s+='<polygon points="'+SX+','+SY+' '+SCR+',10 '+SCR+',250" fill="rgba(245,197,24,.18)"/>';
+    s+='<polygon points="'+xo+','+oy1+' '+SCR+','+t+' '+SCR+','+b+' '+xo+','+oy2+'" fill="#2a3346" opacity=".75"/>';
+    s+=ln(SX,SY,SCR,t,'#e8a317',1.6,'stroke-dasharray="5 4"')+ln(SX,SY,SCR,b,'#e8a317',1.6,'stroke-dasharray="5 4"');
+    s+='<rect x="'+SCR+'" y="'+t+'" width="10" height="'+(b-t)+'" fill="#2a3346"/>';
+    const L=(b-t)/oh*4; $('#shV').innerHTML='<bdi>'+L.toFixed(1)+' cm</bdi>';
+    $('#shNote').innerHTML= xo<150?'الجسم قريب من المصباح: يحجب جزءًا كبيرًا من الأشعة فيكون <b>الظل كبيرًا</b>.': xo>300?'الجسم قريب من الشاشة: يقترب طول الظل من طول الجسم.':'لاحظ أن حدود الظل تحدّدها خطوط مستقيمة تمرّ بأطراف الجسم.';
+  } else { const A=srcs[0],B=srcs[1];
+    s+='<polygon points="'+SX+','+A+' '+SX+','+B+' '+SCR+',250 '+SCR+',10" fill="rgba(245,197,24,.18)"/>';
+    const uT=proj(A,oy1), uB=proj(B,oy2), pT=proj(B,oy1), pB=proj(A,oy2);
+    s+='<rect x="'+SCR+'" y="'+pT+'" width="10" height="'+(pB-pT)+'" fill="#8592a8"/>';
+    if(uB>uT) s+='<rect x="'+SCR+'" y="'+uT+'" width="10" height="'+(uB-uT)+'" fill="#1d2433"/>';
+    [[A,oy1],[B,oy2],[B,oy1],[A,oy2]].forEach(([sy,oy],k)=>{ s+=ln(SX,sy,SCR,proj(sy,oy),k<2?'#e8a317':'#c27b00',1.4,'stroke-dasharray="5 4"'); });
+    $('#shV').textContent='ظل تام + شبه ظل';
+    $('#shNote').innerHTML='<b>⭐ مع مصدر عريض</b> يظهر <b>ظلّ تام</b> (لا يصله ضوء من أيّ جزء من المصدر) يحيط به <b>شبه ظل</b> (يصله ضوء من جزء من المصدر فقط). هذا ما يحدث في كسوف الشمس.';
+  }
+  srcs.forEach(y=>{ s+='<circle cx="'+SX+'" cy="'+y+'" r="'+(big?9:11)+'" fill="#ffd54a" stroke="#e0a800" stroke-width="2"/>'; });
+  if(big) s+='<rect x="'+(SX-6)+'" y="'+(SY-36)+'" width="12" height="72" rx="6" fill="#ffd54a" opacity=".55"/>';
+  s+='<rect x="'+(xo-5)+'" y="'+oy1+'" width="10" height="'+oh+'" rx="2" fill="#5a3a1e"/>';
+  s+='<text x="'+SX+'" y="'+(SY+48)+'" text-anchor="middle" font-size="12" fill="#6b7690">مصباح</text><text x="'+(xo)+'" y="'+(oy2+18)+'" text-anchor="middle" font-size="12" fill="#6b7690">جسم معتم</text><text x="'+(SCR+5)+'" y="8" text-anchor="middle" font-size="11" fill="#6b7690">شاشة</text>';
+  $('#shadow').innerHTML=s; }
+$('#objSl').oninput=shadow; $('#bigSrc').onchange=shadow; shadow();
+LX.quiz('#q6',[{q:'أفسّر: تتكوّن ظلال للأجسام المعتمة.',o:['لأن الجسم المعتم يُصدر ظلًّا أسود','لأن الضوء ينتقل في خطوط مستقيمة، فيحجب الجسم المعتم الأشعة عن المنطقة خلفه','لأن الضوء ينحني حول الجسم','لأن الشاشة تمتصّ الضوء'],a:1,lvl:2,why:'لو كان الضوء ينحني حول الأجسام لما تكوّن الظل؛ تكوّن الظل دليل على انتقال الضوء في خطوط مستقيمة.'},
+ {q:'⭐ حرّك الجسم في المحاكاة: كيف يتغيّر طول الظل عند تقريب الجسم من المصباح؟',o:['يقلّ','يزداد','لا يتغيّر','يختفي الظل'],a:1,lvl:3,noShuffle:true,why:'كلّما اقترب الجسم من المصدر اتّسعت الزاوية التي يحجبها من الأشعة، فيكبر الظل على الشاشة. وهذه فكرة «خيال الظل» في المسرح.'}]);
+
+/* ---------- transparent / opaque ---------- */
+LX.sorter('#sortTr',{title:'صنّف الأجسام الآتية حسب نفاذ الضوء منها:',bins:[{id:'t',label:'🔍 شفاف: ينفذ منه الضوء',color:'#0e9f8e'},{id:'o',label:'⬛ معتم: لا ينفذ منه الضوء',color:'#3d4a66'}],
+ items:[{t:'زجاج النافذة',bin:'t'},{t:'الهواء',bin:'t'},{t:'ماء صافٍ في كأس',bin:'t'},{t:'لوح خشبي',bin:'o'},{t:'كتاب',bin:'o'},{t:'جدار',bin:'o'},{t:'ملعقة فلزية',bin:'o'},{t:'عدسة النظارة',bin:'t'}],why:'الأجسام المعتمة تمتصّ جزءًا من الضوء الساقط عليها وتعكس الجزء الباقي، ولا تسمح بنفاذه.'});
+
+/* ---------- light vs sound ---------- */
+LX.sorter('#sortWav',{bins:[{id:'l',label:'💡 الضوء فقط',color:'#e8a317'},{id:'b',label:'🤝 كلاهما',color:'#0e9f8e'},{id:'s',label:'🔊 الصوت فقط',color:'#d6453d'}],
+ items:[{t:'ينتقل في الفراغ',bin:'l'},{t:'موجات كهرمغناطيسية',bin:'l'},{t:'سرعته 3 × 10⁸ m/s تقريبًا',bin:'l'},{t:'ينعكس عن السطوح',bin:'b'},{t:'ينقل الطاقة',bin:'b'},{t:'ينتقل على شكل موجات',bin:'b'},{t:'يحتاج إلى وسط ينقله',bin:'s'},{t:'موجات ميكانيكية',bin:'s'},{t:'سرعته في الهواء نحو <bdi>340 m/s</bdi>',bin:'s'}],why:'لهذا نرى البرق قبل أن نسمع الرعد، مع أنهما يحدثان في اللحظة نفسها؛ والصدى مثال على انعكاس الصوت.'});
+
+LX.quiz('#q10',[
+ {q:'أيّ مما يأتي ليس من خصائص الضوء؟',o:['ينتقل في خطوط مستقيمة','سرعته كبيرة جدًّا','يحتاج إلى وسط مادي لينتقل','ينفذ من الأجسام الشفافة'],a:2,lvl:1,why:'الضوء موجات كهرمغناطيسية لا تحتاج إلى وسط.'},
+ {q:'أيّ أقسام الطيف الكهرمغناطيسي تحسّ به العين؟',o:['الأشعة تحت الحمراء','الضوء المرئي','الأشعة السينية','موجات الراديو'],a:1,lvl:1,why:'العين تحسّ بالضوء المرئي فقط.'},
+ {q:'⭐ يُرى البرق قبل سماع صوت الرعد بـ 3 ثوانٍ. إذا كانت سرعة الصوت في الهواء <bdi>340 m/s</bdi>، فكم يبعد البرق تقريبًا؟',o:['<bdi>113 m</bdi>','<bdi>340 m</bdi>','<bdi>1020 m</bdi>','3 km بالضبط'],a:2,lvl:3,noShuffle:true,why:'الضوء يصل شبه فوريًّا لسرعته الكبيرة، فالتأخير كله زمن الصوت: d = v × t = 340 × 3 = <bdi>1020 m</bdi>.'}]);
+
+/* ================= PART 2 ================= */
+/* ---------- rough surface ---------- */
+let seed=[]; function newSeed(){ seed=Array.from({length:9},()=>Math.random()*2-1); }
+newSeed();
+function rough(){ const r=+$('#rgSl').value/100; const Y=200, inc=35*R; let s=arrowDefs;
+  // surface
+  const surf=x=>Y+ r*10*Math.sin(x*0.21+seed[0]*3)+r*6*Math.sin(x*0.57+seed[1]*5);
+  let pts=''; for(let x=20;x<=380;x+=10){ pts+=x+','+surf(x).toFixed(1)+' '; }
+  s+='<polygon points="20,250 '+pts+'380,250" fill="'+(r<0.15?'#cfd9e6':LX.mix('#cfd9e6','#a7744a',Math.min(1,r*1.4)))+'" stroke="#6b7690" stroke-width="1.5"/>';
+  for(let i=0;i<9;i++){ const hx=70+i*32, hy=surf(hx); const L=150; const x0=hx-L*Math.sin(inc), y0=hy-L*Math.cos(inc);
+    s+=ln(x0,y0,hx,hy,'#d6453d',2,'marker-end="url(#ahR)"');
+    const tilt=seed[i]*r*40*R; const nx=Math.sin(tilt), ny=-Math.cos(tilt); const dx=Math.sin(inc), dy=Math.cos(inc); const dot=dx*nx+dy*ny; let rx=dx-2*dot*nx, ry=dy-2*dot*ny; if(ry>-0.2){ ry=-0.2; rx=Math.sign(rx||1)*Math.sqrt(1-0.04); } const L2=110;
+    s+=ln(hx,hy,hx+rx*L2,hy+ry*L2,'#2f6fd6',2,'marker-end="url(#ahB)"'); }
+  $('#rough').innerHTML=s;
+  $('#rgK').textContent= r<0.08?'مصقول (مرآة)':r<0.4?'شبه مصقول':'خشن (خشب)'; $('#rgT').textContent= r<0.08?'منتظم':'غير منتظم'; }
+$('#rgSl').oninput=rough; $('#rgNew').onclick=()=>{newSeed();rough();}; rough();
+LX.sorter('#sortUse',{title:'صنّف الأمثلة حسب نوع الانعكاس الذي يعتمد عليه:',bins:[{id:'s',label:'🪞 انعكاس منتظم',color:'#2f6fd6'},{id:'d',label:'🪵 انعكاس غير منتظم',color:'#a7744a'}],
+ items:[{t:'مرآة الحمّام',bin:'s'},{t:'مرآة السيارة الجانبية',bin:'s'},{t:'سطح ماء بركة هادئة',bin:'s'},{t:'شاشة العرض في الصف (جهاز العرض)',bin:'d'},{t:'صفحة الكتاب الذي أقرؤه',bin:'d'},{t:'الجدار الأبيض',bin:'d'},{t:'⭐ سطح ماء متموّج',bin:'d'}],why:'شاشة العرض وورق الكتاب صُمّما ليعكسا الضوء انعكاسًا غير منتظم كي يرى الجميع الصورة من أيّ مكان في الصف دون وهج مزعج.'});
+LX.quiz('#chkKinds',[{q:'⭐ لماذا تُصنع شاشة عرض الصف من سطح أبيض غير لامع، وليس من مرآة؟',o:['لأن المرآة غالية الثمن','لأن الانعكاس غير المنتظم ينشر الضوء في كل الاتجاهات فيرى كل الطلبة الصورة، أما المرآة فتعكسه باتجاه واحد','لأن المرآة لا تعكس الضوء','لأن السطح الأبيض يمتصّ الضوء كله'],a:1,lvl:3,why:'المرآة تعكس ضوء جهاز العرض باتجاه واحد؛ فيرى بعض الطلبة وهجًا شديدًا ولا يرى الآخرون شيئًا.'}]);
+
+/* ---------- seeing ---------- */
+function eyeDraw(step,old){ let s=arrowDefs;
+  s+='<circle cx="40" cy="40" r="16" fill="#ffd54a" stroke="#e0a800" stroke-width="2"/><text x="40" y="74" text-anchor="middle" font-size="12" fill="#6b7690">مصباح</text>';
+  s+='<circle cx="170" cy="120" r="20" fill="#d6453d"/><path d="M170 100 q4 -10 12 -12" stroke="#3f7a2a" stroke-width="3" fill="none"/><text x="170" y="160" text-anchor="middle" font-size="12" fill="#6b7690">جسم</text>';
+  s+='<ellipse cx="300" cy="90" rx="26" ry="18" fill="#fff" stroke="#3d4a66" stroke-width="2"/><circle cx="292" cy="90" r="9" fill="#3a6fc0"/><circle cx="292" cy="90" r="4" fill="#111"/>';
+  s+='<path d="M380 60 q30 0 30 30 q0 30 -30 30 q-12 0 -18 -10 q-12 2 -14 -12 q-6 -12 6 -20 q4 -18 26 -18z" fill="#f2b8c6" stroke="#c4788c" stroke-width="2"/><text x="388" y="140" text-anchor="middle" font-size="12" fill="#6b7690">الدماغ</text>';
+  if(old){ s+=ln(275,88,195,115,'#7a5cc2',3,'stroke-dasharray="6 4" marker-end="url(#ah)"'); s+='<text x="235" y="82" text-anchor="middle" font-size="12" fill="#7a5cc2">«شعاع من العين» ✗</text>'; }
+  else { if(step>=1) s+=ln(55,48,152,110,'#e8a317',3,'marker-end="url(#ahY)"'); if(step>=2) s+=ln(190,114,272,94,'#e8a317',3,'marker-end="url(#ahY)"'); if(step>=3) s+='<path d="M326 88 C345 70 350 100 362 86" stroke="#7a5cc2" stroke-width="3" fill="none" stroke-dasharray="4 3"/>'; }
+  $('#eyeSvg').innerHTML=s; }
+eyeDraw(0);
+let seeT=[]; $('#seeGo').onclick=()=>{ seeT.forEach(clearTimeout); $('#seeNote').style.display='none'; const st=$$('#seeflow .st'); st.forEach(x=>x.classList.remove('on')); eyeDraw(0); [0,1,2,3,4].forEach(i=>seeT.push(setTimeout(()=>{ st[i].classList.add('on'); eyeDraw(i===0?0:i===1?1:i===2?2:3); },i*800))); };
+$('#seeOld').onclick=()=>{ eyeDraw(0,true); const n=$('#seeNote'); n.style.display='block'; n.innerHTML='اعتقد بعض العلماء القدماء أن <b>العين تُرسل أشعة</b> تسقط على الأجسام فنراها. فسّر <b>الحسن بن الهيثم</b> الرؤية تفسيرًا صحيحًا: الضوء ينعكس عن الجسم ويدخل العين. ومن أدلّته: لو كانت العين تُرسل الأشعة لرأينا في الظلام التام، ولما تأذّت العين من النظر إلى الشمس. <b>⭐</b> واعتمد ابن الهيثم على التجربة والقياس للتحقّق من أفكاره، ولذلك يُعدّ من روّاد المنهج العلمي التجريبي.'; };
+LX.quiz('#chkSee',[{q:'ما نوعا الانعكاس؟',o:['انعكاس كلّي وانعكاس جزئي','انعكاس منتظم وانعكاس غير منتظم','انعكاس أفقي وانعكاس رأسي','انعكاس سريع وانعكاس بطيء'],a:1,lvl:1,why:'منتظم (عن السطوح المصقولة) وغير منتظم (عن السطوح غير المصقولة).'},
+ {q:'نستطيع قراءة كتاب في الغرفة، لكن لا نستطيع قراءته في الظلام التام. ما التفسير الصحيح؟',o:['لأن العين ترسل أشعة لا تعمل في الظلام','لأن الإبصار يحتاج إلى ضوء ينعكس عن الكتاب ويصل إلى العين','لأن الكتاب يمتصّ الضوء في الظلام','لأن الدماغ ينام في الظلام'],a:1,lvl:2,why:'في الظلام لا يوجد ضوء يسقط على الكتاب فينعكس إلى العين.'}]);
+
+/* ---------- law of reflection ---------- */
+let TH=35; const O={x:200,y:215}, RL=165;
+function refl(){ const t=TH*R, show=$('#showN').checked; let s=arrowDefs;
+  s+='<rect x="30" y="215" width="340" height="12" fill="#b9cbe0"/><rect x="30" y="227" width="340" height="8" fill="#7d93b2"/>';
+  for(let x=36;x<370;x+=12) s+=ln(x,235,x-8,245,'#9aa7bb',1.5);
+  const ix=O.x-RL*Math.sin(t), iy=O.y-RL*Math.cos(t), rx=O.x+RL*Math.sin(t), ry=iy;
+  if(show){ s+=ln(O.x,O.y,O.x,O.y-190,'#3d4a66',1.6,'stroke-dasharray="6 5"'); s+='<text x="'+(O.x+4)+'" y="'+(O.y-194)+'" font-size="12" fill="#3d4a66" text-anchor="middle">العمود المقام</text>';
+    if(TH>0){ const a=55; s+='<path d="M'+O.x+' '+(O.y-a)+' A'+a+' '+a+' 0 0 0 '+(O.x-a*Math.sin(t))+' '+(O.y-a*Math.cos(t))+'" fill="none" stroke="#d6453d" stroke-width="2.5"/>'; s+='<path d="M'+O.x+' '+(O.y-a-10)+' A'+(a+10)+' '+(a+10)+' 0 0 1 '+(O.x+(a+10)*Math.sin(t))+' '+(O.y-(a+10)*Math.cos(t))+'" fill="none" stroke="#2f6fd6" stroke-width="2.5"/>';
+      s+='<text x="'+(O.x-(a+16)*Math.sin(t/2))+'" y="'+(O.y-(a+16)*Math.cos(t/2)+4)+'" font-size="13" font-weight="700" fill="#d6453d" text-anchor="middle">'+TH+'°</text><text x="'+(O.x+(a+26)*Math.sin(t/2))+'" y="'+(O.y-(a+26)*Math.cos(t/2)+4)+'" font-size="13" font-weight="700" fill="#2f6fd6" text-anchor="middle">'+TH+'°</text>'; } }
+  s+=ln(ix,iy,O.x,O.y,'#d6453d',3,'marker-end="url(#ahR)"')+ln(O.x,O.y,rx,ry,'#2f6fd6',3,'marker-end="url(#ahB)"');
+  s+='<g id="laser" style="cursor:grab"><circle cx="'+ix+'" cy="'+iy+'" r="16" fill="rgba(214,69,61,.15)"/><circle cx="'+ix+'" cy="'+iy+'" r="9" fill="#d6453d" stroke="#fff" stroke-width="2"/></g>';
+  s+='<text x="'+(ix)+'" y="'+(iy-16)+'" font-size="12" fill="#d6453d" text-anchor="middle">الشعاع الساقط</text><text x="'+rx+'" y="'+(ry-10)+'" font-size="12" fill="#2f6fd6" text-anchor="middle">الشعاع المنعكس</text>';
+  s+='<circle cx="'+O.x+'" cy="'+O.y+'" r="3.5" fill="#0f2742"/><text x="'+(O.x)+'" y="'+(O.y+40)+'" font-size="12" fill="#0f2742" text-anchor="middle">مرآة مستوية · نقطة السقوط</text>';
+  $('#refl').innerHTML=s; $('#thI').textContent=TH+'°'; $('#thR').textContent=TH+'°'; $('#thM').textContent=(90-TH)+'°'; $('#thB').textContent=(2*TH)+'°'; $('#thSl').value=TH; }
+function setTheta(v){ TH=v; refl(); $('#refl').scrollIntoView({behavior:'smooth',block:'center'}); }
+$('#thSl').oninput=()=>{TH=+$('#thSl').value;refl();}; $('#showN').onchange=refl;
+(function(){ const sv=$('#refl'); let drag=false; const pos=e=>{ const r=sv.getBoundingClientRect(); const p=e.touches?e.touches[0]:e; return {x:(p.clientX-r.left)*400/r.width,y:(p.clientY-r.top)*270/r.height}; };
+  sv.addEventListener('pointerdown',e=>{ if(e.target.closest('#laser')){drag=true; sv.setPointerCapture(e.pointerId);} });
+  sv.addEventListener('pointermove',e=>{ if(!drag) return; const p=pos(e); let a=Math.atan2(O.x-p.x,O.y-p.y)/R; a=Math.round(Math.max(0,Math.min(85,a))); TH=a; refl(); });
+  sv.addEventListener('pointerup',()=>drag=false); })();
+refl();
+LX.quiz('#chkLaw',[{q:'سقط شعاع ضوئي على مرآة مستوية بزاوية سقوط <bdi>25°</bdi>. ما مقدار زاوية الانعكاس؟',o:['<bdi>25°</bdi>','<bdi>65°</bdi>','<bdi>50°</bdi>','<bdi>90°</bdi>'],a:0,lvl:1,noShuffle:true,why:'وفق قانون الانعكاس الثاني: زاوية الانعكاس = زاوية السقوط.'},
+ {q:'سقط شعاع عموديًّا على مرآة (منطبقًا على العمود المقام). ماذا يحدث له؟',o:['ينعكس موازيًا للمرآة','ينعكس على نفسه (يرتدّ في الاتجاه نفسه الذي جاء منه)','لا ينعكس أبدًا','ينعكس بزاوية <bdi>45°</bdi>'],a:1,lvl:2,noShuffle:true,why:'زاوية السقوط = <bdi>0°</bdi> فتكون زاوية الانعكاس = <bdi>0°</bdi>؛ أي يرتدّ على نفسه. جرّبها بالمؤشّر.'},
+ {q:'⭐ إذا كانت الزاوية بين الشعاع الساقط والشعاع المنعكس <bdi>100°</bdi>، فكم زاوية السقوط؟',o:['<bdi>100°</bdi>','<bdi>50°</bdi>','<bdi>40°</bdi>','<bdi>80°</bdi>'],a:1,lvl:3,noShuffle:true,why:'الزاوية بين الشعاعين = زاوية السقوط + زاوية الانعكاس = 2θ؛ فـ θ = <bdi>100°</bdi> ÷ 2 = <bdi>50°</bdi>.'}]);
+$$('[data-ex]').forEach(b=>b.onclick=()=>{ const r=$('#ex'+b.dataset.ex); r.classList.toggle('show'); b.textContent=r.classList.contains('show')?'أخفِ الحل':'اعرض الحلّ خطوة بخطوة'; });
+LX.open('#chkLaw2',[{q:'ما نصّ قانون الانعكاس الثاني؟',lvl:1,a:'«زاوية السقوط تساوي زاوية الانعكاس» <span class="chem">θ<sub>i</sub> = θ<sub>r</sub></span>، وينطبق على الانعكاس المنتظم وغير المنتظم.'}]);
+
+/* ---------- generator ---------- */
+let G=null, gS=0, gN=0, gFirst=true;
+function gen(){ const k=Math.floor(Math.random()*5); const a=5*(1+Math.floor(Math.random()*16));
+  if(k===0) G={q:'سقط شعاع على مرآة مستوية بزاوية سقوط '+a+'°. ما زاوية الانعكاس؟',ans:a,how:'زاوية الانعكاس = زاوية السقوط = '+a+'°.'};
+  else if(k===1) G={q:'صنع شعاع ساقط زاوية '+a+'° مع سطح المرآة. ما زاوية الانعكاس؟',ans:90-a,how:'زاوية السقوط = <bdi>90°</bdi> − '+a+'° = '+(90-a)+'°، وزاوية الانعكاس تساويها.'};
+  else if(k===2){ const t=5*(2+Math.floor(Math.random()*14)); G={q:'الزاوية بين الشعاع الساقط والشعاع المنعكس '+(2*t)+'°. ما زاوية السقوط؟',ans:t,how:'2θ = '+(2*t)+'° ⇐ θ = '+t+'°.'}; }
+  else if(k===3) G={q:'⭐ زاوية السقوط '+a+'°. ما الزاوية بين الشعاع المنعكس وسطح المرآة؟',ans:90-a,how:'زاوية الانعكاس = '+a+'°، والزاوية مع السطح = <bdi>90°</bdi> − '+a+'° = '+(90-a)+'°.'};
+  else { const m=90+5*(1+Math.floor(Math.random()*15)); G={q:'⭐ صنع الشعاع الساقط زاوية '+m+'° مع سطح المرآة (كما في المثال 2). ما زاوية الانعكاس؟',ans:m-90,how:'زاوية السقوط = '+m+'° − <bdi>90°</bdi> = '+(m-90)+'°، وزاوية الانعكاس تساويها.'}; }
+  $('#genQ').innerHTML=G.q; $('#genIn').value=''; $('#genFb').className='fb'; gFirst=true; }
+$('#genNew').onclick=gen; $('#genChk').onclick=()=>{ const v=parseFloat(($('#genIn').value||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))); const f=$('#genFb'); if(isNaN(v)){f.className='fb show no';f.textContent='أدخل رقمًا.';return;}
+  if(gFirst){gN++;} if(v===G.ans){ if(gFirst) gS++; f.className='fb show ok'; f.innerHTML='<b>صحيح!</b> '+G.how+' <button class="btn sm" type="button" onclick="gen()">التالية ←</button>'; } else { f.className='fb show no'; f.innerHTML='<b>ليست هذه.</b> ارسم العمود المقام أولًا، ثم حدّد الزاوية بينه وبين الشعاع.'; } gFirst=false; $('#genS').textContent=gS; $('#genN').textContent=gN; };
+gen();
+
+/* ---------- corner reflector ---------- */
+function corner(){ const a=+$('#cnSl').value*R; $('#cnV').textContent=$('#cnSl').value+'°'; const Cx=60,Cy=220, P=150; let s=arrowDefs;
+  s+=ln(Cx,Cy,Cx+260,Cy,'#7d93b2',6)+ln(Cx,Cy,Cx,Cy-200,'#7d93b2',6);
+  const hx=Cx+P, hy=Cy; const L=150; const x0=hx+L*Math.cos(a), y0=hy-L*Math.sin(a);
+  const h2y=Cy-P*Math.tan(a); const h2x=Cx;
+  s+=ln(x0,y0,hx,hy,'#d6453d',3,'marker-end="url(#ahR)"');
+  s+=ln(hx,hy,h2x,h2y,'#e8a317',3,'marker-end="url(#ahY)"');
+  const ex=h2x+220*Math.cos(a), ey=h2y-220*Math.sin(a);
+  s+=ln(h2x,h2y,ex,ey,'#2f6fd6',3,'marker-end="url(#ahB)"');
+  s+=ln(hx,hy,hx,hy-40,'#3d4a66',1.3,'stroke-dasharray="4 4"')+ln(h2x,h2y,h2x+40,h2y,'#3d4a66',1.3,'stroke-dasharray="4 4"');
+  s+='<text x="'+(Cx+250)+'" y="'+(Cy+20)+'" font-size="12" fill="#6b7690" text-anchor="end">مرآة 1</text><text x="'+(Cx-8)+'" y="'+(Cy-190)+'" font-size="12" fill="#6b7690" text-anchor="end" transform="rotate(-90 '+(Cx-8)+' '+(Cy-190)+')">مرآة 2</text>';
+  $('#corner').innerHTML=s; }
+$('#cnSl').oninput=corner; corner();
+LX.quiz('#qCorner',[{q:'غيّر الزاوية عدّة مرات وراقب: ما العلاقة بين الشعاع الداخل (الأحمر) والشعاع الخارج (الأزرق)؟',o:['متعامدان دائمًا','متوازيان ومتعاكسان في الاتجاه دائمًا','يتقاطعان بزاوية <bdi>45°</bdi>','لا توجد علاقة ثابتة'],a:1,lvl:3,why:'كل انعكاس يعكس مركّبة واحدة من اتجاه الشعاع؛ وبعد انعكاسين على مرآتين متعامدتين ينعكس الاتجاه كاملًا، فيعود الشعاع موازيًا لمساره الأصلي مهما كانت زاوية دخوله.'}]);
+
+/* ---------- rotating mirror ---------- */
+function rot(){ const al=+$('#rtSl').value; $('#rtA').textContent=al+'°'; $('#rtB').textContent=(2*al)+'°'; const a=al*R; const O2={x:180,y:180}; let s=arrowDefs;
+  const mx=Math.cos(a), my=Math.sin(a); s+=ln(O2.x-120*mx,O2.y-120*my,O2.x+120*mx,O2.y+120*my,'#7d93b2',7);
+  const inc=30*R; const dx=Math.sin(inc), dy=Math.cos(inc); s+=ln(O2.x-150*dx,O2.y-150*dy,O2.x,O2.y,'#d6453d',3,'marker-end="url(#ahR)"');
+  const nx=Math.sin(a), ny=-Math.cos(a); const d=dx*nx+dy*ny; const rx=dx-2*d*nx, ry=dy-2*d*ny;
+  s+=ln(O2.x,O2.y,O2.x+150*Math.sin(inc),O2.y-150*Math.cos(inc),'#2f6fd6',1.5,'stroke-dasharray="5 5" opacity=".6"');
+  s+=ln(O2.x,O2.y,O2.x+150*rx,O2.y+150*ry,'#2f6fd6',3,'marker-end="url(#ahB)"');
+  s+=ln(O2.x,O2.y,O2.x+60*nx,O2.y+60*ny,'#3d4a66',1.3,'stroke-dasharray="4 4"');
+  s+='<text x="'+(O2.x+150*Math.sin(inc)+4)+'" y="'+(O2.y-150*Math.cos(inc)-6)+'" font-size="11" fill="#6b7690">موضعه قبل الدوران</text>';
+  $('#rot').innerHTML=s; }
+$('#rtSl').oninput=rot; rot();
+LX.quiz('#qRot',[{q:'دوّر المرآة <bdi>10°</bdi> ولاحظ. إذا دوّرنا المرآة بزاوية α والشعاع الساقط ثابت، فبكم يدور الشعاع المنعكس؟',o:['α','2α','α ÷ 2','لا يدور'],a:1,lvl:3,noShuffle:true,why:'عند دوران المرآة بزاوية α يدور العمود المقام بالزاوية نفسها، فتتغيّر زاوية السقوط بمقدار α وتتغيّر زاوية الانعكاس بمقدار α أيضًا؛ فيدور الشعاع المنعكس بمقدار 2α. تُستخدم هذه الفكرة في أجهزة القياس الدقيقة لتكبير الحركات الصغيرة.'}]);
+
+/* ---------- review ---------- */
+LX.quiz('#revSpec',[{q:'أيّ القوائم الآتية كلها أقسام من الطيف الكهرمغناطيسي؟',o:['موجات الراديو، المايكروويف، الأشعة تحت الحمراء، الضوء المرئي، الأشعة فوق البنفسجية، الأشعة السينية','موجات الصوت، الضوء المرئي، الأشعة السينية','موجات الماء، موجات الراديو، الضوء المرئي','الموجات الزلزالية، المايكروويف، الأشعة فوق البنفسجية'],a:0,lvl:1,why:'موجات الصوت والماء والموجات الزلزالية موجات ميكانيكية تحتاج إلى وسط، وليست كهرمغناطيسية.'}]);
+LX.open('#revOpen',[
+ {q:'2. أطرح سؤالًا إجابته: «الضوء».',lvl:2,a:'مثال: ما الموجات الكهرمغناطيسية التي تحسّ بها العين ويشتمل على ألوان الطيف؟ أو: ما الذي ينعكس عن الأجسام ويدخل العين فنراها؟'},
+ {q:'3أ. أفسّر: نستطيع رؤية قاع الحوض المحتوي على الماء.',lvl:2,a:'لأن الماء وسط شفاف ينفذ منه الضوء، فيصل الضوء إلى القاع وينعكس عنه، ثم ينفذ عائدًا عبر الماء إلى أعيننا.'},
+ {q:'3ب. أفسّر: تتكوّن ظلال للأجسام المعتمة.',lvl:2,a:'لأن الضوء ينتقل في خطوط مستقيمة، والجسم المعتم لا يسمح بنفاذ الضوء، فيحجب الأشعة عن المنطقة خلفه فتتكوّن منطقة مظلمة هي الظل.'},
+ {q:'3ج. أفسّر: من الصعب تصميم تجربة لقياس سرعة الضوء.',lvl:3,a:'لأن سرعة الضوء كبيرة جدًّا (3 × 10<sup>8</sup> m/s)، فيقطع المسافات المعتادة في زمن صغير جدًّا يصعب قياسه بالأدوات العادية؛ فمثلًا يقطع <bdi>300 m</bdi> في جزء من مليون جزء من الثانية. <b>⭐</b> لذلك استخدم العلماء مسافات فلكية كبيرة أو مرايا دوّارة سريعة جدًّا لقياسها.'}]);
+LX.quiz('#revAng',[{q:'سقط شعاع على سطح عاكس فصنع مع السطح زاوية <bdi>30°</bdi>. ما مقدار كلٍّ من زاوية السقوط وزاوية الانعكاس؟',o:['<bdi>30°</bdi> و <bdi>30°</bdi>','<bdi>60°</bdi> و <bdi>60°</bdi>','<bdi>30°</bdi> و <bdi>60°</bdi>','<bdi>60°</bdi> و <bdi>30°</bdi>'],a:1,lvl:2,noShuffle:true,why:'زاوية السقوط تُقاس من العمود المقام: <bdi>90°</bdi> − <bdi>30°</bdi> = <bdi>60°</bdi>، وزاوية الانعكاس تساويها <bdi>60°</bdi>.'},
+ {q:'سقط شعاع على مرآة بزاوية سقوط <bdi>40°</bdi>. ما مقدار الزاوية بين الشعاع المنعكس وسطح المرآة؟',o:['<bdi>40°</bdi>','<bdi>50°</bdi>','<bdi>80°</bdi>','<bdi>90°</bdi>'],a:1,lvl:2,noShuffle:true,why:'زاوية الانعكاس <bdi>40°</bdi>، والزاوية مع السطح = <bdi>90°</bdi> − <bdi>40°</bdi> = <bdi>50°</bdi>.'}]);
+LX.sorter('#revSort',{title:'أصنّف الانعكاسات عن سطوح الأجسام الآتية إلى منتظمة وغير منتظمة:',bins:[{id:'s',label:'منتظم',color:'#2f6fd6'},{id:'d',label:'غير منتظم',color:'#a7744a'}],
+ items:[{t:'ملعقة فلزية مصقولة',bin:'s'},{t:'اللباس المدرسي',bin:'d'},{t:'سطح البحر المتموّج',bin:'d'},{t:'⭐ سطح بحيرة هادئة تمامًا',bin:'s'},{t:'⭐ ورقة دفتر',bin:'d'}],why:'سطح البحر عادةً متموّج فيعكس الضوء باتجاهات مختلفة، لكن إذا كان الماء هادئًا تمامًا فإنه يعمل عمل المرآة.'});
+LX.open('#revOpen2',[{q:'6. <b>التفكير الناقد:</b> كيف أستطيع رؤية الجسم الشفاف أحيانًا، على الرغم من أن الضوء ينفذ منه؟',lvl:3,a:'لأن الضوء الساقط على الجسم الشفاف لا ينفذ كله؛ فجزء منه ينعكس عن سطحه ويصل إلى العين، لذلك نرى حوافّه ولمعانه (مثل رؤية زجاج النافذة أو كأس الماء). <b>⭐</b> كما ينحرف الضوء عند دخوله إليه وخروجه منه فتبدو الأجسام خلفه مشوّهة قليلًا.'},
+ {q:'7. <b>أستخدم الأرقام:</b> أحسب الزمن اللازم لضوء الشمس للوصول إلى الأرض؛ إذا علمت أن سرعة الضوء 3 × 10<sup>8</sup> m/s، ومتوسّط بُعد الشمس عن الأرض 15 × 10<sup>10</sup> m.',lvl:2,a:'<span class="chem">t = d ÷ v = (15 × 10<sup>10</sup>) ÷ (3 × 10<sup>8</sup>) = 5 × 10<sup>2</sup> s = 500 s</span> أي نحو 8 دقائق و20 ثانية.'}]);
+LX.quiz('#revMcq',[
+ {q:'ارتداد الضوء عن سطح ما يُسمّى:',o:['انكسارًا','انعكاسًا','امتصاصًا','نفاذًا'],a:1,lvl:1,noShuffle:true,why:'تعريف الانعكاس، ص 36.'},
+ {q:'الزاوية المحصورة بين الشعاع الساقط والعمود المقام على السطح العاكس عند نقطة السقوط هي:',o:['زاوية الانعكاس','زاوية السقوط','الزاوية القائمة','زاوية المرآة'],a:1,lvl:1,noShuffle:true,why:'تعريف زاوية السقوط، ص 37.'},
+ {q:'الشعاع الساقط والمنعكس والعمود المقام تقع جميعها في مستوى واحد. هذا نصّ:',o:['قانون الانعكاس الأول','قانون الانعكاس الثاني','قانون الظلال','خاصية سرعة الضوء'],a:0,lvl:1,noShuffle:true,why:'ص 38.'},
+ {q:'⭐ نظر طالب في مرآة فرأى عيني صديقه. ماذا يستطيع صديقه أن يرى في المرآة نفسها؟',o:['لا شيء','عيني الطالب','ظهر الطالب فقط','صورته هو فقط'],a:1,lvl:3,noShuffle:true,why:'مسار الضوء قابل للانعكاس (يمكن عكسه): الشعاع الذي ينتقل من عين الصديق إلى عين الطالب يمكن أن يسلك المسار نفسه معكوسًا.'},
+ {q:'⭐ أيّ الآتية يفسّر لماذا تُكتب كلمة «إسعاف» مقلوبة على مقدّمة السيارة؟',o:['لتُقرأ صحيحة في مرآة السيارة التي أمامها','لأنها تبدو أجمل','لأن الضوء ينتقل في خطوط مستقيمة','لأن الانعكاس غير المنتظم يقلب الكلمات'],a:0,lvl:3,noShuffle:true,why:'المرآة المستوية تعكس الصورة جانبيًّا (اليمين يصبح يسارًا)، فيقرأ السائق الكلمة صحيحة في مرآته.'},
+ {q:'⭐ مرآتان متعامدتان. سقط شعاع على الأولى بزاوية سقوط <bdi>30°</bdi>. ما زاوية سقوطه على المرآة الثانية؟',o:['<bdi>30°</bdi>','<bdi>60°</bdi>','<bdi>90°</bdi>','<bdi>45°</bdi>'],a:1,lvl:3,noShuffle:true,why:'ينعكس عن الأولى صانعًا <bdi>60°</bdi> مع سطحها، ولأن المرآتين متعامدتان يصنع مع سطح الثانية <bdi>30°</bdi>، فتكون زاوية سقوطه عليها <bdi>90°</bdi> − <bdi>30°</bdi> = <bdi>60°</bdi>.'}]);
+
+LX.init();
+</script>
+</body>
+</html>
