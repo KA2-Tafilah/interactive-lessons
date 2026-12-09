@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 5: الكهرباء الساكنة | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+
+.lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+.dg{direction:ltr;unicode-bidi:isolate;display:inline-block}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.calc input{width:84px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;font:inherit;text-align:center;direction:ltr}
+.calc input.ok{border-color:var(--ok);background:var(--ok-soft)}.calc input.no{border-color:var(--bad);background:var(--bad-soft)}
+.sci{display:inline-flex;align-items:center;gap:4px;direction:ltr}
+.sci input.ex{width:58px}
+.prob{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdff;margin:8px 0}
+.sel2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}
+.sel2 select{border:1.5px solid var(--line);border-radius:10px;padding:5px 8px;background:#fff;max-width:100%}
+.verse{text-align:center;font-size:19px;line-height:2.1}
+.cmp td,.cmp th{font-size:15px}
+.optsvg{display:block;margin:4px auto 0;max-width:230px;width:100%}
+.ord{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}
+.state{font-weight:800}
+.state.p{color:var(--acid)}.state.n{color:var(--base)}.state.z{color:var(--muted)}
+.series{direction:rtl;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:1px solid var(--line);font-size:14px}
+.series span{padding:2px 10px;color:#1d2433;font-weight:700;text-align:center}
+.series span.on{outline:2.5px solid var(--navy);outline-offset:-2.5px}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الفصل الثاني · الوحدة 8: الكهرباء</div><div class="ttl">الدرس 5: الكهرباء الساكنة</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 8 · الدرس الأول · كتاب الطالب ص 58 إلى 68</div>
+  <h1>الكهرباء الساكنة <span class="en" style="color:#cfe3ff">Static Electricity</span></h1>
+  <p><b>الفكرة الرئيسة:</b> تُشحَن الأجسام بطرائق مختلفة، منها الدلك واللمس والحثّ. وتسمح المواد الموصلة للكهرباء بحركة الشحنات في داخلها.</p>
+  <div class="tags"><span class="tag">⚡ الجزء 1: الشحنات، والشحن بالدلك واللمس</span><span class="tag">🧲 الجزء 2: الشحن بالحثّ والكشّاف الكهربائي</span><span class="tag">🔬 6 مختبرات تفاعلية</span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><path d="M58 6 L26 56 H48 L40 94 L76 40 H54 Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: الشحنات وشحن الأجسام<small>التجاذب والتنافر، الدلك، اللمس</small></button><button type="button" data-p="p2">الجزء 2: الحثّ والكشّاف الكهربائي<small>الحثّ، التأريض، الكشّاف، مراجعة الدرس</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc">
+  <a href="#a1">تمهيد الوحدة</a><a href="#a2">الشحنات الكهربائية</a><a href="#a3">الجسم المتعادل</a><a href="#a4">الشحن بالدلك</a><a href="#a5">آلة التصوير</a><a href="#a6">الشحن باللمس</a><a href="#a7">خلاصة الجزء 1</a>
+</nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>الوحدة 8: الكهرباء <span class="en">Electricity</span> <span class="book">ص 58 – 61</span></h2>
+  <div class="note verse">قال تعالى: ﴿أَلَمْ تَرَ أَنَّ اللَّهَ يُزْجِي سَحَابًا ثُمَّ يُؤَلِّفُ بَيْنَهُ ثُمَّ يَجْعَلُهُ رُكَامًا فَتَرَى الْوَدْقَ يَخْرُجُ مِنْ خِلَالِهِ وَيُنَزِّلُ مِنَ السَّمَاءِ مِن جِبَالٍ فِيهَا مِن بَرَدٍ فَيُصِيبُ بِهِ مَن يَشَاءُ وَيَصْرِفُهُ عَن مَّن يَشَاءُ ۖ يَكَادُ سَنَا بَرْقِهِ يَذْهَبُ بِالْأَبْصَارِ﴾ <small>(سورة النور، الآية 43)</small></div>
+  <p>تُظهر صورة الوحدة <b>البرق</b>؛ وهو من نِعم الله علينا ومن آياته، وينتج من <b>شحنات كهربائية</b> تتجمّع في السحب. للبرق فوائد، وقد ينتج منه بعض الأخطار (الصواعق). وانتبه: <b>البرق</b> هو الضوء الذي نراه، أمّا <b>الرعد</b> فهو الصوت الذي نسمعه بعده.</p>
+  <p><b>الفكرة العامة للوحدة:</b> تدخل الكهرباء في شتّى مجالات الحياة، وتُسهم في تطوير حياة الإنسان وتحسينها. وللكهرباء الساكنة والمتحرّكة تطبيقات كثيرة يسعى الإنسان دائمًا لتطويرها.</p>
+  <div class="grid2">
+    <div class="term"><b>الدرس الأول: الكهرباء الساكنة</b><br>تُشحن الأجسام بطرائق مختلفة، منها الدلك والحثّ. وتسمح المواد الموصلة للكهرباء بحركة الشحنات في داخلها.</div>
+    <div class="term"><b>الدرس الثاني: الكهرباء المتحرّكة</b><br>للدارات الكهربائية أهمية كبيرة في عمل الأجهزة المختلفة. ويعتمد مقدار التيار الكهربائي المارّ في دارة على مكوّناتها من مصدر الجهد والمقاومة الكهربائية.</div>
+  </div>
+  <h3>🖼 أتأمّل الصورة: طلاء السيارات <span class="book">ص 60</span></h3>
+  <p>تستخدم مصانع السيارات الكهرباء الساكنة في طلاء السيارات؛ إذ يُشحن هيكل السيارة بشحنة <b>موجبة</b>، وتُشحن مادة الطلاء بشحنة <b>سالبة</b>. وعند رشّ الطلاء على هيكل السيارة تتجاذب الشحنات المختلفة، ما يجعل الطلاء يغطّي السيارة بشكل منتظم وموحّد تقريبًا.</p>
+  <div class="q" id="poll">
+    <div class="qt">لماذا يلتصق الطلاء حتى بالأجزاء الخلفية من الهيكل التي لا يواجهها الرشّاش مباشرة؟</div>
+    <button class="chip" data-v="a" type="button">لأن الطلاء سائل لزج فقط</button>
+    <button class="chip" data-v="b" type="button">لأن قطرات الطلاء السالبة تنجذب نحو الهيكل الموجب من كل الاتجاهات</button>
+    <div class="fb" id="pollfb"></div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: لماذا لا تتكتّل قطرات الطلاء؟</b> لأن كل القطرات تحمل شحنة من النوع نفسه (سالبة)، فتتنافر فيما بينها وتنتشر انتشارًا متجانسًا، بينما تنجذب جميعها نحو الهيكل الموجب. والنتيجة: طبقة متساوية السُّمك، وهدر أقلّ للطلاء، وتلوّث أقلّ للهواء.</div>
+  <div class="note"><b>📌 مشروعات الوحدة <span class="book">ص 59</span>:</b> أبحث في المصادر المتنوّعة وشبكة الإنترنت لتنفيذ المشروعات الآتية مع مجموعتي، وتُسلَّم في نهاية الوحدة:
+  <ul style="margin:6px 0 0">
+    <li><b>التاريخ:</b> أسهمت الكهرباء منذ اكتشافها في إحداث تطوّر كبير في عدّة مجالات في حياتنا. أبحث في مراحل تطوّر معرفة الإنسان بالكهرباء، وكيفية توظيف هذه المعرفة في حياته، وأُعدّ عرضًا تقديميًّا بما توصّلت إليه وأعرضه أمام زملائي/زميلاتي.</li>
+    <li><b>المهن:</b> تُعدّ صناعة الرقائق الإلكترونية التي تدخل في تركيب الأجهزة الإلكترونية الحديثة مهمّة؛ لدورها في تطوير هذه الأجهزة وتحسين كفاءتها. أبحث في مهنة صنع الرقائق الإلكترونية، وأحدّد علاقتها بالكهرباء الساكنة والمتحرّكة.</li>
+    <li><b>التقنية:</b> تُستخدم في مداخن المصانع تقنية لتخفيف نسبة التلوّث الناتج عن الأدخنة المنبعثة منها. أبحث في دور الكهرباء الساكنة في ذلك، وأستنتج آلية عملها.</li>
+    <li><b>🖥 الكهرباء الساكنة:</b> أبحث في شبكة الإنترنت عن أهمّية الكهرباء الساكنة، واستخداماتها في المجالات التكنولوجية المختلفة (مثل آلات التصوير والحدّ من تلوّث الهواء).</li>
+  </ul></div>
+  <h3>نتاجات التعلّم <span class="book">ص 62</span></h3>
+  <ul>
+    <li>أوضّح المقصود بطرائق الشحن الكهربائية: الدلك، واللمس (التوصيل)، والحثّ.</li>
+    <li>أستقصي عمليًّا طرائق شحن الأجسام كهربائيًّا.</li>
+    <li>أستقصي تفاعل الأجسام المشحونة مع بعضها بالتجاذب والتنافر.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> الشحنات الموجبة <span class="en">Positive Charges</span> · الشحنات السالبة <span class="en">Negative Charges</span> · الشحن بالدلك <span class="en">Charging by Friction</span> · الشحن باللمس <span class="en">Charging by Conduction</span> · الشحن بالحثّ <span class="en">Charging by Induction</span></p>
+  <div class="elite"><b>⭐ هل تعلم؟ من أين جاءت كلمة «كهرباء»؟</b> كلمة فارسية مركّبة من <b>(كاه)</b> أي القشّ، و<b>(رُبا)</b> أي الجاذب؛ فمعناها «جاذب القشّ»، ويُقصد بها <b>الكهرمان (العنبر)</b>. واسم الكهرمان باليونانية <span class="en">elektron</span>، ومنه جاءت كلمة <b>إلكترون</b>. فقد لاحظ القدماء أن الكهرمان إذا دُلك جذب القشّ والريش، وهي أوّل مشاهدة مسجّلة للكهرباء الساكنة.</div>
+  <div class="note">⚡ قبل أن تبدأ، نفّذ نشاط <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%205%20-%20%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D8%B3%D8%AA%D9%83%D8%B4%D8%A7%D9%81%D9%8A%20-%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B0%D8%A8%20%D9%88%D8%A7%D9%84%D8%AA%D9%86%D8%A7%D9%81%D8%B1%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A.html"><b>أستكشف: التجاذب والتنافر الكهربائي</b></a> (ص 61).</div>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>الشحنات الكهربائية <span class="en">Electric Charges</span> <span class="book">ص 62 · الشكل 1</span></h2>
+  <p>لعلّك شعرت يومًا بالتكهرب عند لمسك مقبضًا فلزيًّا لباب، أو سمعت طقطقة خفيفة عند خلع ملابسك الصوفية. يعود سبب ذلك إلى انتقال <span class="kw">شحنات كهربائية ساكنة</span> <span class="en">Electrostatic Charges</span> إلى جسمك من المقبض الفلزي أو العكس.</p>
+  <p>الشحنات الكهربائية نوعان: <span class="kw">شحنات موجبة</span> <span class="en">Positive Charges</span> و<span class="kw">شحنات سالبة</span> <span class="en">Negative Charges</span>. <b>تتنافر</b> الشحنات الكهربائية عن بعضها إذا كانت من النوع نفسه، بينما <b>تتجاذب</b> مع بعضها إذا كانت من نوعين مختلفين.</p>
+  <div class="lab2 lab">
+    <svg id="pend" viewBox="0 0 360 230" class="svgbox"></svg>
+    <div>
+      <b>شحنة الكرة (أ):</b>
+      <div class="chips" id="cA"><button class="chip" data-v="1" type="button">➕ موجبة</button><button class="chip on" data-v="-1" type="button">➖ سالبة</button><button class="chip" data-v="0" type="button">متعادلة</button></div>
+      <b>شحنة الكرة (ب):</b>
+      <div class="chips" id="cB"><button class="chip" data-v="1" type="button">➕ موجبة</button><button class="chip on" data-v="-1" type="button">➖ سالبة</button><button class="chip" data-v="0" type="button">متعادلة</button></div>
+      <b>⭐ مقدار الشحنة على كل كرة:</b>
+      <input type="range" class="slider" id="pMag" min="1" max="3" value="2">
+      <div class="readout"><div class="m">النتيجة: <b id="pRes">—</b></div></div>
+      <div class="note" id="pNote">غيّر شحنتي الكرتين ولاحظ.</div>
+    </div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق: أذكر نوعَي الشحنات الكهربائية</div><div id="chkTypes"></div></div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>متى يكون الجسم متعادلًا كهربائيًّا؟ <span class="book">ص 63</span></h2>
+  <p>تكون الأجسام <b>متعادلة كهربائيًّا</b> عندما يكون عدد الشحنات الموجبة فيها <b>مساويًا</b> لعدد الشحنات السالبة؛ أي تساوي شحنتها الكلية صفرًا. وتُصبح هذه الأجسام <b>مشحونة</b> إذا اكتسبت شحنات كهربائية سالبة أو فقدتها.</p>
+  <div class="grid3">
+    <div class="term" style="text-align:center"><b>متعادل</b><br><span class="dg">+ + + + − − − −</span><br>موجبة = سالبة</div>
+    <div class="term" style="text-align:center"><b style="color:var(--base)">مشحون بشحنة سالبة</b><br><span class="dg">+ + + − − − − −</span><br>اكتسب شحنات سالبة</div>
+    <div class="term" style="text-align:center"><b style="color:var(--acid)">مشحون بشحنة موجبة</b><br><span class="dg">+ + + + − −</span><br>فقد شحنات سالبة</div>
+  </div>
+  <div class="note"><b>🔎 أبحث <span class="book">ص 63</span>:</b> يوجد في الطبيعة نوعان من الجسيمات يحمل أحدهما شحنة موجبة والآخر شحنة سالبة، وتُعدّ شحنتهما أصغر شحنة حرّة في الطبيعة. أُعدّ تقريرًا عن هذين النوعين من الجسيمات وأماكن وجودهما، وأناقش زملائي/زميلاتي فيه.</div>
+  <div class="elite"><b>⭐ إثراء: ما الذي يتحرّك فعلًا؟</b>
+    <div class="tscroll"><table class="data"><thead><tr><th></th><th>البروتون <span class="en">proton</span></th><th>الإلكترون <span class="en">electron</span></th></tr></thead><tbody>
+      <tr><th>الشحنة</th><td>موجبة <bdi>+1.6 × 10<sup>-19</sup> C</bdi></td><td>سالبة <bdi>-1.6 × 10<sup>-19</sup> C</bdi></td></tr>
+      <tr><th>مكانه في الذرّة</th><td>داخل النواة</td><td>حول النواة</td></tr>
+      <tr><th>هل ينتقل عند الشحن؟</th><td>لا، مرتبط بالنواة بقوّة</td><td>نعم، خصوصًا الإلكترونات الخارجية</td></tr>
+      <tr><th>مكتشفه</th><td>رذرفورد (<bdi>1919</bdi>)</td><td>طومسون (<bdi>1897</bdi>)</td></tr>
+    </tbody></table></div>
+    لذلك حين يقول الكتاب «تنتقل الشحنات السالبة» فالمقصود <b>الإلكترونات</b>. الجسم الموجب لم يكسب بروتونات؛ بل <b>فقد إلكترونات</b>. ووحدة قياس الشحنة هي <b>الكولوم</b> ورمزها <span class="chem">C</span>.</div>
+  <div id="qNeutral"></div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>طرائق شحن الأجسام: الشحن بالدلك <span class="en">Charging by Friction</span> <span class="book">ص 63 · الشكل 2</span></h2>
+  <p>يمكن شحن الأجسام بطرائق مختلفة؛ فالأجسام <b>العازلة</b> للكهرباء مثل الزجاج والبلاستيك والصوف تُشحن بطريقة <b>الدلك</b>، بينما تُشحن الأجسام <b>الموصلة</b> للكهرباء بطريقتَي <b>اللمس والحثّ</b>.</p>
+  <p>عند دلك مسطرة من البلاستيك بقطعة صوف ثم تقريبها من قصاصات ورق صغيرة، نلاحظ انجذابها نحو المسطرة؛ ما يدلّ على أن المسطرة أصبحت مشحونة. يكون عدد الشحنات الموجبة على المسطرة مساويًا لعدد الشحنات السالبة عليها؛ لذا تكون متعادلة. وعند دلكها بالصوف <b>ينتقل عدد من الشحنات السالبة من الصوف إليها</b>، ما يجعلها سالبة الشحنة، بينما تُصبح قطعة الصوف موجبة الشحنة؛ لأنها فقدت شحنات سالبة. وتختلف الأجسام في ميلها لاكتساب الشحنات أو فقدها عند دلكها.</p>
+  <div class="lab2 lab">
+    <div>
+      <svg id="rub" viewBox="0 0 360 230" class="svgbox"></svg>
+      <div class="sel2"><label>الجسم (أ): <select id="mA"></select></label><label>الجسم (ب): <select id="mB"></select></label></div>
+      <div class="btnrow"><button class="btn sm" id="rubBtn" type="button">🧽 ادلك</button><button class="btn sm ghost" id="rubRst" type="button">أعد</button><label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="hum"> 💧 جوّ رطب</label><label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="ins"> 🧤 مقبض عازل</label></div>
+    </div>
+    <div>
+      <div class="readout"><div class="m">شحنة (أ): <b id="qAv">0</b></div><div class="m">شحنة (ب): <b id="qBv">0</b></div></div>
+      <div class="note" id="rubNote">اختر جسمين ثم اضغط «ادلك» عدة مرات.</div>
+      <p class="lead" style="margin:6px 0 2px">⭐ سلسلة الدلك الكهربائي <span class="book">دليل المعلم</span>:</p>
+      <div class="series" id="series"></div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ كيف أتنبّأ بنوع الشحنة؟ سلسلة الدلك الكهربائي:</b> سلسلة عمودية تُرتَّب فيها المواد حسب ميلها لتُصبح موجبة الشحنة أو سالبة الشحنة عند دلكها معًا؛ كلّما اتّجهنا إلى الأعلى زاد ميل المادة لتُشحن بشحنة <b>موجبة</b> (تفقد إلكترونات بسهولة)، وكلّما نزلنا إلى الأسفل زاد ميلها لتُشحن بشحنة <b>سالبة</b>. وكلّما تباعدت المادتان في السلسلة كانت الشحنة الناتجة أكبر.</div>
+  <div class="chk"><div class="h">✔ تحقّق من فهمك</div><div id="chkRub"></div></div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>الربط بالتكنولوجيا: آلة تصوير الوثائق <span class="book">ص 63</span></h2>
+  <p>تُستخدم آلة تصوير الوثائق لنسخ الوثائق المختلفة، ويعتمد عملها على الكهرباء الساكنة. رتّب مراحل عملها:</p>
+  <div class="prob" id="copier"></div>
+  <div class="note"><b>🏭 الربط بالصناعة <span class="book">ص 64</span>:</b> تحتوي الكاميرات الرقمية والماسحات الضوئية على أداة تُسمّى <span class="en">Charge Coupled Device (CCD)</span>، تستخدم الشحنات الكهربائية الساكنة للكشف عن الضوء، ومن ثَمّ تكوين صورة إلكترونية. اخترعها العالمان جورج سميث وويلارد بويل عام <bdi>1969</bdi>، ولها حساسية عالية للضوء، واستُخدمت في الاستشعار عن بُعد في الأقمار الصناعية.</div>
+  <div class="elite"><b>⭐ كيف تعمل الـ CCD باختصار؟</b> سطح الحسّاس مقسّم إلى ملايين الخلايا الصغيرة (البكسلات). عندما يسقط الضوء على خلية يحرّر فيها إلكترونات، فتتجمّع فيها شحنة سالبة تتناسب مع شدّة الضوء. ثم تُنقل الشحنات خلية بعد خلية (كأنها دلاء ماء في سلسلة) لتُقاس، فتتحوّل إلى أرقام تكوّن الصورة.</div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>الشحن باللمس <span class="en">Charging by Conduction</span> <span class="book">ص 64 · الشكل 3</span></h2>
+  <p>عند ملامسة كرة فلزية مشحونة بشحنة سالبة لكرة فلزية غير مشحونة، ينتقل جزء من الشحنة الكهربائية إليها، وتُصبح كلتاهما مشحونتين <b>بالنوع نفسه من الشحنات</b>. وإذا كان الجسمان المتلامسان متماثلين، فستتوزّع الشحنة بينهما <b>بالتساوي</b>؛ وبهذا يتمّ <span class="kw">الشحن باللمس</span>.</p>
+  <div class="lab2 lab">
+    <svg id="tch" viewBox="0 0 360 210" class="svgbox"></svg>
+    <div>
+      <div class="sel2"><label>الكرة (أ): <select id="tA"></select></label><label>الكرة (ب): <select id="tB"></select></label></div>
+      <div class="btnrow"><button class="btn sm" id="tGo" type="button">🤝 لامِس الكرتين</button><button class="btn sm ghost" id="tSep" type="button" disabled>↔ افصلهما</button></div>
+      <div class="readout"><div class="m">الشحنة الكلية: <b id="tTot">—</b></div></div>
+      <div class="note" id="tNote">عدد الشحنات المرسومة يمثّل مقدار الشحنة. جرّب أوّلًا: (أ) = 8 شحنات سالبة، (ب) = متعادلة، كما في الشكل (3).</div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ قانون حفظ الشحنة:</b> الشحنة لا تفنى ولا تُستحدث، بل تنتقل من جسم إلى آخر؛ فمجموع الشحنات قبل التلامس يساوي مجموعها بعده. ولاحظ في المحاكاة أن الشحنات على الكرة الفلزية تستقرّ على <b>سطحها الخارجي</b>؛ لأن الشحنات المتشابهة تتنافر فتبتعد عن بعضها أقصى مسافة ممكنة.<br><b>وإذا لم تكن الكرتان متماثلتين؟</b> تأخذ الكرة الأكبر نصيبًا أكبر من الشحنة؛ فإذا كان نصف قطر الكرة (ب) ضعف نصف قطر (أ)، تأخذ (ب) ثلثَي الشحنة الكلية تقريبًا.</div>
+  <div class="chk"><div class="h">✔ تحقّق من فهمك</div><div id="chkTouch"></div></div>
+</section>
+
+<section class="sec" id="a7">
+  <h2><span class="num">7</span>خلاصة الجزء 1</h2>
+  <div class="terms">
+    <div class="term"><b>الشحنات الكهربائية</b>: نوعان، موجبة وسالبة؛ المتشابهة تتنافر، والمختلفة تتجاذب.</div>
+    <div class="term"><b>الجسم المتعادل</b>: عدد شحناته الموجبة يساوي عدد شحناته السالبة.</div>
+    <div class="term"><b>الشحن بالدلك</b>: تنتقل شحنات سالبة من أحد الجسمين إلى الآخر عند دلكهما معًا، فيُشحنان بشحنتين متساويتين مقدارًا ومختلفتين نوعًا. ويُستخدم للأجسام العازلة.</div>
+    <div class="term"><b>الشحن باللمس</b>: ينتقل جزء من شحنة جسم مشحون إلى جسم موصل يلامسه، فيُشحنان بالنوع نفسه.</div>
+  </div>
+  <div id="q7"></div>
+  <div class="btnrow" style="justify-content:center;margin-top:16px"><button class="btn" type="button" onclick="showPart('p2')">انتقل إلى الجزء 2: الحثّ والكشّاف الكهربائي ←</button></div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc">
+  <a href="#b1">الشحن بالحثّ</a><a href="#b2">الشحنة الدائمة</a><a href="#b3">مقارنة الطرائق</a><a href="#b4">الكشّاف الكهربائي</a><a href="#b5">البرق والصواعق</a><a href="#b6">تحدٍّ ⭐</a><a href="#b7">تطبيق الرياضيات</a><a href="#ws">ورقة العمل (1)</a><a href="#b8">مراجعة الدرس</a>
+</nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>الشحن بالحثّ <span class="en">Charging by Induction</span> <span class="book">ص 66 · الشكل 4</span></h2>
+  <p>تحتوي الأجسام الفلزية المتعادلة على العدد نفسه من الشحنات الموجبة والسالبة. فمثلًا: عند تقريب قضيب (أبونايت) مشحون بشحنة سالبة من كرة فلزية متعادلة، يحدث تنافر بين شحنة القضيب (المؤثِّر) السالبة والشحنات السالبة على الكرة الفلزية المقابلة للمؤثّر، فتبتعد هذه الشحنات عن هذا الجزء من الكرة ليُصبح موجب الشحنة، فيجذب هذا الجزء من الكرة المؤثّر <b>من دون أن يحدث انتقال للشحنات بين الجسمين</b>. وإنّما تحدث حركة للشحنات السالبة من منطقة إلى أخرى في الكرة الفلزية، من دون أن تغادرها.</p>
+  <p>يُسمّى شحن جسم متعادل باستخدام جسم آخر مشحون عن بُعد ومن دون تلامسهما <span class="kw">الشحن بالحثّ</span>. وتكون الشحنة المتولّدة بهذه الطريقة <b>مؤقّتة</b>؛ إذ تزول بزوال المؤثّر أو إبعاده.</p>
+  <div class="lab2 lab">
+    <svg id="ind" viewBox="0 0 380 240" class="svgbox"></svg>
+    <div>
+      <b>نوع شحنة القضيب المؤثّر:</b>
+      <div class="chips" id="iPol"><button class="chip on" data-v="-1" type="button">➖ سالبة (أبونايت)</button><button class="chip" data-v="1" type="button">➕ موجبة (زجاج)</button></div>
+      <b>قرّب القضيب أو أبعده:</b>
+      <input type="range" class="slider" id="iSl" min="0" max="100" value="0" style="direction:ltr">
+      <div class="btnrow"><button class="btn sm" id="iGnd" type="button">🔌 صِل الكرة بالأرض</button><button class="btn sm ghost" id="iRst" type="button">أعد</button></div>
+      <div class="readout"><div class="m">الشحنة الكلية على الكرة: <b id="iNet">0</b></div><div class="m">الحالة: <b id="iSt">متعادلة</b></div></div>
+      <div class="note" id="iNote">حرّك المؤشّر لتقرّب القضيب من الكرة، وراقب الشحنات السالبة (الإلكترونات) داخل الكرة.</div>
+    </div>
+  </div>
+  <div class="note">🧪 نفّذ الآن <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%205%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D8%A8%D8%A7%D9%84%D8%AD%D8%AB.html"><b>تجربة الدرس: الشحن بالحثّ</b></a> (ص 65).</div>
+  <div class="chk"><div class="h">✔ تحقّق من فهمك</div><div id="chkInd"></div></div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>كيف نجعل الشحنة بالحثّ دائمة؟ <span class="book">ص 67 · الشكل 5</span></h2>
+  <p>يمكن أن يُشحن الجسم شحنًا دائمًا بوصل طرفه البعيد عن المؤثّر بالأرض بسلك فلزي <b>(أ)</b>؛ فتتفرّغ الشحنة البعيدة عن المؤثّر إلى الأرض. ثم يُقطع التوصيل بالأرض <b>بوجود المؤثّر</b> <b>(ب)</b>، ثم يُبعَد المؤثّر عن الجسم، وعندها تتوزّع الشحنات الموجبة على الكرة بصورة دائمة <b>(جـ)</b>.</p>
+  <div class="note"><b>🎯 مهمّة في المختبر أعلاه:</b> استخدم القضيب السالب لتجعل الكرة مشحونة بشحنة <b>موجبة دائمة</b>. ثم ⭐ استخدم القضيب الموجب لتجعلها مشحونة بشحنة <b>سالبة دائمة</b>. <span id="mission" class="state z">لم تُنجز بعد</span></div>
+  <div id="chkPerm"></div>
+  <div class="elite"><b>⭐ لاحظ:</b> في الشحن بالحثّ تكون الشحنة الدائمة الناتجة <b>مخالفة</b> لشحنة المؤثّر، بينما في الشحن باللمس تكون <b>مشابهة</b> لها. ولاحظ أيضًا أن القضيب المؤثّر لم يفقد شيئًا من شحنته؛ لذا يمكن استخدام قضيب واحد لشحن عدد كبير من الكرات بالحثّ.</div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>مقارنة طرائق الشحن</h2>
+  <div class="tscroll"><table class="data cmp"><thead><tr><th>وجه المقارنة</th><th>الدلك</th><th>اللمس</th><th>الحثّ</th></tr></thead><tbody>
+    <tr><th>نوع المواد</th><td>عازلة غالبًا</td><td>موصلة</td><td>موصلة</td></tr>
+    <tr><th>هل يتلامس الجسمان؟</th><td>نعم (دلك)</td><td>نعم</td><td>لا، عن بُعد</td></tr>
+    <tr><th>هل تنتقل شحنات بين الجسمين؟</th><td>نعم</td><td>نعم</td><td>لا (تتحرّك داخل الجسم فقط)</td></tr>
+    <tr><th>نوع الشحنة الناتجة</th><td>الجسمان مختلفان في النوع</td><td>مشابهة لشحنة الجسم المشحون</td><td>مخالفة لشحنة المؤثّر (في الجزء القريب)</td></tr>
+    <tr><th>دائمة أم مؤقّتة؟</th><td>دائمة</td><td>دائمة</td><td>مؤقّتة، وتُصبح دائمة بالتأريض</td></tr>
+  </tbody></table></div>
+  <div class="chk"><div class="h">✔ أتحقّق: أذكر طرائق شحن الأجسام <span class="book">ص 67</span></div><p class="lead">صنّف كل موقف حسب طريقة الشحن:</p><div id="sortM"></div></div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>الكشّاف الكهربائي <span class="en">Electroscope</span> <span class="book">ص 67 · الشكل 6</span></h2>
+  <p>يُستخدم جهاز <span class="kw">الكشّاف الكهربائي</span> للكشف عن الشحنات الموجودة على الأجسام. ويتكوّن من <b>قرص فلزي</b> موصل للكهرباء متّصل مع <b>ساق فلزية</b> تتّصل بنهايتها <b>ورقتان خفيفتان</b> من مادة فلزية، داخل وعاء زجاجي. فإذا لامس جسم مشحون قرص الكشّاف، تنتقل الشحنات إليه وتنتشر على الساق والورقتين، فتتنافران وتنفرجان عن بعضهما.</p>
+  <div class="lab2 lab">
+    <svg id="es" viewBox="0 -52 300 322" class="svgbox"></svg>
+    <div>
+      <div class="btnrow"><button class="btn sm" id="eNeg" type="button">قرّب قضيبًا ➖</button><button class="btn sm" id="ePos" type="button">قرّب قضيبًا ➕</button></div>
+      <div class="btnrow"><button class="btn sm" id="eTouch" type="button">المس القرص بالقضيب</button><button class="btn sm ghost" id="eAway" type="button">أبعد القضيب</button></div>
+      <div class="btnrow"><button class="btn sm" id="eFing" type="button">👆 المس القرص بإصبعك</button><button class="btn sm ghost" id="eRst" type="button">أعد</button></div>
+      <div class="readout"><div class="m">الشحنة الكلية على الكشّاف: <b id="eQ">0</b></div><div class="m">الورقتان: <b id="eL">منطبقتان</b></div></div>
+      <div class="note" id="eNote">جرّب: قرّب قضيبًا سالبًا من دون لمس، ثم أبعده. ثم قرّبه والمس به القرص، ثم أبعده.</div>
+      <div class="btnrow"><button class="btn sm" id="eUnk" type="button" style="background:var(--gold)">⭐ تحدٍّ: قضيب مجهول الشحنة</button></div>
+      <div id="eChal"></div>
+    </div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق: لماذا يُستخدم الكشّاف الكهربائي؟</div><div id="chkEs"></div></div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">5</span>الربط بالحياة: البرق ومانعة الصواعق <span class="book">ص 66</span></h2>
+  <p>عند انتقال الشحنات الكهربائية بين سحابتين، تظهر هذه الشحنات على شكل شرارة كبيرة تُسمّى <b>البرق</b>. أمّا عند انتقالها بين السحابة والأرض أو أيّ جسم على الأرض فتحدث <b>الصاعقة</b>. وللصواعق أضرار كبيرة؛ ولحماية الأشخاص والبنايات من خطرها تُستخدم <b>مانعة الصواعق</b>: قضيب فلزي مدبّب يُثبَّت فوق أعلى البناية، ويوصَل في الأرض بسلك فلزي سميك، فتنتقل الشحنات الكهربائية السالبة من الصاعقة إلى الأرض عن طريق الجزء المدبّب ثم عبر السلك الفلزي، بدلًا من انتقالها عبر البناية، فيتمّ تفادي حدوث حريق فيها.</p>
+  <div class="flips">
+    <div class="flip"><div class="ic">⚡</div><div class="front">ما الفرق بين البرق والصاعقة؟</div><div class="back">في البرق تنتقل الشحنات بين السحب، أمّا في الصاعقة فتنتقل بين السحب والأرض.</div></div>
+    <div class="flip"><div class="ic">🏢</div><div class="front">لماذا يكون رأس مانعة الصواعق مدبّبًا؟</div><div class="back">⭐ تتركّز الشحنات على الأطراف المدبّبة للموصل، فيسهل تفريغها عبرها؛ لذا يكون الطرف المدبّب الطريق المفضّل للشحنات نحو الأرض.</div></div>
+    <div class="flip"><div class="ic">💧</div><div class="front">لماذا نحسّ بلسعة الكهرباء الساكنة أكثر في الأيام الجافّة؟</div><div class="back">لأن الشحنات تبقى على الأجسام مدّة أطول في الهواء الجافّ، أمّا في الجوّ الرطب فلا تبقى على الأجسام بل تنتقل إلى الهواء الرطب. <span class="book">معلومة إضافية · دليل المعلم</span></div></div>
+    <div class="flip"><div class="ic">🚗</div><div class="front">⭐ لماذا تُعدّ السيارة مكانًا آمنًا نسبيًّا أثناء العاصفة الرعدية؟</div><div class="back">لأن هيكلها الفلزي يحمل الشحنات على سطحه الخارجي ويوصلها إلى الأرض، فلا تمرّ عبر الركّاب في الداخل (وليس بسبب العجلات المطاطية كما يعتقد بعضهم).</div></div>
+  </div>
+  <div class="chk"><div class="h">✔ تحقّق من فهمك</div><div id="chkLight"></div></div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">6</span>⭐ تحدٍّ لطلبة التميز: الشحنة مكمّاة ومحفوظة</h2>
+  <p>كل شحنة على أيّ جسم هي <b>عدد صحيح</b> من مضاعفات شحنة الإلكترون <span class="chem">e = 1.6 × 10<sup>-19</sup> C</span>؛ لأن الجسم لا يمكن أن يكسب نصف إلكترون أو يفقده. وهذا يُسمّى <b>تكميم الشحنة</b>: <span class="chem">q = n × e</span>.</p>
+  <div id="qElite"></div>
+</section>
+
+<section class="sec" id="b7">
+  <h2><span class="num">7</span>تطبيق الرياضيات <span class="book">ص 68</span></h2>
+  <p><b>أستخدم الأرقام:</b> عند دلك جسمين معًا، اكتسب الأول عددًا صحيحًا من الشحنات يساوي <bdi>2 × 10<sup>12</sup></bdi> شحنة، فإذا علمت أن قيمة كلّ شحنة منها تساوي <bdi>-1.6 × 10<sup>-19</sup> C</bdi>، أحسب:</p>
+  <p class="lead" style="font-size:14px">💡 قيمة الشحنة = عدد الشحنات × شحنة كلّ منها. اكتب الناتج على صورة: (عدد) × 10<sup>(أُس)</sup>، مع الإشارة.</p>
+  <div class="prob"><b>1. شحنة الجسم الذي اكتسب الشحنات بوحدة كولوم (C):</b>
+    <div class="calc"><span class="sci"><input id="m1c" inputmode="decimal" placeholder="?"> × 10^ <input id="m1e" class="ex" inputmode="numeric" placeholder="?"> C</span><button class="btn sm" id="m1b" type="button">تحقّق</button></div><div class="fb" id="m1f"></div></div>
+  <div class="prob"><b>2. شحنة الجسم الذي فقدها بوحدة كولوم (C):</b>
+    <div class="calc"><span class="sci"><input id="m2c" inputmode="decimal" placeholder="?"> × 10^ <input id="m2e" class="ex" inputmode="numeric" placeholder="?"> C</span><button class="btn sm" id="m2b" type="button">تحقّق</button></div><div class="fb" id="m2f"></div></div>
+  <div class="note"><b>ملحوظة:</b> كولوم هي وحدة قياس الشحنة، ورمزها <span class="chem">C</span>.</div>
+  <h3>تدرّب: مسائل متجدّدة</h3>
+  <div class="prob" id="gen"><div id="genQ" style="font-weight:700"></div>
+    <div class="calc"><span class="sci"><input id="genC" inputmode="decimal" placeholder="?"> × 10^ <input id="genE" class="ex" inputmode="numeric" placeholder="?"> <span id="genU"></span></span><button class="btn sm" id="genChk" type="button">تحقّق</button><button class="btn sm ghost" id="genNew" type="button">مسألة جديدة</button></div>
+    <div class="fb" id="genFb"></div>
+    <div class="readout"><div class="m">صحيحة من المحاولة الأولى: <b id="genS">0</b> / <b id="genN">0</b></div></div>
+  </div>
+</section>
+
+<section class="sec" id="ws">
+  <h2><span class="num">8</span>ورقة العمل (1): شحن الأجسام <span class="book">دليل المعلم · ملحق A12 · 30 دقيقة</span></h2>
+  <h3>السؤال الأول: أذكر بعض التطبيقات العملية على الكهرباء الساكنة</h3>
+  <div id="w1"></div>
+  <h3>السؤال الثاني</h3>
+  <p>جسم متعادل شُحن بشحنة مقدارها <bdi>-8 × 10<sup>-6</sup> C</bdi>. (شحنة الإلكترون = <bdi>-1.6 × 10<sup>-19</sup> C</bdi>). هل فقد الجسم الإلكترونات أم اكتسبها؟ وما عددها؟</p>
+  <div id="w2a"></div>
+  <div class="prob"><b>عدد الإلكترونات =</b>
+    <div class="calc"><span class="sci"><input id="w2c" inputmode="decimal" placeholder="?"> × 10^ <input id="w2e" class="ex" inputmode="numeric" placeholder="?"> إلكترون</span><button class="btn sm" id="w2b" type="button">تحقّق</button></div><div class="fb" id="w2f"></div></div>
+  <h3>السؤال الثالث</h3>
+  <svg viewBox="0 0 360 120" class="svgbox" style="max-width:420px;display:block;margin:auto" id="w3s"></svg>
+  <p>في الشكل موصلان كرويّان متماثلان وقضيب مشحون. كيف أشحن الموصلين الكرويين بشحنتين:</p>
+  <div id="w3"></div>
+  <h3>السؤال الرابع</h3>
+  <svg viewBox="0 0 360 150" class="svgbox" style="max-width:420px;display:block;margin:auto" id="w4s"></svg>
+  <p>يمثّل الشكل قضيبًا مشحونًا بشحنة موجبة، وموصلًا كرويًّا متّصلًا بالأرض بوساطة سلك توصيل ومفتاح مفتوح. إذا أُغلق المفتاح ثم فُتح بعد إبعاد القضيب المشحون:</p>
+  <div id="w4"></div>
+  <h3>السؤال الخامس</h3>
+  <svg viewBox="0 0 360 120" class="svgbox" style="max-width:420px;display:block;margin:auto" id="w5s"></svg>
+  <p>يمثّل الشكل 3 موصلات متماثلة ومتلامسة، وبالقرب منها قضيب زجاجي مشحون بشحنة موجبة. إذا أُبعدت الكرة (B) عن الكرتين (A, B) ثم أُبعد القضيب الزجاجي المشحون، فإن شحنة كلٍّ من الموصلات الكروية <bdi>(A, B, C)</bdi> على الترتيب هي:</p>
+  <div id="w5"></div>
+  <h3>السؤال السادس</h3>
+  <svg viewBox="0 0 360 120" class="svgbox" style="max-width:420px;display:block;margin:auto" id="w6s"></svg>
+  <p>يمثّل الشكل 3 موصلات متماثلة ومتلامسة، وقضيبين مشحونين بشحنة موجبة. إذا أُبعدت الكرة (B) عن الكرتين (A, C) ثم أُبعد القضيبان المشحونان، فإن نوع شحنة كلٍّ من الموصلات الكروية <bdi>(A, B, C)</bdi> على الترتيب هو:</p>
+  <div id="w6"></div>
+</section>
+
+<section class="sec" id="b8">
+  <h2><span class="num">9</span>مراجعة الدرس <span class="book">ص 68</span></h2>
+  <div id="r1"></div>
+  <div id="rOpen"></div>
+  <h3>اختبر نفسك</h3>
+  <div id="rMcq"></div>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="terms">
+    <div class="term"><b>الشحنات الكهربائية الساكنة</b> <span class="en">Electrostatic Charges</span>: شحنات تتجمّع على سطوح الأجسام ولا تتحرّك بشكل مستمر.</div>
+    <div class="term"><b>الشحن بالدلك</b> <span class="en">Charging by Friction</span>: شحن جسمين بدلكهما معًا، فتنتقل الشحنات السالبة من أحدهما إلى الآخر.</div>
+    <div class="term"><b>الشحن باللمس</b> <span class="en">Charging by Conduction</span>: انتقال جزء من الشحنة من جسم مشحون إلى جسم موصل عند تلامسهما، فيُشحنان بالنوع نفسه.</div>
+    <div class="term"><b>الشحن بالحثّ</b> <span class="en">Charging by Induction</span>: شحن جسم متعادل باستخدام جسم آخر مشحون عن بُعد ومن دون تلامسهما.</div>
+    <div class="term"><b>الكشّاف الكهربائي</b> <span class="en">Electroscope</span>: جهاز يُستخدم للكشف عن الشحنات الموجودة على الأجسام.</div>
+  </div>
+  <div class="nextnav">
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%205%20-%20%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D8%B3%D8%AA%D9%83%D8%B4%D8%A7%D9%81%D9%8A%20-%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B0%D8%A8%20%D9%88%D8%A7%D9%84%D8%AA%D9%86%D8%A7%D9%81%D8%B1%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A.html"><small>أستكشف</small><b>التجاذب والتنافر الكهربائي</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%205%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D8%A8%D8%A7%D9%84%D8%AD%D8%AB.html"><small>تجربة الدرس</small><b>الشحن بالحثّ</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2') showPart('p2');
+const R=Math.PI/180, RED='#d6453d', BLUE='#2f6fd6';
+/* شحنة صغيرة */
+function sg(x,y,s,r){ r=r||6.5; const c=s>0?RED:BLUE; return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="#fff" stroke="'+c+'" stroke-width="1.4"/>'+'<path d="M'+(x-r*0.55).toFixed(1)+' '+y.toFixed(1)+'h'+(r*1.1).toFixed(1)+(s>0?'M'+x.toFixed(1)+' '+(y-r*0.55).toFixed(1)+'v'+(r*1.1).toFixed(1):'')+'" stroke="'+c+'" stroke-width="1.8"/>'; }
+const ln=(x1,y1,x2,y2,c,w,ex)=>'<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+c+'" stroke-width="'+(w||2)+'" '+(ex||'')+'/>';
+const qtxt=n=>n===0?'<span class="state z">0 (متعادل)</span>':(n>0?'<span class="state p">+'+n+' (موجبة)</span>':'<span class="state n">'+n+' (سالبة)</span>');
+const num=v=>parseFloat(String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('−','-').replace('،','.').replace(',','.'));
+
+/* ---------- poll ---------- */
+$$('#poll .chip').forEach(c=>c.onclick=()=>{ $$('#poll .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); const f=$('#pollfb'); f.className='fb show '+(c.dataset.v==='b'?'ok':'no'); f.innerHTML=c.dataset.v==='b'?'<b>أحسنت.</b> القطرات السالبة تتبع خطوط التجاذب نحو الهيكل الموجب، فتلتفّ حوله وتصل حتى إلى الأجزاء الخلفية، وبذلك نحصل على نتائج أفضل للطلاء وتوفير كثير من المواد والتقليل من التلوّث.':'<b>فكّر مرة أخرى:</b> ما الذي يجذب القطرات نحو الهيكل؟ تذكّر شحنة كلٍّ منهما.'; });
+
+/* ---------- 1) البندولان ---------- */
+let pa=-1,pb=-1;
+function pend(){ const m=+$('#pMag').value; const P1={x:130,y:22},P2={x:230,y:22},L=150,r=16;
+  let ta=0,tb=0,res,note;
+  if(pa&&pb){ if(pa===pb){ ta=-(6+6*m); tb=6+6*m; res='تنافر'; note='الشحنات <b>المتشابهة تتنافر</b>؛ فتبتعد الكرتان عن بعضهما. ⭐ وكلّما زاد مقدار الشحنة زادت قوّة التنافر فزادت الزاوية.'; }
+    else { ta=5+2*m; tb=-(5+2*m); res='تجاذب'; note='الشحنات <b>المختلفة تتجاذب</b>؛ فتقترب الكرتان من بعضهما.'; } }
+  else if(pa||pb){ ta=3+m; tb=-(3+m); res='تجاذب ضعيف ⭐'; note='⭐ <b>الجسم المشحون يجذب الجسم المتعادل أيضًا!</b> لأنه يُعيد ترتيب الشحنات داخله: يقترب منه الجزء الذي يحمل شحنة مخالفة ويبتعد الجزء المشابه، فيغلب التجاذب لأنه أقرب. ولهذا تنجذب قصاصات الورق المتعادلة إلى المسطرة المشحونة.'; }
+  else { res='لا تجاذب ولا تنافر'; note='الكرتان متعادلتان؛ فلا توجد قوّة كهربائية بينهما.'; }
+  const A={x:P1.x+L*Math.sin(ta*R),y:P1.y+L*Math.cos(ta*R)}, B={x:P2.x+L*Math.sin(tb*R),y:P2.y+L*Math.cos(tb*R)};
+  let s='<rect x="40" y="12" width="280" height="10" rx="3" fill="#9aa7bb"/>';
+  s+=ln(P1.x,P1.y,A.x,A.y,'#a0784a',2)+ln(P2.x,P2.y,B.x,B.y,'#a0784a',2);
+  s+=ln(P1.x,P1.y,P1.x,P1.y+L+20,'#999',1,'stroke-dasharray="3 4"')+ln(P2.x,P2.y,P2.x,P2.y+L+20,'#999',1,'stroke-dasharray="3 4"');
+  function ball(C,q,other,lbl){ let t='<circle cx="'+C.x.toFixed(1)+'" cy="'+C.y.toFixed(1)+'" r="'+r+'" fill="#e9edf5" stroke="#5b6b82" stroke-width="1.5"/>';
+    if(q){ for(let k=0;k<m;k++){ const a=(k/m)*2*Math.PI+0.6; const rr=m===1?0:8; t+=sg(C.x+rr*Math.cos(a),C.y+rr*Math.sin(a),q,5); } }
+    else if(other){ const dir=Math.sign((other===pb?B.x:A.x)-C.x)||1; t+=sg(C.x+dir*8,C.y,-other,4.5)+sg(C.x-dir*8,C.y,other,4.5); }
+    t+='<text x="'+C.x.toFixed(1)+'" y="'+(C.y+r+16).toFixed(1)+'" font-size="13" text-anchor="middle" fill="#3d4a66">'+lbl+'</text>'; return t; }
+  s+=ball(A,pa,pa?0:pb,'(أ)')+ball(B,pb,pb?0:pa,'(ب)');
+  $('#pend').innerHTML=s; $('#pRes').textContent=res; $('#pNote').innerHTML=note; }
+function chipGroup(id,cb){ $$('#'+id+' .chip').forEach(c=>c.onclick=()=>{ $$('#'+id+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(+c.dataset.v); }); }
+chipGroup('cA',v=>{pa=v;pend();}); chipGroup('cB',v=>{pb=v;pend();}); $('#pMag').oninput=pend; pend();
+LX.quiz('#chkTypes',[{q:'نوعا الشحنات الكهربائية هما:',o:['الموجبة والسالبة','الشمالية والجنوبية','الساكنة والمتحرّكة','الكبيرة والصغيرة'],a:0,lvl:1,why:'الشحنات الكهربائية نوعان: موجبة وسالبة. انتبه: الشمال والجنوب أقطاب مغناطيسية وليست شحنات كهربائية.'},
+ {q:'كرة مشحونة بشحنة موجبة تنافرت مع كرة (س). ماذا تستنتج عن شحنة (س)؟',o:['موجبة بالتأكيد','سالبة بالتأكيد','متعادلة','لا يمكن تحديدها'],a:0,lvl:2,why:'التنافر يحدث فقط بين شحنتين متشابهتين؛ لذا (س) موجبة. ⭐ لاحظ أن التنافر <b>دليل قاطع</b> على الشحنة، بينما التجاذب ليس كذلك.'},
+ {q:'⭐ كرة مشحونة بشحنة موجبة جذبت كرة (ص). ماذا تستنتج عن شحنة (ص)؟',o:['سالبة بالتأكيد','موجبة','قد تكون سالبة وقد تكون متعادلة','متعادلة بالتأكيد'],a:2,lvl:3,why:'التجاذب يحدث مع الشحنة المخالفة، ويحدث أيضًا مع الجسم المتعادل (جرّب ذلك في المحاكاة). لذلك يعتمد العلماء على <b>التنافر</b> للتأكّد من نوع الشحنة.'}]);
+
+/* ---------- 2) المتعادل ---------- */
+LX.quiz('#qNeutral',[{q:'جسم فيه 20 شحنة موجبة و 23 شحنة سالبة. ما شحنته الكلية؟',o:['3 شحنات سالبة','3 شحنات موجبة','متعادل','43 شحنة سالبة'],a:0,lvl:2,why:'الشحنة الكلية = 20 − 23 = −3؛ أي أن الجسم مشحون بشحنة سالبة لأنه اكتسب 3 شحنات سالبة.'},
+ {q:'⭐ قضيب زجاج أصبح مشحونًا بشحنة موجبة بعد دلكه بالحرير. ما الذي حدث للقضيب؟',o:['اكتسب بروتونات من الحرير','فقد إلكترونات انتقلت إلى الحرير','اكتسب إلكترونات من الحرير','فقد بروتونات'],a:1,lvl:3,why:'البروتونات مرتبطة بالنواة ولا تنتقل عند الدلك؛ الذي ينتقل هو الإلكترونات. فقد الزجاج إلكترونات فزادت فيه الشحنات الموجبة على السالبة.'}]);
+
+/* ---------- 3) الدلك ---------- */
+const SER=[['يد الإنسان','#f2b9b4',1],['زجاج','#f4c6b0',0],['شعر الإنسان','#f6d2ad',0],['نايلون','#f8dca8',0],['صوف','#f9e4a3',0],['فراء الحيوانات','#faea9f',0],['حرير','#f7ee9b',0],['ألمنيوم','#eef09a',1],['ورق','#e1ef9c',0],['قطن','#d3ec9f',0],['خشب','#c5e8a4',0],['عنبر (كهرمان)','#b7e4aa',0],['مطاط البالونات','#aadfb2',0],['مطاط صلب (أبونايت)','#9fdab9',0],['نيكل، نحاس، فضة، ذهب','#98d4c2',1],['بوليستر','#97cdcc',0],['بولي إيثيلين (بلاستيك)','#9ac6d6',0],['تيفلون','#9fbfdf',0]];
+let rA=16,rB=4,eA=0,leak=null,rubbing=0;
+function serHTML(){ $('#series').innerHTML='<span style="background:#fff;color:var(--acid)">➕ موجب</span>'+SER.map((m,i)=>'<span style="background:'+m[1]+'" class="'+(i===rA||i===rB?'on':'')+'">'+m[0]+'</span>').join('')+'<span style="background:#fff;color:var(--base)">➖ سالب</span>'; }
+function fillSel(sel,v){ sel.innerHTML=SER.map((m,i)=>'<option value="'+i+'"'+(i===v?' selected':'')+'>'+m[0]+'</option>').join(''); }
+fillSel($('#mA'),rA); fillSel($('#mB'),rB);
+function rubDraw(off){ off=off||0; const A=SER[rA],B=SER[rB]; let s='';
+  s+='<rect x="30" y="40" width="300" height="34" rx="10" fill="'+A[1]+'" stroke="#5b6b82"/>';
+  s+='<text x="180" y="30" font-size="13" text-anchor="middle" fill="#3d4a66" direction="rtl">(أ) '+A[0]+'</text>';
+  const bx=115+off; s+='<rect x="'+bx+'" y="120" width="130" height="58" rx="12" fill="'+B[1]+'" stroke="#5b6b82"/>';
+  s+='<text x="'+(bx+65)+'" y="196" font-size="13" text-anchor="middle" fill="#3d4a66" direction="rtl">(ب) '+B[0]+'</text>';
+  const nA=6-eA, nB=6+eA; // عدد الإلكترونات (eA = إلكترونات فقدها أ)
+  for(let k=0;k<6;k++) s+=sg(52+k*22,57,1,6);
+  for(let k=0;k<nA;k++) s+=sg(196+k*21*(6/Math.max(6,nA)),57,-1,6);
+  for(let k=0;k<6;k++) s+=sg(bx+14+(k%3)*18,138+Math.floor(k/3)*20,1,6);
+  for(let k=0;k<nB;k++) s+=sg(bx+72+(k%3)*18,138+Math.floor(k/3)*20,-1,6);
+  // قصاصات الورق
+  const q=Math.abs(eA); for(let k=0;k<5;k++){ const lift=q>=2?Math.min(26,q*5)-(k%2)*6:0; s+='<rect x="'+(60+k*55)+'" y="'+(96-lift)+'" width="9" height="6" fill="#fff" stroke="#999" transform="rotate('+(k*23)+' '+(64+k*55)+' '+(99-lift)+')"/>'; }
+  $('#rub').innerHTML=s;
+  $('#qAv').innerHTML=qtxt(eA); $('#qBv').innerHTML=qtxt(-eA); serHTML(); }
+function rubOnce(){ if(rubbing) return; if(rA===rB){ $('#rubNote').innerHTML='المادتان <b>متماثلتان</b>؛ لا يختلف ميلهما لكسب الشحنات أو فقدها، فلا يحدث انتقال يُذكر للشحنات.'; return; }
+  let f=0; rubbing=1; const anim=setInterval(()=>{ f++; rubDraw(f%2?28:-28); if(f>=6){ clearInterval(anim); rubbing=0; step(); } },90); }
+function step(){ const dir=rA<rB?1:-1; // أ أعلى في السلسلة → يفقد إلكترونات
+  const mx=Math.min(4,Math.max(1,Math.round(Math.abs(rA-rB)/3)));
+  if(Math.abs(eA)<mx) eA+=dir; let msg='';
+  const metA=SER[rA][2]&&!$('#ins').checked;
+  if(metA&&eA!==0){ msg='⚠ <b>(أ) '+SER[rA][0]+'</b> مادّة موصلة تمسكها بيدك مباشرة، فتسرّبت شحنتها عبر جسمك إلى الأرض فورًا! لذلك لا يُشحن الموصل بالدلك إلّا إذا كان <b>معزولًا</b> (فعّل «مقبض عازل»). '; eA=0; }
+  if(!msg){ const lo=rA<rB?'(أ)':'(ب)', hi=rA<rB?'(ب)':'(أ)'; msg='انتقلت شحنات سالبة من '+lo+' إلى '+hi+'؛ لأن '+lo+' أعلى منه في السلسلة، فميله لفقد الشحنات السالبة أكبر. '+(Math.abs(eA)>=mx?'<br>⭐ وصلت الشحنة إلى أقصى مقدار لهذا الزوج؛ فكلّما تباعدت المادتان في السلسلة زادت الشحنة الممكنة.':'')+(Math.abs(eA)>=2?'<br>لاحظ انجذاب قصاصات الورق نحو (أ).':''); }
+  msg+='<br><b>لاحظ:</b> الشحنتان متساويتان مقدارًا ومختلفتان نوعًا، ومجموعهما صفر.';
+  $('#rubNote').innerHTML=msg; rubDraw(); setLeak(); }
+function setLeak(){ clearInterval(leak); if($('#hum').checked&&eA!==0){ leak=setInterval(()=>{ if(eA===0){clearInterval(leak);return;} eA+=eA>0?-1:1; rubDraw(); $('#rubNote').innerHTML='💧 <b>الجوّ رطب:</b> تتسرّب الشحنات تدريجيًّا من الجسمين إلى بخار الماء في الهواء، فلا تبقى الشحنة مدّة طويلة. لهذا تنجح تجارب الكهرباء الساكنة أكثر في الأيام الجافّة.'; },1300); } }
+$('#rubBtn').onclick=rubOnce; $('#rubRst').onclick=()=>{eA=0;clearInterval(leak);rubDraw();$('#rubNote').textContent='اختر جسمين ثم اضغط «ادلك» عدة مرات.';};
+$('#mA').onchange=e=>{rA=+e.target.value;eA=0;clearInterval(leak);rubDraw();}; $('#mB').onchange=e=>{rB=+e.target.value;eA=0;clearInterval(leak);rubDraw();};
+$('#hum').onchange=setLeak; rubDraw();
+LX.quiz('#chkRub',[{q:'عند دلك مسطرة بلاستيكية بقطعة صوف، تُصبح المسطرة سالبة الشحنة لأنها:',o:['اكتسبت شحنات سالبة من الصوف','فقدت شحنات موجبة','اكتسبت شحنات موجبة','فقدت شحنات سالبة'],a:0,lvl:1,why:'ينتقل عدد من الشحنات السالبة من الصوف إلى المسطرة، فتُصبح سالبة، ويُصبح الصوف موجبًا.'},
+ {q:'استعن بسلسلة الدلك: عند دلك قضيب زجاج بقطعة حرير، يُشحن الزجاج بشحنة:',o:['موجبة','سالبة','لا يُشحن','موجبة وسالبة معًا'],a:0,lvl:2,why:'الزجاج أعلى من الحرير في السلسلة، فيفقد شحنات سالبة ويُصبح موجبًا (وهذا ما يحدث في نشاط «أستكشف»).'},
+ {q:'⭐ أيّ زوج يُنتج أكبر شحنة عند الدلك؟',o:['زجاج وتيفلون','صوف وفراء الحيوانات','قطن وخشب','ورق وقطن'],a:0,lvl:3,why:'كلّما تباعدت المادتان في السلسلة زاد الفرق في ميلهما لفقد الإلكترونات، فتزداد الشحنة المنتقلة. الزجاج قرب القمّة والتيفلون في القاع.'},
+ {q:'⭐ دُلك قضيب من الصوف بالحرير، ثم دُلك قضيب آخر من الصوف بالحرير أيضًا. عند تقريب القضيبين:',o:['يتنافران','يتجاذبان','لا يحدث شيء','يتلامسان ثم يتنافران'],a:0,lvl:3,why:'القضيبان من المادة نفسها ودُلكا بالمادة نفسها، فيُشحنان بالنوع نفسه (الصوف أعلى من الحرير فيُصبح موجبًا)، فيتنافران. وهذا ما يفسّره سؤال التفكير الناقد في نشاط «أستكشف».'}]);
+
+/* ---------- 4) آلة التصوير ---------- */
+(function(){ const S=['يُشحن لوح داخل آلة التصوير بشحنة موجبة.','يُسقط الضوء على الورقة المراد تصويرها، فينعكس عنها إلى اللوح المشحون.','يعمل الضوء على إزالة الشحنات عن اللوح، باستثناء المنطقة المشابهة للنصّ أو الصورة في الورقة الأصلية.','يُرشّ حبر على شكل دقائق من البودرة مشحونة بشحنة سالبة، فتنجذب وتلتصق في الأماكن المشحونة بشحنة موجبة فقط، فيأخذ الحبر شكل الورقة الأصلية.'];
+  const order=LX.shuffle(S.map((t,i)=>({t,i})));
+  let h='<div class="ord">'+order.map(o=>'<select class="pick" data-a="'+(o.i+1)+'"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select><div>'+o.t+'</div>').join('')+'</div><div class="btnrow"><button class="btn sm" type="button" id="copChk">تحقّق من الترتيب</button></div><div class="fb" id="copFb"></div>';
+  $('#copier').innerHTML=h;
+  $('#copChk').onclick=()=>{ const ss=$$('#copier select'); if(ss.some(x=>!x.value)){LX.toast('رقّم المراحل كلّها أولًا');return;} let bad=0; ss.forEach(x=>{ const ok=x.value===x.dataset.a; x.classList.toggle('ok',ok); x.classList.toggle('no',!ok); if(!ok) bad++; });
+    const f=$('#copFb'); f.className='fb show '+(bad?'no':'ok'); f.innerHTML=bad?'<b>'+bad+' مراحل في غير مكانها.</b> فكّر: لا بدّ أن يُشحن اللوح أوّلًا قبل أن يزيل الضوء الشحنات عنه.':'<b>ترتيب صحيح!</b> ⭐ لاحظ أن الحبر السالب ينجذب إلى المناطق الموجبة فقط، وهي المناطق التي بقيت مظلمة (النصّ)؛ لأن الضوء المنعكس عن الأجزاء البيضاء أزال شحنتها.'; };
+})();
+
+/* ---------- 5) اللمس ---------- */
+const TV=[-8,-6,-4,-2,0,2,4,6,8]; let tA=-8,tB=0,tPos=0,tTouched=false,tAnim=null;
+function tFill(sel,v){ sel.innerHTML=TV.map(x=>'<option value="'+x+'"'+(x===v?' selected':'')+'>'+(x===0?'متعادلة':Math.abs(x)+(x>0?' موجبة':' سالبة'))+'</option>').join(''); }
+tFill($('#tA'),tA); tFill($('#tB'),tB);
+function tDraw(){ const r=42, ax=105+tPos*31, bx=255-tPos*31, cy=90; let s='';
+  [[ax,tA,'(أ)'],[bx,tB,'(ب)']].forEach(([x,q,l])=>{ s+='<rect x="'+(x-5)+'" y="'+(cy+r)+'" width="10" height="50" fill="#a0784a"/><rect x="'+(x-30)+'" y="'+(cy+r+48)+'" width="60" height="8" rx="3" fill="#8b6a45"/>';
+    s+='<circle cx="'+x+'" cy="'+cy+'" r="'+r+'" fill="#e3e9f2" stroke="#5b6b82" stroke-width="1.6"/>';
+    const n=Math.abs(q); for(let k=0;k<n;k++){ const a=(k/n)*2*Math.PI-Math.PI/2; s+=sg(x+(r-9)*Math.cos(a),cy+(r-9)*Math.sin(a),q,6); }
+    s+='<text x="'+x+'" y="'+(cy+5)+'" font-size="14" text-anchor="middle" fill="#3d4a66">'+l+'</text>'; });
+  $('#tch').innerHTML=s; $('#tTot').innerHTML=qtxt(tA+tB); }
+$('#tA').onchange=e=>{ if(tTouched) return; tA=+e.target.value; tDraw(); }; $('#tB').onchange=e=>{ if(tTouched) return; tB=+e.target.value; tDraw(); };
+$('#tGo').onclick=()=>{ if(tTouched) return; const before=[tA,tB]; let f=0; clearInterval(tAnim); tAnim=setInterval(()=>{ f++; tPos=Math.min(1,f/10); tDraw(); if(f>=10){ clearInterval(tAnim); const tot=tA+tB; tA=tot/2; tB=tot/2; tTouched=true; tDraw(); $('#tGo').disabled=true; $('#tSep').disabled=false; $('#tA').disabled=$('#tB').disabled=true;
+  $('#tNote').innerHTML=(before[0]===0&&before[1]===0)?'الكرتان متعادلتان؛ لم يحدث شيء.':'قبل التلامس: (أ) = '+before[0]+'، (ب) = '+before[1]+'. أثناء التلامس أصبحت الكرتان كأنهما موصل واحد، فتوزّعت الشحنة الكلية <b>('+tot+')</b> بينهما بالتساوي: كلٌّ منهما <b>'+(tot/2)+'</b>.'+(before[0]*before[1]<0?'<br>⭐ لاحظ: الشحنتان كانتا مختلفتين، فـ«ألغى» جزء منهما الآخر، وبقي الفرق موزّعًا على الكرتين.':'')+'<br>الشحنة الكلية لم تتغيّر: هذا هو <b>حفظ الشحنة</b>.'; } },40); };
+$('#tSep').onclick=()=>{ let f=10; clearInterval(tAnim); tAnim=setInterval(()=>{ f--; tPos=Math.max(0,f/10); tDraw(); if(f<=0){ clearInterval(tAnim); tTouched=false; $('#tGo').disabled=false; $('#tSep').disabled=true; $('#tA').disabled=$('#tB').disabled=false; tFill($('#tA'),tA); tFill($('#tB'),tB); $('#tNote').innerHTML+='<br>بعد الفصل تبقى كل كرة مشحونة بنصيبها؛ فالشحن باللمس <b>دائم</b>. جرّب شحنات أخرى.'; } },40); };
+tDraw();
+LX.quiz('#chkTouch',[{q:'كرة فلزية عليها 8 شحنات سالبة لامست كرة مماثلة متعادلة. كم تصبح الشحنة على كلٍّ منهما؟',o:['4 شحنات سالبة','8 شحنات سالبة','4 شحنات موجبة','صفر'],a:0,lvl:1,why:'تتوزّع الشحنة على الكرتين المتماثلتين بالتساوي: 8 ÷ 2 = 4 شحنات سالبة لكلٍّ منهما (كما في الشكل 3).'},
+ {q:'⭐ كرتان فلزيتان متماثلتان: الأولى عليها <bdi>+6</bdi> والثانية <bdi>-2</bdi>. تلامستا ثم انفصلتا. شحنة كلٍّ منهما:',o:['<bdi>+2</bdi>','<bdi>+4</bdi>','<bdi>+3</bdi> و <bdi>-1</bdi>','<bdi>+8</bdi>'],a:0,lvl:3,why:'الشحنة الكلية = 6 + (−2) = +4، تتوزّع بالتساوي: +2 لكلٍّ منهما.'},
+ {q:'⭐ كرة عليها 8 شحنات سالبة لامست كرة مماثلة متعادلة، ثم انفصلت ولامست كرة ثالثة مماثلة متعادلة. كم يبقى عليها؟',o:['2 سالبة','4 سالبة','8/3 سالبة','صفر'],a:0,lvl:3,why:'بعد التلامس الأول: 4. وبعد الثاني: 4 ÷ 2 = 2 شحنة سالبة.'}]);
+
+/* ---------- خلاصة الجزء 1 ---------- */
+LX.quiz('#q7',[{q:'أيّ الأجسام الآتية يُشحن عادةً بطريقة الدلك؟',o:['قضيب بلاستيك','كرة نحاس معزولة','ساق الكشّاف الفلزية','سلك ألمنيوم'],a:0,lvl:1,why:'الأجسام العازلة مثل البلاستيك والزجاج تُشحن بالدلك؛ أمّا الموصلة فتُشحن باللمس والحثّ.'},
+ {q:'في الشحن باللمس، تكون شحنة الجسم الذي شُحن:',o:['من نوع شحنة الجسم المشحون نفسه','مخالفة لشحنة الجسم المشحون','صفرًا دائمًا','ضعف شحنة الجسم المشحون'],a:0,lvl:2,why:'ينتقل جزء من شحنة الجسم المشحون إلى الجسم الآخر، فتُصبح كلتاهما بالنوع نفسه.'}]);
+
+/* ---------- 6) الحثّ ---------- */
+let iP=-1,iC=0,iG=false,ne=8,done1=false,done2=false;
+function iDraw(){ const cx=250,cy=110,r=55,c=iC/100; const tip=40+c*140; let s='';
+  // الأرض والسلك
+  s+='<rect x="0" y="222" width="380" height="18" fill="#d9c3a0"/><text x="10" y="236" font-size="11" fill="#6b5a3e">الأرض</text>';
+  s+='<rect x="'+(cx-5)+'" y="'+(cy+r)+'" width="10" height="'+(222-cy-r)+'" fill="#a0784a"/><rect x="'+(cx-32)+'" y="214" width="64" height="8" rx="3" fill="#8b6a45"/>';
+  s+='<path d="M'+(cx+r)+' '+cy+' H350 V150" fill="none" stroke="#555" stroke-width="2"/>';
+  if(iG) s+=ln(350,150,350,186,'#555',2); else s+=ln(350,150,368,180,'#555',2);
+  s+='<circle cx="350" cy="150" r="3" fill="#555"/><circle cx="350" cy="186" r="3" fill="#555"/>'+ln(350,186,350,205,'#555',2)+ln(336,205,364,205,'#555',2.5)+ln(341,211,359,211,'#555',2)+ln(346,217,354,217,'#555',1.5);
+  s+='<text x="300" y="178" font-size="11" fill="#555">مفتاح</text>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#e3e9f2" stroke="#5b6b82" stroke-width="1.6"/>';
+  // البروتونات ثابتة (حلقة داخلية)
+  for(let k=0;k<8;k++){ const a=k/8*2*Math.PI+0.2; s+=sg(cx+26*Math.cos(a),cy+26*Math.sin(a),1,5.5); }
+  // الإلكترونات (حلقة خارجية) منحازة
+  const phi=iP<0?0:Math.PI, b=c*0.8;
+  for(let k=0;k<ne;k++){ let a=k/ne*2*Math.PI+Math.PI/ne; let d=Math.atan2(Math.sin(a-phi),Math.cos(a-phi)); a=phi+d*(1-b); s+=sg(cx+(r-10)*Math.cos(a),cy+(r-10)*Math.sin(a),-1,5.5); }
+  // القضيب
+  if(c>0){ const col=iP<0?'#3b3b3b':'#bfe3f2'; s+='<rect x="'+(tip-150)+'" y="'+(cy-9)+'" width="150" height="18" rx="7" fill="'+col+'" stroke="#555"/>'; for(let k=0;k<5;k++) s+=sg(tip-18-k*26,cy,iP,5.5); s+='<text x="'+(tip-75)+'" y="'+(cy-16)+'" font-size="11" text-anchor="middle" fill="#3d4a66">المؤثّر</text>'; }
+  $('#ind').innerHTML=s;
+  const net=8-ne; $('#iNet').innerHTML=qtxt(net);
+  let st; if(net===0) st=c>0?'متعادلة لكن شحناتها مُعاد ترتيبها (شحن مؤقّت بالحثّ)':'متعادلة'; else st=(c>0||iG)?'مشحونة، والشحنة مرتبطة بوجود المؤثّر':'مشحونة شحنًا <b>دائمًا</b>';
+  $('#iSt').innerHTML=st; $('#iGnd').textContent=iG?'✂ اقطع التوصيل بالأرض':'🔌 صِل الكرة بالأرض';
+  if(!iG&&c===0&&net>0&&!done1){ done1=true; LX.toast('🎉 أحسنت! شحنة موجبة دائمة بالحثّ'); }
+  if(!iG&&c===0&&net<0&&!done2){ done2=true; LX.toast('🎉 ممتاز! شحنة سالبة دائمة بالحثّ'); }
+  $('#mission').className='state '+(done1&&done2?'p':done1?'n':'z'); $('#mission').textContent=done1&&done2?'✔ أنجزت المهمّتين':(done1?'✔ أنجزت الأولى، بقيت ⭐ الثانية':'لم تُنجز بعد'); }
+function iUpd(){ const c=iC/100; if(iG){ const old=ne; ne=8+Math.round(iP*4*c); const d=ne-old;
+    if(d<0) $('#iNote').innerHTML='تدفّقت <b>'+(-d)+'</b> من الشحنات السالبة من الكرة إلى الأرض عبر السلك؛ لأن المؤثّر السالب يدفعها بعيدًا.';
+    else if(d>0) $('#iNote').innerHTML='تدفّقت <b>'+d+'</b> من الشحنات السالبة من الأرض إلى الكرة'+(iP>0?'؛ لأن المؤثّر الموجب يجذبها.':'؛ لتعيد الكرة إلى التعادل بعد إبعاد المؤثّر.'); }
+  else if(c>0) $('#iNote').innerHTML=(iP<0?'تنافرت الشحنات السالبة في الكرة مع شحنة القضيب السالبة، فتحرّكت إلى الجانب البعيد، وأصبح الجانب القريب موجبًا. ':'انجذبت الشحنات السالبة في الكرة نحو القضيب الموجب، فأصبح الجانب القريب سالبًا والبعيد موجبًا. ')+'<b>لم تنتقل أيّ شحنة بين القضيب والكرة.</b>'+(8-ne===0?' جرّب الآن أن تبعد القضيب: ماذا يحدث للشحنات؟':'');
+  else $('#iNote').innerHTML=(8-ne===0?'أُبعد المؤثّر؛ فعادت الشحنات إلى توزيعها المنتظم، وزالت الشحنة المؤقّتة.':'أُبعد المؤثّر والكرة غير موصولة بالأرض، فلم تستطع الشحنات العودة؛ فتوزّعت الشحنة الزائدة على سطح الكرة كلّه بانتظام: <b>شحنة دائمة</b>.');
+  iDraw(); }
+$('#iSl').oninput=()=>{ iC=+$('#iSl').value; iUpd(); };
+$('#iGnd').onclick=()=>{ iG=!iG; if(!iG) $('#iNote').innerHTML='قُطع التوصيل بالأرض. '+(iC>0?'المؤثّر ما زال موجودًا. ماذا سيحدث إذا أبعدته الآن؟':''); iUpd(); };
+chipGroup('iPol',v=>{ iP=v; iUpd(); });
+$('#iRst').onclick=()=>{ iC=0; iG=false; ne=8; $('#iSl').value=0; $('#iNote').textContent='حرّك المؤشّر لتقرّب القضيب من الكرة، وراقب الشحنات السالبة (الإلكترونات) داخل الكرة.'; iDraw(); };
+iDraw();
+LX.quiz('#chkInd',[{q:'عند تقريب قضيب مشحون بشحنة سالبة من كرة فلزية متعادلة (من دون تلامس)، يُصبح الجزء القريب من الكرة:',o:['موجب الشحنة','سالب الشحنة','متعادلًا','مشحونًا بشحنة القضيب نفسها'],a:0,lvl:1,why:'تتنافر الشحنات السالبة في الكرة مع القضيب فتبتعد إلى الطرف البعيد، فيبقى الجزء القريب موجبًا (الشكل 4).'},
+ {q:'أُفسّر: تزول الشحنة المتولّدة بالحثّ عند إبعاد المؤثّر؛ لأن:',o:['الشحنة لم تنتقل من جسم إلى آخر، بل تحرّكت داخل الجسم وتعود إلى مكانها','الشحنات تنتقل إلى القضيب','الهواء يمتصّ الشحنات','الكرة تفقد شحناتها الموجبة'],a:0,lvl:2,why:'ما حدث هو حركة للشحنات على جانبَي الجسم بسبب وجود المؤثّر، وعند ابتعاده ترجع الشحنات إلى مكانها الأول (سؤال 3 في مراجعة الدرس).'},
+ {q:'⭐ في الشحن بالحثّ، ما مجموع الشحنة على الكرة المعزولة (غير الموصولة بالأرض) أثناء وجود المؤثّر؟',o:['صفر؛ فهي ما زالت متعادلة رغم إعادة ترتيب شحناتها','موجب','سالب','يساوي شحنة القضيب'],a:0,lvl:3,why:'لم يدخل الكرة شيء ولم يخرج منها شيء؛ عدد الشحنات الموجبة ما زال يساوي عدد السالبة، لكنها توزّعت بشكل غير منتظم.'}]);
+LX.quiz('#chkPerm',[{q:'في الشكل (5)، لماذا يُقطع التوصيل بالأرض <b>قبل</b> إبعاد المؤثّر وليس بعده؟',o:['لأنه إذا أُبعد المؤثّر والكرة ما زالت موصولة، تعود الشحنات السالبة من الأرض إليها فتتعادل','لأن السلك يسخن','لأن المؤثّر يفقد شحنته','لا فرق في الترتيب'],a:0,lvl:3,why:'جرّب ذلك في المحاكاة: صِل الكرة بالأرض، ثم أبعد القضيب والسلك موصول؛ ستعود الكرة متعادلة.'}]);
+
+LX.sorter('#sortM',{bins:[{id:'f',label:'الدلك',color:'#a86f00'},{id:'c',label:'اللمس',color:'#0b7f72'},{id:'i',label:'الحثّ',color:'#2f6fd6'}],items:[
+ {t:'تمشيط الشعر الجافّ بمشط بلاستيكي',bin:'f'},{t:'دلك بالون بقطعة صوف',bin:'f'},{t:'خلع كنزة صوفية في يوم جافّ',bin:'f'},
+ {t:'ملامسة قرص الكشّاف بقضيب مشحون',bin:'c'},{t:'كرة مشحونة تلامس كرة متعادلة مماثلة',bin:'c'},{t:'لمس مقبض الباب بعد المشي على السجّاد',bin:'c'},
+ {t:'تقريب قضيب مشحون من كرة فلزية دون لمسها',bin:'i'},{t:'انجذاب طرف قضيب فلزي معلّق نحو قضيب أبونايت قريب',bin:'i'},{t:'تقريب قضيب مشحون من قرص الكشّاف دون لمسه',bin:'i'}],why:'تذكّر: الدلك = احتكاك جسمين، اللمس = تلامس جسم مشحون مع موصل، الحثّ = تأثير عن بُعد بلا تلامس.'});
+
+/* ---------- 7) الكشّاف ---------- */
+let eq=0, rod=null, unk=null; // rod={p,pos:'near'|'touch',hidden}
+function eDraw(){ const leaves=0.6*eq+(rod&&rod.pos==='near'?3*rod.p:0); const ang=Math.min(42,Math.abs(leaves)*7);
+  const disk=eq-leaves; let s='';
+  s+='<rect x="60" y="250" width="180" height="14" rx="4" fill="#8b6a45"/>';
+  s+='<path d="M75 250 V120 Q75 70 150 70 Q225 70 225 120 V250" fill="rgba(170,205,240,.18)" stroke="#7d93b2" stroke-width="2.5"/>';
+  s+='<rect x="136" y="64" width="28" height="12" rx="3" fill="#c9b58f" stroke="#8b6a45"/>';
+  s+=ln(150,48,150,170,'#8d96a5',5);
+  s+='<ellipse cx="150" cy="44" rx="40" ry="8" fill="#b8c2d0" stroke="#5b6b82"/>';
+  const lv=(sgn)=>{ const a=sgn*ang*R; const x2=150+Math.sin(a)*62, y2=170+Math.cos(a)*62; return '<line x1="150" y1="170" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#d4af37" stroke-width="7" stroke-linecap="round"/>'; };
+  s+=lv(-1)+lv(1);
+  // شحنات على القرص والورقتين
+  const nd=Math.round(Math.abs(disk)), nl=Math.round(Math.abs(leaves));
+  for(let k=0;k<Math.min(nd,6);k++) s+=sg(125+k*10,44,Math.sign(disk),4.5);
+  for(let k=0;k<Math.min(nl,6);k++){ const sgn=k%2?1:-1, j=Math.floor(k/2); const a=sgn*ang*R; s+=sg(150+Math.sin(a)*(22+j*14),170+Math.cos(a)*(22+j*14),Math.sign(leaves),4.5); }
+  s+='<text x="62" y="48" font-size="11" text-anchor="middle" fill="#3d4a66">قرص فلزي</text><text x="240" y="230" font-size="11" fill="#3d4a66">ورقتان</text>';
+  if(rod){ const y=rod.pos==='touch'?30:-2; const col=rod.hidden?'#a7a7a7':(rod.p<0?'#3b3b3b':'#bfe3f2'); s+='<g transform="rotate(-18 150 '+y+')"><rect x="150" y="'+(y-8)+'" width="140" height="16" rx="7" fill="'+col+'" stroke="#555"/>'; if(rod.hidden) s+='<text x="220" y="'+(y+5)+'" font-size="13" text-anchor="middle" fill="#fff">؟</text>'; else for(let k=0;k<4;k++) s+=sg(166+k*30,y,rod.p,5); s+='</g>'; }
+  $('#es').innerHTML=s;
+  $('#eQ').innerHTML=qtxt(Math.round(eq)); $('#eL').textContent=ang<3?'منطبقتان':(ang>25?'منفرجتان كثيرًا':'منفرجتان'); return ang; }
+function eRod(p){ if(rod&&rod.pos==='touch'){LX.toast('أبعد القضيب الحالي أولًا');return;} unk=null; $('#eChal').innerHTML=''; rod={p,pos:'near'}; const a=eDraw();
+  $('#eNote').innerHTML=(eq===0?'لم يلمس القضيب القرص، لكن الورقتين انفرجتا! هذا <b>شحن بالحثّ</b>: '+(p<0?'دفع القضيب السالب الشحنات السالبة من القرص إلى الورقتين، فأصبحتا سالبتين فتنافرتا.':'جذب القضيب الموجب الشحنات السالبة إلى القرص، فبقيت الورقتان موجبتين فتنافرتا.')+' أبعد القضيب ولاحظ.':'الكشّاف مشحون أصلًا؛ لاحظ هل زاد انفراج الورقتين أم قلّ.'); }
+$('#eNeg').onclick=()=>eRod(-1); $('#ePos').onclick=()=>eRod(1);
+$('#eTouch').onclick=()=>{ if(!rod){LX.toast('قرّب قضيبًا أولًا');return;} if(rod.hidden){LX.toast('في التحدّي لا تلمس القرص؛ راقب فقط');return;} if(rod.pos==='touch') return; rod.pos='touch'; eq=Math.max(-8,Math.min(8,eq+4*rod.p)); eDraw();
+  $('#eNote').innerHTML='لامس القضيب القرص، فانتقلت إليه شحنات '+(rod.p<0?'سالبة':'من الكشّاف إلى القضيب (فقد الكشّاف شحنات سالبة)')+'، وانتشرت على الساق والورقتين: هذا <b>شحن باللمس</b>. أبعد القضيب: هل تبقى الورقتان منفرجتين؟'; };
+$('#eAway').onclick=()=>{ if(!rod) return; const was=rod.pos; rod=null; unk=null; $('#eChal').innerHTML=''; eDraw();
+  $('#eNote').innerHTML=eq===0?'أُبعد القضيب فانطبقت الورقتان؛ فالشحنة بالحثّ <b>مؤقّتة</b>.':(was==='touch'?'بقيت الورقتان منفرجتين؛ لأن الكشّاف أصبح مشحونًا شحنًا <b>دائمًا</b> بنوع شحنة القضيب.':'بقيت الورقتان منفرجتين، لأن الكشّاف مشحون. ⭐ إن كنت لمست القرص بإصبعك أثناء وجود القضيب، فقد شحنته بالحثّ بشحنة <b>مخالفة</b> للقضيب.'); };
+$('#eFing').onclick=()=>{ if(rod&&rod.pos==='touch'){LX.toast('أبعد القضيب أولًا، أو قرّبه دون لمس');return;} if(rod&&rod.hidden){LX.toast('في التحدّي لا تلمس القرص؛ راقب فقط');return;}
+  if(rod){ eq=-5*rod.p; eDraw(); $('#eNote').innerHTML='⭐ لمست القرص بإصبعك والقضيب قريب: '+(rod.p<0?'تدفّقت الشحنات السالبة المدفوعة من الكشّاف عبر جسمك إلى الأرض':'تدفّقت شحنات سالبة من الأرض عبر جسمك إلى الكشّاف')+'، فانطبقت الورقتان. ارفع إصبعك ثم أبعد القضيب، وشاهد النتيجة!'; }
+  else { eq=0; eDraw(); $('#eNote').innerHTML='لمست القرص بإصبعك؛ فتفرّغت شحنة الكشّاف عبر جسمك إلى الأرض، وانطبقت الورقتان (تأريض).'; } };
+$('#eRst').onclick=()=>{ eq=0; rod=null; unk=null; $('#eChal').innerHTML=''; eDraw(); $('#eNote').textContent='جرّب: قرّب قضيبًا سالبًا من دون لمس، ثم أبعده. ثم قرّبه والمس به القرص، ثم أبعده.'; };
+$('#eUnk').onclick=()=>{ eq=-4; rod=null; const a0=eDraw(); const p=Math.random()<0.5?-1:1; unk=p; rod={p,pos:'near',hidden:true}; const a1=eDraw();
+  $('#eNote').innerHTML='شحنّا الكشّاف بشحنة <b>سالبة</b> معروفة (لاحظ انفراج الورقتين قبل التقريب: <bdi>'+Math.round(a0*2)+'°</bdi>)، ثم قرّبنا قضيبًا مجهول الشحنة: الانفراج الآن <bdi>'+Math.round(a1*2)+'°</bdi>.';
+  $('#eChal').innerHTML='<div class="q"><div class="qt">ما شحنة القضيب المجهول؟</div><button class="chip" type="button" data-v="-1">➖ سالبة</button><button class="chip" type="button" data-v="1">➕ موجبة</button><div class="fb" id="eCf"></div></div>';
+  $$('#eChal .chip').forEach(c=>c.onclick=()=>{ const ok=+c.dataset.v===unk; const f=$('#eCf'); f.className='fb show '+(ok?'ok':'no'); f.innerHTML=ok?'<b>صحيح!</b> '+(unk<0?'زاد الانفراج؛ فالقضيب دفع مزيدًا من الشحنات السالبة إلى الورقتين، إذن شحنته مشابهة لشحنة الكشّاف (سالبة).':'قلّ الانفراج؛ فالقضيب جذب الشحنات السالبة من الورقتين إلى القرص، إذن شحنته مخالفة لشحنة الكشّاف (موجبة).')+' جرّب مرة أخرى.':'<b>راجع قاعدة الكشّاف المشحون:</b> زيادة الانفراج تعني شحنة مشابهة، ونقصانه يعني شحنة مخالفة (أو جسمًا متعادلًا).'; }); };
+eDraw();
+LX.quiz('#chkEs',[{q:'يُستخدم الكشّاف الكهربائي:',o:['للكشف عن الشحنات الموجودة على الأجسام','لتوليد الكهرباء','لقياس التيار في الدارة','لتخزين الشحنات مدّة طويلة'],a:0,lvl:1,why:'يُستخدم الكشّاف الكهربائي للكشف عن الشحنات الموجودة على الأجسام.'},
+ {q:'كيف نستدلّ على أن الجسم الملامس لقرص الكشّاف مشحون؟',o:['من انفراج الورقتين الفلزيتين','من تغيّر لون القرص','من سخونة الساق','من صوت طقطقة'],a:0,lvl:1,why:'تنتقل الشحنات إلى الورقتين فتُشحنان بالنوع نفسه وتتنافران فتنفرجان.'},
+ {q:'⭐ لماذا يُصنع القرص والساق والورقتان من فلزّ، بينما يُثبَّت الساق في سدادة عازلة؟',o:['ليسمح الفلزّ بحركة الشحنات إلى الورقتين، ويمنع العازل تسرّبها إلى الوعاء والأرض','لأن الفلزّ أخفّ','لتجميل الجهاز','لأن العازل يولّد الشحنات'],a:0,lvl:3,why:'الفلزّ موصل يسمح بانتقال الشحنات من القرص إلى الورقتين، والسدادة العازلة تحفظ الشحنة على الكشّاف.'},
+ {q:'⭐ قُرّب جسم من قرص كشّاف مشحون بشحنة موجبة فنقص انفراج الورقتين. ماذا تستنتج؟',o:['الجسم سالب أو متعادل','الجسم موجب بالتأكيد','الجسم سالب بالتأكيد','الكشّاف تعطّل'],a:0,lvl:3,why:'نقصان الانفراج يحدث مع شحنة مخالفة، وقد يحدث أيضًا مع جسم متعادل. أمّا <b>زيادة</b> الانفراج فهي الدليل الأكيد على شحنة مشابهة.'}]);
+
+LX.quiz('#chkLight',[{q:'تتكوّن مانعة الصواعق من:',o:['قضيب فلزي مدبّب فوق البناية موصول بالأرض بسلك فلزي سميك','قضيب بلاستيكي','لوح زجاجي فوق البناية','سلك رفيع غير موصول بالأرض'],a:0,lvl:1,why:'القضيب الفلزي المدبّب يستقبل الشحنات، والسلك السميك ينقلها إلى الأرض بدلًا من مرورها عبر البناية.'}]);
+
+/* ---------- 8) تحدٍّ ---------- */
+LX.quiz('#qElite',[{q:'أيّ القيم الآتية <b>لا يمكن</b> أن تكون شحنة جسم؟',o:['<bdi>2.4 × 10<sup>-19</sup> C</bdi>','<bdi>3.2 × 10<sup>-19</sup> C</bdi>','<bdi>4.8 × 10<sup>-19</sup> C</bdi>','<bdi>1.6 × 10<sup>-18</sup> C</bdi>'],a:0,lvl:3,why:'2.4 ÷ 1.6 = 1.5؛ أي إلكترون ونصف، وهذا مستحيل. أمّا البقية فتساوي 2 و3 و10 إلكترونات.'},
+ {q:'كرة صغيرة متعادلة معلّقة بخيط عازل، قُرّب منها قضيب مشحون فانجذبت إليه ولامسته، ثم <b>ابتعدت عنه فجأة</b>. لماذا؟',o:['انجذبت أولًا بالحثّ، ثم اكتسبت عند التلامس شحنة من نوع شحنة القضيب فتنافرت معه','لأن الخيط ارتدّ','لأن القضيب فقد شحنته كلّها','لأن الكرة أصبحت متعادلة'],a:0,lvl:3,why:'هذه حركة مشهورة: تجاذب بسبب إعادة ترتيب الشحنات، ثم شحن باللمس بالنوع نفسه، ثم تنافر.'},
+ {q:'كم إلكترونًا يجب أن يفقد جسم لتُصبح شحنته <bdi>+1 C</bdi>؟',o:['<bdi>6.25 × 10<sup>18</sup></bdi>','<bdi>1.6 × 10<sup>19</sup></bdi>','<bdi>1.6 × 10<sup>-19</sup></bdi>','<bdi>6.25 × 10<sup>-18</sup></bdi>'],a:0,lvl:3,why:'n = q ÷ e = 1 ÷ (1.6 × 10<sup>-19</sup>) = 6.25 × 10<sup>18</sup> إلكترون. لذا الكولوم شحنة كبيرة جدًّا، وشحنات تجاربنا تقاس عادة بالميكروكولوم والنانوكولوم.'},
+ {q:'تستخدم المصانع <b>المرسِّب الكهروسكوني</b> في المداخن (مشروع التقنية). ما فكرته؟',o:['تُشحن دقائق الدخان ثم تنجذب إلى ألواح مشحونة بشحنة مخالفة فتتجمّع عليها','يُبرَّد الدخان حتى يتكثّف','يُرشّ الماء على الدخان','يُحرق الدخان مرّة أخرى'],a:0,lvl:3,why:'تمرّ الأدخنة بين أسلاك مشحونة فتكتسب دقائقها شحنة، ثم تنجذب إلى ألواح مشحونة بشحنة مخالفة وتلتصق بها، فيخرج هواء أنظف.'}]);
+
+/* ---------- تطبيق الرياضيات ---------- */
+function sciVal(c,e){ const a=num($(c).value), b=num($(e).value); if(isNaN(a)||isNaN(b)) return NaN; return a*Math.pow(10,b); }
+function sciCheck(c,e,f,target,okMsg,hint){ const v=sciVal(c,e); const F=$(f);
+  if(isNaN(v)){ LX.toast('أدخل العدد والأُس'); return false; }
+  const ok=Math.abs(v-target)<=Math.abs(target)*0.02; $(c).className=ok?'ok':'no'; $(e).className='ex '+(ok?'ok':'no');
+  F.className='fb show '+(ok?'ok':'no'); F.innerHTML=ok?okMsg:(Math.abs(Math.abs(v)-Math.abs(target))<=Math.abs(target)*0.02?'<b>المقدار صحيح، لكن انتبه للإشارة.</b> '+hint:'<b>راجع الحساب.</b> '+hint); return ok; }
+$('#m1b').onclick=()=>sciCheck('#m1c','#m1e','#m1f',-3.2e-7,'<b>صحيح!</b> q = 2 × 10<sup>12</sup> × (−1.6 × 10<sup>-19</sup>) = <bdi>−3.2 × 10<sup>-7</sup> C</bdi>. اضرب العددين (2 × 1.6 = 3.2) واجمع الأُسّين (12 + (−19) = −7).','اضرب العددين معًا، واجمع الأُسّين. الجسم اكتسب شحنات سالبة.');
+$('#m2b').onclick=()=>sciCheck('#m2c','#m2e','#m2f',3.2e-7,'<b>صحيح!</b> الجسم الآخر فقد العدد نفسه من الشحنات السالبة، فشحنته <bdi>+3.2 × 10<sup>-7</sup> C</bdi>: مساوية مقدارًا ومخالفة نوعًا (حفظ الشحنة).','الجسم الذي فقد شحنات سالبة يُصبح موجبًا بالمقدار نفسه.');
+let gT=null,gS=0,gN=0,gFirst=true;
+function gNew(){ const types=[0,1,2]; const t=types[Math.floor(Math.random()*3)]; const m=[1,2,3,4,5,6,8][Math.floor(Math.random()*7)], k=8+Math.floor(Math.random()*7);
+  if(t===0){ gT={v:-m*1.6*Math.pow(10,k-19),u:'C'}; $('#genQ').innerHTML='اكتسب جسم متعادل <bdi>'+m+' × 10<sup>'+k+'</sup></bdi> إلكترونًا. ما شحنته؟ (e = <bdi>-1.6 × 10<sup>-19</sup> C</bdi>)'; }
+  else if(t===1){ gT={v:m*1.6*Math.pow(10,k-19),u:'C'}; $('#genQ').innerHTML='فقد جسم متعادل <bdi>'+m+' × 10<sup>'+k+'</sup></bdi> إلكترونًا. ما شحنته؟'; }
+  else { const qv=m*1.6; gT={v:m*Math.pow(10,k),u:'إلكترون'}; $('#genQ').innerHTML='جسم شحنته <bdi>-'+(Math.round(qv*100)/100)+' × 10<sup>'+(k-19)+'</sup> C</bdi>. كم إلكترونًا اكتسب؟'; }
+  $('#genU').textContent=gT.u; $('#genC').value=''; $('#genE').value=''; $('#genC').className=''; $('#genE').className='ex'; $('#genFb').className='fb'; gFirst=true; }
+$('#genChk').onclick=()=>{ if(!gT) return; const ok=sciCheck('#genC','#genE','#genFb',gT.v,'<b>صحيح!</b> أحسنت.','تذكّر: q = n × e، و n = q ÷ e. انتبه للإشارة: من يكتسب إلكترونات يُصبح سالبًا.'); if(gFirst){ gN++; if(ok) gS++; gFirst=false; $('#genS').textContent=gS; $('#genN').textContent=gN; } };
+$('#genNew').onclick=gNew; gNew();
+
+/* ---------- ورقة العمل ---------- */
+LX.open('#w1',[{q:'أذكر ثلاثة تطبيقات عملية على الكهرباء الساكنة.',lvl:1,a:'1. في تنقية التلوّث الناشئ عن المداخن الصناعية.<br>2. في طلاء السيارات؛ عن طريق المرذاذ الكهروسكوني.<br>3. في الطابعات وآلات التصوير.'}]);
+LX.quiz('#w2a',[{q:'هل فقد الجسم الإلكترونات أم اكتسبها؟',o:['اكتسبها','فقدها'],a:0,lvl:2,noShuffle:true,why:'شحنته سالبة؛ إذن اكتسب إلكترونات.'}]);
+$('#w2b').onclick=()=>sciCheck('#w2c','#w2e','#w2f',5e13,'<b>صحيح!</b> العدد = شحنة الجسم ÷ شحنة الإلكترون = (−8 × 10<sup>-6</sup>) ÷ (−1.6 × 10<sup>-19</sup>) = <bdi>5 × 10<sup>13</sup></bdi> إلكترون.','العدد = شحنة الجسم ÷ شحنة الإلكترون. اقسم 8 على 1.6، واطرح الأُسّين: (−6) − (−19).');
+(function(){ // رسوم ورقة العمل
+  const sph=(x,y,r,ch)=>{ let s='<rect x="'+(x-3)+'" y="'+(y+r)+'" width="6" height="34" fill="#a0784a"/><rect x="'+(x-16)+'" y="'+(y+r+32)+'" width="32" height="6" rx="2" fill="#8b6a45"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#e3e9f2" stroke="#5b6b82" stroke-width="1.4"/>'; (ch||[]).forEach(c=>s+=sg(x+c[0],y+c[1],c[2],4.2)); return s; };
+  const rodS=(x,y,w,sg1,lbl)=>{ let s='<rect x="'+x+'" y="'+(y-8)+'" width="'+w+'" height="16" rx="7" fill="#d7e9f5" stroke="#5b6b82"/>'; for(let k=0;k<Math.floor(w/18);k++) s+=sg(x+10+k*18,y,sg1,4.5); if(lbl) s+='<text x="'+(x+w/2)+'" y="'+(y-14)+'" font-size="11" text-anchor="middle" fill="#3d4a66">'+lbl+'</text>'; return s; };
+  $('#w3s').innerHTML=sph(70,40,22,[[-8,-6,1],[8,-6,-1],[-8,8,-1],[8,8,1]])+sph(118,40,22,[[-8,-6,1],[8,-6,-1],[-8,8,-1],[8,8,1]])+rodS(190,40,140,1,'قضيب مشحون');
+  $('#w4s').innerHTML=rodS(20,50,130,1,'قضيب مشحون')+'<rect x="215" y="72" width="6" height="58" fill="#a0784a"/><rect x="195" y="128" width="46" height="6" rx="2" fill="#8b6a45"/><circle cx="218" cy="50" r="24" fill="#d4af37" stroke="#8b6a45"/>'+'<path d="M242 50 H300 V80" fill="none" stroke="#555" stroke-width="2"/>'+ln(300,80,316,104,'#555',2)+'<circle cx="300" cy="80" r="3" fill="#555"/><circle cx="300" cy="110" r="3" fill="#555"/>'+ln(300,110,300,124,'#555',2)+ln(288,124,312,124,'#555',2.5)+ln(292,130,308,130,'#555',2)+ln(296,136,304,136,'#555',1.5)+'<text x="318" y="90" font-size="11" fill="#555">مفتاح</text>';
+  const abc=(x0)=>{ let s=''; ['A','B','C'].forEach((l,i)=>{ const x=x0+i*44; s+=sph(x,40,21)+'<text x="'+x+'" y="45" font-size="14" font-weight="700" text-anchor="middle" fill="#3d4a66">'+l+'</text>'; }); return s; };
+  $('#w5s').innerHTML=rodS(10,40,110,1,'قضيب زجاجي')+abc(152);
+  $('#w6s').innerHTML=rodS(0,40,95,1)+abc(136)+rodS(264,40,95,1);
+})();
+LX.open('#w3',[{q:'1. متساويتين مقدارًا ومختلفتين نوعًا؟',lvl:2,a:'عن طريق <b>الحثّ</b>: نلامس الكرتين معًا، ثم نقرّب القضيب المشحون من طرف إحدى الكرتين (دون لمس)، ثم نفصل الكرتين عن بعضهما والقضيب ما زال قريبًا، ثم نبعد القضيب المشحون.'},
+ {q:'2. متماثلتين (النوع والمقدار نفسه)؟',lvl:2,a:'عن طريق <b>اللمس</b>: نلامس الكرتين معًا، ثم نلامس القضيب المشحون طرف إحدى الكرتين، فتتوزّع الشحنة على الكرتين المتماثلتين بالتساوي، ثم نفصلهما.'}]);
+LX.quiz('#w4',[{q:'1. نوع شحنة الكرة:',o:['سالبة','موجبة','متعادلة'],a:0,lvl:2,noShuffle:true,why:'عند إغلاق المفتاح تنجذب شحنات سالبة من الأرض إلى الكرة بتأثير القضيب الموجب، وبعد فتح المفتاح ثم إبعاد القضيب تبقى الكرة سالبة.'},
+ {q:'2. اسم طريقة شحن الكرة:',o:['الحثّ','اللمس','الدلك'],a:0,lvl:1,noShuffle:true,why:'شُحنت الكرة من دون تلامس مع القضيب، وبمساعدة التوصيل بالأرض: شحن بالحثّ.'}]);
+function abcSel(id,ans,why){ const opts=['سالبة','موجبة','غير مشحونة']; const h='<div class="sel2">'+ans.map((a,i)=>'<label><b>'+'ABC'[i]+':</b> <select class="pick" data-a="'+a+'"><option value="">—</option>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select></label>').join('')+'</div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button></div><div class="fb"></div>';
+  const host=$(id); host.innerHTML=h; $('button',host).onclick=()=>{ const ss=$$('select',host); if(ss.some(s=>!s.value)){LX.toast('اختر شحنة كل كرة');return;} let bad=0; ss.forEach(s=>{ const ok=s.value===s.dataset.a; s.classList.toggle('ok',ok); s.classList.toggle('no',!ok); if(!ok) bad++; }); const f=$('.fb',host); f.className='fb show '+(bad?'no':'ok'); f.innerHTML=bad?'<b>راجع إجابتك.</b> ارسم الشحنات: أين تتجمّع الشحنات السالبة عند تقريب قضيب موجب؟':'<b>إجابة صحيحة!</b> '+why; }; }
+abcSel('#w5',['سالبة','غير مشحونة','موجبة'],'القضيب الموجب جذب الشحنات السالبة إلى A (الأقرب)، فبقيت C (الأبعد) موجبة، وB في الوسط متعادلة تقريبًا. عند فصل B ثم إبعاد القضيب تبقى A سالبة وC موجبة.');
+abcSel('#w6',['سالبة','موجبة','سالبة'],'القضيبان الموجبان جذبا الشحنات السالبة نحو الطرفين A وC، فبقيت B في الوسط موجبة. عند فصل B ثم إبعاد القضيبين: A سالبة، B موجبة، C سالبة.');
+
+/* ---------- مراجعة الدرس ---------- */
+const rodOpt=(near,far,uni)=>{ let s='<svg viewBox="0 0 230 70" class="optsvg"><rect x="10" y="26" width="140" height="18" rx="6" fill="#d9dde3" stroke="#5b6b82"/><circle cx="195" cy="35" r="24" fill="#e3e9f2" stroke="#5b6b82"/>'; for(let k=0;k<4;k++) s+=sg(195+12*Math.cos(k*Math.PI/2+0.7),35+12*Math.sin(k*Math.PI/2+0.7),1,4.5);
+  if(uni){ for(let k=0;k<6;k++) s+=sg(22+k*23,35,uni,4.5); } else { for(let k=0;k<3;k++){ s+=sg(22+k*14,35,far,4.5); s+=sg(110+k*14,35,near,4.5); } }
+  return s+'</svg>'; };
+LX.quiz('#r1',[{q:'1. <b>الفكرة الرئيسة:</b> أيّ الرسوم يمثّل توزيع الشحنات على قضيب من الفضة بعد تقريب كرة مشحونة بشحنة موجبة منه؟',o:[rodOpt(-1,1),rodOpt(1,-1),rodOpt(0,0,-1)],a:0,lvl:2,why:'الفضة موصل؛ فتنجذب شحناته السالبة نحو الطرف القريب من الكرة الموجبة، ويبقى الطرف البعيد موجبًا (شحن بالحثّ).'}]);
+LX.open('#rOpen',[{q:'2. <b>أطرح سؤالًا</b> إجابته: الشحن بالدلك.',lvl:2,a:'إجابات متنوّعة، مثل: كيف نشحن قضيب زجاج بوساطة قطعة حرير؟ / ما طريقة الشحن المستخدمة لشحن الأجسام العازلة؟'},
+ {q:'3. <b>أفسّر:</b> تزول الشحنة المتولّدة بالحثّ عند إبعاد المؤثّر.',lvl:2,a:'لأن الشحنة لم تنتقل من جسم إلى آخر، وما حدث هو تحرّك الشحنات على جانبَي الجسم بسبب وجود المؤثّر، وعند ابتعاد المؤثّر ترجع الشحنات إلى مكانها الأول.'},
+ {q:'4. <b>السبب والنتيجة:</b> يجذب قضيب الزجاج قصاصات الورق بعد دلكه بالحرير.',lvl:2,a:'يكون قضيب الزجاج متعادل الشحنة، وعند دلكه بالحرير ينتقل عدد من الشحنات السالبة من الزجاج إلى الحرير، فيُصبح قضيب الزجاج موجب الشحنة، فيجذب قصاصات الورق.'},
+ {q:'5. <b>التفكير الناقد:</b> لماذا يتمّ توصيل سلك فلزي في الطائرات مع الأرض، عند مكان تعبئة الخزّان بالوقود في أثناء تعبئتها؟',lvl:3,a:'خوفًا من حدوث تفريغ كهربائي (شرارة) تُشعل حريقًا بخزّان الوقود. ⭐ فاحتكاك الطائرة بالهواء أثناء الطيران، واحتكاك الوقود المتدفّق في الأنبوب، يولّدان شحنات ساكنة؛ والسلك يفرّغها إلى الأرض بأمان قبل أن تتراكم.'}]);
+LX.quiz('#rMcq',[{q:'الطريقة الوحيدة التي يُشحن فيها الجسم من دون أن يلامس جسمًا مشحونًا:',o:['الحثّ','اللمس','الدلك','التوصيل'],a:0,lvl:1,why:'الشحن بالحثّ يتمّ عن بُعد ومن دون تلامس.'},
+ {q:'عند دلك قضيب (أبونايت) بالصوف يُصبح القضيب:',o:['سالب الشحنة','موجب الشحنة','متعادلًا','موصلًا'],a:0,lvl:2,why:'الصوف أعلى من الأبونايت في سلسلة الدلك، فتنتقل شحنات سالبة من الصوف إلى الأبونايت.'},
+ {q:'⭐ كرتان فلزيتان متلامستان ومعزولتان، قُرّب من الكرة اليسرى قضيب سالب، ثم فُصلت الكرتان بوجود القضيب، ثم أُبعد القضيب. النتيجة:',o:['اليسرى موجبة واليمنى سالبة','اليسرى سالبة واليمنى موجبة','كلتاهما سالبة','كلتاهما متعادلة'],a:0,lvl:3,why:'دفع القضيب السالب الشحنات السالبة إلى الكرة اليمنى البعيدة، وبقيت اليسرى ناقصة الشحنات السالبة (موجبة). الفصل يحبس هذا التوزيع، ومجموع الشحنتين يبقى صفرًا.'}]);
+LX.flips(); LX.init();
+</script>
+</body>
+</html>
