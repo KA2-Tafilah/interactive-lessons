@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استقصاء علمي: بطارية الليمون | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+
+.labgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.stepbox{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.55}
+.stepbox h4{margin:0 0 4px;font-size:16px}
+.stepbox.cur{opacity:1;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.15)}
+.stepbox.done{opacity:1;border-color:var(--ok);background:var(--ok-soft)}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+svg{direction:ltr}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.obsrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.free[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.meter{height:10px;border-radius:5px;background:#e9edf5;overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--acid));transition:width .3s}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الوحدة 8 · الدرس 6 · استقصاء علمي</div><div class="ttl">بطارية الليمون</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">استقصاء علمي · نهاية الوحدة 8</div>
+  <h1>بطارية الليمون</h1>
+  <p><b>سؤال الاستقصاء:</b> نحتاج أحيانًا إلى بطارية لتشغيل دارة كهربائية، ولكنّنا نكتشف أنّها غير متوافرة. فهل يمكن صناعة بطارية من أدوات بسيطة؟</p><p style="opacity:.85;font-size:14px">كتاب الطالب ص 81 – 82 · كتاب الأنشطة والتمارين ص 35 – 38</p>
+  <div class="tags"><span class="tag">⏱ 20 دقيقة</span><span class="tag">🍋 4 حبّات ليمون وفولتميتر</span><span class="tag">⭐ مختبر حرّ: توالٍ، توازٍ، أنواع الأقطاب</span><span class="tag">🖨 تقرير قابل للطباعة</span></div>
+</div></div>
+
+<div class="wrap">
+<nav class="toc"><a href="#s1">التحضير</a><a href="#s2">أصوغ فرضيتي</a><a href="#s3">أختبر فرضيتي</a><a href="#s4">التحليل</a><a href="#s5">المختبر الحرّ ⭐</a><a href="#s6">التواصل: تقريري</a></nav>
+
+<section class="sec" id="s1">
+  <h2><span class="num">1</span>التحضير</h2>
+  <div class="grid2">
+    <div class="term"><b>المواد والأدوات:</b> براغٍ مطليّة بالخارصين عدد (4)، أسلاك نحاسية سميكة بطول <bdi>(10 cm)</bdi> عدد (4)، حبّات ليمون عدد (4)، مصباح <bdi>LED</bdi> صغير، (فولتميتر) مع أسلاك التوصيل الخاصّة به، كمّاشة أسلاك.</div>
+    <div class="term" style="background:#fff8f7;border-color:#f3c2bd"><b style="color:var(--acid)">⚠ إرشادات السلامة:</b> أحذر عند استخدام البراغي والأسلاك والكمّاشة.</div>
+  </div>
+  <h3>الأهداف</h3>
+  <ul><li>أشغّل جهازًا بسيطًا باستخدام بطارية من الفاكهة.</li><li>أفسّر نتائج الاستقصاء.</li></ul>
+  <div class="note"><b>حلّ المشكلة:</b> صناعة بطارية منزلية تولّد فرقًا في الجهد، مثل البطارية العادية، باستخدام الليمون. <b>النتائج المتوقّعة:</b> الحصول على بطارية من الفاكهة.</div>
+</section>
+
+<section class="sec" id="s2">
+  <h2><span class="num">2</span>أصوغ فرضيتي</h2>
+  <p>تحتوي البطارية على موادّ حمضية، وتحتوي بعض الفواكه ومنها الليمون على موادّ حمضية كذلك. صُغ فرضيتك حول إمكانية استخدام الليمون بديلًا عن البطارية لتشغيل مصباح صغير.</p>
+  <div id="hyp"></div>
+</section>
+
+<section class="sec" id="s3">
+  <h2><span class="num">3</span>أختبر فرضيتي</h2>
+  <div class="labgrid lab">
+    <div><svg id="bench" viewBox="0 0 460 300" class="svgbox"></svg><div class="meter" id="meter"><i></i></div>
+      <div class="readout"><div class="m">قراءة الفولتميتر: <b id="vr">—</b></div><div class="m">المصباح LED: <b id="led">—</b></div></div></div>
+    <div id="steps"></div>
+  </div>
+  <h3>أنظّم ملاحظاتي</h3>
+  <table class="data"><thead><tr><th>الخطوة</th><th>ما فعلته</th><th>ملاحظتي</th></tr></thead><tbody id="obsT"><tr><td colspan="3">—</td></tr></tbody></table>
+</section>
+
+<section class="sec" id="s4">
+  <h2><span class="num">4</span>التحليل والاستنتاج</h2>
+  <div id="an"></div>
+</section>
+
+<section class="sec" id="s5">
+  <h2><span class="num">5</span>⭐ المختبر الحرّ: صمّم بطاريتك</h2>
+  <p id="freeLock" class="note">أكمل خطوات الاستقصاء أوّلًا ليُفتح المختبر الحرّ.</p>
+  <div class="free" id="free" hidden>
+    <div class="labgrid lab">
+      <div><svg id="bench2" viewBox="0 0 460 300" class="svgbox"></svg>
+        <div class="readout"><div class="m">قراءة الفولتميتر: <b id="vr2">—</b></div><div class="m">تيار المصباح LED: <b id="ir2">—</b></div></div></div>
+      <div>
+        <b>عدد حبّات الليمون:</b><div class="chips" id="fN"></div>
+        <b>طريقة التوصيل:</b><div class="chips" id="fC"><button class="chip on" type="button" data-v="s">على التوالي</button><button class="chip" type="button" data-v="p">على التوازي</button></div>
+        <b>القطبان في كلّ ليمونة:</b><div class="chips" id="fE"><button class="chip on" type="button" data-v="zc">خارصين + نحاس</button><button class="chip" type="button" data-v="cc">نحاس + نحاس</button><button class="chip" type="button" data-v="zz">خارصين + خارصين</button></div>
+        <b>الجهاز:</b><div class="chips" id="fD"><button class="chip on" type="button" data-v="v">فولتميتر</button><button class="chip" type="button" data-v="l">مصباح LED</button><button class="chip" type="button" data-v="r">LED مقلوب</button></div>
+        <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="fR" checked> دحرجت الليمون قبل الاستخدام</label>
+        <div class="note" id="fmsg">غيّر الإعدادات ولاحظ.</div>
+      </div>
+    </div>
+    <div class="term" id="mis"></div>
+    <div class="elite"><b>⭐ كيف تعمل بطارية الليمون؟</b> البطارية تحتاج <b>فلزّين مختلفين</b> في <b>محلول موصل</b> (إلكتروليت). الخارصين يفقد إلكترونات أسهل من النحاس، فيُصبح القطب <b>السالب</b>، والنحاس القطب <b>الموجب</b>، وعصير الليمون الحمضي يسمح بحركة الأيونات بين القطبين. وكلّ ليمونة تعطي نحو <bdi>0.9 V</bdi> مهما كبر حجمها؛ لأن فرق الجهد يعتمد على <b>نوعَي الفلزّين</b>. ⚠ <b>ملحوظة علمية:</b> الطاقة لا تأتي من «كهرباء في الليمون»، بل من التفاعل الكيميائي الذي يُذيب الخارصين ببطء. لذلك لو استبدلت بالليمون بطاطا أو خلًّا لحصلت على نتيجة مشابهة، وهي فكرة <b>بطارية بغداد</b> نفسها!</div>
+    <div id="qx"></div>
+  </div>
+</section>
+
+<section class="sec" id="s6">
+  <h2><span class="num">6</span>التواصل: تقريري</h2>
+  <p><b>أقارن</b> توقّعاتي ونتائجي بتوقّعات زملائي/ زميلاتي ونتائجهم. وأختار أفضل النماذج لعرضها في اليوم العلمي للمدرسة.</p>
+  <div class="term" id="report">أكمل الاستقصاء لتظهر هنا خلاصة تقريرك.</div>
+  <div class="btnrow"><button class="btn" id="printBtn" type="button">🖨 اطبع التقرير أو احفظه PDF</button></div>
+  <div class="nextnav">
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%206%20-%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%B1%D9%83%D8%A9.html"><small>الدرس</small><b>الدرس 6: الكهرباء المتحرّكة</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%206%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%85%D8%A7%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D9%84%D9%8A%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B2%D9%8A.html"><small>تجربة الدرس</small><b>توصيل المقاومات على التوالي والتوازي</b></a>
+  </div>
+</section>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+const fmt=(v,d=2)=>String(Math.round(v*Math.pow(10,d))/Math.pow(10,d));
+/* نموذج بطارية الليمون */
+const EMF={zc:0.9,cc:0,zz:0}, VLED=1.8;
+function model(n,conn,el,rolled){ const e=EMF[el], r=rolled?600:1000; const V=conn==='s'?n*e:e, Rint=conn==='s'?n*r:r/n; const I=V>VLED?(V-VLED)/Rint:0; return {V,I}; }
+/* رسم المختبر */
+function lemon(x,y,rolled){ return '<ellipse cx="'+x+'" cy="'+y+'" rx="38" ry="30" fill="'+(rolled?'#ffe14d':'#ffd43b')+'" stroke="#c9a400" stroke-width="2"/><ellipse cx="'+(x+36)+'" cy="'+y+'" rx="6" ry="4" fill="#c9a400"/><ellipse cx="'+(x-12)+'" cy="'+(y-12)+'" rx="10" ry="5" fill="#fff6b0" opacity=".6"/>'; }
+function scene(o){ // o: {n, placed:[bool], wiredCu:k, screws:k, conn, el, dev:'none'|'v'|'l'|'r', V, I, rolled}
+  const n=o.n, gap=n>4?72:100, x0=230-(n-1)*gap/2, ys=200; let s='<rect x="0" y="262" width="460" height="38" fill="#c8a97e"/>';
+  const pos=[]; for(let i=0;i<n;i++){ const x=x0+i*gap, y=ys+(i%2?18:0); pos.push([x,y]); s+=lemon(x,y,o.rolled[i]); }
+  // الأقطاب: برغي خارصين يسار، نحاس يمين
+  const zx=i=>pos[i][0]-14, cx=i=>pos[i][0]+14, top=i=>pos[i][1]-26;
+  const mat=(k,which)=>{ if(o.el==='cc') return 'cu'; if(o.el==='zz') return 'zn'; return which; };
+  for(let i=0;i<n;i++){ if(!o.placed[i]) continue; const a=mat(i,'zn'), b=mat(i,'cu');
+    s+='<rect x="'+(zx(i)-3)+'" y="'+(top(i)-28)+'" width="6" height="44" fill="'+(a==='zn'?'#8a8f99':'#c77b3a')+'"/>'+(a==='zn'?'<rect x="'+(zx(i)-6)+'" y="'+(top(i)-32)+'" width="12" height="5" fill="#6c727c"/>':'');
+    s+='<rect x="'+(cx(i)-2.5)+'" y="'+(top(i)-30)+'" width="5" height="46" fill="'+(b==='cu'?'#c77b3a':'#8a8f99')+'"/>';
+    s+='<text x="'+zx(i)+'" y="'+(top(i)-36)+'" font-size="12" text-anchor="middle" fill="#2f6fd6" font-weight="700">−</text><text x="'+cx(i)+'" y="'+(top(i)-36)+'" font-size="12" text-anchor="middle" fill="#d6453d" font-weight="700">+</text>'; }
+  // الوصلات
+  const wire=(x1,y1,x2,y2,col)=>'<path d="M'+x1+' '+y1+' C'+x1+' '+(Math.min(y1,y2)-46)+' '+x2+' '+(Math.min(y1,y2)-46)+' '+x2+' '+y2+'" fill="none" stroke="'+(col||'#c77b3a')+'" stroke-width="3"/>';
+  if(o.conn==='s'){ for(let i=0;i<n-1;i++) if(i<o.links) s+=wire(cx(i),top(i)-30,zx(i+1),top(i+1)-32); }
+  else if(o.links>=n-1){ for(let i=0;i<n-1;i++){ s+='<path d="M'+cx(i)+' '+(top(i)-30)+' V95 H'+cx(i+1)+' V'+(top(i+1)-30)+'" fill="none" stroke="#c77b3a" stroke-width="2.4"/><path d="M'+zx(i)+' '+(top(i)-32)+' V110 H'+zx(i+1)+' V'+(top(i+1)-32)+'" fill="none" stroke="#6c727c" stroke-width="2.4"/>'; } }
+  // الجهاز
+  if(o.dev!=='none'){ const L=o.conn==='s'?[zx(0),top(0)-32]:[zx(0),110], R=o.conn==='s'?[cx(n-1),top(n-1)-30]:[cx(n-1),95];
+    s+='<path d="M'+L[0]+' '+L[1]+' V40 H200" fill="none" stroke="#222" stroke-width="2"/><path d="M'+R[0]+' '+R[1]+' V40 H260" fill="none" stroke="#d6453d" stroke-width="2"/>';
+    if(o.dev==='v'){ s+='<rect x="196" y="10" width="68" height="50" rx="8" fill="#fff" stroke="#333" stroke-width="2"/><text x="230" y="33" font-size="16" text-anchor="middle" font-weight="700" fill="#0b7285">'+fmt(o.V,2)+' V</text><text x="230" y="52" font-size="10" text-anchor="middle">فولتميتر</text><text x="204" y="56" font-size="11" fill="#2f6fd6">−</text><text x="252" y="56" font-size="11" fill="#d6453d">+</text>'; }
+    else { const g=Math.min(1,o.I/0.0012); s+=(g>0?'<circle cx="230" cy="30" r="'+(10+16*g)+'" fill="#ff6b6b" opacity="'+(0.15+0.4*g)+'"/>':'')+'<path d="M218 40 V24 a12 12 0 0 1 24 0 V40 Z" fill="'+(g>0?LX.mix('#ffe3e3','#ff2b2b',Math.min(1,0.25+g)):'#f1f3f5')+'" stroke="#c92a2a" stroke-width="1.5"/><line x1="200" y1="40" x2="260" y2="40" stroke="#555" stroke-width="2"/><text x="230" y="62" font-size="10" text-anchor="middle">LED'+(o.dev==='r'?' (مقلوب)':'')+'</text><text x="'+(o.dev==='r'?208:252)+'" y="20" font-size="11" fill="#d6453d">+</text>'; } }
+  return s; }
+
+/* ===== الحالة الموجّهة ===== */
+const G={cu:0,roll:0,placed:[false,false,false,false],links:0,dev:'none'};
+function gstate(){ const n=4; const ok=G.placed.every(Boolean)&&G.links>=3; const m=model(n,'s','zc',G.roll>=4); return {n,placed:G.placed,links:G.links,conn:'s',el:'zc',dev:G.dev,V:ok?m.V:0,I:ok?(G.dev==='l'?m.I:0):0,rolled:[0,1,2,3].map(i=>i<G.roll)}; }
+function draw(){ const o=gstate(); $('#bench').innerHTML=scene(o); $('#meter i').style.width=(G.roll/4*100)+'%';
+  $('#vr').innerHTML=o.dev==='v'?'<bdi>'+fmt(o.V)+' V</bdi>':'—'; $('#led').innerHTML=o.dev==='l'?(o.I>0?'يُضيء 💡 (<bdi>'+fmt(o.I*1000,2)+' mA</bdi>)':'لا يُضيء'):'—'; }
+
+const obsLog=[]; function logObs(n,did,o){ obsLog.push([n,did,o]); $('#obsT').innerHTML=obsLog.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><b>'+r[2]+'</b></td></tr>').join(''); report(); }
+function Stepper(host,steps,onEnter){ host=$(host);
+  host.innerHTML=steps.map((s,i)=>'<div class="stepbox'+(i===0?' cur':'')+'" id="st_'+i+'"><h4>'+s.t+'</h4><div class="btnrow">'+(s.acts||[]).map((a,j)=>'<button class="btn sm" type="button" data-j="'+j+'" disabled>'+a.l+'</button>').join('')+'</div><div class="obsrow"></div></div>').join('')+'<div class="note" id="stmsg">ابدأ بالخطوة الأولى.</div>';
+  const box=i=>$('#st_'+i);
+  function enter(i){ steps.forEach((s,k)=>{ const b=box(k); b.classList.toggle('cur',k===i); b.classList.toggle('done',k<i); $$('button',b).forEach(x=>x.disabled=k!==i); }); if(onEnter) onEnter(i); }
+  function askObs(i){ const s=steps[i], o=$('.obsrow',box(i)); o.innerHTML='<b>أدوّن ملاحظتي:</b> '+s.obs.o.map((t,k)=>'<button class="chip" type="button" data-k="'+k+'">'+t+'</button>').join('');
+    $$('.chip',o).forEach(c=>c.onclick=()=>{ if(+c.dataset.k===s.obs.a){ c.classList.add('on'); $$('.chip',o).forEach(x=>x.disabled=true); logObs(s.n,s.did,s.obs.o[s.obs.a]); msg(s.obs.why); enter(i+1); } else { c.classList.add('no'); msg('<b>انظر إلى الرسم والقراءة مرة أخرى.</b>'); } }); }
+  steps.forEach((s,i)=>$$('button',box(i)).forEach(btn=>btn.onclick=()=>{ const a=s.acts[+btn.dataset.j]; if(a.f()===false) return; btn.disabled=true; if($$('button',box(i)).every(x=>x.disabled)){ if(s.obs) askObs(i); else enter(i+1); } }));
+  function msg(h){ $('#stmsg').innerHTML=h; } enter(0); return {msg}; }
+const ST=Stepper('#steps',[
+ {t:'1. <b>أطبّق:</b> أصل السلك النحاسي بالبرغي وأثبّته به باستخدام الكمّاشة، وأكرّر ذلك مع ثلاثة من البراغي الأربعة.',acts:[{l:'🔧 اربط سلكًا ببرغي (3 مرّات)',f:()=>{ G.cu++; ST.msg('رُبط '+G.cu+' من 3'); return G.cu>=3?undefined:false; }}]},
+ {t:'2. أدحرج حبّة الليمون على الطاولة ضاغطًا عليها بيدي لمدّة <bdi>(1 min)</bdi>، وأكرّر ذلك مع الحبّات جميعها.',acts:[{l:'🍋 دحرج ليمونة (4 مرّات)',f:()=>{ G.roll++; draw(); ST.msg('دُحرجت '+G.roll+' من 4. الدحرجة تُكسّر الأكياس العصيرية داخل الليمونة فيتحرّر العصير.'); return G.roll>=4?undefined:false; }}]},
+ {t:'3. <b>أطبّق:</b> أغرس أحد البراغي في إحدى حبّات الليمون، وأصل السلك النحاسي المتّصل به بقطعة السلك السميكة في حبّة الليمون الثانية كما في الشكل.',acts:[{l:'📌 اغرس ووصّل الحبّتين 1 و2',f:()=>{ G.placed[0]=G.placed[1]=true; G.links=1; draw(); }}]},
+ {t:'4. <b>أطبّق:</b> أكرّر الخطوة السابقة بين حبّتَي الليمون الثانية والثالثة، والثالثة والرابعة.',acts:[{l:'📌 وصّل 2 و3',f:()=>{ G.placed[2]=true; G.links=2; draw(); }},{l:'📌 وصّل 3 و4',f:()=>{ G.placed[3]=true; G.links=3; draw(); }}]},
+ {t:'5. <b>ألاحظ</b> الشكل النهائي الذي حصلت عليه لحبّات الليمون المتّصلة معًا.',n:5,did:'ملاحظة طريقة اتّصال حبّات الليمون',acts:[{l:'👀 لاحظ',f:()=>{}}],obs:{o:['حبّات الليمون متّصلة على التوالي: نحاس كلّ حبّة متّصل بخارصين الحبّة التالية','متّصلة على التوازي','غير متّصلة'],a:0,why:'اتّصلت حبّات الليمون على التوالي (الموجب بالسالب)، مثل البطاريات في المصباح اليدوي.'}},
+ {t:'6. <b>أطبّق:</b> أصل البرغي الحرّ بالطرف السالب لـ (الفولتميتر)، والسلك النحاسي بالطرف الموجب له.',acts:[{l:'🔌 صِل الفولتميتر',f:()=>{ G.dev='v'; draw(); }}]},
+ {t:'7. أدوّن قراءة (الفولتميتر).',n:7,did:'قراءة الفولتميتر لـ 4 حبّات على التوالي',acts:[{l:'📝 اقرأ',f:()=>{}}],obs:{o:['<bdi>3.6 V</bdi>','<bdi>0.9 V</bdi>','<bdi>1.5 V</bdi>','<bdi>0 V</bdi>'],a:0,why:'كلّ حبّة تعطي نحو <bdi>0.9 V</bdi>، وعلى التوالي تُجمع: <bdi>4 × 0.9 = 3.6 V</bdi>.'}},
+ {t:'<b>اختبار الحلّ:</b> أصل طرفَي مصباح <bdi>LED</bdi> بطرفَي بطارية الليمون (مكان الفولتميتر) للحصول على دارة مغلقة، وألاحظ إضاءة المصباح.',n:8,did:'توصيل مصباح LED ببطارية الليمون',acts:[{l:'💡 صِل المصباح LED',f:()=>{ G.dev='l'; draw(); }}],obs:{o:['أضاء المصباح LED (بخفوت)','لم يُضئ'],a:0,why:'نجحت بطارية الليمون في إضاءة المصباح! (إضاءته خافتة لأن التيار صغير جدًّا، بأجزاء من الملّي أمبير). ⚠ إذا لم يُضئ في المختبر الحقيقي: تأكّد من تثبيت الأسلاك جيّدًا، ومن اتّجاه المصباح (طرفه الطويل إلى النحاس الموجب).'}},
+],i=>{ if(i===8){ ST.msg('🎉 أكملت الاستقصاء. انتقل إلى التحليل، ثم صمّم بطاريتك في المختبر الحرّ ⭐.'); $('#free').hidden=false; $('#freeLock').hidden=true; fdraw(); report(); } });
+draw();
+
+/* ===== المختبر الحرّ ===== */
+const F={n:4,conn:'s',el:'zc',dev:'v',rolled:true,seen:{}};
+$('#fN').innerHTML=[1,2,3,4,5,6].map(n=>'<button class="chip'+(n===4?' on':'')+'" type="button" data-v="'+n+'">'+n+'</button>').join('');
+function grp(id,key,cast){ $$(id+' .chip').forEach(c=>c.onclick=()=>{ $$(id+' .chip').forEach(x=>x.classList.toggle('on',x===c)); F[key]=cast?+c.dataset.v:c.dataset.v; fdraw(); }); }
+grp('#fN','n',1); grp('#fC','conn'); grp('#fE','el'); grp('#fD','dev');
+$('#fR').onchange=()=>{ F.rolled=$('#fR').checked; fdraw(); };
+function fdraw(){ if($('#free').hidden) return; const m=model(F.n,F.conn,F.el,F.rolled); const dev=F.dev; const I=dev==='l'?m.I:0;
+  const o={n:F.n,placed:Array(F.n).fill(true),links:F.n-1,conn:F.conn,el:F.el,dev:dev,V:m.V,I:I,rolled:Array(F.n).fill(F.rolled)};
+  $('#bench2').innerHTML=scene(o); $('#vr2').innerHTML=dev==='v'?'<bdi>'+fmt(m.V)+' V</bdi>':'—'; $('#ir2').innerHTML=dev==='l'?(I>0?'<bdi>'+fmt(I*1000,2)+' mA</bdi> 💡':'<bdi>0 mA</bdi> (لا يُضيء)'):(dev==='r'?'لا يُضيء':'—');
+  let msg='';
+  if(F.el!=='zc') { msg='القطبان من الفلزّ <b>نفسه</b>: لا يوجد فرق جهد! البطارية تحتاج فلزّين مختلفين.'; F.seen.same=1; }
+  else if(dev==='r'){ msg='مصباح <bdi>LED</bdi> يسمح بمرور التيار في <b>اتّجاه واحد</b> فقط؛ فإذا قُلب لا يُضيء مهما زاد الجهد. (طرفه الطويل يُوصل بالقطب الموجب).'; F.seen.rev=1; }
+  else if(dev==='v'){ msg=F.conn==='s'?'على التوالي: فرق الجهد = عدد الحبّات × <bdi>0.9 V</bdi> = <bdi>'+fmt(m.V)+' V</bdi>.':'على التوازي: فرق الجهد يبقى <bdi>0.9 V</bdi> مهما زاد عدد الحبّات.'; if(F.conn==='s') F.seen['vs'+F.n]=1; else F.seen.vp=1; }
+  else { if(I>0){ msg='أضاء المصباح لأن فرق الجهد (<bdi>'+fmt(m.V)+' V</bdi>) تجاوز ما يحتاج إليه المصباح الأحمر (نحو <bdi>1.8 V</bdi>).'+(F.rolled?'':' جرّب دحرجة الليمون: يزداد التيار والإضاءة.'); F.seen.lit=1; if(F.n<4) F.seen.min=Math.min(F.seen.min||9,F.n); if(!F.rolled) F.seen.unroll=1; }
+    else msg='لم يُضئ: فرق الجهد <bdi>'+fmt(m.V)+' V</bdi> أقلّ من (أو يساوي تقريبًا) <bdi>1.8 V</bdi> اللازمة لتشغيل المصباح'+(F.conn==='p'?'. التوصيل على التوازي لا يرفع الجهد!':'.'); }
+  $('#fmsg').innerHTML=msg;
+  const M=[['اجعل الفولتميتر يقرأ أكبر من <bdi>5 V</bdi>.',F.seen.vs6],['اكتشف أقلّ عدد من حبّات الليمون يُضيء المصباح LED.',F.seen.min===3],['اكتشف ماذا يحدث إذا كان القطبان من الفلزّ نفسه.',F.seen.same],['اكتشف هل يرفع التوصيل على التوازي فرق الجهد.',F.seen.vp],['اكتشف أهمية اتّجاه توصيل المصباح LED.',F.seen.rev]];
+  $('#mis').innerHTML='<b>🎯 المهمّات:</b><br>'+M.map((m,i)=>(m[1]?'✅ ':'⬜ ')+(i+1)+'. '+m[0]).join('<br>'); }
+
+/* ===== الأسئلة ===== */
+LX.quiz('#hyp',[{q:'أيّ الصياغات الآتية فرضية قابلة للاختبار؟',o:['يمكن صناعة بطارية منزلية باستخدام الليمون تُشغّل مصباحًا صغيرًا','الليمون لذيذ الطعم','الكهرباء خطرة','البطاريات غالية الثمن'],a:0,lvl:2,why:'الفرضية تُصاغ بحيث يمكن اختبارها بالتجربة: «يمكن صناعة بطارية منزلية باستخدام الليمون».'}]);
+LX.open('#an',[{q:'1. <b>أستنتج</b> وظيفة حبّات الليمون المتّصلة ببعضها.',lvl:2,a:'تقوم مقام البطارية؛ حيث تزوّد حبّات الليمون الشحنات الكهربائية بالطاقة اللازمة لحركتها، ما يولّد تيارًا كهربائيًّا داخل الدارة الكهربائية.'},
+ {q:'2. <b>أفسّر</b> أهمية دحرجة الليمون قبل غرس البراغي والأسلاك فيه.',lvl:2,a:'تُدحرج حبّات الليمون للحصول على كمّية وافرة من عصير الليمون السائل.<br>⭐ وكلّما زاد العصير الملامس للقطبين سهلت حركة الأيونات (قلّت المقاومة الداخلية للبطارية) فزاد التيار. جرّب ذلك في المختبر الحرّ.'},
+ {q:'3. <b>أستنتج</b> طريقة يمكنني عن طريقها التحكّم في مقدار فرق الجهد الناتج.',lvl:3,a:'يمكن التحكّم في مقدار فرق الجهد الناتج عن طريق تحديد <b>عدد حبّات الليمون</b> (الموصولة على التوالي).<br>⭐ ويمكن أيضًا تغيير <b>نوع الفلزّين</b> (مثلًا المغنيسيوم مع النحاس يعطي جهدًا أكبر من الخارصين مع النحاس).'},
+ {q:'4. <b>أصدر حكمًا</b> عمّا إذا كانت نتائجي قد توافقت مع فرضيتي أم لا.',lvl:3,a:'إجابات مختلفة حسب فرضيات الطلبة. (إذا كانت فرضيتك أن الليمون يمكن أن يعمل بطارية، فقد توافقت النتائج معها: قرأ الفولتميتر <bdi>3.6 V</bdi> وأضاء المصباح LED).'}]);
+LX.quiz('#qx',[{q:'⭐ لماذا لا تستطيع 4 حبّات ليمون (<bdi>3.6 V</bdi>) تشغيل مصباح يدوي عادي يعمل على بطاريتين (<bdi>3 V</bdi>)؟',o:['لأن تيارها صغير جدًّا (مقاومتها الداخلية كبيرة)','لأن جهدها أقلّ من <bdi>3 V</bdi>','لأن الليمون عازل'],a:0,lvl:3,noShuffle:true,why:'الجهد كافٍ، لكنّ الليمون لا يستطيع دفع إلّا تيار صغير (أقلّ من <bdi>1 mA</bdi>)، بينما يحتاج المصباح العادي مئات الملّي أمبير. لذلك نستخدم LED الذي يكفيه تيار صغير جدًّا.'},
+ {q:'⭐ ماذا يحدث لقراءة الفولتميتر إذا استخدمنا ليمونة أكبر حجمًا (مع القطبين نفسيهما)؟',o:['تبقى نحو <bdi>0.9 V</bdi> تقريبًا','تتضاعف','تصبح صفرًا'],a:0,lvl:3,noShuffle:true,why:'فرق الجهد يعتمد على نوعَي الفلزّين، لا على حجم الفاكهة. أمّا الحجم الأكبر فقد يزيد التيار الممكن قليلًا.'}]);
+function report(){ if(!obsLog.length) return; $('#report').innerHTML='<b>استقصاء علمي: بطارية الليمون</b><br><b>الفرضية:</b> يمكن صناعة بطارية منزلية باستخدام الليمون.<br>'+obsLog.map(r=>'الخطوة '+r[0]+': '+r[1]+' ← '+r[2]).join('<br>')+(obsLog.length>=3?'<br><b>الاستنتاج:</b> تعمل حبّات الليمون مع قطبين مختلفين (خارصين ونحاس) عمل البطارية؛ فتزوّد الشحنات بالطاقة. وعند توصيل 4 حبّات على التوالي تُجمع فروق الجهد (<bdi>3.6 V</bdi>)، فيُضيء مصباح LED. النتائج توافق الفرضية.':''); }
+$('#printBtn').onclick=()=>window.print();
+LX.init();
+</script>
+</body>
+</html>

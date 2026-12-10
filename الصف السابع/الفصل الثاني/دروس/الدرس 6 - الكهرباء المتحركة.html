@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 6: الكهرباء المتحرّكة | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+
+.lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+.dg{direction:ltr;unicode-bidi:isolate;display:inline-block}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.calc input{width:90px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;font:inherit;text-align:center;direction:ltr}
+.calc input.ok{border-color:var(--ok);background:var(--ok-soft)}.calc input.no{border-color:var(--bad);background:var(--bad-soft)}
+.prob{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdff;margin:8px 0}
+.sel2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}
+.sel2 select{border:1.5px solid var(--line);border-radius:10px;padding:5px 8px;background:#fff;max-width:100%}
+.verse{text-align:center;font-size:19px;line-height:2.1}
+.optsvg{display:block;margin:4px auto 0;max-width:230px;width:100%}
+.flow{stroke-dasharray:5 9;animation:fl .7s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+.mini{font-size:14px;color:var(--muted)}
+table.data td input{width:70px;border:1.5px solid var(--line);border-radius:8px;padding:4px;text-align:center;direction:ltr;font:inherit}
+table.data td input.ok{border-color:var(--ok);background:var(--ok-soft)}table.data td input.no{border-color:var(--bad);background:var(--bad-soft)}
+.sym{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sym .flip .front svg{display:block;margin:0 auto;width:100%;max-width:120px;height:46px}
+.big{font-size:clamp(15px,4.4vw,20px);font-weight:800}
+.eq.f{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الفصل الثاني · الوحدة 8: الكهرباء</div><div class="ttl">الدرس 6: الكهرباء المتحرّكة</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 8 · الدرس الثاني · كتاب الطالب ص 69 إلى 85</div>
+  <h1>الكهرباء المتحرّكة <span class="en" style="color:#cfe3ff">Current Electricity</span></h1>
+  <p><b>الفكرة الرئيسة:</b> للدارات الكهربائية أهمية كبيرة في عمل الأجهزة المختلفة. ويعتمد مقدار التيار الكهربائي المارّ في دارة على مكوّناتها من مصدر الجهد والمقاومة الكهربائية.</p>
+  <div class="tags"><span class="tag">🔋 الجزء 1: الدارة، التيار، قانون أوم</span><span class="tag">💡 الجزء 2: التوالي والتوازي + مراجعة الوحدة 8 و TIMSS</span><span class="tag">🔬 مختبرات دارات تفاعلية</span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><rect x="14" y="30" width="62" height="40" rx="6" fill="none" stroke="#fff" stroke-width="4"/><rect x="76" y="42" width="10" height="16" rx="2" fill="#fff"/><path d="M30 50h14M37 43v14M54 50h12" stroke="#fff" stroke-width="4"/></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: الدارة والتيار وقانون أوم<small>الموصلات، البطارية، التيار، المقاومة</small></button><button type="button" data-p="p2">الجزء 2: توصيل المقاومات والمراجعة<small>التوالي، التوازي، ورقة العمل، مراجعة الوحدة، TIMSS</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc">
+  <a href="#a1">الموصلات والعوازل</a><a href="#a2">الدارة ومكوّناتها</a><a href="#a3">البطارية وفرق الجهد</a><a href="#a4">التيار الكهربائي</a><a href="#a5">المقاومة وقانون أوم</a><a href="#a6">تطبيق الرياضيات</a><a href="#a7">خلاصة الجزء 1</a>
+</nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>المواد الموصلة والعازلة <span class="en">Conductors and Insulators</span> <span class="book">ص 69 · الشكل 7</span></h2>
+  <h3>نتاجات التعلّم</h3>
+  <ul>
+    <li>أصمّم دارة كهربائية بسيطة.</li>
+    <li>أشرح دور البطارية في تزويد الشحنات بالطاقة اللازمة لإدامة حركتها في الدارة.</li>
+    <li>أتوصّل عمليًّا إلى مفهوم المقاومة الكهربائية، وأربطها بعلاقة مع فرق الجهد والتيار الكهربائي.</li>
+    <li>أقارن بين التوصيل على التوالي والتوصيل على التوازي للمقاومات، وأثر ذلك في تيّار الدارة.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> الدارة الكهربائية <span class="en">Electric Circuit</span> · فرق الجهد الكهربائي <span class="en">Electric Potential Difference</span> · التيار الكهربائي <span class="en">Electric Current</span> · المقاومة الكهربائية <span class="en">Electric Resistance</span> · المفتاح الكهربائي <span class="en">Electric Switch</span> · التوصيل على التوالي <span class="en">Series Connection</span> · التوصيل على التوازي <span class="en">Parallel Connection</span></p>
+  <div class="note"><b>📋 قبل أن نبدأ (كنتُ أعتقد… والآن أعرف):</b> اكتب في دفترك جدولًا من 3 أعمدة: <b>ماذا أعرف عن الكهرباء؟</b> · <b>ماذا أريد أن أعرف؟</b> · <b>ماذا تعلّمت؟</b> واملأ العمودين الأوّل والثاني الآن، والثالث في نهاية الدرس.</div>
+  <p>تختلف المواد في قابليّتها للسماح للشحنات الكهربائية بالحركة خلالها؛ فالمواد <span class="kw">العازلة</span> مثل الزجاج والبلاستيك والخشب <b>تُعيق</b> بشكل كبير حركة الشحنات الكهربائية في داخلها. أمّا المواد <span class="kw">الموصلة</span> مثل الفلزّات (نحاس، فضّة، حديد…) والمحاليل الموصلة (محلول ملح الطعام، محلول كبريتات النحاس…) فهي تسمح للشحنات الكهربائية بالحركة فيها بسهولة؛ لذا تُستخدم في الدارات الكهربائية.</p>
+  <h3>🔬 مختبر: هل يُضيء المصباح؟</h3>
+  <div class="lab2 lab">
+    <svg id="condSvg" viewBox="0 0 360 220" class="svgbox"></svg>
+    <div>
+      <b>ضع مادة بين طرفَي الدارة:</b>
+      <div class="chips" id="matChips"></div>
+      <b>⭐ مواد إضافية لطلبة التميز:</b>
+      <div class="chips" id="matChips2"></div>
+      <div class="readout"><div class="m">المادة: <b id="condName">—</b></div><div class="m">النتيجة: <b id="condRes">—</b></div></div>
+      <div class="note" id="condNote">اختر مادة ولاحظ المصباح.</div>
+    </div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق: أحدّد المادة/المواد التي يُمكنني استخدامها في الدارة لإضاءة المصباح (من مواد الشكل: الزجاج، الخشب، البلاستيك، الجرافيت، الحديد)</div><div id="chkCond"></div></div>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>الدارات الكهربائية <span class="en">Electric Circuits</span> <span class="book">ص 70 · الشكل 8</span></h2>
+  <p>للدارات الكهربائية أهمية كبيرة في حياتنا، وتُعرف <span class="kw">الدارة الكهربائية</span> <span class="en">Electric Circuit</span> بأنّها: <b>المسار المغلق الذي تتحرّك فيه الشحنات باتّجاه واحد مكوّنةً التيار الكهربائي</b>.</p>
+  <p>درست سابقًا مكوّنات الدارة الكهربائية البسيطة، وهي: <b>البطارية وأسلاك التوصيل والمفتاح والمصباح</b>. ويمكن استبدال أيّ جهاز آخر بالمصباح (مثل المكواة أو التلفاز)، ويُطلق على أيّ جهاز في الدارة الكهربائية اسم <b>المقاومة الكهربائية</b>. ولكلّ مكوّن من مكوّنات الدارة دوره المهمّ في عملها.</p>
+  <h3>🧩 مختبر: أكمل الدارة ليُضيء المصباح</h3>
+  <div class="lab2 lab">
+    <svg id="buildSvg" viewBox="0 0 360 220" class="svgbox"></svg>
+    <div>
+      <p class="mini">انقر كل مكوّن لتضيفه أو تنزعه، وانقر المفتاح لتغلقه أو تفتحه.</p>
+      <div class="chips" id="buildChips"></div>
+      <div class="note" id="buildNote">الدارة غير مكتملة.</div>
+    </div>
+  </div>
+  <h3>رموز مكوّنات الدارة <span class="mini">(انقر البطاقة)</span></h3>
+  <div class="sym" id="symCards"></div>
+  <div class="note"><b>🖼 أتأمّل صورة المدينة ليلًا <span class="book">ص 70</span>:</b> كلّ نافذة مضاءة فيها دارة كهربائية مغلقة. ⚡ <b>نشاط سريع:</b> اكتب عبارات قصيرة تصف ما يحدث في منزلك عند انقطاع الكهرباء، وكيف يُغيّر انقطاع التيار الكهربائي طريقة معيشة الأسرة. ستكتشف مدى أهمية التيار الكهربائي في حياتنا.</div>
+  <div id="qCircuit"></div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>البطارية وفرق الجهد <span class="en">The Battery</span> <span class="book">ص 71 · الشكل 9</span></h2>
+  <p>تُعدّ <span class="kw">البطارية</span> مصدر الطاقة في الدارة الكهربائية، فهي تزوّد الشحنات الكهربائية بالطاقة الضرورية لجعلها تتحرّك باتّجاه واحد، ما يؤدّي إلى تولّد التيار الكهربائي في الدارة. للبطارية قطبان: <b>قطب موجب وقطب سالب</b>.</p>
+  <p>ويمثّل <span class="kw">فرق الجهد الكهربائي</span> <span class="en">Electric Potential Difference</span> مقدار الطاقة التي ستزوّدها البطارية لشحنة كهربائية مقدارها <bdi>(1 C)</bdi> عند انتقالها بين قطبَي البطارية. يُرمز له بالرمز <bdi>(ΔV)</bdi> ويُقاس بوحدة <b>الفولت</b> <bdi>(V)</bdi>، ويُستخدم جهاز <b>الفولتميتر</b> لقياسه.</p>
+  <div class="grid2">
+    <div class="term" style="text-align:center"><b>رمز البطارية في الدارات</b><br><svg viewBox="0 0 160 60" style="max-width:180px"><line x1="10" y1="30" x2="66" y2="30" stroke="#333" stroke-width="2"/><line x1="66" y1="12" x2="66" y2="48" stroke="#333" stroke-width="2.5"/><line x1="80" y1="21" x2="80" y2="39" stroke="#333" stroke-width="5"/><line x1="80" y1="30" x2="150" y2="30" stroke="#333" stroke-width="2"/><text x="60" y="10" font-size="14" fill="#d6453d">+</text><text x="84" y="16" font-size="16" fill="#2f6fd6">−</text></svg><br><span class="mini">الخطّ الطويل الرفيع = القطب الموجب، والقصير السميك = القطب السالب</span></div>
+    <div class="term"><b>جهاز الفولتميتر</b> <span class="en">Voltmeter</span><br>يقيس فرق الجهد بين نقطتين، ويُوصَل <b>على التوازي</b> مع الجزء المراد قياس فرق الجهد بين طرفيه. ويُرمز له في الدارات بدائرة داخلها حرف <b>V</b>.</div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: ماذا تعني «1.5 فولت» بالضبط؟</b> الفولت الواحد يعني أن البطارية تعطي كلّ <bdi>1 C</bdi> من الشحنة طاقة مقدارها <bdi>1 J</bdi> (جول). فبطارية <bdi>1.5 V</bdi> تعطي كلّ كولوم <bdi>1.5 J</bdi>، وبطارية <bdi>9 V</bdi> تعطي كلّ كولوم <bdi>9 J</bdi>. أي إن: <span class="chem">الطاقة = فرق الجهد × الشحنة</span>.
+    <div class="prob"><b>جرّب:</b> نقلت بطارية <bdi>9 V</bdi> شحنة مقدارها <bdi>2 C</bdi> عبر مصباح. كم جولًا من الطاقة أعطت البطارية للشحنات؟
+      <div class="calc"><input id="eIn" inputmode="decimal" placeholder="?"> <bdi>J</bdi> <button class="btn sm" id="eBtn" type="button">تحقّق</button></div><div class="fb" id="eFb"></div></div>
+    وعندما «تفرغ» البطارية، فهي لا تفقد شحناتها؛ بل تنفد المواد الكيميائية التي تُنتج الطاقة. فالشحنات موجودة أصلًا في الأسلاك، والبطارية «تدفعها» فقط.</div>
+  <div class="chk"><div class="h">✔ أتحقّق: ما دور البطارية في الدارة الكهربائية؟</div><div id="chkBatt"></div></div>
+  <div class="note"><b>⚡ نشاط سريع:</b> ارسم دارة كهربائية فيها العناصر الأساسية جميعها، مستخدمًا الرموز، وعلّق رسمتك على جدار غرفة الصفّ.</div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>أسلاك التوصيل والتيار الكهربائي <span class="en">Electric Current</span> <span class="book">ص 71 – 72 · مثال 1</span></h2>
+  <p>تحتوي المواد الموصلة التي تُصنع منها <b>أسلاك التوصيل</b> في الدارة الكهربائية على <b>شحنات كهربائية حرّة الحركة</b>، وتنقل هذه الشحنات بانتظام الطاقة الكهربائية الحاصلة عليها من البطارية إلى أجزاء الدارة المختلفة.</p>
+  <p>ونتيجة لحركة الشحنات الكهربائية في الأسلاك باتّجاه واحد يتولّد <span class="kw">التيار الكهربائي</span> <span class="en">Electric Current</span>، حيث يكون اتّجاهه <b>من القطب الموجب للبطارية إلى القطب السالب لها</b> عبر أجزاء الدارة الكهربائية، ويُسمّى <b>التيار الاصطلاحي</b> كما اصطلح العلماء عليه. ويُقاس مقدار التيار باستخدام جهاز <b>الأميتر</b>.</p>
+  <p>ويُعرف التيار الكهربائي بأنّه <b>كمّية الشحنة الكهربائية <bdi>(Q)</bdi> التي تعبر مقطعًا من الموصل خلال ثانية واحدة</b>، ويُرمز له بالرمز <bdi>(I)</bdi>.</p>
+  <div class="eq" style="text-align:center"><span class="big">التيار الكهربائي = الشحنة الكهربائية ÷ الزمن</span><br><span class="big"><bdi>I = Q / t</bdi></span></div>
+  <p><bdi>Q</bdi>: كمّية الشحنة المارّة في الموصل، وتُقاس بوحدة <b>الكولوم</b> <bdi>(C)</bdi> نسبة إلى العالم شارل كولوم. · <bdi>t</bdi>: زمن مرور الشحنة، ويُقاس بالثانية <bdi>(s)</bdi>. · <bdi>I</bdi>: التيار، ويُقاس بوحدة <bdi>C/s</bdi> وتُسمّى <b>الأمبير</b> <bdi>(A)</bdi> نسبة إلى العالم أندريه أمبير.</p>
+  <h3>🔬 مختبر: عدّاد الشحنات عند مقطع السلك</h3>
+  <div class="lab2 lab">
+    <div><svg id="wireSvg" viewBox="0 0 380 150" class="svgbox"></svg>
+      <label style="display:inline-flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="showE"> ⭐ اعرض حركة الإلكترونات الفعلية</label></div>
+    <div>
+      <b>التيار الكهربائي <bdi>I</bdi>:</b> <span id="iVal" class="big"></span>
+      <input type="range" class="slider" id="iSl" min="1" max="6" value="2" style="direction:ltr">
+      <div class="btnrow"><button class="btn sm" id="wGo" type="button">▶ شغّل 10 ثوانٍ</button><button class="btn sm ghost" id="wRst" type="button">صفّر العدّاد</button></div>
+      <div class="readout"><div class="m">الزمن: <b id="wT">0</b> <bdi>s</bdi></div><div class="m">الشحنة التي عبرت المقطع: <b id="wQ">0</b> <bdi>C</bdi></div></div>
+      <div class="note" id="wNote">كلّ دائرة صغيرة تمثّل <bdi>1 C</bdi> من الشحنة. اختر التيار وشغّل العدّاد.</div>
+    </div>
+  </div>
+  <div class="elite" id="eNote" hidden><b>⭐ التيار الاصطلاحي أم الإلكترونات؟</b> الشحنات التي تتحرّك فعلًا في الفلزّات هي <b>الإلكترونات السالبة</b>، وهي تتحرّك من القطب <b>السالب</b> إلى القطب <b>الموجب</b>؛ أي عكس اتّجاه التيار الاصطلاحي. اتّفق العلماء على اتّجاه التيار قبل اكتشاف الإلكترون (<bdi>1897</bdi>)، فبقي الاصطلاح كما هو، وهو لا يغيّر شيئًا في الحسابات. ⭐ ومن المدهش أن الإلكترونات تزحف ببطء شديد (أجزاء من المليمتر في الثانية)، لكنّ المصباح يُضيء فورًا لأن الأسلاك مملوءة أصلًا بالشحنات، فتبدأ كلّها بالحركة معًا.</div>
+  <div class="prob"><b>مثال 1 <span class="book">ص 72</span>:</b> مدفأة كهربائية يمرّ فيها تيار كهربائي مقداره <bdi>(6 A)</bdi>، أحسب مقدار الشحنة المارّة عبر مقطع سلك المدفأة؛ إذا شُغّلت لمدّة <bdi>(20 min)</bdi>.
+    <p class="mini">💡 حوّل الزمن من الدقائق إلى الثواني أوّلًا: <bdi>1 min = 60 s</bdi>.</p>
+    <div class="calc">الزمن = <input id="x1t" inputmode="decimal" placeholder="?"> <bdi>s</bdi> ← الشحنة = <input id="x1q" inputmode="decimal" placeholder="?"> <bdi>C</bdi> <button class="btn sm" id="x1b" type="button">تحقّق</button></div><div class="fb" id="x1f"></div></div>
+  <div class="prob"><b>مثال إضافي (دليل المعلم):</b> مكواة كهربائية يمرّ فيها <bdi>(300 C)</bdi> في الدقيقة، ما مقدار التيار الكهربائي الذي تعمل عليه المكواة؟
+    <div class="calc"><bdi>I =</bdi> <input id="x2" inputmode="decimal" placeholder="?"> <bdi>A</bdi> <button class="btn sm" id="x2b" type="button">تحقّق</button></div><div class="fb" id="x2f"></div></div>
+  <div class="chk"><div class="h">✔ أتحقّق: أعرّف التيار الكهربائي</div><div id="chkCur"></div></div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>المقاومة الكهربائية وقانون أوم <span class="en">Electric Resistance · Ohm's Law</span> <span class="book">ص 73 – 74 · الشكل 10</span></h2>
+  <p>تحتوي الدارة الكهربائية على <span class="kw">مقاومة كهربائية</span> <span class="en">Electric Resistance</span> أو أكثر، ويُرمز لها بالرمز <bdi>(R)</bdi>، وتُقاس بوحدة <b>الأوم</b> <bdi>(Ω)</bdi> نسبة إلى العالم جورج أوم، وتُمثّل في الدارات الكهربائية بالرمز <svg viewBox="0 0 60 16" style="width:54px;height:14px;vertical-align:middle"><path d="M0 8h10l4-6 6 12 6-12 6 12 6-12 6 12 3-6h13" fill="none" stroke="#333" stroke-width="1.6"/></svg>.</p>
+  <p>تُحدّد المقاومة مقدار التيار الكهربائي المارّ في الدارة. وكلّما زاد مقدار المقاومة، <b>قلّ</b> مقدار التيار الكهربائي الذي سيمرّ خلالها، عند ثبات فرق الجهد الكهربائي بين طرفيها.</p>
+  <div class="note"><b>⚡ نشاط سريع (تمثيل الأدوار):</b> 3 طلبة يمثّلون حركة الشحنات داخل المقاومة: أحدهم يمثّل <b>الشحنة</b>، والثاني <b>الجهد</b> الذي يدفعه، والثالث يحاول إعاقة حركته (<b>المقاومة</b>). ما الذي يحدث لسرعة «الشحنة» كلّما زادت الإعاقة؟</div>
+  <h3>قانون أوم <span class="en">Ohm's Law</span></h3>
+  <p>تمكّن العالم جورج أوم من تحديد العلاقة بين فرق الجهد بين طرفَي المقاومة والتيار الكهربائي المارّ فيها تجريبيًّا، وتوصّل إلى أنّ: <b>التيار الكهربائي المارّ في موصل فلزّي يتناسب طرديًّا مع فرق الجهد بين طرفيه عند ثبوت درجة حرارته</b>، وتُعرف هذه النتيجة بقانون أوم، ويُعبّر عنه رياضيًّا:</p>
+  <div class="eq" style="text-align:center"><span class="big">المقاومة = فرق الجهد ÷ التيار</span><br><span class="big"><bdi>R = ΔV / I</bdi></span></div>
+  <p class="mini">إذ <bdi>(ΔV)</bdi>: فرق الجهد بين طرفَي المقاومة، ويساوي فرق الجهد بين طرفَي البطارية؛ إذا كانت المقاومة متّصلة وحدها بالبطارية. أنظر الشكل (10).</p>
+  <h3>🔬 مختبر قانون أوم (الشكل 10)</h3>
+  <div class="lab2 lab">
+    <div><svg id="ohmSvg" viewBox="0 0 360 230" class="svgbox"></svg></div>
+    <div>
+      <b>فرق جهد البطارية:</b>
+      <div class="chips" id="ohmV"></div>
+      <b>المقاومة <bdi>R</bdi>:</b>
+      <div class="chips" id="ohmR"></div>
+      <div class="btnrow"><button class="btn sm" id="ohmSw" type="button">🔌 أغلق المفتاح S</button><button class="btn sm" id="ohmRec" type="button">📝 سجّل القراءة</button><button class="btn sm ghost" id="ohmClr" type="button">امسح الجدول</button></div>
+      <div class="readout"><div class="m">قراءة الفولتميتر: <b id="ohmVr">0</b> <bdi>V</bdi></div><div class="m">قراءة الأميتر: <b id="ohmAr">0</b> <bdi>A</bdi></div></div>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div><table class="data"><thead><tr><th><bdi>R (Ω)</bdi></th><th><bdi>ΔV (V)</bdi></th><th><bdi>I (A)</bdi></th><th><bdi>ΔV ÷ I</bdi></th></tr></thead><tbody id="ohmT"><tr><td colspan="4">سجّل قراءات بعد إغلاق المفتاح</td></tr></tbody></table></div>
+    <div><svg id="ohmG" viewBox="0 0 300 225" class="svgbox"></svg></div>
+  </div>
+  <div class="note" id="ohmMsg">🎯 <b>مهمّة:</b> ثبّت المقاومة، وسجّل 3 قراءات على الأقلّ بفروق جهد مختلفة. ماذا تلاحظ على العمود الأخير؟ ثم كرّر بمقاومة أخرى وقارن ميل الخطّين.</div>
+  <div class="note"><b>🌙 الربط بالحياة <span class="book">ص 73</span>:</b> في أعلى مصابيح الشوارع مقاوم حسّاس للضوء، تتغيّر مقاومته عند حلول الظلام، بما يسمح بمرور التيار الكهربائي في الدارة، فيعمل المصباح من دون الحاجة إلى إغلاق الدارة يدويًّا.</div>
+  <div class="prob"><b>مثال 2 <span class="book">ص 74</span>:</b> تعمل مروحة كهربائية على فرق جهد مقداره <bdi>(220 V)</bdi>. إذا كان التيار الكهربائي المارّ فيها يساوي <bdi>(4 A)</bdi>، فأحسب مقدار المقاومة الكهربائية للمروحة.
+    <div class="calc"><bdi>R =</bdi> <input id="x3" inputmode="decimal" placeholder="?"> <bdi>Ω</bdi> <button class="btn sm" id="x3b" type="button">تحقّق</button></div><div class="fb" id="x3f"></div></div>
+  <div class="prob"><b>مثال 3 <span class="book">ص 74</span>:</b> مصباح كهربائي مكتوب عليه: <bdi>(200 V, 100 Ω)</bdi>، أحسب مقدار التيار الكهربائي المارّ فيه في أثناء تشغيله.
+    <div class="calc"><bdi>I =</bdi> <input id="x4" inputmode="decimal" placeholder="?"> <bdi>A</bdi> <button class="btn sm" id="x4b" type="button">تحقّق</button></div><div class="fb" id="x4f"></div></div>
+  <div class="prob"><b>مثال إضافي (دليل المعلم):</b> مكواة مقاومتها الكهربائية <bdi>(50 Ω)</bdi>، إذا مرّ فيها تيار كهربائي مقداره <bdi>(4 A)</bdi>، فأحسب فرق الجهد الكهربائي بين طرفَي المقاومة.
+    <div class="calc"><bdi>ΔV =</bdi> <input id="x5" inputmode="decimal" placeholder="?"> <bdi>V</bdi> <button class="btn sm" id="x5b" type="button">تحقّق</button></div><div class="fb" id="x5f"></div></div>
+  <div class="elite"><b>⭐ إضاءة للمعلّم/ للطالب المتميّز: هل المقاومة ثابتة دائمًا؟</b> تزداد مقاومة الموصلات الفلزية بزيادة درجة حرارتها؛ لأن ذرّات المادة تهتزّ أكثر فتزداد تصادمات الإلكترونات معها، فتُعاق حركتها. وبالمقابل تقلّ مقاومة الموصل بنقصان درجة حرارته. لذلك اشترط أوم <b>ثبوت درجة الحرارة</b>. وفتيل المصباح مثال واضح: مقاومته وهو ساخن (متوهّج) أكبر بنحو 10 مرّات من مقاومته وهو بارد!</div>
+  <div class="chk"><div class="h">✔ أتحقّق: أوضّح العلاقة بين مقدار المقاومة الكهربائية ومقدار التيار الكهربائي</div><div id="chkRes"></div></div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>تطبيق الرياضيات <span class="book">ص 79</span></h2>
+  <p>أوصلت إلهام مصباحًا مقاومته <bdi>(60 Ω)</bdi> مع بطارية، وباستخدام (الفولتميتر) و(الأميتر) قاست قيم فرق الجهد بين طرفَي المصباح، والتيار المارّ فيه، ثمّ غيّرت البطارية بأخرى وسجّلت قيم فرق الجهد والتيار الجديدة، وهكذا. سجّلت إلهام نتائج التجربة في الجدول الآتي:</p>
+  <table class="data"><thead><tr><th>التيار <bdi>(A)</bdi></th><td>0.10</td><td>0.15</td><td>0.20</td><td>0.25</td><td>0.30</td></tr></thead><tbody><tr><th>فرق الجهد <bdi>(V)</bdi></th><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td></tr></tbody></table>
+  <div class="lab2 lab">
+    <svg id="mathG" viewBox="0 0 320 245" class="svgbox"></svg>
+    <div>
+      <p><b>1. أمثّل بيانيًّا</b> العلاقة بين التيار وفرق الجهد:</p>
+      <div class="btnrow"><button class="btn sm" id="plotOne" type="button">➕ عيّن النقطة التالية</button><button class="btn sm ghost" id="plotLine" type="button">ارسم الخطّ</button></div>
+      <p class="mini" id="plotMsg">عيّن النقاط واحدة تلو الأخرى.</p>
+      <p><b>2. أستنتج</b> علاقة رياضية لحساب المقاومة بدلالة فرق الجهد والتيار:</p>
+      <div id="m2"></div>
+      <p><b>3. أستخدم الأرقام:</b> أحسب ميل الخطّ المستقيم: <bdi>(V<sub>2</sub> − V<sub>1</sub>) ÷ (I<sub>2</sub> − I<sub>1</sub>)</bdi></p>
+      <div class="calc">الميل = <input id="slope" inputmode="decimal" placeholder="?"> <button class="btn sm" id="slopeB" type="button">تحقّق</button></div><div class="fb" id="slopeF"></div>
+    </div>
+  </div>
+  <div id="m4"></div>
+  <div class="elite"><b>⭐ تحدٍّ: خطّان على الرسم نفسه.</b> لو رسمنا خطًّا آخر لمقاومة <bdi>30 Ω</bdi> على الرسم نفسه، فأيّ الخطّين أشدّ ميلًا؟ <div id="m5"></div></div>
+</section>
+
+<section class="sec" id="a7">
+  <h2><span class="num">7</span>خلاصة الجزء 1 وتدريب</h2>
+  <div class="flips">
+    <div class="flip"><div class="front"><b>الدارة الكهربائية</b></div><div class="back">مسار مغلق تتحرّك فيه الشحنات باتّجاه واحد مكوّنة التيار الكهربائي.</div></div>
+    <div class="flip"><div class="front"><b>فرق الجهد <bdi>ΔV</bdi></b></div><div class="back">مقدار الطاقة التي تزوّدها البطارية لشحنة <bdi>1 C</bdi> عند انتقالها بين قطبيها. وحدته الفولت، ويُقاس بالفولتميتر.</div></div>
+    <div class="flip"><div class="front"><b>التيار <bdi>I = Q / t</bdi></b></div><div class="back">كمّية الشحنة التي تعبر مقطعًا من الموصل خلال ثانية واحدة. وحدته الأمبير، ويُقاس بالأميتر.</div></div>
+    <div class="flip"><div class="front"><b>المقاومة <bdi>R = ΔV / I</bdi></b></div><div class="back">ممانعة المادة لمرور التيار فيها. وحدتها الأوم. وكلّما زادت المقاومة قلّ التيار عند ثبات فرق الجهد.</div></div>
+  </div>
+  <div class="elite"><b>⭐ مثلّث قانون أوم:</b> غطِّ الكمّية المطلوبة بإصبعك لتعرف القانون:
+    <div style="text-align:center"><svg viewBox="0 0 200 150" style="max-width:220px"><path d="M100 10 L190 140 H10 Z" fill="#eef4ff" stroke="#2f6fd6" stroke-width="2"/><line x1="45" y1="88" x2="155" y2="88" stroke="#2f6fd6" stroke-width="2"/><line x1="100" y1="88" x2="100" y2="140" stroke="#2f6fd6" stroke-width="2"/><text x="100" y="72" font-size="26" text-anchor="middle" font-weight="700">ΔV</text><text x="72" y="125" font-size="24" text-anchor="middle" font-weight="700">I</text><text x="128" y="125" font-size="24" text-anchor="middle" font-weight="700">R</text></svg></div>
+    <bdi>ΔV = I × R</bdi> · <bdi>I = ΔV ÷ R</bdi> · <bdi>R = ΔV ÷ I</bdi></div>
+  <h3>تدرّب: مسائل متجدّدة</h3>
+  <div class="prob"><div id="genQ" style="font-weight:700"></div>
+    <div class="calc"><input id="genA" inputmode="decimal" placeholder="?"> <bdi id="genU"></bdi> <button class="btn sm" id="genChk" type="button">تحقّق</button><button class="btn sm ghost" id="genNew" type="button">مسألة جديدة</button></div>
+    <div class="fb" id="genFb"></div>
+    <div class="readout"><div class="m">صحيحة من المحاولة الأولى: <b id="genS">0</b> / <b id="genN">0</b></div></div>
+  </div>
+  <div id="p1Quiz"></div>
+  <div class="note">➡ انتقل إلى <a href="#p2" onclick="showPart('p2');return false;"><b>الجزء 2: توصيل المقاومات</b></a>.</div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc">
+  <a href="#b1">المفتاح الكهربائي</a><a href="#b2">التوالي والتوازي</a><a href="#b3">أفكّر: منازلنا</a><a href="#b4">تحدٍّ ⭐</a><a href="#ws">ورقة العمل (2)</a><a href="#b5">مراجعة الدرس</a><a href="#b6">الإثراء: بطارية بغداد</a><a href="#u8">مراجعة الوحدة 8</a><a href="#tm">TIMSS</a>
+</nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>المفتاح الكهربائي <span class="en">Electric Switch</span> <span class="book">ص 75</span></h2>
+  <p>للتحكّم في مرور التيار الكهربائي وإيقافه، نستخدم <span class="kw">المفتاح الكهربائي</span> <span class="en">Electric Switch</span>. فعند <b>فتحه</b> يتوقّف مرور التيار الكهربائي ضمن الدارة الكهربائية، وعند <b>غلقه</b> يسري التيار الكهربائي في الدارة، فيعمل الجهاز المراد تشغيله. وقد درست عددًا من أشكال المفاتيح في الدارة الكهربائية في الصفّ الرابع.</p>
+  <div class="note"><b>🎧 الربط بالتكنولوجيا:</b> يحتوي قارئ الملفّات الصوتية (mp3) على دارات كهربائية؛ وعند الضغط على زرّ التشغيل يُغلق المفتاح فيمرّ التيار الكهربائي، وتعمل الدارة على إظهار الصوت.</div>
+  <div class="warn"><b>⚠ أخطاء شائعة:</b> يظنّ بعض الطلبة خطأً أن المفتاح الكهربائي المغلق يمنع سريان الإلكترونات عبر الدارة الكهربائية، كما يحصل عند غلق صنبور الماء! والصحيح: التيار الكهربائي يسري في الدارة الكهربائية عند <b>غلق</b> المفتاح الكهربائي، وسريانه يتوقّف عند <b>فتح</b> المفتاح.</div>
+  <div class="chk"><div class="h">✔ أتحقّق: أذكر وظيفة المفتاح الكهربائي في الدارة الكهربائية</div><div id="chkSw"></div></div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>توصيل المقاومات <span class="en">Resistors' Connection</span> <span class="book">ص 75 – 76 · الشكلان 11 و12</span></h2>
+  <p>ألاحظ أن البيت يحتوي على العديد من الأجهزة الكهربائية التي قد تعمل في وقت واحد. فهل هذه الأجهزة متّصلة معًا؟ وما طريقة توصيلها؟ توصل المقاومات الكهربائية معًا بطريقتين، هما: <span class="kw">التوصيل على التوالي</span> <span class="en">Series Connection</span>، و<span class="kw">التوصيل على التوازي</span> <span class="en">Parallel Connection</span>.</p>
+  <div class="grid2">
+    <div class="term"><b>التوصيل على التوالي</b><br>توصل المقاومات الكهربائية مع بعضها على التوالي من دون تفرّعات في الأسلاك الواصلة بينها؛ إذ يسري فيها جميعها <b>التيار الكهربائي نفسه</b>. المصباحان متّصلان مع مفتاح واحد، ما يعني أن فتح المفتاح يؤدّي إلى قطع التيار الكهربائي عن كلا المصباحين. وإذا تعطّل أحد الأجهزة المتّصلة معًا على التوالي؛ فإن التيار الكهربائي سينقطع عن بقيّة الأجهزة.</div>
+    <div class="term"><b>التوصيل على التوازي</b><br>توصل المقاومات الكهربائية مع بعضها على التوازي حيث تتفرّع الأسلاك الواصلة بينها، فتبدأ هذه الفروع في نقطة واحدة وتنتهي في نقطة واحدة. وبسبب التفرّع يتوزّع التيار الرئيس القادم من البطارية، إذ يمرّ في كلّ مقاومة تيار خاصّ بها. ويكون للمقاومات المتّصلة على التوازي جميعها <b>فرق الجهد نفسه</b> الذي يساوي فرق الجهد للبطارية. واحتراق فتيل أحد المصباحين لا يؤدّي إلى منع وصول التيار إلى المصباح الآخر؛ لذا يوضع لكلّ جهاز مفتاح خاصّ به.</div>
+  </div>
+  <h3>🔬 مختبر الدارات: توالٍ أم توازٍ؟</h3>
+  <div class="lab2 lab">
+    <div><svg id="spSvg" viewBox="0 0 440 260" class="svgbox"></svg>
+      <p class="mini">انقر المفتاح في الرسم لتغلقه أو تفتحه، وانقر المصباح لتفكّه من قاعدته أو تعيده. البطارية <bdi>3 V</bdi> (بطاريتان <bdi>1.5 V</bdi>) ومقاومة كلّ مصباح <bdi>6 Ω</bdi>.</p></div>
+    <div>
+      <b>طريقة التوصيل:</b>
+      <div class="chips" id="spMode"><button class="chip on" type="button" data-v="s">التوالي</button><button class="chip" type="button" data-v="p">التوازي</button></div>
+      <b>⭐ عدد المصابيح:</b>
+      <div class="chips" id="spN"><button class="chip on" type="button" data-v="2">2</button><button class="chip" type="button" data-v="3">3</button></div>
+      <div class="readout" id="spRead"></div>
+      <div class="note" id="spNote"></div>
+    </div>
+  </div>
+  <div id="spMis" class="term"></div>
+  <div class="chk"><div class="h">✔ أتحقّق: أذكر نوعَي توصيل المقاومات في الدارات الكهربائية</div><div id="chkSP"></div></div>
+  <div class="note">🔬 نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%206%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%85%D8%A7%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D9%84%D9%8A%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B2%D9%8A.html"><b>تجربة الدرس: توصيل المقاومات على التوالي والتوازي</b></a> (ص 77).</div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>أفكّر: كيف تُوصَل مصابيح منازلنا؟ <span class="book">ص 76</span></h2>
+  <div id="think"></div>
+  <div class="elite"><b>⭐ القضايا المشتركة (الإبداع):</b> الإبداع من مهارات التفكير؛ وهو العامل المساعد في تطوّر حياة الإنسان وازدهارها، وقد استُخدمت الكهرباء في مجالات إبداعية متنوّعة، مثل: العروض الضوئية، وأشكال الإنارة في الاحتفالات. فكّر: لماذا تُفضَّل أحيانًا سلاسل الزينة الموصولة على التوالي رغم عيبها؟ (تلميح: عدد كبير من المصابيح الصغيرة يتقاسم فرق جهد المصدر، فيعمل كلّ مصباح على جهد صغير.)</div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>⭐ تحدٍّ لطلبة التميز: أين يذهب التيار؟</h2>
+  <p>من المختبر السابق (بطارية <bdi>3 V</bdi>، وكلّ مصباح <bdi>6 Ω</bdi>):</p>
+  <div class="grid2">
+    <div class="term"><b>التوالي:</b> المقاومات تُجمع: <bdi>R<sub>كلية</sub> = R<sub>1</sub> + R<sub>2</sub> = 12 Ω</bdi><br>التيار في الدارة كلّها: <bdi>I = 3 ÷ 12 = 0.25 A</bdi><br>ويتقاسم المصباحان فرق الجهد: <bdi>1.5 V</bdi> لكلّ مصباح.</div>
+    <div class="term"><b>التوازي:</b> لكلّ مصباح فرق جهد البطارية كاملًا <bdi>3 V</bdi><br>تيار كلّ فرع: <bdi>I = 3 ÷ 6 = 0.5 A</bdi><br>التيار الرئيس = مجموع تيارات الفروع: <bdi>0.5 + 0.5 = 1 A</bdi></div>
+  </div>
+  <div id="qElite"></div>
+</section>
+
+<section class="sec" id="ws">
+  <h2><span class="num">5</span>ورقة العمل (2): الدارة الكهربائية <span class="book">دليل المعلم · ملحق A14 · 30 دقيقة</span></h2>
+  <h3>السؤال الأوّل: أضع دائرة حول رمز الإجابة الصحيحة</h3>
+  <div id="w1"></div>
+  <h3>السؤال الثاني</h3>
+  <p>لديّ مفتاح وبطارية وأسلاك توصيل و3 مقاومات كهربائية، أبيّن بالرسم كيف أصمّم دارة كهربائية فيها المقاومات موصولة على: (أ) التوالي، (ب) التوازي.</p>
+  <div id="w2"></div>
+  <h3>السؤال الثالث</h3>
+  <p>مقاومة كهربائية تمرّ فيها شحنة مقدارها <bdi>(6 C)</bdi> خلال ثانيتين، إذا كان فرق الجهد بين طرفيها <bdi>(30 V)</bdi>، فأحسب مقدار المقاومة.</p>
+  <div class="prob"><div class="calc">التيار <bdi>I =</bdi> <input id="w3i" inputmode="decimal" placeholder="?"> <bdi>A</bdi> ← المقاومة <bdi>R =</bdi> <input id="w3r" inputmode="decimal" placeholder="?"> <bdi>Ω</bdi> <button class="btn sm" id="w3b" type="button">تحقّق</button></div><div class="fb" id="w3f"></div></div>
+  <h3>السؤال الرابع</h3>
+  <p>أبيّن ما يحدث (يُضيء / ينطفئ) لكلّ من المصابيح المتبقّية في الشكل المجاور عند تعطّل المصباح رقم: (أ) 1، (ب) 2، (ج) 3. <span class="mini">جرّب أوّلًا: انقر أيّ مصباح في الرسم لتعطّله.</span></p>
+  <div class="lab2 lab"><svg id="w4s" viewBox="0 0 440 240" class="svgbox"></svg><div><div class="note" id="w4n">انقر مصباحًا لتعطّله، وانقر المفتاح لتغلقه.</div><div id="w4"></div></div></div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">6</span>مراجعة الدرس <span class="book">ص 78</span></h2>
+  <div id="r1"></div>
+  <h3>2. أقارن بين أجزاء الدارة الكهربائية، من حيث وظيفة كلّ منها</h3>
+  <div id="r2"></div>
+  <h3>3. أصنّف المواد الآتية إلى موصلة وعازلة</h3>
+  <div id="r3"></div>
+  <div id="r4"></div>
+  <div class="prob"><b>5. أستخدم الأرقام:</b> أحسب مقدار فرق الجهد الكهربائي بين طرفَي مقاومة كهربائية مقدارها <bdi>(60 Ω)</bdi>، عند مرور تيار كهربائي خلالها مقداره <bdi>(3 A)</bdi>.
+    <div class="calc"><bdi>ΔV =</bdi> <input id="r5" inputmode="decimal" placeholder="?"> <bdi>V</bdi> <button class="btn sm" id="r5b" type="button">تحقّق</button></div><div class="fb" id="r5f"></div></div>
+  <div class="prob"><b>6. أستخدم الأرقام:</b> أحسب الزمن اللازم لمرور شحنة مقدارها <bdi>(0.012 C)</bdi> في دارة كهربائية، تولّد تيارًا كهربائيًّا مقداره <bdi>(0.3 A)</bdi>.
+    <div class="calc"><bdi>t =</bdi> <input id="r6" inputmode="decimal" placeholder="?"> <bdi>s</bdi> <button class="btn sm" id="r6b" type="button">تحقّق</button></div><div class="fb" id="r6f"></div></div>
+  <div id="r78"></div>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="terms">
+    <div class="term"><b>الدارة الكهربائية</b> <span class="en">Electric Circuit</span>: المسار المغلق الذي تتحرّك فيه الشحنات باتّجاه واحد مكوّنة التيار الكهربائي.</div>
+    <div class="term"><b>فرق الجهد الكهربائي</b> <span class="en">Electric Potential Difference</span>: مقدار الطاقة التي ستزوّدها البطارية لشحنة كهربائية مقدارها <bdi>1 C</bdi> عند انتقالها بين قطبَي البطارية.</div>
+    <div class="term"><b>التيار الكهربائي</b> <span class="en">Electric Current</span>: كمّية الشحنة الكهربائية التي تعبر مقطعًا من الموصل خلال ثانية واحدة.</div>
+    <div class="term"><b>المقاومة الكهربائية</b> <span class="en">Electric Resistance</span>: ممانعة المادة لمرور التيار الكهربائي فيها، وتُقاس بالأوم.</div>
+    <div class="term"><b>المفتاح الكهربائي</b> <span class="en">Electric Switch</span>: أداة للتحكّم في مرور التيار الكهربائي وإيقافه.</div>
+    <div class="term"><b>التوصيل على التوالي</b> <span class="en">Series Connection</span>: توصيل المقاومات من دون تفرّعات، فيمرّ فيها جميعها التيار نفسه.</div>
+    <div class="term"><b>التوصيل على التوازي</b> <span class="en">Parallel Connection</span>: توصيل المقاومات في فروع تبدأ من نقطة واحدة وتنتهي في نقطة واحدة، فيكون لها جميعها فرق الجهد نفسه.</div>
+  </div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">7</span>الإثراء والتوسّع: بطارية بغداد <span class="book">ص 80</span></h2>
+  <div class="grid2">
+    <div>
+      <p>يظنّ العلماء أن البطارية كانت معروفة سابقًا وليست اختراعًا حديثًا، ويستندون في ذلك إلى قطعة أثرية عمرها <bdi>2000</bdi> عام تقريبًا، اكتُشفت في عام <bdi>1938 م</bdi> في القرب من بغداد. هذه القطعة الأثرية هي جرّة من الطين عُلّق بها قضيبان أحدهما من النحاس والآخر من الحديد بوساطة غطاء. الجرّة مليئة بالحمض الذي يُعتقد أنّه الخلّ على الأرجح.</p>
+      <p>يعتقد العلماء أن هذه الجرّة وغيرها كانت تُستخدم لتوليد الكهرباء قبل آلاف السنين في فترة كان الاعتقاد السائد فيها أن البشر لا يملكون أيّ تكنولوجيا لتوليد تيار كهربائي.</p>
+    </div>
+    <svg viewBox="0 0 220 230" class="svgbox" style="max-width:240px;margin:auto">
+      <path d="M70 60 Q30 90 34 150 Q40 215 110 220 Q180 215 186 150 Q190 90 150 60 Z" fill="#d9a066" stroke="#8b5a2b" stroke-width="2"/>
+      <path d="M60 104 Q50 150 70 190 Q110 210 150 190 Q170 150 160 104 Z" fill="#c9d77a" opacity=".55"/>
+      <rect x="84" y="40" width="52" height="26" rx="6" fill="#555"/>
+      <rect x="96" y="70" width="28" height="120" fill="#c77b3a" stroke="#8b4a1b"/><text x="110" y="132" font-size="10" text-anchor="middle" fill="#fff" transform="rotate(-90 110 132)">نحاس</text>
+      <rect x="106" y="16" width="8" height="160" fill="#8a8f99"/><text x="148" y="24" font-size="11" fill="#3d4a66">حديد</text>
+      <text x="110" y="214" font-size="11" text-anchor="middle" fill="#5e4a2c">خلّ (حمض)</text>
+    </svg>
+  </div>
+  <div class="note"><b>🔎 أبحث <span class="book">ص 80</span>:</b> في مصادر المعرفة المتاحة عن هذا الاختراع، وأصمّم عرضًا تقديميًّا أضمّنه المعلومات التي حصلت عليها، وأعرضه على زملائي/ زميلاتي في الصفّ.</div>
+  <div class="elite"><b>⭐ للباحث المتميّز: ماذا تقول المصادر؟</b> يذكر دليل المعلم أن القطعة اكتُشفت في قرية قرب بغداد عام <bdi>1936</bdi>، ويذكر كتاب الطالب <bdi>1938</bdi>؛ والتوفيق بينهما أن الجرّة وُجدت عام <bdi>1936</bdi>، ونشر عالم الآثار الألماني (فيلهلم كونيغ) فكرة أنّها «بطارية» عام <bdi>1938</bdi>. وفكرة أنّها كانت بطارية ما زالت <b>فرضية</b> يختلف حولها العلماء؛ فلم يُعثر معها على أسلاك أو أجهزة، ويرى بعض الباحثين أنّها كانت وعاءً لحفظ لفائف مكتوبة. لكنّ التجارب الحديثة على نماذج مطابقة أثبتت أنّها <b>تستطيع</b> توليد فرق جهد يقارب <bdi>0.5 V</bdi> إلى <bdi>2 V</bdi>. ولاحظ: فكرتها هي فكرة <b>بطارية الليمون</b> نفسها: فلزّان مختلفان في محلول حمضي!</div>
+  <div class="note"><b>💡 معلومة إضافية:</b> خضعت الظواهر الكهربائية للدراسة منذ القدم، إلّا أن علم الكهرباء لم يشهد أيّ تقدّم حتى أوائل القرن التاسع عشر، حيث شهد تقدّمًا سريعًا، وتحوّلت الكهرباء من مجرّد فضول علمي مُحيّر إلى أداة رئيسة لا غنى عنها في الحياة العصرية، وأصبحت القوّة الدافعة للثورة الصناعية؛ بفضل أشخاص مثل: نيكولا تسلا، وتوماس أديسون، وألكسندر غراهام بيل.</div>
+  <div class="elite"><b>⭐ إضاءة: كائنات حيّة تولّد الكهرباء!</b> تستطيع بعض الكائنات الحيّة مثل أسماك القرش الكشف عن التغيّرات التي تحدث في المجالات الكهربائية والاستجابة لها (الاستشعار الكهربائي)، بينما تتمتّع كائنات أخرى بالقدرة على <b>التفريغ الكهربائي</b>؛ أي إنّها تولّد جهودًا كهربائية بنفسها وسيلةً لافتراس غيرها من الكائنات أو سلاحًا دفاعيًّا لها. ويُعدّ <b>الأنقليس الرعّاد</b> <span class="en">Electrophorus electricus</span> أشهر مثال؛ إذ يمكنه تفريغ جهد يصل إلى نحو <bdi>600 V</bdi>!</div>
+  <div class="note">🍋 جرّب بنفسك: <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%206%20-%20%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1%20%D8%B9%D9%84%D9%85%D9%8A%20-%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D9%84%D9%8A%D9%85%D9%88%D9%86.html"><b>استقصاء علمي: بطارية الليمون</b></a> (ص 81 – 82).</div>
+</section>
+
+<section class="sec" id="u8">
+  <h2><span class="num">8</span>مراجعة الوحدة 8: الكهرباء <span class="book">ص 83 – 85</span></h2>
+  <div class="note"><b>🗺 خريطة مفاهيم الوحدة:</b> <b>الكهرباء</b> ← <b>الساكنة</b> (أنواع الشحنات: موجبة وسالبة · طرائق الشحن: الدلك، اللمس، الحثّ) و<b>المتحرّكة</b> (الدارة الكهربائية وعناصرها: بطارية، أسلاك توصيل، مقاومات كهربائية، مفتاح كهربائي · توصيل المقاومات: توالٍ، توازٍ).</div>
+  <h3>1. أملأ كلّ فراغ في الجمل الآتية بما يناسبه</h3>
+  <div id="u1"></div>
+  <h3>2. أختار رمز الإجابة الصحيحة في كلّ ممّا يأتي</h3>
+  <div id="u2"></div>
+  <h3>3. المهارات العلمية</h3>
+  <div id="u3a"></div>
+  <div id="u3b"></div>
+  <div class="prob"><b>5) أستخدم الأرقام:</b> أجد مقدار المقاومة الكهربائية بناءً على الرسم البياني الآتي:
+    <svg viewBox="0 0 260 180" class="svgbox" style="max-width:300px;display:block;margin:6px auto">
+      <line x1="40" y1="150" x2="240" y2="150" stroke="#333" stroke-width="1.5"/><line x1="40" y1="150" x2="40" y2="12" stroke="#333" stroke-width="1.5"/>
+      <text x="246" y="154" font-size="11">I (A)</text><text x="22" y="10" font-size="11">ΔV (V)</text>
+      <line x1="40" y1="150" x2="200" y2="40" stroke="#e0337e" stroke-width="2.5"/>
+      <line x1="120" y1="150" x2="120" y2="95" stroke="#2f6fd6" stroke-dasharray="3 3"/><line x1="40" y1="95" x2="120" y2="95" stroke="#2f6fd6" stroke-dasharray="3 3"/>
+      <line x1="200" y1="150" x2="200" y2="40" stroke="#2f6fd6" stroke-dasharray="3 3"/><line x1="40" y1="40" x2="200" y2="40" stroke="#2f6fd6" stroke-dasharray="3 3"/>
+      <text x="120" y="166" font-size="11" text-anchor="middle">0.1</text><text x="200" y="166" font-size="11" text-anchor="middle">0.2</text>
+      <text x="32" y="99" font-size="11" text-anchor="end">5</text><text x="32" y="44" font-size="11" text-anchor="end">10</text>
+    </svg>
+    <div class="calc"><bdi>R =</bdi> <input id="u5" inputmode="decimal" placeholder="?"> <bdi>Ω</bdi> <button class="btn sm" id="u5b" type="button">تحقّق</button></div><div class="fb" id="u5f"></div></div>
+  <div id="u6"></div>
+  <div class="prob"><b>9) أستخدم الأرقام:</b> يمثّل الشكل المجاور دارة كهربائية، بناءً على القيم المثبتة عليها، أجد قراءة (الفولتميتر)؛ إذا كانت قراءة (الأميتر) تساوي <bdi>2A</bdi>.
+    <svg viewBox="0 0 300 170" class="svgbox" style="max-width:320px;display:block;margin:6px auto" id="u9s"></svg>
+    <div class="calc">قراءة الفولتميتر = <input id="u9" inputmode="decimal" placeholder="?"> <bdi>V</bdi> <button class="btn sm" id="u9b" type="button">تحقّق</button></div><div class="fb" id="u9f"></div></div>
+  <div id="u10"></div>
+</section>
+
+<section class="sec" id="tm">
+  <h2><span class="num">9</span>أسئلة تحاكي الاختبارات الدولية TIMSS <span class="book">كتاب الأنشطة ص 39 – 41</span></h2>
+  <div id="t1"></div>
+  <div class="prob"><b>2.</b> استخدم بعض الطلبة أميتر (أ) لقياس التيار الكهربائي في دارة؛ عند فروق جهد مختلفة. يبيّن الجدول الآتي بعض النتائج التي تمّ الحصول عليها. أكمل هذا الجدول.
+    <table class="data"><thead><tr><th>فرق الجهد <bdi>(V)</bdi></th><th>التيار الكهربائي <bdi>(A)</bdi></th></tr></thead><tbody><tr><td>2</td><td>15</td></tr><tr><td>4</td><td>30</td></tr><tr><td><input id="t2" inputmode="decimal" placeholder="?"></td><td>60</td></tr></tbody></table>
+    <div class="btnrow"><button class="btn sm" id="t2b" type="button">تحقّق</button></div><div class="fb" id="t2f"></div></div>
+  <div class="prob"><b>3.</b> في الدارة المجاورة، فرق الجهد بين طرفَي البطارية <bdi>(4.5 V)</bdi>. يُشير مقياس الأميتر إلى <bdi>(0.5 A)</bdi> عند إغلاق المفتاح الكهربائي. ما مقدار المقاومة (م)؟
+    <svg viewBox="0 0 300 150" class="svgbox" style="max-width:320px;display:block;margin:6px auto" id="t3s"></svg>
+    <div class="calc">م = <input id="t3" inputmode="decimal" placeholder="?"> <bdi>Ω</bdi> <button class="btn sm" id="t3b" type="button">تحقّق</button></div><div class="fb" id="t3f"></div></div>
+  <div id="t45"></div>
+  <div class="prob"><b>6.</b> وُصل سلك من مادة النكروم <span class="en">(Nichrome)</span> بدارة كهربائية، وفي كلّ مرّة حُسب التيار الكهربائي المارّ بالدارة والمقاومة له عند فروق جهد مختلفة. أكمل الفراغ في الجدول:
+    <table class="data"><thead><tr><th>فرق الجهد <bdi>(V)</bdi></th><th>التيار الكهربائي <bdi>(A)</bdi></th><th>المقاومة الكهربائية <bdi>(Ω)</bdi></th></tr></thead><tbody>
+      <tr><td>8</td><td>2</td><td><input data-a="4"></td></tr><tr><td>4</td><td><input data-a="1"></td><td><input data-a="4"></td></tr><tr><td>2</td><td><input data-a="0.5"></td><td><input data-a="4"></td></tr></tbody></table>
+    <div class="btnrow"><button class="btn sm" id="t6b" type="button">تحقّق</button></div><div class="fb" id="t6f"></div>
+    <p class="mini">💡 مقاومة السلك ثابتة (عند ثبوت درجة حرارته)، فاحسبها من الصفّ الأوّل أوّلًا.</p></div>
+  <div class="prob"><b>7.</b> في تجربة لقياس مقدار مقاومة موصل فلزّي، حصل أحمد على النتائج المبيّنة في الجدول الآتي:
+    <table class="data"><thead><tr><th>فرق الجهد <bdi>(V)</bdi></th><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td></tr></thead><tbody><tr><th>التيار <bdi>(A)</bdi></th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr></tbody></table>
+    <div class="calc">أ) المقاومة = <input id="t7a" inputmode="decimal" placeholder="?"> <bdi>Ω</bdi> · ب) التيار عند <bdi>8 V</bdi> = <input id="t7b" inputmode="decimal" placeholder="?"> <bdi>A</bdi> <button class="btn sm" id="t7c" type="button">تحقّق</button></div><div class="fb" id="t7f"></div>
+    <div id="t7o"></div></div>
+  <div class="prob"><b>8.</b> في الدارة المجاورة، أحسب مقدار المقاومة الكهربائية عند إغلاق الدارة، إذا علمت أن فرق الجهد بين طرفَي البطارية <bdi>(6 V)</bdi>، بينما يُشير الأميتر إلى <bdi>(1.5 A)</bdi>.
+    <div class="calc"><bdi>R =</bdi> <input id="t8" inputmode="decimal" placeholder="?"> <bdi>Ω</bdi> <button class="btn sm" id="t8b" type="button">تحقّق</button></div><div class="fb" id="t8f"></div></div>
+  <div class="prob"><b>9.</b> في الدارة المجاورة، أحسب مقدار التيار الكهربائي إذا علمت أن فرق الجهد بين طرفَي البطارية <bdi>(3 V)</bdi>، ومقدار المقاومة الكهربائية <bdi>(9 Ω)</bdi>. <span class="mini">(اكتب الناتج عددًا عشريًّا مقرّبًا لمنزلتين)</span>
+    <div class="calc"><bdi>I =</bdi> <input id="t9" inputmode="decimal" placeholder="?"> <bdi>A</bdi> <button class="btn sm" id="t9b" type="button">تحقّق</button></div><div class="fb" id="t9f"></div></div>
+  <div class="nextnav">
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%206%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%85%D8%A7%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D9%84%D9%8A%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B2%D9%8A.html"><small>تجربة الدرس</small><b>توصيل المقاومات على التوالي والتوازي</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%206%20-%20%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1%20%D8%B9%D9%84%D9%85%D9%8A%20-%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D9%84%D9%8A%D9%85%D9%88%D9%86.html"><small>استقصاء علمي</small><b>بطارية الليمون</b></a>
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%205%20-%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%A7%D9%83%D9%86%D8%A9.html"><small>الدرس السابق</small><b>الدرس 5: الكهرباء الساكنة</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2') showPart('p2');
+const RED='#d6453d', BLUE='#2f6fd6', WIRE='#3d4a66', CUR='#f0a500';
+
+/* ======== أدوات رسم الدارات ======== */
+const C={
+  w:(pts,on)=>{ const d='M'+pts.map(p=>p.join(' ')).join(' L'); return '<path d="'+d+'" fill="none" stroke="'+WIRE+'" stroke-width="2.4" stroke-linejoin="round"/>'+(on?'<path class="flow" d="'+d+'" fill="none" stroke="'+CUR+'" stroke-width="3" stroke-linecap="round"/>':''); },
+  bat:(x,y,lbl)=>'<rect x="'+(x-16)+'" y="'+(y-22)+'" width="32" height="44" fill="#fff"/><line x1="'+(x+6)+'" y1="'+(y-18)+'" x2="'+(x+6)+'" y2="'+(y+18)+'" stroke="#222" stroke-width="2.5"/><line x1="'+(x-6)+'" y1="'+(y-10)+'" x2="'+(x-6)+'" y2="'+(y+10)+'" stroke="#222" stroke-width="6"/><text x="'+(x+12)+'" y="'+(y-12)+'" font-size="14" fill="'+RED+'" font-weight="700">+</text><text x="'+(x-22)+'" y="'+(y-10)+'" font-size="16" fill="'+BLUE+'" font-weight="700">−</text>'+(lbl?'<text x="'+x+'" y="'+(y+36)+'" font-size="12" text-anchor="middle" fill="#3d4a66">'+lbl+'</text>':''),
+  lamp:(x,y,g,broken,id,lbl)=>{ g=Math.max(0,Math.min(1,g)); let s='<g'+(id?' data-id="'+id+'" style="cursor:pointer"':'')+'>';
+    if(g>0.01) s+='<circle cx="'+x+'" cy="'+y+'" r="'+(16+22*g)+'" fill="#ffd43b" opacity="'+(0.18+0.35*g)+'"/>';
+    s+='<rect x="'+(x-16)+'" y="'+(y-16)+'" width="32" height="32" fill="#fff" opacity=".01"/>';
+    if(broken) s+='<rect x="'+(x-9)+'" y="'+(y+8)+'" width="18" height="10" rx="2" fill="#8a8f99"/><circle cx="'+x+'" cy="'+(y-18)+'" r="12" fill="#f1f3f6" stroke="#9aa3b2" stroke-dasharray="3 2"/><text x="'+x+'" y="'+(y-13)+'" font-size="13" text-anchor="middle" fill="#d6453d">✕</text>';
+    else s+='<circle cx="'+x+'" cy="'+(y-2)+'" r="13" fill="'+LX.mix('#eef1f5','#ffe066',g)+'" stroke="#8a8f99" stroke-width="1.4"/><path d="M'+(x-5)+' '+(y+6)+' l2 -10 l3 6 l3 -6 l2 10" fill="none" stroke="'+(g>0.01?'#e67700':'#777')+'" stroke-width="1.3"/><rect x="'+(x-7)+'" y="'+(y+10)+'" width="14" height="8" rx="2" fill="#8a8f99"/>';
+    if(lbl) s+='<text x="'+x+'" y="'+(y+32)+'" font-size="12" text-anchor="middle" fill="#3d4a66" font-weight="700">'+lbl+'</text>';
+    return s+'</g>'; },
+  sw:(x,y,closed,id,vert)=>{ let s='<g'+(id?' data-id="'+id+'" style="cursor:pointer"':'')+'><rect x="'+(x-20)+'" y="'+(y-20)+'" width="40" height="40" fill="#fff"/>';
+    if(!vert){ s+='<circle cx="'+(x-14)+'" cy="'+y+'" r="3" fill="#222"/><circle cx="'+(x+14)+'" cy="'+y+'" r="3" fill="#222"/>'+(closed?'<line x1="'+(x-14)+'" y1="'+y+'" x2="'+(x+14)+'" y2="'+y+'" stroke="#222" stroke-width="2.4"/>':'<line x1="'+(x-14)+'" y1="'+y+'" x2="'+(x+10)+'" y2="'+(y-14)+'" stroke="#222" stroke-width="2.4"/>'); }
+    else { s+='<circle cx="'+x+'" cy="'+(y-14)+'" r="3" fill="#222"/><circle cx="'+x+'" cy="'+(y+14)+'" r="3" fill="#222"/>'+(closed?'<line x1="'+x+'" y1="'+(y-14)+'" x2="'+x+'" y2="'+(y+14)+'" stroke="#222" stroke-width="2.4"/>':'<line x1="'+x+'" y1="'+(y+14)+'" x2="'+(x-14)+'" y2="'+(y-10)+'" stroke="#222" stroke-width="2.4"/>'); }
+    return s+'</g>'; },
+  m:(x,y,L,val,below)=>'<circle cx="'+x+'" cy="'+y+'" r="14" fill="#fff" stroke="#222" stroke-width="1.8"/><text x="'+x+'" y="'+(y+5)+'" font-size="14" font-weight="700" text-anchor="middle">'+L+'</text>'+(val!=null?'<text x="'+x+'" y="'+(below?y+31:y-19)+'" font-size="12" fill="#c92a2a" font-weight="700" text-anchor="middle">'+val+'</text>':''),
+  res:(x1,y,x2,lbl)=>{ const w=x2-x1, n=6, st=w/(n+2); let d='M'+x1+' '+y+' h'+st; for(let i=0;i<n;i++) d+=' l'+(st/2)+' '+(i%2?8:-8)+' l'+(st/2)+' '+(i%2?-8:8); d+=' h'+st; return '<rect x="'+x1+'" y="'+(y-10)+'" width="'+w+'" height="20" fill="#fff"/><path d="'+d+'" fill="none" stroke="#222" stroke-width="2"/>'+(lbl?'<text x="'+((x1+x2)/2)+'" y="'+(y+26)+'" font-size="12" text-anchor="middle">'+lbl+'</text>':''); }
+};
+const fmt=(v,d=2)=>{ const r=Math.round(v*Math.pow(10,d))/Math.pow(10,d); return String(r); };
+const num=s=>parseFloat(String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(',','.'));
+function chkNum(inp,val,tol){ const el=$(inp), v=num(el.value), ok=!isNaN(v)&&Math.abs(v-val)<=(tol!=null?tol:Math.max(0.011,Math.abs(val)*0.01)); el.classList.toggle('ok',ok); el.classList.toggle('no',!ok); return ok; }
+function calc(btn,ins,fb,okMsg,hint){ $(btn).onclick=()=>{ const r=ins.map(a=>chkNum(a[0],a[1],a[2])); const f=$(fb); const ok=r.every(Boolean); f.className='fb show '+(ok?'ok':'no'); f.innerHTML=ok?okMsg:'<b>راجع الحساب.</b> '+hint; }; }
+
+/* ======== a1: الموصلات والعوازل ======== */
+const MATS=[{n:'الزجاج',c:0,col:'#d7eef5'},{n:'الخشب',c:0,col:'#e0a458'},{n:'البلاستيك',c:0,col:'#f4f4f4'},{n:'الجرافيت',c:0.45,col:'#444'},{n:'الحديد',c:1,col:'#a9b0ba'}];
+const MATS2=[{n:'النحاس',c:1,col:'#c77b3a',w:'النحاس من أفضل الموصلات؛ لذلك تُصنع منه أسلاك الكهرباء.'},{n:'الماء المقطّر',c:0,col:'#e3f2ff',w:'الماء النقيّ (المقطّر) يكاد لا يوصل الكهرباء؛ لعدم احتوائه على أيونات حرّة.'},{n:'محلول ملح الطعام',c:0.6,col:'#cfe8ff',w:'المحلول الموصل يحتوي على أيونات حرّة الحركة تنقل الشحنة. ولأن ماء الصنبور يحتوي أملاحًا ذائبة فهو موصل؛ لذلك نحذر من الكهرباء قرب الماء.'},{n:'محلول السكّر',c:0,col:'#fff7e0',w:'السكّر يذوب في الماء لكنّه لا يُنتج أيونات؛ فمحلوله عازل تقريبًا.'},{n:'الهواء (فجوة)',c:0,col:'none',w:'الهواء عازل في الظروف العادية؛ لذلك تكون الدارة المفتوحة (فيها فجوة) لا يمرّ فيها تيار.'}];
+let curMat=null;
+function drawCond(){ const m=curMat, on=m&&m.c>0; let s=C.w([[200,40],[320,40],[320,180],[230,180]],on)+C.w([[130,180],[40,180],[40,40],[160,40]],on);
+  s+=C.bat(180,40,'بطارية');
+  s+=C.lamp(40,110,on?m.c:0,false,null,'');
+  s+='<rect x="124" y="172" width="12" height="16" rx="2" fill="#555"/><rect x="224" y="172" width="12" height="16" rx="2" fill="#555"/>';
+  if(m&&m.col!=='none') s+='<rect x="132" y="166" width="96" height="28" rx="4" fill="'+m.col+'" stroke="#666"/><text x="180" y="212" font-size="12" text-anchor="middle" fill="#3d4a66" font-weight="700">'+m.n+'</text>';
+  else s+='<text x="180" y="212" font-size="12" text-anchor="middle" fill="#888">ضع مادة هنا</text>';
+  $('#condSvg').innerHTML=s; }
+function pickMat(m,extra){ curMat=m; $$('#matChips .chip,#matChips2 .chip').forEach(c=>c.classList.toggle('on',c.textContent===m.n)); drawCond(); $('#condName').textContent=m.n;
+  $('#condRes').innerHTML=m.c>=0.9?'<span style="color:var(--ok)">💡 يُضيء بقوّة: موصل جيّد</span>':m.c>0?'<span style="color:#e67700">💡 يُضيء بخفوت: موصل</span>':'<span style="color:var(--bad)">لا يُضيء: عازل</span>';
+  $('#condNote').innerHTML=m.w||(m.n==='الجرافيت'?'⭐ لاحظ: الجرافيت <b>ليس فلزًّا</b>، لكنّه موصل للكهرباء! وهو المادة المستخدمة في رصاص القلم. (توصيله أقلّ من الفلزّات، فيُضيء المصباح بخفوت).':m.c?'الفلزّات موصلة؛ لاحتوائها على شحنات (إلكترونات) حرّة الحركة.':'العوازل تُعيق حركة الشحنات؛ فلا يمرّ تيار ولا يُضيء المصباح.'); }
+MATS.forEach(m=>{ const b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=m.n; b.onclick=()=>pickMat(m); $('#matChips').appendChild(b); });
+MATS2.forEach(m=>{ const b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=m.n; b.onclick=()=>pickMat(m,1); $('#matChips2').appendChild(b); });
+drawCond();
+LX.open('#chkCond',[{q:'ما المادة/ المواد التي تُضيء المصباح؟ اكتب إجابتك ثم قارنها.',lvl:2,a:'<b>إجابة دليل المعلم:</b> المادة التي يُمكنني استخدامها لإضاءة المصباح من المواد المعروضة هي <b>الحديد</b> فقط.<br>⭐ <b>ملحوظة علمية لطلبة التميز:</b> <b>الجرافيت</b> أيضًا موصل للكهرباء رغم أنّه ليس فلزًّا (جرّبه في المختبر أعلاه)؛ لذلك يُستخدم في أقطاب البطاريات الجافّة. فالإجابة الأدقّ علميًّا: <b>الحديد والجرافيت</b>، أمّا الزجاج والخشب والبلاستيك فعوازل.'}]);
+
+/* ======== a2: بناء الدارة ======== */
+const B={bat:false,w:false,lamp:false,sw:false,closed:false};
+const BN=[['bat','🔋 البطارية'],['w','〰 أسلاك التوصيل'],['lamp','💡 المصباح'],['sw','🔘 المفتاح']];
+function drawBuild(){ const all=B.bat&&B.w&&B.lamp&&B.sw, on=all&&B.closed; let s='';
+  if(B.w) s+=C.w([[200,40],[320,40],[320,180],[220,180]],on)+C.w([[140,180],[40,180],[40,40],[160,40]],on);
+  else s+='<text x="180" y="110" font-size="13" text-anchor="middle" fill="#999">لا توجد أسلاك توصيل</text>';
+  s+=B.bat?C.bat(180,40,'بطارية'):'<rect x="160" y="22" width="40" height="36" rx="5" fill="none" stroke="#bbb" stroke-dasharray="4 3"/>';
+  s+=B.lamp?C.lamp(320,110,on?1:0,false,null,''):'<circle cx="320" cy="110" r="16" fill="none" stroke="#bbb" stroke-dasharray="4 3"/>';
+  s+=B.sw?C.sw(180,180,B.closed,'sw'):'<rect x="158" y="166" width="44" height="28" rx="5" fill="none" stroke="#bbb" stroke-dasharray="4 3"/>';
+  $('#buildSvg').innerHTML=s;
+  const miss=BN.filter(b=>!B[b[0]]).map(b=>b[1]);
+  $('#buildNote').innerHTML=miss.length?'ينقص الدارة: '+miss.join('، '):(B.closed?'✅ <b>دارة مغلقة:</b> مسار متّصل من القطب الموجب إلى القطب السالب، فيمرّ التيار ويُضيء المصباح.':'المكوّنات كاملة، لكنّ <b>المفتاح مفتوح</b>؛ فالدارة مفتوحة ولا يمرّ تيار. انقر المفتاح.');
+  const sw=$('#buildSvg [data-id="sw"]'); if(sw) sw.onclick=()=>{ B.closed=!B.closed; drawBuild(); }; }
+BN.forEach(b=>{ const c=document.createElement('button'); c.className='chip'; c.type='button'; c.textContent=b[1]; c.onclick=()=>{ B[b[0]]=!B[b[0]]; c.classList.toggle('on',B[b[0]]); drawBuild(); }; $('#buildChips').appendChild(c); });
+drawBuild();
+const SYM=[['البطارية','<line x1="10" y1="23" x2="52" y2="23" stroke="#222" stroke-width="2"/><line x1="52" y1="8" x2="52" y2="38" stroke="#222" stroke-width="2.4"/><line x1="64" y1="15" x2="64" y2="31" stroke="#222" stroke-width="6"/><line x1="64" y1="23" x2="110" y2="23" stroke="#222" stroke-width="2"/>','مصدر الطاقة في الدارة؛ تزوّد الشحنات بالطاقة لتتحرّك باتّجاه واحد.'],
+ ['المصباح','<line x1="10" y1="23" x2="45" y2="23" stroke="#222" stroke-width="2"/><circle cx="60" cy="23" r="15" fill="none" stroke="#222" stroke-width="2"/><path d="M49 12 L71 34 M71 12 L49 34" stroke="#222" stroke-width="2"/><line x1="75" y1="23" x2="110" y2="23" stroke="#222" stroke-width="2"/>','مقاومة كهربائية تحوّل الطاقة الكهربائية إلى ضوء (وحرارة).'],
+ ['المفتاح','<line x1="10" y1="23" x2="42" y2="23" stroke="#222" stroke-width="2"/><circle cx="44" cy="23" r="3"/><line x1="44" y1="23" x2="74" y2="8" stroke="#222" stroke-width="2.4"/><circle cx="78" cy="23" r="3"/><line x1="80" y1="23" x2="110" y2="23" stroke="#222" stroke-width="2"/>','يتحكّم في مرور التيار: مغلق = يمرّ، مفتوح = يتوقّف.'],
+ ['المقاومة','<path d="M10 23h28l5 -9 8 18 8 -18 8 18 8 -18 5 9h30" fill="none" stroke="#222" stroke-width="2"/>','أيّ جهاز يستهلك الطاقة في الدارة، وتُقاس مقاومته بالأوم Ω.'],
+ ['الأميتر','<line x1="10" y1="23" x2="45" y2="23" stroke="#222" stroke-width="2"/><circle cx="60" cy="23" r="15" fill="#fff" stroke="#222" stroke-width="2"/><text x="60" y="29" font-size="16" text-anchor="middle" font-weight="700">A</text><line x1="75" y1="23" x2="110" y2="23" stroke="#222" stroke-width="2"/>','يقيس التيار الكهربائي بالأمبير، ويُوصَل على التوالي.'],
+ ['الفولتميتر','<line x1="10" y1="23" x2="45" y2="23" stroke="#222" stroke-width="2"/><circle cx="60" cy="23" r="15" fill="#fff" stroke="#222" stroke-width="2"/><text x="60" y="29" font-size="16" text-anchor="middle" font-weight="700">V</text><line x1="75" y1="23" x2="110" y2="23" stroke="#222" stroke-width="2"/>','يقيس فرق الجهد بالفولت، ويُوصَل على التوازي.'],
+ ['أسلاك التوصيل','<line x1="10" y1="23" x2="110" y2="23" stroke="#222" stroke-width="2.4"/>','تصنع من مادة موصلة تحتوي شحنات حرّة، وتنقل الطاقة إلى أجزاء الدارة.']];
+$('#symCards').innerHTML=SYM.map(s=>'<div class="flip"><div class="front"><svg viewBox="0 0 120 46">'+s[1]+'</svg><b>'+s[0]+'</b></div><div class="back">'+s[2]+'</div></div>').join('');
+LX.quiz('#qCircuit',[{q:'ماذا يُسمّى المسار المغلق الذي تتحرّك فيه الشحنات باتّجاه واحد؟',o:['الدارة الكهربائية البسيطة','المقاومة','فرق الجهد','المفتاح'],a:0,lvl:1,why:'الدارة الكهربائية: مسار مغلق تتحرّك فيه الشحنات باتّجاه واحد مكوّنة التيار الكهربائي.'},
+ {q:'ماذا يُطلق على أيّ جهاز (مصباح، مكواة، تلفاز) في الدارة الكهربائية؟',o:['المقاومة الكهربائية','البطارية','الأميتر','المصدر'],a:0,lvl:1,why:'أيّ جهاز يُستبدل بالمصباح يُسمّى مقاومة كهربائية.'},
+ {q:'⭐ في دارة مكتملة ومفتاحها مغلق، قُطع السلك في مكان واحد فقط. ماذا يحدث؟',o:['ينطفئ المصباح؛ لأن المسار لم يعد مغلقًا','يبقى المصباح مضيئًا بنصف إضاءته','يُضيء أكثر','تنفجر البطارية'],a:0,lvl:3,why:'التيار يحتاج مسارًا <b>مغلقًا</b> بالكامل؛ وأيّ قطع في أيّ مكان يعمل عمل المفتاح المفتوح.'}]);
+
+/* ======== a3: البطارية ======== */
+calc('#eBtn',[['#eIn',18]],'#eFb','<b>صحيح!</b> الطاقة = <bdi>9 V × 2 C = 18 J</bdi>.','كلّ كولوم يأخذ <bdi>9 J</bdi>، فكم يأخذ كولومان؟');
+LX.quiz('#chkBatt',[{q:'ما دور البطارية في الدارة الكهربائية؟',o:['تزويد الشحنات بالطاقة، ما يؤدّي إلى توليد التيار الكهربائي في الدارة','صنع الشحنات الكهربائية من العدم','قياس التيار الكهربائي','إيقاف التيار عند الحاجة'],a:0,lvl:1,why:'تعمل البطارية على تزويد الشحنات بالطاقة، ما يؤدّي إلى توليد التيار الكهربائي في الدارة.'},
+ {q:'ما الجهاز المستخدم لقياس فرق الجهد؟ وما وحدة قياسه؟',o:['الفولتميتر، والفولت','الأميتر، والأمبير','الأميتر، والفولت','الفولتميتر، والأوم'],a:0,lvl:1,why:'فرق الجهد (ΔV) يُقاس بالفولتميتر بوحدة الفولت (V).'}]);
+
+/* ======== a4: عدّاد الشحنات ======== */
+const WS={I:2,t:0,q:0,run:null,ph:0};
+function drawWire(){ const elec=$('#showE').checked; let s='<rect x="10" y="50" width="360" height="50" rx="25" fill="#f3d9b1" stroke="#b07a3a" stroke-width="2"/><rect x="186" y="44" width="8" height="62" fill="#2f6fd6" opacity=".35"/><text x="190" y="38" font-size="11" text-anchor="middle" fill="#2f6fd6">مقطع السلك</text>';
+  const n=Math.round(WS.I*2), sp=360/n; for(let k=0;k<n+1;k++){ let x=((k*sp+WS.ph*WS.I*8)%360); if(elec) x=360-x; s+='<circle cx="'+(16+x).toFixed(1)+'" cy="'+(66+(k%3)*9)+'" r="5.5" fill="#fff" stroke="'+(elec?BLUE:RED)+'" stroke-width="1.6"/><path d="M'+(16+x-3).toFixed(1)+' '+(66+(k%3)*9)+' h6'+(elec?'':' M'+(16+x).toFixed(1)+' '+(63+(k%3)*9)+' v6')+'" stroke="'+(elec?BLUE:RED)+'" stroke-width="1.5"/>'; }
+  s+='<text x="'+(elec?'60':'320')+'" y="130" font-size="12" text-anchor="middle" fill="#3d4a66">'+(elec?'⬅ حركة الإلكترونات':'التيار الاصطلاحي ➡')+'</text><text x="16" y="24" font-size="12" fill="'+RED+'">من القطب +</text><text x="364" y="24" font-size="12" fill="'+BLUE+'" text-anchor="end">إلى القطب −</text>';
+  $('#wireSvg').innerHTML=s; $('#iVal').innerHTML='<bdi>'+WS.I+' A</bdi>'; $('#wT').textContent=fmt(WS.t,1); $('#wQ').textContent=fmt(WS.q,1); }
+$('#iSl').oninput=()=>{ WS.I=+$('#iSl').value; drawWire(); };
+$('#showE').onchange=()=>{ $('#eNote').hidden=!$('#showE').checked; drawWire(); };
+$('#wGo').onclick=()=>{ if(WS.run) return; const t0=WS.t; WS.run=setInterval(()=>{ WS.t=Math.min(t0+10,WS.t+0.1); WS.q=WS.q+WS.I*0.1; WS.ph+=0.1; drawWire(); if(WS.t>=t0+10-1e-9){ clearInterval(WS.run); WS.run=null; $('#wNote').innerHTML='في <bdi>'+fmt(WS.t,1)+' s</bdi> عبرت المقطع شحنة <bdi>'+fmt(WS.q,1)+' C</bdi>. إذن التيار = <bdi>'+fmt(WS.q,1)+' ÷ '+fmt(WS.t,1)+' = '+fmt(WS.q/WS.t,2)+' A</bdi>؛ أي <bdi>'+fmt(WS.q/WS.t,2)+'</bdi> كولوم في كلّ ثانية.'; } },100); };
+$('#wRst').onclick=()=>{ if(WS.run){clearInterval(WS.run);WS.run=null;} WS.t=0; WS.q=0; drawWire(); $('#wNote').innerHTML='كلّ دائرة صغيرة تمثّل <bdi>1 C</bdi> من الشحنة. اختر التيار وشغّل العدّاد.'; };
+drawWire();
+calc('#x1b',[['#x1t',1200],['#x1q',7200]],'#x1f','<b>صحيح!</b> <bdi>t = 20 × 60 = 1200 s</bdi>، ومن <bdi>I = Q / t</bdi>: <bdi>Q = I × t = 6 × 1200 = 7200 C</bdi>.','حوّل الدقائق إلى ثوانٍ (×60)، ثم <bdi>Q = I × t</bdi>.');
+calc('#x2b',[['#x2',5]],'#x2f','<b>صحيح!</b> <bdi>I = Q / t = 300 / 60 = 5 A</bdi>.','الزمن دقيقة واحدة = <bdi>60 s</bdi>.');
+LX.quiz('#chkCur',[{q:'يُعرف التيار الكهربائي بأنّه:',o:['كمّية الشحنة الكهربائية التي تعبر مقطعًا من الموصل خلال ثانية واحدة','عدد الإلكترونات في السلك','مقدار الطاقة لكلّ كولوم','ممانعة المادة لمرور الشحنات'],a:0,lvl:1,why:'التيار (I) هو كمّية الشحنة (Q) التي تعبر مقطعًا من الموصل خلال ثانية واحدة.'},
+ {q:'ما وحدة قياس الشحنة الكهربائية؟ ولماذا سُمّيت بهذا الاسم؟',o:['الكولوم (C)؛ نسبة إلى العالم شارل كولوم','الأمبير (A)؛ نسبة إلى أندريه أمبير','الفولت (V)؛ نسبة إلى فولتا','الأوم (Ω)؛ نسبة إلى جورج أوم'],a:0,lvl:1,why:'تُقاس الشحنة بالكولوم نسبة إلى العالم شارل كولوم، والتيار بالأمبير نسبة إلى أندريه أمبير.'},
+ {q:'⭐ يمرّ تيار <bdi>0.5 A</bdi> في مصباح. كم كولومًا تعبر المصباح في دقيقتين؟',o:['<bdi>60 C</bdi>','<bdi>1 C</bdi>','<bdi>120 C</bdi>','<bdi>240 C</bdi>'],a:0,lvl:3,why:'<bdi>t = 2 × 60 = 120 s</bdi>، و <bdi>Q = I × t = 0.5 × 120 = 60 C</bdi>.'}]);
+
+/* ======== a5: مختبر أوم ======== */
+const OS={V:3,R:30,on:false,rows:[]};
+const VS=[1.5,3,4.5,6,9,12], RS=[10,20,30,60];
+VS.forEach(v=>{ const b=document.createElement('button'); b.className='chip'+(v===OS.V?' on':''); b.type='button'; b.innerHTML='<bdi>'+v+' V</bdi>'; b.onclick=()=>{ OS.V=v; $$('#ohmV .chip').forEach(x=>x.classList.toggle('on',x===b)); drawOhm(); }; $('#ohmV').appendChild(b); });
+RS.forEach(r=>{ const b=document.createElement('button'); b.className='chip'+(r===OS.R?' on':''); b.type='button'; b.innerHTML='<bdi>'+r+' Ω</bdi>'; b.onclick=()=>{ OS.R=r; $$('#ohmR .chip').forEach(x=>x.classList.toggle('on',x===b)); drawOhm(); }; $('#ohmR').appendChild(b); });
+function drawOhm(){ const I=OS.on?OS.V/OS.R:0, V=OS.on?OS.V:0;
+  let s=C.w([[245,190],[320,190],[320,70],[250,70]],OS.on)+C.w([[110,70],[40,70],[40,190],[160,190]],OS.on);
+  s+=C.w([[110,70],[110,24],[160,24]],false)+C.w([[200,24],[250,24],[250,70]],false);
+  s+=C.res(110,70,250,'R = '+OS.R+' Ω');
+  s+=C.m(180,24,'V',fmt(V)+' V',1);
+  s+=C.m(40,130,'A',fmt(I,3)+' A',1);
+  s+=C.bat(270,190,'');
+  s+=C.sw(190,190,OS.on,'osw');
+  s+='<text x="190" y="222" font-size="12" text-anchor="middle">S</text>';
+  $('#ohmSvg').innerHTML=s; $('#ohmVr').textContent=fmt(V); $('#ohmAr').textContent=fmt(I,3);
+  $('#ohmSw').textContent=OS.on?'⭕ افتح المفتاح S':'🔌 أغلق المفتاح S'; const k=$('#ohmSvg [data-id="osw"]'); if(k) k.onclick=togOhm; }
+function togOhm(){ OS.on=!OS.on; drawOhm(); }
+$('#ohmSw').onclick=togOhm;
+$('#ohmRec').onclick=()=>{ if(!OS.on){ LX.toast('أغلق المفتاح أوّلًا ليمرّ التيار'); return; } if(OS.rows.some(r=>r.R===OS.R&&r.V===OS.V)){ LX.toast('سجّلت هذه القراءة من قبل؛ غيّر فرق الجهد'); return; } OS.rows.push({R:OS.R,V:OS.V,I:OS.V/OS.R}); ohmTable(); };
+$('#ohmClr').onclick=()=>{ OS.rows=[]; ohmTable(); };
+const GC={30:'#e0337e',10:'#2f6fd6',20:'#0e9f8e',60:'#e67700'};
+function ohmTable(){ $('#ohmT').innerHTML=OS.rows.length?OS.rows.map(r=>'<tr><td>'+r.R+'</td><td>'+r.V+'</td><td>'+fmt(r.I,3)+'</td><td><b>'+fmt(r.V/r.I)+'</b></td></tr>').join(''):'<tr><td colspan="4">سجّل قراءات بعد إغلاق المفتاح</td></tr>';
+  // الرسم
+  const X0=40,Y0=190,W=240,H=170, imax=1.2, vmax=12; const px=i=>X0+i/imax*W, py=v=>Y0-v/vmax*H;
+  let s='<line x1="'+X0+'" y1="'+Y0+'" x2="'+(X0+W+8)+'" y2="'+Y0+'" stroke="#333"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+(Y0-H-8)+'" stroke="#333"/><text x="'+(X0+W)+'" y="'+(Y0+26)+'" font-size="11" text-anchor="end">I (A)</text><text x="4" y="12" font-size="11">ΔV (V)</text>';
+  [0.3,0.6,0.9,1.2].forEach(i=>s+='<text x="'+px(i)+'" y="'+(Y0+14)+'" font-size="10" text-anchor="middle">'+i+'</text>');[3,6,9,12].forEach(v=>s+='<text x="'+(X0-6)+'" y="'+(py(v)+4)+'" font-size="10" text-anchor="end">'+v+'</text><line x1="'+X0+'" y1="'+py(v)+'" x2="'+(X0+W)+'" y2="'+py(v)+'" stroke="#eee"/>');
+  const byR={}; OS.rows.forEach(r=>{(byR[r.R]=byR[r.R]||[]).push(r);});
+  Object.keys(byR).forEach(R=>{ const c=GC[R]; const rs=byR[R]; if(rs.length>=2){ const iM=Math.min(imax,vmax/R); s+='<line x1="'+px(0)+'" y1="'+py(0)+'" x2="'+px(iM)+'" y2="'+py(iM*R)+'" stroke="'+c+'" stroke-width="2" opacity=".7"/><text x="'+(px(iM)-4)+'" y="'+(py(iM*R)-6)+'" font-size="11" fill="'+c+'" text-anchor="end">'+R+' Ω</text>'; } rs.forEach(r=>{ if(r.I<=imax) s+='<circle cx="'+px(r.I)+'" cy="'+py(r.V)+'" r="4" fill="'+c+'"/>'; }); });
+  $('#ohmG').innerHTML=s;
+  const ks=Object.keys(byR).filter(R=>byR[R].length>=3);
+  if(ks.length>=2) $('#ohmMsg').innerHTML='🎉 <b>ممتاز!</b> لكلّ مقاومة: نسبة <bdi>ΔV ÷ I</bdi> ثابتة وتساوي المقاومة نفسها، والعلاقة خطّ مستقيم يمرّ بنقطة الأصل (تناسب طردي). والخطّ الأشدّ ميلًا هو للمقاومة <b>الأكبر</b>؛ أي إن <b>ميل الخطّ = المقاومة</b>.';
+  else if(ks.length===1) $('#ohmMsg').innerHTML='👍 لاحظ: العمود الأخير <bdi>(ΔV ÷ I)</bdi> ثابت ويساوي <bdi>'+ks[0]+' Ω</bdi>، وعند مضاعفة فرق الجهد يتضاعف التيار. الآن غيّر المقاومة وسجّل 3 قراءات أخرى لتقارن ميل الخطّين.';
+}
+drawOhm(); ohmTable();
+calc('#x3b',[['#x3',55]],'#x3f','<b>صحيح!</b> <bdi>R = ΔV / I = 220 / 4 = 55 Ω</bdi>.','<bdi>R = ΔV ÷ I</bdi>.');
+calc('#x4b',[['#x4',2]],'#x4f','<b>صحيح!</b> الأرقام المكتوبة على المصباح تمثّل مقاومته <bdi>(R)</bdi> وفرق الجهد بين طرفيه <bdi>(ΔV)</bdi>: <bdi>I = ΔV / R = 200 / 100 = 2 A</bdi>.','من <bdi>R = ΔV / I</bdi> نجد <bdi>I = ΔV ÷ R</bdi>.');
+calc('#x5b',[['#x5',200]],'#x5f','<b>صحيح!</b> <bdi>ΔV = R × I = 50 × 4 = 200 V</bdi>.','<bdi>ΔV = R × I</bdi>.');
+LX.quiz('#chkRes',[{q:'ما العلاقة بين مقدار المقاومة الكهربائية ومقدار التيار الكهربائي عند ثبات فرق الجهد؟',o:['علاقة عكسية: كلّما زادت المقاومة قلّ التيار','علاقة طردية: كلّما زادت المقاومة زاد التيار','لا علاقة بينهما','التيار يساوي المقاومة دائمًا'],a:0,lvl:2,why:'كلّما زادت المقاومة قلّ التيار المارّ بالدارة الكهربائية (علاقة عكسية)؛ عند ثبات فرق الجهد الكهربائي.'},
+ {q:'ما أهمية المقاومة في الدارة؟',o:['تمثّل جهازًا أو أداة مثل المصباح أو المكواة، وتُحدّد مقدار التيار','تزوّد الشحنات بالطاقة','تقيس التيار','تفتح الدارة وتغلقها'],a:0,lvl:1,why:'تمثّل المقاومة جهازًا أو أداة مثل المصباح أو المكواة، وتُحدّد مقدار التيار المارّ في الدارة.'},
+ {q:'⭐ مقاومة ثابتة يمرّ فيها <bdi>0.2 A</bdi> عند <bdi>6 V</bdi>. كم يصبح التيار إذا أصبح فرق الجهد <bdi>9 V</bdi>؟',o:['<bdi>0.3 A</bdi>','<bdi>0.2 A</bdi>','<bdi>0.13 A</bdi>','<bdi>1.8 A</bdi>'],a:0,lvl:3,why:'<bdi>R = 6 / 0.2 = 30 Ω</bdi>، ثم <bdi>I = 9 / 30 = 0.3 A</bdi>. أو بالتناسب الطردي: زاد الجهد 1.5 مرّة فيزيد التيار 1.5 مرّة.'}]);
+
+/* ======== a6: تطبيق الرياضيات ======== */
+const MP=[[0.10,6],[0.15,9],[0.20,12],[0.25,15],[0.30,18]]; let mpN=0, mpLine=false;
+function drawMath(){ const X0=44,Y0=210,W=250,H=190, px=i=>X0+i/0.35*W, py=v=>Y0-v/21*H;
+  let s=''; for(let i=1;i<=7;i++) s+='<line x1="'+px(i*0.05)+'" y1="'+Y0+'" x2="'+px(i*0.05)+'" y2="'+(Y0-H)+'" stroke="#dbe4ff" stroke-dasharray="3 3"/>'; for(let v=3;v<=21;v+=3) s+='<line x1="'+X0+'" y1="'+py(v)+'" x2="'+(X0+W)+'" y2="'+py(v)+'" stroke="#dbe4ff" stroke-dasharray="3 3"/>';
+  s+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+(X0+W+8)+'" y2="'+Y0+'" stroke="#222" stroke-width="1.5"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+(Y0-H-10)+'" stroke="#222" stroke-width="1.5"/><text x="'+(X0+W)+'" y="'+(Y0+26)+'" font-size="11" text-anchor="end">I (A)</text><text x="6" y="12" font-size="11">ΔV (V)</text>';
+  [0.1,0.2,0.3].forEach(i=>s+='<text x="'+px(i)+'" y="'+(Y0+14)+'" font-size="10" text-anchor="middle">'+i+'</text>'); [6,12,18].forEach(v=>s+='<text x="'+(X0-6)+'" y="'+(py(v)+4)+'" font-size="10" text-anchor="end">'+v+'</text>');
+  if(mpLine) s+='<line x1="'+px(0)+'" y1="'+py(0)+'" x2="'+px(0.33)+'" y2="'+py(19.8)+'" stroke="#e0337e" stroke-width="2.5"/>';
+  MP.slice(0,mpN).forEach(p=>s+='<circle cx="'+px(p[0])+'" cy="'+py(p[1])+'" r="5" fill="#2f6fd6"/>');
+  if(mpLine) s+='<line x1="'+px(0.1)+'" y1="'+py(6)+'" x2="'+px(0.2)+'" y2="'+py(6)+'" stroke="#0e9f8e" stroke-width="2" stroke-dasharray="4 3"/><line x1="'+px(0.2)+'" y1="'+py(6)+'" x2="'+px(0.2)+'" y2="'+py(12)+'" stroke="#0e9f8e" stroke-width="2" stroke-dasharray="4 3"/><text x="'+(px(0.15))+'" y="'+(py(6)+14)+'" font-size="10" text-anchor="middle" fill="#0e9f8e">ΔI</text><text x="'+(px(0.2)+4)+'" y="'+py(9)+'" font-size="10" fill="#0e9f8e">ΔV</text>';
+  $('#mathG').innerHTML=s; }
+$('#plotOne').onclick=()=>{ if(mpN<5){ mpN++; drawMath(); const p=MP[mpN-1]; $('#plotMsg').innerHTML='عيّنت النقطة <bdi>('+p[0].toFixed(2)+' A, '+p[1]+' V)</bdi>.'+(mpN===5?' الآن ارسم الخطّ.':''); } };
+$('#plotLine').onclick=()=>{ if(mpN<5){ LX.toast('عيّن النقاط الخمس أوّلًا'); return; } mpLine=true; drawMath(); $('#plotMsg').innerHTML='النقاط تقع على <b>خطّ مستقيم يمرّ بنقطة الأصل</b>: التيار يتناسب طرديًّا مع فرق الجهد.'; };
+drawMath();
+LX.quiz('#m2',[{q:'المقاومة =',o:['التغيّر في الجهد ÷ التغيّر في التيار','التغيّر في التيار ÷ التغيّر في الجهد','الجهد × التيار','الجهد + التيار'],a:0,lvl:2,why:'<bdi>R = ΔV / ΔI</bdi>: المقاومة = التغيّر في الجهد ÷ التغيّر في التيار.'}]);
+calc('#slopeB',[['#slope',60]],'#slopeF','<b>صحيح!</b> الميل = <bdi>(12 − 0) ÷ (0.2 − 0) = 60 Ω</bdi> (أو أيّ نقطتين أخريين على الخطّ).','اختر نقطتين، مثل <bdi>(0.1, 6)</bdi> و <bdi>(0.2, 12)</bdi>.');
+LX.open('#m4',[{q:'4. <b>أقارن</b> بين ميل الخطّ المستقيم، ومقدار مقاومة المصباح.',lvl:2,a:'الميل = مقدار المقاومة = <bdi>60 Ω</bdi>.<br>⭐ <b>ملحوظة لطلبة التميز:</b> افترضت المسألة أن مقاومة المصباح ثابتة. في الواقع تزداد مقاومة فتيل المصباح كلّما سخن (زاد التيار)، فيكون منحنى (ΔV–I) للمصباح الحقيقي <b>منحنيًا</b> قليلًا وليس مستقيمًا تمامًا. أمّا المقاومة الفلزية عند درجة حرارة ثابتة فتعطي خطًّا مستقيمًا.'}]);
+LX.quiz('#m5',[{q:'أيّ الخطّين أشدّ ميلًا على محوري (ΔV رأسي، I أفقي)؟',o:['خطّ المقاومة <bdi>60 Ω</bdi>','خطّ المقاومة <bdi>30 Ω</bdi>','لهما الميل نفسه'],a:0,lvl:3,noShuffle:true,why:'الميل = المقاومة؛ فخطّ <bdi>60 Ω</bdi> ميله ضعف ميل خطّ <bdi>30 Ω</bdi>. جرّبه في مختبر قانون أوم أعلاه.'}]);
+
+/* ======== a7: مسائل متجدّدة ======== */
+let gT=null,gS=0,gN=0,gFirst=true;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function gNew(){ const k=Math.floor(Math.random()*5);
+  if(k===0){ const I=rnd([0.5,2,3,4,5,8]), m=rnd([1,2,3,5,10]); gT={q:'سخّان يمرّ فيه تيار <bdi>'+I+' A</bdi> لمدّة <bdi>'+m+' min</bdi>. ما الشحنة المارّة فيه؟',v:I*m*60,u:'C',h:'حوّل الدقائق إلى ثوانٍ، ثم <bdi>Q = I × t</bdi>.'}; }
+  else if(k===1){ const Q=rnd([30,60,120,240,600]), t=rnd([10,20,30,60]); gT={q:'عبرت شحنة <bdi>'+Q+' C</bdi> مقطع سلك خلال <bdi>'+t+' s</bdi>. ما التيار؟',v:Q/t,u:'A',h:'<bdi>I = Q ÷ t</bdi>.'}; }
+  else if(k===2){ const R=rnd([5,10,12,20,25,40]), I=rnd([0.5,1.5,2,3,4]); gT={q:'جهاز مقاومته <bdi>'+R+' Ω</bdi> يمرّ فيه تيار <bdi>'+I+' A</bdi>. ما فرق الجهد بين طرفيه؟',v:R*I,u:'V',h:'<bdi>ΔV = I × R</bdi>.'}; }
+  else if(k===3){ const I=rnd([0.5,2,4,5]), R=rnd([4,6,10,24,44]); gT={q:'جهاز يعمل على فرق جهد <bdi>'+(I*R)+' V</bdi> ويمرّ فيه تيار <bdi>'+I+' A</bdi>. ما مقاومته؟',v:R,u:'Ω',h:'<bdi>R = ΔV ÷ I</bdi>.'}; }
+  else { const Q=rnd([3,6,12,30]), I=rnd([0.5,1.5,2,3]); gT={q:'⭐ كم ثانية يلزم لمرور <bdi>'+Q+' C</bdi> في دارة تيارها <bdi>'+I+' A</bdi>؟',v:Q/I,u:'s',h:'<bdi>t = Q ÷ I</bdi>.'}; }
+  $('#genQ').innerHTML=gT.q; $('#genU').textContent=gT.u; $('#genA').value=''; $('#genA').className=''; $('#genFb').className='fb'; gFirst=true; }
+$('#genChk').onclick=()=>{ const ok=chkNum('#genA',gT.v); const f=$('#genFb'); f.className='fb show '+(ok?'ok':'no'); f.innerHTML=ok?'<b>صحيح!</b> الناتج <bdi>'+fmt(gT.v)+' '+gT.u+'</bdi>.':'<b>ليس بعد.</b> '+gT.h; if(gFirst){ gN++; if(ok) gS++; gFirst=false; $('#genS').textContent=gS; $('#genN').textContent=gN; } };
+$('#genNew').onclick=gNew; gNew();
+LX.quiz('#p1Quiz',[{q:'الجهاز المستخدم لقياس التيار الكهربائي هو:',o:['الأميتر','الفولتميتر','البطارية','المقاومة'],a:0,lvl:1,why:'الأميتر يقيس التيار بوحدة الأمبير.'},
+ {q:'إذا تضاعفت المقاومة وبقي فرق الجهد ثابتًا، فإن التيار:',o:['يقلّ إلى النصف','يتضاعف','لا يتغيّر','يصبح صفرًا'],a:0,lvl:2,why:'<bdi>I = ΔV ÷ R</bdi>؛ مضاعفة المقام تُنصّف الناتج.'},
+ {q:'⭐ أيّ الآتية <b>لا</b> يساوي الأمبير الواحد؟',o:['<bdi>1 V/C</bdi>','<bdi>1 C/s</bdi>','<bdi>1 V/Ω</bdi>','<bdi>60 C/min</bdi>'],a:0,lvl:3,why:'<bdi>A = C/s = V/Ω</bdi>، و<bdi>60 C/min = 1 C/s</bdi>. أمّا <bdi>V/C</bdi> فليست وحدة تيار.'}]);
+
+/* ======== b1 ======== */
+LX.quiz('#chkSw',[{q:'وظيفة المفتاح الكهربائي في الدارات الكهربائية:',o:['التحكّم في مرور التيار الكهربائي فيها','تزويد الشحنات بالطاقة','قياس فرق الجهد','زيادة المقاومة'],a:0,lvl:1,why:'وظيفة المفتاح: التحكّم في مرور التيار الكهربائي في الدارة.'},
+ {q:'عند <b>غلق</b> المفتاح الكهربائي في دارة مكتملة:',o:['يسري التيار ويعمل الجهاز','يتوقّف التيار كما في صنبور الماء','تُفرّغ البطارية فورًا','لا يتغيّر شيء'],a:0,lvl:2,why:'انتبه للخطأ الشائع: المفتاح المغلق يُكمل المسار فيسري التيار، بعكس صنبور الماء.'},
+ {q:'ماذا يُمثّل قارئ الملفّات الصوتية (mp3)؟ وكيف يتمّ التحكّم به؟',o:['دارة كهربائية يُتحكّم بها بمفتاح التشغيل','بطارية فقط','مقاومة فقط','لا يحتوي دارات'],a:0,lvl:1,why:'يحتوي قارئ mp3 على دارات كهربائية، ويُتحكّم بها عن طريق مفتاح التشغيل.'}]);
+
+/* ======== b2: مختبر التوالي والتوازي ======== */
+const SP={mode:'s',n:2,sw:[true,true,true,true],ok:[true,true,true],seen:{}};
+const V0=3, RL=6, PMAX=V0*V0/RL;
+function spCalc(){ const n=SP.n, ok=SP.ok.slice(0,n); const r={lamp:[],I:0};
+  if(SP.mode==='s'){ const on=SP.sw[0]&&ok.every(Boolean); const I=on?V0/(n*RL):0; r.I=I; for(let i=0;i<n;i++) r.lamp.push({on:on,I:I,V:on?I*RL:0,P:I*I*RL}); }
+  else { for(let i=0;i<n;i++){ const on=SP.sw[i+1]&&ok[i]; const I=on?V0/RL:0; r.lamp.push({on:on,I:I,V:V0,P:I*I*RL}); r.I+=I; } }
+  return r; }
+function drawSP(){ const n=SP.n, r=spCalc(); let s=''; const g=i=>Math.pow(r.lamp[i].P/PMAX,0.55);
+  if(SP.mode==='s'){ const on=r.I>0, xs=n===2?[320,220]:[340,260,180];
+    s+=C.w([[236,30],[410,30],[410,215],[30,215],[30,30],[204,30]],on)+C.bat(220,30,'3 V');
+    s+=C.m(410,120,'A',fmt(r.I,2)+' A');
+    xs.forEach((x,i)=>s+=C.lamp(x,215,on?g(i):0,!SP.ok[i],'L'+i,String(i+1)));
+    s+=C.sw(n===2?110:95,215,SP.sw[0],'S0'); }
+  else { const ys=n===2?[115,205]:[95,160,225]; const any=r.I>0;
+    s+=C.w([[236,30],[410,30],[410,ys[0]]],any)+C.w([[30,ys[0]],[30,30],[204,30]],any);
+    for(let i=0;i<n-1;i++){ const dn=r.lamp.slice(i+1).some(l=>l.on); s+=C.w([[410,ys[i]],[410,ys[i+1]]],dn)+C.w([[30,ys[i+1]],[30,ys[i]]],dn); }
+    ys.forEach((y,i)=>{ s+=C.w([[410,y],[30,y]],r.lamp[i].on)+C.lamp(250,y,r.lamp[i].on?g(i):0,!SP.ok[i],'L'+i,'')+C.sw(120,y,SP.sw[i+1],'S'+(i+1))+'<text x="285" y="'+(y-8)+'" font-size="13" font-weight="700" fill="#3d4a66">'+(i+1)+'</text>'; });
+    s+=C.bat(220,30,'3 V')+C.m(410,(30+ys[0])/2+4,'A',fmt(r.I,2)+' A'); }
+  $('#spSvg').innerHTML=s;
+  $$('#spSvg [data-id]').forEach(el=>el.onclick=()=>{ const id=el.dataset.id; if(id[0]==='S') SP.sw[+id.slice(1)]=!SP.sw[+id.slice(1)]; else SP.ok[+id.slice(1)]=!SP.ok[+id.slice(1)]; drawSP(); });
+  $('#spRead').innerHTML='<div class="m">التيار الرئيس (الأميتر): <b>'+fmt(r.I,2)+'</b> <bdi>A</bdi></div>'+r.lamp.map((l,i)=>'<div class="m">المصباح '+(i+1)+': '+(SP.ok[i]?(l.on?'💡 يُضيء · <bdi>'+fmt(l.I,2)+' A</bdi> · <bdi>'+fmt(l.V,2)+' V</bdi>':'مطفأ'):'مفكوك ✕')+'</div>').join('');
+  // ملاحظات وتتبّع المهمّات
+  const allOk=SP.ok.slice(0,n).every(Boolean);
+  let note='';
+  if(SP.mode==='s'){ if(!SP.sw[0]) { note='المفتاح مفتوح: انقطع التيار عن <b>كلّ</b> المصابيح؛ فهو مفتاح واحد لدارة واحدة.'; SP.seen.sOpen=1; }
+    else if(!allOk){ note='فُكّ مصباح فانقطعت الدارة؛ فانطفأت <b>كلّ</b> المصابيح الأخرى. في التوالي لا يوجد مسار بديل.'; SP.seen.sBroken=1; }
+    else { note='كلّ المصابيح تُضيء <b>بخفوت</b>، ويمرّ فيها <b>التيار نفسه</b> <bdi>'+fmt(r.I,2)+' A</bdi>، ويتقاسم فرق الجهد بينها.'; SP.seen.sOn=1; if(n===3) SP.seen.s3=1; } }
+  else { const on=r.lamp.filter(l=>l.on).length; if(on<n&&on>0){ note='انطفأ مصباح (بفتح مفتاحه أو فكّه)، وبقيت المصابيح الأخرى مضيئة <b>بالإضاءة نفسها</b>؛ لأن لكلّ مصباح فرعًا خاصًّا به.'; SP.seen.pOne=1; }
+    else if(on===n){ note='كلّ مصباح يُضيء <b>بقوّة</b>، ولكلّ منها فرق جهد البطارية كاملًا <bdi>3 V</bdi>، والتيار الرئيس = مجموع تيارات الفروع.'; SP.seen.pOn=1; if(n===3) SP.seen.p3=1; }
+    else note='لا يمرّ تيار في أيّ فرع.'; }
+  $('#spNote').innerHTML=note;
+  const M=[['قارن إضاءة المصباحين في دارة التوالي بإضاءتهما في دارة التوازي (أضئ كلتا الدارتين).',SP.seen.sOn&&SP.seen.pOn],['اكتشف ماذا يحدث في التوالي عند فكّ أحد المصباحين.',SP.seen.sBroken],['أطفئ مصباحًا واحدًا فقط في التوازي وأبقِ الآخر مضيئًا.',SP.seen.pOne],['⭐ أضف مصباحًا ثالثًا في كلّ دارة: ماذا يحدث للإضاءة وللتيار الرئيس؟',SP.seen.s3&&SP.seen.p3]];
+  $('#spMis').innerHTML='<b>🎯 المهمّات:</b><br>'+M.map((m,i)=>(m[1]?'✅ ':'⬜ ')+(i+1)+'. '+m[0]).join('<br>')+(M[3][1]?'<br><b>⭐ الاستنتاج:</b> كلّما أضفنا مصباحًا على التوالي زادت المقاومة الكلية فقلّ التيار وخفتت الإضاءة. وعلى التوازي تبقى إضاءة كلّ مصباح كما هي، لكنّ التيار الرئيس المسحوب من البطارية يزداد؛ فتفرغ البطارية أسرع!':''); }
+$$('#spMode .chip').forEach(c=>c.onclick=()=>{ $$('#spMode .chip').forEach(x=>x.classList.toggle('on',x===c)); SP.mode=c.dataset.v; drawSP(); });
+$$('#spN .chip').forEach(c=>c.onclick=()=>{ $$('#spN .chip').forEach(x=>x.classList.toggle('on',x===c)); SP.n=+c.dataset.v; drawSP(); });
+drawSP();
+LX.quiz('#chkSP',[{q:'نوعا توصيل المقاومات في الدارات الكهربائية هما:',o:['التوصيل على التوالي والتوصيل على التوازي','التوصيل بالدلك والتوصيل باللمس','التوصيل الموجب والتوصيل السالب','التوصيل المفتوح والتوصيل المغلق'],a:0,lvl:1,why:'توصل المقاومات على التوالي أو على التوازي.'},
+ {q:'ماذا يحدث إذا تعطّل أحد المصباحين الموصولين على التوالي؟',o:['لا يُضيء المصباح الآخر','يبقى المصباح الآخر مضيئًا','يُضيء الآخر أكثر'],a:0,lvl:2,noShuffle:true,why:'لا يُضيء المصباح الآخر؛ لأن الدارة أصبحت مفتوحة.'},
+ {q:'ما قيمة فرق الجهد بين طرفَي كلّ مقاومة موصولة على التوازي؟',o:['يساوي فرق الجهد للبطارية نفسه','نصف فرق جهد البطارية','صفر'],a:0,lvl:2,noShuffle:true,why:'يكون للمصباحين فرق الجهد نفسه، وهو فرق جهد البطارية.'},
+ {q:'كيف يُمكن إطفاء أحد المصابيح الموصولة على التوازي دون الآخر؟',o:['عن طريق وضع مفتاح لكلّ مصباح','بفصل البطارية','لا يمكن ذلك'],a:0,lvl:2,noShuffle:true,why:'لكلّ فرع في التوازي مفتاح خاصّ به.'}]);
+
+/* ======== b3 ======== */
+LX.open('#think',[{q:'<b>أفكّر:</b> ما طريقة توصيل المصابيح الكهربائية في المنازل؟ أفسّر إجابتي.',lvl:3,a:'طريقة توصيل المصابيح الكهربائية في المنازل هي <b>على التوازي</b>؛ إذ إن طريقة التوصيل هذه تضمن عدم تأثّر مصابيح المنزل الأخرى إذا حدث عطل أو أطفئ مصباح في المنزل، ولكلّ مصباح مفتاحه الخاصّ، ويعمل كلّ جهاز على فرق الجهد الكامل نفسه (<bdi>230 V</bdi> في الأردن).<br>⭐ ولأن التيار الرئيس يساوي مجموع تيارات الأجهزة، فإن تشغيل أجهزة كثيرة معًا يرفع التيار في الأسلاك الرئيسة؛ لذلك توجد <b>القواطع الكهربائية</b> التي تفصل الدارة عند زيادة التيار عن حدّ معيّن، حمايةً من سخونة الأسلاك والحرائق.'}]);
+
+/* ======== b4 ======== */
+LX.quiz('#qElite',[{q:'⭐ مصباحان متماثلان على التوالي مع بطارية. أُضيف مصباح ثالث مماثل على التوالي. ماذا يحدث لإضاءة كلّ مصباح؟',o:['تقلّ؛ لأن المقاومة الكلية زادت فقلّ التيار','تزداد؛ لأن عدد المصابيح زاد','لا تتغيّر'],a:0,lvl:3,noShuffle:true,why:'المقاومة الكلية: <bdi>18 Ω</bdi> بدل <bdi>12 Ω</bdi>، فالتيار: <bdi>3 ÷ 18 ≈ 0.17 A</bdi> بدل <bdi>0.25 A</bdi>.'},
+ {q:'⭐ في دارة التوازي (3 مصابيح، كلّ منها <bdi>6 Ω</bdi>، بطارية <bdi>3 V</bdi>)، ما قراءة الأميتر الرئيس؟',o:['<bdi>1.5 A</bdi>','<bdi>0.5 A</bdi>','<bdi>0.17 A</bdi>','<bdi>3 A</bdi>'],a:0,lvl:3,why:'كلّ فرع: <bdi>3 ÷ 6 = 0.5 A</bdi>، والرئيس = <bdi>0.5 × 3 = 1.5 A</bdi>.'},
+ {q:'⭐ مقاومتان <bdi>10 Ω</bdi> و <bdi>20 Ω</bdi> على التوالي مع بطارية <bdi>6 V</bdi>. ما فرق الجهد بين طرفَي المقاومة <bdi>20 Ω</bdi>؟',o:['<bdi>4 V</bdi>','<bdi>2 V</bdi>','<bdi>6 V</bdi>','<bdi>3 V</bdi>'],a:0,lvl:3,why:'<bdi>R<sub>كلية</sub> = 30 Ω</bdi>، <bdi>I = 6 ÷ 30 = 0.2 A</bdi>، و <bdi>ΔV = 0.2 × 20 = 4 V</bdi>. المقاومة الأكبر تأخذ النصيب الأكبر من الجهد في التوالي.'},
+ {q:'⭐ المقاومتان نفسهما (<bdi>10 Ω</bdi> و <bdi>20 Ω</bdi>) على التوازي مع البطارية نفسها <bdi>6 V</bdi>. في أيّ مقاومة يمرّ تيار أكبر؟',o:['في <bdi>10 Ω</bdi> (يمرّ فيها <bdi>0.6 A</bdi>)','في <bdi>20 Ω</bdi> (يمرّ فيها <bdi>0.3 A</bdi>)','التيار متساوٍ'],a:0,lvl:3,noShuffle:true,why:'لكليهما <bdi>6 V</bdi>؛ <bdi>6 ÷ 10 = 0.6 A</bdi> و <bdi>6 ÷ 20 = 0.3 A</bdi>. التيار يفضّل المسار الأسهل (المقاومة الأقلّ).'}]);
+
+/* ======== ورقة العمل (2) ======== */
+LX.quiz('#w1',[{q:'1. أيّ الموادّ الآتية هي الأفضل في توصيل التيار الكهربائي؟',o:['البلاستيك','الخشب','الزجاج','النحاس'],a:3,lvl:1,noShuffle:true,why:'النحاس فلزّ موصل جيّد للكهرباء.'},
+ {q:'2. ماذا يحدث عندما أضغط على زرّ الكهرباء في الغرفة لإنارتها؟',o:['تفتح الدارة الكهربائية','تُغلق الدارة الكهربائية','تصل مادة عازلة بالمصدر الكهربائي','تُضاف مادة عازلة إلى الدارة الكهربائية'],a:1,lvl:1,noShuffle:true,why:'الضغط على الزرّ يُغلق الدارة فيمرّ التيار ويُضيء المصباح.'},
+ {q:'3. أيّ الأجسام الآتية مصدر طاقة كهربائية؟',o:['سلك كهرباء','بطارية','مصباح','مدفأة'],a:1,lvl:1,noShuffle:true,why:'البطارية مصدر الطاقة في الدارة.'},
+ {q:'4. يستخدم فنيّو الكهرباء في عملهم المفكّ. تُصنع مادة مقابض المفكّ من:',o:['الحديد','القصدير','المطاط','النحاس'],a:2,lvl:2,noShuffle:true,why:'المطاط مادة عازلة تحمي الفنيّ من الصعق الكهربائي.'},
+ {q:'5. دخل سامر وخديجة إلى غرفة مظلمة. قال سامر: «يجب علينا أن نفتح الدارة الكهربائية كي نُضيء المصباح». أجابت خديجة: «أنت مخطئ، يجب علينا أن نُغلق الدارة الكهربائية كي نُضيء المصباح». أيّهما على صواب؟ ولماذا؟',o:['خديجة على صواب؛ لأنّه عندما تكون الدارة الكهربائية مغلقة يكون المصباح مضاءً','كلاهما على صواب؛ لأن مفتاح الإضاءة جزء من الدارة الكهربائية','كلاهما على خطأ؛ لأنّه لا توجد دارة كهربائية في الغرفة','سامر على صواب؛ لأنّه عندما تكون الدارة الكهربائية مفتوحة يكون المصباح مضاءً'],a:0,lvl:2,noShuffle:true,why:'الدارة المغلقة فقط يمرّ فيها التيار.'}]);
+const w2svg='<svg viewBox="0 0 420 120" style="max-width:420px;display:block;margin:6px auto">'+C.w([[20,20],[20,100],[400,100],[400,20],[20,20]])+C.res(60,20,140)+C.res(160,20,240)+C.res(260,20,340)+C.bat(200,100,'')+C.sw(330,100,false)+'</svg><svg viewBox="0 0 420 170" style="max-width:420px;display:block;margin:6px auto">'+C.w([[60,20],[60,150],[400,150],[400,20],[350,20]])+C.w([[60,20],[110,20]])+C.w([[110,20],[350,20]])+C.w([[110,20],[110,100]])+C.w([[350,20],[350,100]])+C.w([[110,60],[350,60]])+C.w([[110,100],[350,100]])+C.res(190,20,270)+C.res(190,60,270)+C.res(190,100,270)+C.bat(160,150,'')+C.sw(320,150,false)+'</svg>';
+LX.open('#w2',[{q:'ارسم الدارتين في دفترك، ثم قارن رسمك بالإجابة.',lvl:2,a:'<b>أ. التوالي</b> (المقاومات الثلاث في مسار واحد من دون تفرّع)، ثم <b>ب. التوازي</b> (كلّ مقاومة في فرع، والفروع تبدأ من نقطة واحدة وتنتهي في نقطة واحدة):'+w2svg}]);
+calc('#w3b',[['#w3i',3],['#w3r',10]],'#w3f','<b>صحيح!</b> <bdi>I = Q / t = 6 / 2 = 3 A</bdi>، ثم <bdi>R = ΔV / I = 30 / 3 = 10 Ω</bdi>.','احسب التيار أوّلًا من <bdi>I = Q ÷ t</bdi>، ثم المقاومة من <bdi>R = ΔV ÷ I</bdi>.');
+const W4={ok:[true,true,true,true],sw:true};
+function drawW4(){ const k=W4.ok, main=W4.sw&&k[0], b34=main&&k[2]&&k[3], b2=main&&k[1], any=b34||b2;
+  let s=C.w([[236,30],[400,30],[400,120],[300,120]],any)+C.w([[300,120],[80,120]],b34)+C.w([[300,120],[300,200],[80,200],[80,120]],b2)+C.w([[80,120],[80,30],[204,30]],any);
+  s+=C.bat(220,30,'')+C.sw(80,75,W4.sw,'SW',true)+'<text x="60" y="80" font-size="12" text-anchor="end">مفتاح</text>';
+  s+=C.lamp(355,120,any?0.8:0,!k[0],'K0','1')+C.lamp(230,120,b34?0.5:0,!k[2],'K2','3')+C.lamp(150,120,b34?0.5:0,!k[3],'K3','4')+C.lamp(190,200,b2?0.8:0,!k[1],'K1','2');
+  $('#w4s').innerHTML=s; $$('#w4s [data-id]').forEach(el=>el.onclick=()=>{ const id=el.dataset.id; if(id==='SW') W4.sw=!W4.sw; else W4.ok[+id[1]]=!W4.ok[+id[1]]; drawW4(); });
+  const st=i=>k[i]?(([any,b2,b34,b34][i])?'يُضيء':'مطفأ'):'معطّل'; $('#w4n').innerHTML='المصباح 1: <b>'+st(0)+'</b> · 2: <b>'+st(1)+'</b> · 3: <b>'+st(2)+'</b> · 4: <b>'+st(3)+'</b>'; }
+drawW4();
+LX.quiz('#w4',[{q:'أ. عند تعطّل المصباح (1):',o:['تنطفئ المصابيح جميعها','يبقى (2) مضيئًا','تبقى (3) و(4) مضيئة'],a:0,lvl:2,noShuffle:true,why:'المصباح 1 في المسار الرئيس الذي يمرّ فيه التيار الكلي؛ تعطّله يفتح الدارة كلّها.'},
+ {q:'ب. عند تعطّل المصباح (2):',o:['تبقى المصابيح (1، 3، 4) مضيئة','تنطفئ المصابيح جميعها','ينطفئ (4) فقط'],a:0,lvl:2,noShuffle:true,why:'المصباح 2 في فرع موازٍ لفرع (3 و4)؛ فيبقى المسار عبر 1 و3 و4 مغلقًا.'},
+ {q:'ج. عند تعطّل المصباح (3):',o:['ينطفئ المصباح (4) ويبقى (1، 2) مضيئين','تنطفئ المصابيح جميعها','ينطفئ (2) فقط'],a:0,lvl:3,noShuffle:true,why:'المصباحان 3 و4 على التوالي في الفرع نفسه؛ فتعطّل 3 يقطع التيار عن 4، ويبقى المسار عبر 1 و2.'}]);
+
+/* ======== مراجعة الدرس ======== */
+LX.quiz('#r1',[{q:'1. <b>الفكرة الرئيسة:</b> إذا وُصل مصباحان على التوالي مع بطارية، ثمّ وُصلا على التوازي مع البطارية نفسها، في أيّ الحالتين سيكون التيار الكهربائي المتولّد في الدارة أكبر؟',o:['في حالة التوصيل على التوازي','في حالة التوصيل على التوالي','التيار متساوٍ في الحالتين'],a:0,lvl:2,noShuffle:true,why:'في حالة التوصيل على التوازي. ⭐ من المختبر: التوالي <bdi>0.25 A</bdi>، والتوازي <bdi>1 A</bdi> (أكبر 4 مرّات).'}]);
+LX.sorter('#r2',{title:'اسحب كلّ وظيفة إلى جزء الدارة المناسب:',bins:[{id:'b',label:'البطارية',color:'#2f6fd6'},{id:'r',label:'المقاومة',color:'#e67700'},{id:'w',label:'أسلاك التوصيل',color:'#0e9f8e'},{id:'s',label:'المفتاح الكهربائي',color:'#d6453d'}],
+ items:[{t:'مصدر الطاقة في الدارة',bin:'b'},{t:'الجهاز أو الأداة التي تعمل على الطاقة الكهربائية؛ تحوّلها إلى شكل آخر مثل الطاقة الحرارية في المكواة',bin:'r'},{t:'تمرّ فيها الشحنات الحرّة التي اكتسبت طاقة من القطب الموجب إلى القطب السالب خارج البطارية',bin:'w'},{t:'التحكّم بمرور التيار الكهربائي',bin:'s'}],why:'هذه هي إجابة دليل المعلم لجدول المقارنة.'});
+LX.sorter('#r3',{bins:[{id:'c',label:'موصلة',color:'#0e9f8e'},{id:'i',label:'عازلة',color:'#d6453d'}],items:[{t:'الحرير',bin:'i'},{t:'الذهب',bin:'c'},{t:'البلاستيك',bin:'i'},{t:'الماء النقيّ',bin:'i'},{t:'الخشب',bin:'i'}],why:'موصلة: الذهب. عازلة: الحرير، والبلاستيك، والخشب، والماء النقيّ. ⭐ انتبه: ماء الصنبور والمطر <b>ليس</b> نقيًّا، وفيه أملاح ذائبة تجعله موصلًا؛ لذا نحذر من الكهرباء قرب الماء.'});
+LX.open('#r4',[{q:'4. <b>أفسّر</b> كلًّا ممّا يأتي: أ) عدم إضاءة مصباح؛ إذا احترق فتيل مصباح آخر متّصل معه على التوالي.',lvl:2,a:'لأن الدارة الكهربائية تُصبح مفتوحة.'},{q:'ب) استمرار المصباح مضاءً، على الرغم من احتراق آخر متّصل معه على التوازي.',lvl:2,a:'لأن المصباح الآخر دارته تبقى مغلقة (فرعه الخاصّ ما زال مسارًا مغلقًا مع البطارية).'}]);
+calc('#r5b',[['#r5',180]],'#r5f','<b>صحيح!</b> <bdi>ΔV = I × R = 3 × 60 = 180 V</bdi>.','<bdi>ΔV = I × R</bdi>.');
+calc('#r6b',[['#r6',0.04]],'#r6f','<b>صحيح!</b> <bdi>t = Q / I = 0.012 / 0.3 = 0.04 s</bdi>.','<bdi>t = Q ÷ I</bdi>.');
+const r7svg='<svg viewBox="0 0 420 110" style="max-width:400px;display:block;margin:6px auto">'+C.w([[20,20],[20,90],[400,90],[400,20],[20,20]])+C.res(60,20,140)+C.res(160,20,240)+C.res(260,20,340)+C.bat(160,90,'')+C.sw(300,90,false)+'</svg>';
+LX.open('#r78',[{q:'7. <b>التفكير الناقد:</b> أرسم دارة كهربائية تحتوي على (3) مقاومات متّصلة على التوالي، وأحدّد عدد المفاتيح التي نحتاج إليها لهذه الدارة.',lvl:3,a:'<b>مفتاح واحد فقط</b>؛ لأن المقاومات على التوالي في مسار واحد، وفتحه يقطع التيار عنها جميعًا.'+r7svg},
+ {q:'8. <b>أتوقّع:</b> في الحفلات، يوصل فنيّ الإنارة سلسلة من المصابيح الكهربائية مع بعضها. أوضّح ماذا سيحدث لإضاءة المصابيح إذا تعطّل أحدها، وأتوصّل إلى طريقة توصيلها معًا.',lvl:3,a:'إذا تعطّل أحد المصابيح فإن بقيّة المصابيح لا تتأثّر، حيث تكون طريقة توصيلها <b>على التوازي</b>.<br>⭐ ملحوظة: بعض سلاسل الزينة الرخيصة توصَل على التوالي، فينطفئ الجميع عند تعطّل مصباح واحد؛ لذلك تُصنع السلاسل الحديثة بمصابيح فيها «تحويلة» داخلية تُبقي الدارة مغلقة عند احتراق الفتيل.'}]);
+
+/* ======== مراجعة الوحدة 8 ======== */
+LX.quiz('#u1',[{q:'أ) الجهاز المستخدم لقياس التيار الكهربائي: (......)',o:['الأميتر','الفولتميتر','الكشّاف الكهربائي','البطارية'],a:0,lvl:1,why:'الأميتر.'},
+ {q:'ب) المادة التي لا تسمح بحركة الشحنات في داخلها: (......)',o:['العازلة','الموصلة','الفلزّية','المحلول الملحي'],a:0,lvl:1,why:'المادة العازلة.'},
+ {q:'ج) طريقة توصيل المقاومات التي يسبّب تلف إحداها انقطاع التيار الكهربائي: (......)',o:['التوالي','التوازي'],a:0,lvl:1,noShuffle:true,why:'التوالي.'}]);
+LX.quiz('#u2',[{q:'1- تُقاس المقاومة الكهربائية بوحدة:',o:['الفولت','الأمبير','الكولوم','الأوم'],a:3,lvl:1,noShuffle:true,why:'الأوم (Ω).'},
+ {q:'2- ثلاث مقاومات موصولة على التوازي في دارة كهربائية، فرق الجهد بين طرفَي البطارية فيها يساوي <bdi>2V</bdi>؛ فإن فرق جهد كلّ مقاومة من هذه المقاومات بالفولت، هو:',o:['1.5','2','4','0.6'],a:1,lvl:2,noShuffle:true,why:'على التوازي: لكلّ مقاومة فرق جهد البطارية نفسه <bdi>2 V</bdi>.'},
+ {q:'3- الجملة التي تصف تفاعل الشحنات مع بعضها بشكل صحيح، هي:',o:['الشحنات المختلفة في النوع تتجاذب','الشحنات المختلفة في النوع تتنافر','الشحنة الموجبة تتنافر مع الأجسام المتعادلة','الشحنات المتشابهة في النوع تتجاذب'],a:0,lvl:1,noShuffle:true,why:'المختلفة تتجاذب، والمتشابهة تتنافر.'},
+ {q:'4- عند دلك بالون بالشعر يتجاذب كلّ منهما، فإذا كانت الشحنة الكهربائية على البالون سالبة؛ فإن الشحنة الكهربائية على الشعر:',o:['سالبة وتساوي شحنة البالون في المقدار','موجبة وتساوي شحنة البالون في المقدار','سالبة وأقلّ من شحنة البالون','موجبة وأكبر من شحنة البالون'],a:1,lvl:2,noShuffle:true,why:'ما اكتسبه البالون من شحنات سالبة فقده الشعر؛ فيُشحن الشعر بشحنة موجبة مساوية في المقدار (حفظ الشحنة).'},
+ {q:'5- ثلاثة أجسام (أ، ب، ج)، قُرّب اثنان منها من بعضهما في كلّ مرّة، فإذا تنافر (أ) مع (ب)، وإذا تنافر (ب) مع (ج)، فما الجملة الصحيحة؟',o:['(أ) و(ج) مختلفان في الشحنة','أحد الأجسام الثلاثة متعادل','(ب) و(ج) مختلفان في الشحنة','(أ) و(ج) لهما نوع الشحنة نفسه'],a:3,lvl:3,noShuffle:true,why:'التنافر يعني تشابه الشحنة: أ مثل ب، وب مثل ج؛ إذن أ مثل ج.'}]);
+LX.quiz('#u3a',[{q:'1) <b>أتوقّع</b> أ) التيار هو نفسه في المقاومات جميعها:',o:['توالٍ','توازٍ'],a:0,lvl:2,noShuffle:true,why:'التوالي.'},{q:'ب) إذا احترق مصباح، تبقى بقيّة المصابيح مضيئة:',o:['توالٍ','توازٍ'],a:1,lvl:2,noShuffle:true,why:'التوازي.'},{q:'ج) يعمل كلّ مصباح بمفتاح منفصل:',o:['توالٍ','توازٍ'],a:1,lvl:2,noShuffle:true,why:'التوازي.'}]);
+LX.open('#u3b',[{q:'2) <b>أقارن</b> بين الشحن بالدلك والشحن بالحثّ، من حيث حاجتها إلى مؤثّر مشحون.',lvl:2,a:'عند الشحن بالدلك <b>لا</b> نحتاج إلى مؤثّر مشحون، أمّا عند الشحن بالحثّ فنحتاج إلى مؤثّر مشحون.'},
+ {q:'3) <b>أقدّم دليلًا</b> على أن الأجهزة المنزلية جميعها متّصلة مع بعضها على التوازي.',lvl:2,a:'عند فصل أو تعطّل أحد هذه الأجهزة، لا تتعطّل بقيّة الأجهزة المنزلية.'},
+ {q:'4) <b>أتوقّع:</b> ما مصدر الشحنات الكهربائية المتحرّكة في الدارات الكهربائية؟',lvl:3,a:'معظمها من الأسلاك الموصلة، وقد تكون من البطارية الفلزّية أو من المفتاح الفلزّي.<br>⭐ أي إن البطارية لا «تصنع» الشحنات؛ فالإلكترونات الحرّة موجودة أصلًا في فلزّ الأسلاك، والبطارية تعطيها الطاقة لتتحرّك.'}]);
+calc('#u5b',[['#u5',50]],'#u5f','<b>صحيح!</b> <bdi>R = ΔV / I = (5 − 0) / (0.1 − 0) = 50 Ω</bdi>.','اقرأ نقطة من الخطّ: عند <bdi>0.1 A</bdi> يكون الجهد <bdi>5 V</bdi>.');
+LX.open('#u6',[{q:'6) <b>أفسّر</b> كلًّا ممّا يأتي: أ) تطاير شعر طفلة عند قفزها على الترامبولين (لعبة القفز المطّاطية).',lvl:2,a:'عند اللعب على الترامبولين يُدلك جسمها بالمطاط فيُصبح جسم الطفلة مشحونًا بشحنة موجبة، وتنتقل هذه الشحنات إلى شعر رأس الطفلة فيتنافر كما في الصورة.'},
+ {q:'ب) صناعة فتيل المصباح الكهربائي من مادة فلزّية.',lvl:2,a:'حتى يمرّ تيار كهربائي داخله (لأن الفلزّات موصلة).<br>⭐ ويُختار <b>التنغستن</b> تحديدًا لأن درجة انصهاره عالية جدًّا (نحو <bdi>3400 °C</bdi>)، فيتوهّج دون أن ينصهر.'},
+ {q:'ج) سرعة تجمّع دقائق الغبار على الزجاج، بعد مسحه بقطعة قماش.',lvl:2,a:'لأن الزجاج بعد مسحه بقطعة قماش (حرير) يُصبح مشحونًا فيجذب دقائق الغبار.'},
+ {q:'7) <b>أوضّح</b> المقصود بكلّ من: التيار الكهربائي، المقاومة الكهربائية.',lvl:1,a:'<b>التيار الكهربائي:</b> كمّية الشحنة الكهربائية التي تعبر مقطعًا من الموصل خلال ثانية واحدة.<br><b>المقاومة الكهربائية:</b> ممانعة (مقاومة) المواد لمرور التيار الكهربائي فيها.'},
+ {q:'8) <b>أقارن</b> بين (الأميتر) و(الفولتميتر) من حيث: أ) استخدام كلّ منهما. ب) كيفية توصيله في الدارات الكهربائية.',lvl:2,a:'<b>الأميتر:</b> يُستخدم لقياس مقدار التيار الكهربائي المارّ في الدارة الكهربائية، ويوصل <b>على التوالي</b> في الدارة.<br><b>الفولتميتر:</b> يُستخدم لقياس فرق الجهد الكهربائي، ويوصل <b>على التوازي</b> في الدارة.'}]);
+$('#u9s').innerHTML=C.w([[20,30],[280,30],[280,100],[20,100],[20,30]])+C.res(60,30,150,'R = 30 Ω')+C.m(240,30,'A')+C.bat(110,100,'')+C.w([[60,100],[60,145],[100,145]])+C.w([[140,145],[160,145],[160,100]])+C.m(120,145,'V');
+calc('#u9b',[['#u9',60]],'#u9f','<b>صحيح!</b> <bdi>ΔV = R × I = 30 × 2 = 60 V</bdi>.','الفولتميتر يقيس جهد البطارية، والمقاومة وحدها متّصلة بها: <bdi>ΔV = I × R</bdi>.');
+LX.open('#u10',[{q:'10) كرتان فلزّيتان متماثلتان غير مشحونتين، يُراد شحنهما باستخدام قضيب يحمل شحنة موجبة. أصف كيف يمكن شحنهما بشحنتين: أ) موجبتين.',lvl:2,a:'عن طريق <b>اللمس</b>؛ تلامس الكرتين لبعضهما، ثم ملامسة القضيب المشحون لطرف إحدى الكرتين.'},
+ {q:'ب) إحداهما موجبة والأخرى سالبة.',lvl:3,a:'عن طريق <b>الحثّ</b>؛ تلامس الكرتين لبعضهما، ثم تقريب القضيب المشحون لطرف إحدى الكرتين، ثم نُباعد بين الكرتين، ثم نُبعد القضيب؛ حيث نحصل على كرة شحنتها سالبة (القريبة من القضيب) وأخرى موجبة (البعيدة عن القضيب).'},
+ {q:'11) أجيب عن الأسئلة المتعلّقة بالكشّاف الكهربائي: أ) أذكر أجزاء الكشّاف الكهربائي. ب) أتوقّع نوع الشحنة الكهربائية المتجمّعة على ورقتَي الكشّاف عند تقريب قضيب من (الأبونايت) دُلك بالصوف من قرصه. ج) أستنتج نوع الشحنة المتجمّعة على ورقتَي الكشّاف إذا لامس قضيب (الأبونايت) سالب الشحنة قرص الكشّاف.',lvl:2,a:'أ. قرص فلزّي، ساق فلزّي، ورقتان خفيفتان فلزّيتان، إناء شفّاف.<br>ب. <b>سالبة</b> (الأبونايت المدلوك بالصوف سالب، فيدفع الشحنات السالبة بعيدًا عن القرص إلى الورقتين بالحثّ).<br>ج. <b>سالبة</b> (شحن باللمس بالنوع نفسه).'}]);
+
+/* ======== TIMSS ======== */
+const t1svg='<svg viewBox="0 0 300 150" class="optsvg" style="max-width:300px">'+C.w([[150,20],[250,20],[250,60]])+C.w([[250,95],[250,130],[30,130],[30,20],[120,20]])+C.bat(135,20,'البطارية')+'<circle cx="250" cy="62" r="4"/><circle cx="250" cy="93" r="4"/><text x="242" y="66" font-size="11" text-anchor="end">النقطة (ك)</text><text x="242" y="97" font-size="11" text-anchor="end">النقطة (ل)</text>'+C.lamp(140,130,0)+'</svg>';
+LX.quiz('#t1',[{q:'1. وُصلت قضبان مصنوعة من مواد مختلفة بين النقطتين (ك) و(ل) في الدارة المرسومة أدناه. أيّ قضيب يمكن وضعه ليصل النقطة (ك) بالنقطة (ل) لإنارة المصباح؟'+t1svg,o:['أ) قضيب من النحاس','ب) قضيب من الخشب','جـ) قضيب من الزجاج','د) قضيب من البلاستيك'],a:0,lvl:1,noShuffle:true,why:'النحاس موصل جيّد؛ أمّا الخشب والزجاج والبلاستيك فعوازل.'}]);
+calc('#t2b',[['#t2',8]],'#t2f','<b>صحيح!</b> التيار يتناسب طرديًّا مع فرق الجهد: تضاعف التيار من <bdi>30</bdi> إلى <bdi>60</bdi>، فيتضاعف الجهد من <bdi>4 V</bdi> إلى <bdi>8 V</bdi>.','لاحظ النمط: عند مضاعفة الجهد تضاعف التيار.');
+$('#t3s').innerHTML=C.w([[30,25],[270,25],[270,120],[30,120],[30,25]])+C.res(110,25,190,'المقاومة (م)')+C.sw(30,75,true,null,true)+C.m(100,120,'A')+C.bat(190,120,'');
+calc('#t3b',[['#t3',9]],'#t3f','<b>صحيح!</b> <bdi>R = ΔV / I = 4.5 / 0.5 = 9 Ω</bdi>.','<bdi>R = ΔV ÷ I</bdi>.');
+LX.open('#t45',[{q:'4. لماذا لا يرتدي رجال الإطفاء خوذات مصنوعة من الفلزّات؟',lvl:2,a:'لأن الفلزّات موصلة جيّدة للكهرباء والحرارة.'},{q:'5. لماذا تُصنع أسلاك الكهرباء من النحاس وتُغطّى بالبلاستيك؟',lvl:2,a:'لأن النحاس موصل جيّد للكهرباء، والبلاستيك مادة عازلة للكهرباء (تحمينا من الصعق وتمنع تلامس الأسلاك).'}]);
+$('#t6b').onclick=()=>{ const ins=$$('#tm table input[data-a]'); let bad=0; ins.forEach(i=>{ const ok=Math.abs(num(i.value)-(+i.dataset.a))<0.011; i.classList.toggle('ok',ok); i.classList.toggle('no',!ok); if(!ok) bad++; }); const f=$('#t6f'); f.className='fb show '+(bad?'no':'ok'); f.innerHTML=bad?'<b>راجع الخانات الحمراء.</b> المقاومة <bdi>= 8 ÷ 2 = 4 Ω</bdi> ثابتة، ثم <bdi>I = ΔV ÷ 4</bdi>.':'<b>صحيح!</b> المقاومة ثابتة <bdi>4 Ω</bdi>، والتيار: <bdi>4 ÷ 4 = 1 A</bdi>، <bdi>2 ÷ 4 = 0.5 A</bdi>.'; };
+calc('#t7c',[['#t7a',3],['#t7b',2.67,0.02]],'#t7f','<b>صحيح!</b> أ) <bdi>R = 3 / 1 = 3 Ω</bdi>. ب) <bdi>I = ΔV / R = 8 / 3 ≈ 2.67 A</bdi>.','أ) <bdi>R = ΔV ÷ I</bdi> من أيّ صفّ. ب) <bdi>I = 8 ÷ R</bdi>.');
+const t7g='<svg viewBox="0 0 260 200" style="max-width:260px;display:block;margin:6px auto">'+(()=>{ let s=''; const X0=36,Y0=175,px=i=>X0+i*36,py=v=>Y0-v*9; for(let i=1;i<=6;i++) s+='<line x1="'+px(i)+'" y1="'+Y0+'" x2="'+px(i)+'" y2="'+py(18)+'" stroke="#9ed9f5"/>'; for(let v=3;v<=18;v+=3) s+='<line x1="'+X0+'" y1="'+py(v)+'" x2="'+px(6)+'" y2="'+py(v)+'" stroke="#9ed9f5"/>'; s+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+px(6.4)+'" y2="'+Y0+'" stroke="#222"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+py(19.5)+'" stroke="#222"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+px(5.5)+'" y2="'+py(16.5)+'" stroke="#e0337e" stroke-width="2.5"/>'; [[1,3],[2,6],[3,9],[4,12],[5,15]].forEach(p=>s+='<circle cx="'+px(p[0])+'" cy="'+py(p[1])+'" r="3.5" fill="#2f6fd6"/>'); [2,4,6].forEach(i=>s+='<text x="'+px(i)+'" y="'+(Y0+14)+'" font-size="10" text-anchor="middle">'+i+'</text>'); [6,12,18].forEach(v=>s+='<text x="'+(X0-5)+'" y="'+(py(v)+4)+'" font-size="10" text-anchor="end">'+v+'</text>'); s+='<text x="'+px(6.2)+'" y="'+(Y0+14)+'" font-size="10">I(A)</text><text x="'+(X0+6)+'" y="10" font-size="10">ΔV(V)</text>'; return s; })()+'</svg>';
+LX.open('#t7o',[{q:'جـ) أرسم العلاقة بين الجهد الكهربائي والتيار الكهربائي. د) أجد مقدار المقاومة الكهربائية من الرسم.',lvl:2,a:'جـ) الرسم البياني:'+t7g+'د) المقاومة = الميل = <bdi>ΔV / ΔI = (12 − 6) / (4 − 2) = 3 Ω</bdi>.'}]);
+calc('#t8b',[['#t8',4]],'#t8f','<b>صحيح!</b> <bdi>R = ΔV / I = 6 / 1.5 = 4 Ω</bdi>.','<bdi>R = ΔV ÷ I</bdi>.');
+calc('#t9b',[['#t9',0.33,0.01]],'#t9f','<b>صحيح!</b> <bdi>I = ΔV / R = 3 / 9 = 1/3 ≈ 0.33 A</bdi>.','<bdi>I = ΔV ÷ R</bdi>.');
+
+LX.flips(); LX.init();
+</script>
+</body>
+</html>
