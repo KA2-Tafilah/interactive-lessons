@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استقصاء علمي: أثر الضوء في حجم أوراق النبات | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+
+.labgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.stepbox{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.55}
+.stepbox h4{margin:0 0 4px;font-size:16px}
+.stepbox.cur{opacity:1;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.15)}
+.stepbox.done{opacity:1;border-color:var(--ok);background:var(--ok-soft)}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+svg{direction:ltr}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.obsrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+[hidden]{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+textarea.hyp{width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit}
+.mini{font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:4px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.measure{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.measure input{width:80px;padding:6px;border:1.5px solid var(--line);border-radius:8px;font:inherit;text-align:center}
+.measure input.ok{border-color:var(--ok);background:var(--ok-soft)} .measure input.no{border-color:#d6453d;background:#fff3f2}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);white-space:nowrap}
+.chartbox{position:relative}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الوحدة 9 · الدرس 9 · استقصاء علمي</div><div class="ttl">أثر الضوء في حجم أوراق النبات</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">استقصاء علمي · نهاية الوحدة 9</div>
+  <h1>أثر الضوء في حجم أوراق النبات</h1>
+  <p><b>سؤال الاستقصاء:</b> تتشابه النباتات في تركيبها من جذور وسيقان وأوراق، وتختلف في أشكالها وحجومها وبيئاتها، وتشترك جميعها في حاجتها إلى الضوء والماء والتربة، إلّا أنّها تتباين في هذه الحاجة. فهل يختلف حجم أوراق النبات باختلاف كمّية الضوء التي تصل إليها؟</p><p style="opacity:.85;font-size:14px">كتاب الطالب ص 107 – 108 · كتاب الأنشطة والتمارين ص 48 – 50</p>
+  <div class="tags"><span class="tag">⏱ شهر كامل في دقائق</span><span class="tag">🪴 3 نباتات ومسطرة</span><span class="tag">📈 جدول ومنحنى تلقائيان</span><span class="tag">⭐ مختبر حرّ: من الظلام إلى الشمس</span><span class="tag">🖨 تقرير قابل للطباعة</span></div>
+</div></div>
+
+<div class="wrap">
+<nav class="toc"><a href="#s1">التحضير</a><a href="#s2">أصوغ فرضيتي</a><a href="#s3">أختبر فرضيتي</a><a href="#s4">النتائج</a><a href="#s5">التحليل</a><a href="#s6">المختبر الحرّ ⭐</a><a href="#s7">التواصل: تقريري</a></nav>
+
+<section class="sec" id="s1">
+  <h2><span class="num">1</span>التحضير</h2>
+  <div class="grid2">
+    <div class="term"><b>المواد والأدوات:</b> نبات من نوع واحد (ريحان، كاميليا، كلانشو، أو أيّ نوع يعيش في الإضاءة وفي الظلّ) عدد (3)، ماء، مسطرة.</div>
+    <div class="term" style="background:#fff8f7;border-color:#f3c2bd"><b style="color:var(--acid)">⚠ إرشادات السلامة:</b> أتجنّب البقاء تحت أشعّة الشمس المباشرة مدّة طويلة.</div>
+  </div>
+  <div class="note"><b>📏 ملحوظة:</b> للدلالة على الحجم؛ أعتمد قياس عرض الورقة من المنتصف باستخدام المسطرة.</div>
+  <h3>الأهداف</h3>
+  <ul><li>أقارن بين حجم أوراق نوع من النبات في الظلّ وفي منطقة مضاءة.</li><li>أتوقّع المكان الذي تكون فيه أوراق النبات بحجم أكبر.</li><li>أستنتج أثر الإضاءة في حجم أوراق النبات.</li><li>أفسّر نتائج الاستقصاء.</li></ul>
+</section>
+
+<section class="sec" id="s2">
+  <h2><span class="num">2</span>أصوغ فرضيتي</h2>
+  <p>أصف فيها توقّعاتي لاختلاف حجم أوراق النباتات؛ باختلاف كمّية الضوء التي تصل إليها.</p>
+  <textarea class="hyp" id="hyp" placeholder="كلّما ... كمّية الضوء التي تصل إلى النبات، كان حجم الورقة ..."></textarea>
+  <div class="btnrow"><button class="btn sm ghost" id="hypB" type="button">اعرض المثال</button></div>
+  <div class="reveal-a" id="hypA"><b>مثال (كتاب الطالب):</b> كلّما كانت كمّية الضوء التي تصل إلى النبات أقلّ، كان حجم الورقة أكبر.<br>تذكّر (دليل المعلم): صياغة الفرضية لا تُعدّ وصولًا إلى المعلومة، بل هي بداية للتفكير بطريقة علمية صحيحة، والعلم يستلزم التثبّت من صحّة المعلومات بتجارب عملية تؤكّد الفرضية أو تنفيها. وفي كلتا الحالتين فإنّ النتيجة معلومة علمية لها قيمتها.</div>
+  <div id="hypQ"></div>
+  <h3>أختبر فرضيّتي (التخطيط)</h3>
+  <ol><li>أخطّط لاختبار الفرضية التي صغتها، وأحدّد النتائج التي أتوقّع حدوثها.</li><li>أنظّم معلوماتي في جدول.</li><li>أستعين بمعلّمي/ معلّمتي.</li></ol>
+  <div id="predQ"></div>
+</section>
+
+<section class="sec" id="s3">
+  <h2><span class="num">3</span>أختبر فرضيتي: خطوات العمل</h2>
+  <div class="labgrid lab">
+    <div><svg id="room" viewBox="0 0 460 300" class="svgbox"></svg>
+      <div class="readout"><div class="m">اليوم: <b id="day">—</b></div><div class="m">النوع: <b id="sp">—</b></div></div></div>
+    <div id="steps"></div>
+  </div>
+</section>
+
+<section class="sec" id="s4">
+  <h2><span class="num">4</span>أنظّم ملاحظاتي: عرض الورقة <bdi>(cm)</bdi> كلّ (3) أيّام</h2>
+  <table class="data"><thead><tr><th>الزمن (يوم)</th><th>النبات الأوّل (بجوار النافذة)</th><th>النبات الثاني (أبعد قليلًا)</th><th>النبات الثالث (في الظلّ)</th></tr></thead><tbody id="dT"><tr><td colspan="4">—</td></tr></tbody></table>
+  <div class="legend"><span><i style="background:#d9822b"></i>الأوّل: بجوار النافذة</span><span><i style="background:#2f6fd6"></i>الثاني: أبعد قليلًا</span><span><i style="background:#0e9f8e"></i>الثالث: في الظلّ</span></div>
+  <div class="chartbox"><svg id="chart" viewBox="0 0 460 250" class="svgbox"></svg><div class="tip" id="tip" hidden></div></div>
+  <p class="mini">مرّر المؤشّر على المنحنى (أو المسه) لقراءة القيم. القيم من نموذج محاكاة تعليمي، وقياساتك الحقيقية ستختلف قليلًا.</p>
+</section>
+
+<section class="sec" id="s5">
+  <h2><span class="num">5</span>التحليل والاستنتاج</h2>
+  <h3>1. <b>أضبط المتغيّرات:</b> أحدّد المتغيّر المستقلّ، والمتغيّر التابع، ومتغيّرًا تمّ ضبطه في التجربة</h3>
+  <div id="vars"></div>
+  <h3>2. <b>أقارن</b> حجم أوراق النبات في الظلّ بحجم أوراقه في المنطقة المضاءة</h3>
+  <table class="data"><thead><tr><th>حجم الأوراق في الظلّ</th><th>حجم الأوراق في المنطقة المضاءة</th></tr></thead><tbody><tr><td id="cS">أكمل القياسات</td><td id="cL">أكمل القياسات</td></tr></tbody></table>
+  <div id="cmpQ"></div>
+  <div id="an"></div>
+</section>
+
+<section class="sec" id="s6">
+  <h2><span class="num">6</span>⭐ المختبر الحرّ: من الظلام التامّ إلى الشمس المباشرة</h2>
+  <p id="freeLock" class="note">أكمل خطوات الاستقصاء أوّلًا ليُفتح المختبر الحرّ.</p>
+  <div id="free" hidden>
+    <p class="mini">هل تبقى القاعدة «ضوء أقلّ ← ورقة أكبر» صحيحة دائمًا؟ حرّك كمّية الضوء من الظلام التامّ إلى الشمس المباشرة، ولاحظ النبات بعد شهر. (نموذج تعليمي مبسّط.)</p>
+    <div class="labgrid lab">
+      <div><svg id="pl" viewBox="0 0 460 260" class="svgbox"></svg></div>
+      <div>
+        <b>كمّية الضوء: <bdi id="lV">50%</bdi></b><input type="range" class="slider" id="lS" min="0" max="100" value="50" style="direction:ltr">
+        <div class="readout"><div class="m">عرض الورقة: <b id="oW">—</b></div><div class="m">سُمك الورقة: <b id="oT">—</b></div><div class="m">طول الساق: <b id="oH">—</b></div><div class="m">لون الورقة: <b id="oC">—</b></div></div>
+        <div class="note" id="lMsg">—</div>
+      </div>
+    </div>
+    <svg id="curve" viewBox="0 0 460 200" class="svgbox"></svg>
+    <div class="term" id="mis"></div>
+    <div class="elite"><b>⭐ لماذا تكبر أوراق الظلّ؟ ولماذا تصغر في الظلام؟</b>
+      <ul style="margin:6px 0 0">
+        <li><b>في الظلّ:</b> الضوء قليل، فيبني النبات أوراقًا <b>أوسع وأرقّ</b> ليجمع أكبر كمّية من الضوء القليل بأقلّ كمّية من المادّة. وهذا تكيّف يساعده على البقاء.</li>
+        <li><b>في الشمس القويّة:</b> الضوء كثير، وفقدان الماء بالتبخّر كبير؛ فتكون الأوراق <b>أصغر وأسمك</b> وأغمق خضرة، تحمي نفسها من الجفاف وشدّة الضوء.</li>
+        <li><b>في الظلام التامّ:</b> لا يستطيع النبات صنع غذائه، فيستهلك مخزونه في إطالة ساقه بحثًا عن الضوء، وتبقى أوراقه صغيرة صفراء شاحبة؛ وتُسمّى هذه الظاهرة <b>الشحوب</b>. إذن العلاقة لها حدود: «ضوء أقلّ ← ورقة أكبر» صحيحة في الظلّ، لا في الظلام.</li>
+      </ul></div>
+    <div id="qx"></div>
+  </div>
+</section>
+
+<section class="sec" id="s7">
+  <h2><span class="num">7</span>التواصل: تقريري</h2>
+  <p><b>أقارن</b> توقّعاتي ونتائجي بتوقّعات زملائي/ زميلاتي ونتائجهم.</p>
+  <div class="term" id="report">أكمل الاستقصاء لتظهر هنا خلاصة تقريرك.</div>
+  <div class="btnrow"><button class="btn" id="printBtn" type="button">🖨 اطبع التقرير أو احفظه PDF</button></div>
+  <h3>تقويم الاستقصاء: قائمة رصد <span class="book">دليل المعلم ص 108</span></h3>
+  <div id="rub"></div>
+  <div class="nextnav">
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%209%20-%20%D8%A7%D9%84%D8%A3%D8%AD%D8%A7%D9%81%D9%8A%D8%B1.html"><small>الدرس</small><b>الدرس 9: الأحافير</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%209%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%86%D8%AD%D9%86%20%D8%B9%D9%84%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A3%D8%AD%D8%A7%D9%81%D9%8A%D8%B1.html"><small>تجربة الدرس</small><b>نحن علماء الأحافير</b></a>
+  </div>
+</section>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+$('#hypB').onclick=()=>$('#hypA').classList.toggle('show');
+const COL=['#d9822b','#2f6fd6','#0e9f8e'], NAMES=['بجوار النافذة','أبعد قليلًا','في الظلّ'], LIGHT=[0.9,0.5,0.2];
+const SPEC={basil:{n:'ريحان',W:5},cam:{n:'كاميليا',W:6.5},kal:{n:'كلانشو',W:6}};
+/* النموذج: الورقة النهائية نسبةً إلى الضوء (أكبر في الظلّ، وتصغر في الظلام) */
+const f=L=>(L/(L+0.04))*(1-0.5*L);
+function width(sp,L,t,k){ const W=SPEC[sp].W, w0=0.35*W, wf=W*f(L); const noise=((Math.sin((t+1)*12.9898+k*78.233)*43758.5453)%1)*0.08; return Math.max(0.3,w0+(wf-w0)*(1-Math.exp(-t/12))+(t?noise:0)); }
+const G={sp:null,same:{},watered:false,placed:[false,false,false],t:-1,data:[],manual:{}};
+const r1=v=>Math.round(v*10)/10;
+
+/* ===== رسم الغرفة ===== */
+function plant(x,yb,w,L,h){ // w: leaf width cm
+  const pale=L<0.08; const leafC=pale?'#cfd98a':LX.mix('#7cc26b','#2f7a32',Math.min(1,L)); const s=w*7; const stem=h||70;
+  let p='<path d="M'+(x-22)+' '+yb+' h44 l-6 34 h-32 z" fill="#b5653a" stroke="#7a3f1f"/><rect x="'+(x-24)+'" y="'+(yb-4)+'" width="48" height="8" rx="2" fill="#9a522b"/>';
+  p+='<path d="M'+x+' '+(yb-4)+' V'+(yb-stem)+'" stroke="#4f8a3a" stroke-width="3"/>';
+  [[0.35,-1],[0.6,1],[0.85,-1],[1,1]].forEach(([fr,d])=>{ const y=yb-stem*fr; p+='<ellipse cx="'+(x+d*s*0.75)+'" cy="'+y+'" rx="'+(s*0.75)+'" ry="'+(s*0.42)+'" fill="'+leafC+'" stroke="#2f5d2a" stroke-width="1"/>'; });
+  return p; }
+function room(){ let s='<rect width="460" height="300" fill="#f6f1e7"/><rect y="250" width="460" height="50" fill="#d9c9a8"/>';
+  s+='<rect x="10" y="40" width="70" height="150" fill="#bfe3f7" stroke="#7a8aa0" stroke-width="4"/><line x1="45" y1="40" x2="45" y2="190" stroke="#7a8aa0" stroke-width="3"/><circle cx="35" cy="70" r="12" fill="#f6c343"/>';
+  s+='<path d="M80 60 L460 250 L460 300 L80 300 Z" fill="#fff6c8" opacity=".55"/><rect x="330" y="0" width="130" height="250" fill="#5d6677" opacity=".18"/><text x="395" y="30" font-size="12" text-anchor="middle" fill="#4a5568">منطقة الظلّ</text>';
+  const xs=[120,240,395];
+  for(let k=0;k<3;k++){ if(!G.placed[k]&&G.t<0){ if(G.sp) s+=plant(150+k*60,250-30,2.2,0.6,50); continue; } const t=Math.max(0,G.t); const w=G.sp?width(G.sp,LIGHT[k],t,k):2; const h=50+t*(k===2?1.1:0.7); s+=plant(xs[k],220,w,LIGHT[k],h); s+='<text x="'+xs[k]+'" y="275" font-size="12" text-anchor="middle" fill="#333">'+(k+1)+': '+NAMES[k]+'</text>'; }
+  if(!G.sp) s+='<text x="250" y="160" font-size="14" text-anchor="middle" fill="#888">اختر النبات في الخطوة 1</text>';
+  if(G.watered&&G.t<1) s+='<text x="250" y="60" font-size="20" text-anchor="middle">💧💧💧</text>';
+  $('#room').innerHTML=s; $('#day').innerHTML=G.t<0?'لم يبدأ':'<bdi>'+G.t+'</bdi>'; $('#sp').textContent=G.sp?SPEC[G.sp].n:'—'; }
+
+/* ===== الجدول والمنحنى ===== */
+function table(){ if(!G.data.length){ $('#dT').innerHTML='<tr><td colspan="4">—</td></tr>'; return; } $('#dT').innerHTML=G.data.map(r=>'<tr><td>'+r[0]+'</td>'+r.slice(1).map(v=>'<td><bdi>'+v.toFixed(1)+'</bdi></td>').join('')+'</tr>').join(''); chart(); }
+function chart(){ const W=460,H=250,l=46,r=92,t=16,b=36; const ymax=Math.max(4,...G.data.flatMap(x=>x.slice(1)))*1.1; const X=d=>l+(W-l-r)*d/30, Y=v=>H-b-(H-b-t)*v/ymax;
+  let s='<rect width="'+W+'" height="'+H+'" fill="#fff"/>';
+  for(let v=0;v<=ymax;v+=1){ s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#eef0f4"/><text x="'+(l-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#667">'+v+'</text>'; }
+  for(let d=0;d<=30;d+=6) s+='<text x="'+X(d)+'" y="'+(H-b+16)+'" font-size="11" text-anchor="middle" fill="#667">'+d+'</text>';
+  s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+(H-b)+'" y2="'+(H-b)+'" stroke="#99a"/><text x="'+((l+W-r)/2)+'" y="'+(H-4)+'" font-size="11" text-anchor="middle" fill="#445">الزمن (يوم)</text><text x="12" y="'+(t+4)+'" font-size="11" fill="#445">cm</text>';
+  const ends=[];
+  for(let k=0;k<3;k++){ const pts=G.data.map(rw=>[X(rw[0]),Y(rw[k+1])]); s+='<polyline points="'+pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')+'" fill="none" stroke="'+COL[k]+'" stroke-width="2" stroke-linejoin="round"/>'; pts.forEach(p=>s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4" fill="'+COL[k]+'" stroke="#fff" stroke-width="2"/>'); const lp=pts[pts.length-1]; ends.push([lp[1],k,lp[0]]); }
+  ends.sort((a,b)=>a[0]-b[0]); let prev=-99; ends.forEach(e=>{ let y=Math.max(e[0],prev+14); prev=y; s+='<text x="'+(e[2]+8)+'" y="'+(y+4)+'" font-size="11" fill="#333">'+NAMES[e[1]]+'</text>'; });
+  s+='<line id="xh" x1="0" x2="0" y1="'+t+'" y2="'+(H-b)+'" stroke="#99a" stroke-dasharray="3 3" opacity="0"/>';
+  $('#chart').innerHTML=s;
+  const svg=$('#chart'), tip=$('#tip');
+  svg.onpointermove=e=>{ const rc=svg.getBoundingClientRect(); const x=(e.clientX-rc.left)*W/rc.width; let best=null,bd=1e9; G.data.forEach(rw=>{ const d=Math.abs(X(rw[0])-x); if(d<bd){bd=d;best=rw;} }); if(!best) return; const xh=$('#xh'); xh.setAttribute('x1',X(best[0])); xh.setAttribute('x2',X(best[0])); xh.setAttribute('opacity',1);
+    tip.hidden=false; tip.innerHTML='<b>اليوم '+best[0]+'</b><br>'+[0,1,2].map(k=>'<span style="color:'+COL[k]+'">●</span> '+NAMES[k]+': <bdi>'+best[k+1].toFixed(1)+' cm</bdi>').join('<br>'); const px=X(best[0])*rc.width/W; tip.style.top='10px'; tip.style.left=(px>rc.width/2?px-tip.offsetWidth-10:px+10)+'px'; };
+  svg.onpointerleave=()=>{ tip.hidden=true; const xh=$('#xh'); if(xh) xh.setAttribute('opacity',0); }; }
+function measureAll(){ const row=[G.t]; for(let k=0;k<3;k++) row.push(r1(width(G.sp,LIGHT[k],G.t,k))); G.data.push(row); table(); compare(); report(); }
+
+/* ===== قراءة المسطرة يدويًّا ===== */
+function rulerTask(i,host,done){ const k=G.manual[i]||0; const w=r1(width(G.sp,LIGHT[k],G.t,k)); const s=36; const x0=40;
+  let svg='<svg viewBox="0 0 300 110" style="max-width:320px;display:block;direction:ltr"><rect width="300" height="110" fill="#fff"/>';
+  svg+='<ellipse cx="'+(x0+w*s/2)+'" cy="40" rx="'+(w*s/2)+'" ry="26" fill="#5aa24a" stroke="#2f5d2a"/><line x1="'+(x0-10)+'" y1="40" x2="'+(x0+w*s+10)+'" y2="40" stroke="#2f5d2a"/>';
+  svg+='<rect x="'+(x0-6)+'" y="70" width="'+(7*s+12)+'" height="30" fill="#f7e7a8" stroke="#b39a4c"/>'; for(let m=0;m<=70;m++){ const x=x0+m*s/10; svg+='<line x1="'+x+'" y1="70" x2="'+x+'" y2="'+(70+(m%10?6:(12)))+'" stroke="#5c4a1c"/>'; if(m%10===0) svg+='<text x="'+x+'" y="96" font-size="10" text-anchor="middle">'+(m/10)+'</text>'; }
+  svg+='<line x1="'+x0+'" y1="14" x2="'+x0+'" y2="70" stroke="#d6453d" stroke-dasharray="3 2"/><line x1="'+(x0+w*s)+'" y1="14" x2="'+(x0+w*s)+'" y2="70" stroke="#d6453d" stroke-dasharray="3 2"/></svg>';
+  host.innerHTML='<div><b>اقرأ المسطرة:</b> عرض ورقة النبات '+(k+1)+' ('+NAMES[k]+') من المنتصف بوحدة <bdi>cm</bdi>:</div>'+svg+'<div class="measure"><input inputmode="decimal" placeholder="?"> <bdi>cm</bdi> <button class="btn sm" type="button">تحقّق</button></div>';
+  const inp=$('input',host); $('button',host).onclick=()=>{ const v=parseFloat(inp.value.replace('٫','.').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))); const ok=Math.abs(v-w)<=0.15; inp.classList.toggle('ok',ok); inp.classList.toggle('no',!ok); if(ok){ ST.msg('قراءة صحيحة: <bdi>'+w.toFixed(1)+' cm</bdi>. القياس من حافّة إلى حافّة عند منتصف الورقة.'); done(); } else ST.msg('أعد القراءة: ابدأ من صفر المسطرة، وكلّ تدريجة صغيرة = <bdi>0.1 cm</bdi> (1 mm).'); }; }
+
+/* ===== الخطوات ===== */
+const obsLog=[]; function logObs(n,did,o){ obsLog.push([n,did,o]); report(); }
+function Stepper(host,steps,onEnter){ host=$(host); let cur=0;
+  host.innerHTML=steps.map((s,i)=>'<div class="stepbox'+(i===0?' cur':'')+'" id="st_'+i+'"><h4>'+s.t+'</h4><div class="btnrow">'+(s.acts||[]).map((a,j)=>'<button class="btn sm" type="button" data-j="'+j+'" disabled>'+a.l+'</button>').join('')+'</div><div class="obsrow"></div></div>').join('')+'<div class="note" id="stmsg">ابدأ بالخطوة الأولى.</div>';
+  const box=i=>$('#st_'+i);
+  function enter(i){ cur=i; steps.forEach((s,k)=>{ const b=box(k); b.classList.toggle('cur',k===i); b.classList.toggle('done',k<i); $$('button.btn',b).forEach(x=>{ if(k!==i) x.disabled=true; else if(!x.dataset.used) x.disabled=false; }); }); if(onEnter) onEnter(i); }
+  function askObs(i){ const s=steps[i], o=$('.obsrow',box(i)); const order=LX.shuffle(s.obs.o.map((t,k)=>({t,k}))); o.innerHTML='<b>أدوّن ملاحظتي:</b> '+order.map(x=>'<button class="chip" type="button" data-k="'+x.k+'">'+x.t+'</button>').join('');
+    $$('.chip',o).forEach(c=>c.onclick=()=>{ if(+c.dataset.k===s.obs.a){ c.classList.add('on'); $$('.chip',o).forEach(x=>x.disabled=true); logObs(s.n,s.did,s.obs.o[s.obs.a]); msg(s.obs.why); enter(i+1); } else { c.classList.add('no'); msg('<b>انظر إلى الجدول والمنحنى مرة أخرى.</b>'); } }); }
+  steps.forEach((s,i)=>$$('button.btn',box(i)).forEach(btn=>btn.onclick=()=>{ const a=s.acts[+btn.dataset.j]; if(a.f(btn)===false) return; btn.disabled=true; btn.dataset.used=1; if(!s.manual && $$('button.btn',box(i)).every(x=>x.disabled)){ if(s.obs) askObs(i); else enter(i+1); } }));
+  function msg(h){ $('#stmsg').innerHTML=h; } enter(0);
+  return {msg,next:()=>{ const s=steps[cur]; if(s.obs) askObs(cur); else enter(cur+1); },box}; }
+const ST=Stepper('#steps',[
+ {t:'1. أستخدم (3) نباتات بحجم متساوٍ قدر الإمكان.',manual:true,acts:[{l:'🪴 اختر النوع',f:(b)=>{ const o=$('.obsrow',ST.box(0)); o.innerHTML=Object.keys(SPEC).map(k=>'<button class="chip" type="button" data-k="'+k+'">'+SPEC[k].n+'</button>').join(''); $$('.chip',o).forEach(c=>c.onclick=()=>{ G.sp=c.dataset.k; $$('.chip',o).forEach(x=>x.classList.toggle('on',x===c)); b.disabled=true; b.dataset.used=1; room(); ST.msg('اخترت 3 نباتات '+SPEC[G.sp].n+' بالحجم نفسه تقريبًا. لماذا من النوع نفسه؟ لأنّ نوع النبات متغيّر يجب ضبطه.'); ST.next(); }); return false; }}]},
+ {t:'2. <b>أطبّق:</b> أحافظ على النباتات في ظروف متشابهة من حيث: نوع الوعاء المزروعة فيه وحجمه، ونوع التربة وكمّيتها، والتهوية.',acts:[{l:'🏺 الوعاء نفسه',f:()=>{G.same.pot=1;}},{l:'🟫 التربة نفسها وبالكمّية نفسها',f:()=>{G.same.soil=1;}},{l:'🌬 التهوية نفسها',f:()=>{G.same.air=1; ST.msg('هذه <b>متغيّرات مضبوطة</b>: نثبّتها حتى يكون الضوء وحده هو الذي يختلف.');}}]},
+ {t:'3. <b>أطبّق:</b> أسقي النباتات كمّيات متساوية من الماء في الوقت نفسه من النهار.',acts:[{l:'💧 اسقِ كلّ نبات <bdi>100 mL</bdi> صباحًا',f:()=>{ G.watered=true; room(); }}]},
+ {t:'4. <b>أجرّب:</b> أضع النباتات في أماكن مختلفة: إحداها بجوار النافذة، والثانية على مسافة أبعد قليلًا عن النافذة حيث تصل إليها كمّية أقلّ من الضوء، والثالثة في الظلّ تمامًا.',acts:[0,1,2].map(k=>({l:['☀ النبات 1: بجوار النافذة','⛅ النبات 2: أبعد قليلًا','🌥 النبات 3: في الظلّ'][k],f:()=>{ G.placed[k]=true; if(G.placed.every(Boolean)){ G.t=0; } room(); }}))},
+ {t:'5. أستمرّ في العناية بالنباتات سقاية وتهوية. <b>اليوم 0:</b> أقيس عرض ورقة من كلّ نبات قبل البدء.',manual:true,acts:[{l:'📏 قِس بالمسطرة',f:(b)=>{ const o=$('.obsrow',ST.box(4)); G.manual[4]=0; rulerTask(4,o,()=>{ b.disabled=true; b.dataset.used=1; measureAll(); ST.msg('سجّلت قياسات اليوم 0: الأوراق متساوية تقريبًا في البداية؛ هذا مهمّ للمقارنة العادلة.'); ST.next(); }); return false; }}]},
+ {t:'6. <b>ألاحظ</b> التغيّر في حجم أوراق النباتات لمدّة شهر، وأدوّن ملاحظاتي في جدول كلّ (3) أيّام.',manual:true,acts:[{l:'⏩ مرّت 3 أيّام: قِس',f:(b)=>{ if(G.t>=30) return false; G.t+=3; room(); measureAll(); ST.msg('اليوم '+G.t+': سُجّلت القياسات في الجدول.'+(G.t>=30?'':' تابع.')); if(G.t===30){ $$('button.btn',ST.box(5)).forEach(x=>{x.disabled=true;x.dataset.used=1;}); const o=$('.obsrow',ST.box(5)); G.manual[5]=2; G.t=30; rulerTask(5,o,()=>{ ST.next(); }); ST.msg('اليوم 30 (نهاية الشهر): قِس بنفسك عرض ورقة النبات الثالث للتأكّد.'); } return false; }},{l:'⏭ أكمل الشهر',f:(b)=>{ while(G.t<30){ G.t+=3; measureAll(); } room(); b.disabled=true; b.dataset.used=1; $$('button.btn',ST.box(5)).forEach(x=>{x.disabled=true;x.dataset.used=1;}); const o=$('.obsrow',ST.box(5)); G.manual[5]=2; rulerTask(5,o,()=>{ ST.next(); }); ST.msg('اليوم 30 (نهاية الشهر): قِس بنفسك عرض ورقة النبات الثالث للتأكّد.'); return false; }}]},
+ {t:'7. <b>أقارن</b> بين حجم الأوراق في النباتات، وأدوّن ملاحظاتي.',acts:[{l:'📊 قارن (الجدول والمنحنى)',f:()=>{}}],n:7,did:'مقارنة حجم الأوراق بعد شهر',obs:{o:['أوراق النبات في الظلّ أكبر، ثم الأبعد قليلًا، وأصغرها بجوار النافذة','أوراق النبات بجوار النافذة هي الأكبر','الأوراق متساوية في النباتات الثلاثة','أوراق النبات في الظلّ ذبلت وماتت'],a:0,why:'كلّما قلّت كمّية الضوء (في هذا المدى) كبر عرض الورقة.'}},
+ {t:'8. <b>أستنتج</b> أثر الإضاءة في حجم أوراق النبات.',acts:[{l:'💡 استنتج',f:()=>{}}],n:8,did:'أثر الإضاءة في حجم الأوراق',obs:{o:['كمّية الضوء تؤثّر في حجم الأوراق: كلّما قلّ الضوء الواصل إلى النبات (في الظلّ) كبر حجم أوراقه','الضوء لا يؤثّر في حجم الأوراق','كلّما زاد الضوء كبرت الأوراق دائمًا','حجم الأوراق يعتمد على لون الوعاء'],a:0,why:'وهذا يتوافق مع الفرضية في المثال.'}},
+ {t:'9. <b>أفسّر</b> النتيجة التي توصّلت إليها.',acts:[{l:'🧠 فسّر',f:()=>{}}],n:9,did:'تفسير النتيجة',obs:{o:['النبات في الظلّ يبني أوراقًا أوسع لتلتقط أكبر كمّية من الضوء القليل؛ فيصنع غذاءً كافيًا (تكيّف)','الماء في الظلّ أكثر فتنتفخ الأوراق','النباتات في الظلّ أكبر عمرًا','الأوراق الكبيرة تحمي النبات من البرد'],a:0,why:'تفسير علمي: سطح أكبر لجمع الضوء. وهذا مثال على <b>التكيّف</b> الذي درسته في هذه الوحدة!'}}
+],i=>{ if(i===9){ ST.msg('🎉 أكملت الاستقصاء. انتقل إلى التحليل، ثم المختبر الحرّ ⭐.'); $('#free').hidden=false; $('#freeLock').hidden=true; fdraw(); curve(); report(); } });
+room();
+
+LX.quiz('#hypQ',[{q:'أيّ الصياغات الآتية فرضية قابلة للاختبار في هذا الاستقصاء؟',o:['كلّما قلّت كمّية الضوء التي تصل إلى النبات، كبر عرض أوراقه','النباتات جميلة في المنزل','الضوء مهمّ للحياة','أحبّ نبات الريحان'],a:0,lvl:2,why:'تربط بين متغيّرين يمكن قياسهما: كمّية الضوء، وعرض الورقة.'}]);
+LX.quiz('#predQ',[{q:'أتوقّع المكان الذي تكون فيه أوراق النبات بحجم أكبر:',o:['في الظلّ','بجوار النافذة','لا فرق'],a:0,lvl:2,noShuffle:true,why:'هذا توقّع يتّفق مع الفرضية في المثال. سنختبره الآن.'}]);
+
+/* ===== التحليل ===== */
+LX.sorter('#vars',{title:'صنّف المتغيّرات:',bins:[{id:'i',label:'المتغيّر المستقلّ',color:'#d9822b'},{id:'d',label:'المتغيّر التابع',color:'#2f6fd6'},{id:'c',label:'متغيّرات مضبوطة',color:'#0e9f8e'}],
+ items:[{t:'كمّية الضوء التي تصل إلى النبات',bin:'i'},{t:'حجم الأوراق (عرض الورقة)',bin:'d'},{t:'نوع النبات',bin:'c'},{t:'نوع الوعاء وحجمه',bin:'c'},{t:'نوع التربة وكمّيتها',bin:'c'},{t:'كمّية الماء ووقت السقي',bin:'c'},{t:'التهوية',bin:'c'}],
+ why:'المستقلّ: ما غيّرناه عمدًا (الضوء). التابع: ما قسناه (عرض الورقة). المضبوطة: ما ثبّتناه.'});
+function compare(){ const last=G.data[G.data.length-1]; if(!last||last[0]<30) return; $('#cS').innerHTML='أكبر: <bdi>'+last[3].toFixed(1)+' cm</bdi>'; $('#cL').innerHTML='أصغر: <bdi>'+last[1].toFixed(1)+' cm</bdi> (بجوار النافذة)'; }
+LX.quiz('#cmpQ',[{q:'بعد شهر، بكم يزيد عرض ورقة النبات في الظلّ تقريبًا على عرض ورقة النبات بجوار النافذة؟',o:['بنحو <bdi>40%</bdi>','بنحو <bdi>5%</bdi>','ضعفين أو أكثر','لا يزيد'],a:0,lvl:3,noShuffle:true,why:'مثلًا في الريحان: <bdi>3.8 ÷ 2.6 ≈ 1.4</bdi>، أي أكبر بنحو <bdi>40%</bdi>. (احسبها من جدولك).'}]);
+LX.open('#an',[
+ {q:'3. <b>أصدر حكمًا</b> عمّا إذا توافقت النتائج مع فرضيّتي أم لا.',lvl:3,a:'يعتمد الحكم على النتائج التي حصل عليها الطلبة من النشاط (دليل المعلم). فإذا كانت فرضيّتك «كلّما قلّ الضوء كبرت الورقة»، فقد توافقت النتائج معها: أكبر الأوراق في الظلّ وأصغرها بجوار النافذة.'},
+ {q:'4. <b>أفسّر</b> التوافق والاختلاف بين توقّعاتي ونتائجي.',lvl:3,a:'يضع الطلبة تفسيرات علمية للتوافق والاختلاف بين توقّعاتهم ونتائجهم الفعلية (دليل المعلم).<br>⭐ مثلًا: التوافق لأنّ النبات في الظلّ يوسّع أوراقه ليجمع الضوء القليل. وأسباب الاختلاف المحتملة: عدم تساوي النباتات في البداية، أو اختلاف السقاية أو الحرارة بين الأماكن، أو قياس أوراق مختلفة العمر، أو قِصر مدّة التجربة. لذلك يقيس العلماء <b>عدّة أوراق</b> ويحسبون المتوسّط.'}]);
+
+/* ===== المختبر الحرّ ===== */
+const FS={seen:{}};
+function fdraw(){ if($('#free').hidden) return; const L=+$('#lS').value/100; const sp=G.sp||'basil'; const w=r1(SPEC[sp].W*f(L)); const th=r1(0.15+0.35*L); const h=Math.round(20+40*Math.exp(-4*L)+ (L<0.05?20:0)); const pale=L<0.05;
+  $('#lV').textContent=Math.round(L*100)+'%'+(L===0?' (ظلام تامّ)':(L>=0.95?' (شمس مباشرة)':'')); $('#oW').innerHTML='<bdi>'+w.toFixed(1)+' cm</bdi>'; $('#oT').innerHTML='<bdi>'+th.toFixed(2)+' mm</bdi>'; $('#oH').innerHTML='<bdi>'+h+' cm</bdi>'; $('#oC').textContent=pale?'أصفر شاحب':(L<0.3?'أخضر فاتح':(L<0.7?'أخضر':'أخضر غامق'));
+  let s='<rect width="460" height="260" fill="'+LX.mix('#2b2f3a','#fff8dc',L)+'"/><rect y="230" width="460" height="30" fill="#bba27a"/>'+(L>0.6?'<circle cx="420" cy="36" r="'+(10+16*L)+'" fill="#f6c343"/>':'');
+  s+=plantF(230,230,w,L,h*2.6,pale); $('#pl').innerHTML=s;
+  let m; if(L===0) m='<b>ظلام تامّ:</b> لا ضوء لصنع الغذاء؛ يطيل النبات ساقه بحثًا عن الضوء، وأوراقه صغيرة صفراء (شحوب)، ولن يعيش طويلًا.'; else if(L<0.08) m='ضوء ضعيف جدًّا: الأوراق صغيرة شاحبة والساق طويلة رفيعة؛ النبات لا يصنع غذاءً كافيًا لبناء أوراق كبيرة.'; else if(L<0.45) m='ظلّ: أكبر الأوراق وأرقّها؛ النبات يوسّع سطح أوراقه ليجمع أكبر كمّية من الضوء القليل.'; else if(L<0.8) m='إضاءة متوسّطة: أوراق متوسّطة الحجم والسُّمك.'; else m='ضوء قويّ: أوراق أصغر وأسمك وأغمق خضرة، تقلّل فقدان الماء وتحمي نفسها من شدّة الضوء.';
+  $('#lMsg').innerHTML=m;
+  if(L===0) FS.seen.dark=1; if(L>=0.15&&L<=0.3) FS.seen.peak=1; if(L>=0.95) FS.seen.sun=1;
+  const M=[['اعثر على كمّية الضوء التي تعطي أكبر الأوراق.',FS.seen.peak],['اكتشف ماذا يحدث في الظلام التامّ.',FS.seen.dark],['قارن سُمك الورقة في الشمس المباشرة بسُمكها في الظلّ.',FS.seen.sun]];
+  $('#mis').innerHTML='<b>🎯 المهمّات:</b><br>'+M.map((x,i)=>(x[1]?'✅ ':'⬜ ')+(i+1)+'. '+x[0]).join('<br>'); curve(L); }
+function plantF(x,yb,w,L,stem,pale){ const leafC=pale?'#d9df8f':LX.mix('#8fd17c','#245f27',Math.min(1,L)); const s=w*9; let p='<path d="M'+(x-26)+' '+(yb-30)+' h52 l-6 30 h-40 z" fill="#b5653a"/>'; const top=yb-30-Math.min(stem,180); p+='<path d="M'+x+' '+(yb-30)+' V'+top+'" stroke="'+(pale?'#c9cf88':'#4f8a3a')+'" stroke-width="'+(pale?2:4)+'"/>';
+  [[0.3,-1],[0.55,1],[0.8,-1],[1,1]].forEach(([fr,d])=>{ const y=yb-30-(yb-30-top)*fr; p+='<ellipse cx="'+(x+d*s*0.72)+'" cy="'+y+'" rx="'+(s*0.72)+'" ry="'+Math.max(4,s*0.38)+'" fill="'+leafC+'" stroke="#2f5d2a" stroke-width="'+(0.5+2.5*L).toFixed(1)+'"/>'; }); return p; }
+function curve(Lnow){ const sp=G.sp||'basil'; const W=460,H=200,l=46,r=20,t=14,b=34; const ym=SPEC[sp].W*0.85; const X=L=>l+(W-l-r)*L, Y=v=>H-b-(H-b-t)*v/ym;
+  let s='<rect width="'+W+'" height="'+H+'" fill="#fff"/>'; for(let v=0;v<=ym;v+=1) s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#eef0f4"/><text x="'+(l-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#667">'+v+'</text>';
+  for(let p=0;p<=100;p+=25) s+='<text x="'+X(p/100)+'" y="'+(H-b+16)+'" font-size="11" text-anchor="middle" fill="#667">'+p+'%</text>';
+  s+='<text x="'+((l+W-r)/2)+'" y="'+(H-3)+'" font-size="11" text-anchor="middle" fill="#445">كمّية الضوء</text><text x="8" y="'+(t+2)+'" font-size="11" fill="#445">عرض الورقة (cm)</text>';
+  let d=''; for(let i=0;i<=100;i++){ const L=i/100; d+=(i?'L':'M')+X(L).toFixed(1)+' '+Y(SPEC[sp].W*f(L)).toFixed(1); } s+='<path d="'+d+'" fill="none" stroke="#0e9f8e" stroke-width="2"/>';
+  [[0.9,0],[0.5,1],[0.2,2]].forEach(([L,k])=>{ s+='<circle cx="'+X(L)+'" cy="'+Y(SPEC[sp].W*f(L))+'" r="5" fill="'+COL[k]+'" stroke="#fff" stroke-width="2"/>'; });
+  if(Lnow!=null) s+='<line x1="'+X(Lnow)+'" x2="'+X(Lnow)+'" y1="'+t+'" y2="'+(H-b)+'" stroke="#333" stroke-dasharray="3 3"/>';
+  s+='<text x="'+X(0.02)+'" y="'+(Y(0.4)-6)+'" font-size="10" fill="#667">ظلام: شحوب</text>';
+  $('#curve').innerHTML=s; }
+$('#lS').oninput=fdraw;
+LX.quiz('#qx',[{q:'⭐ بناءً على المختبر الحرّ: هل العبارة «كلّما قلّ الضوء كبرت الورقة» صحيحة دائمًا؟',o:['لا؛ صحيحة من الضوء القويّ حتى الظلّ، أمّا في الضوء الضعيف جدًّا والظلام فتصغر الأوراق','نعم؛ في الظلام التامّ تكون الأوراق أكبر ما يمكن','لا؛ الضوء لا يؤثّر في الأوراق أبدًا'],a:0,lvl:3,noShuffle:true,why:'لكلّ علاقة في العلم <b>مدى</b> تصحّ فيه. لهذا لا نعمّم نتيجة تجربة على ظروف لم نختبرها.'},
+ {q:'⭐ نباتان من النوع نفسه: أوراق الأوّل عريضة رقيقة فاتحة، وأوراق الثاني صغيرة سميكة غامقة. أين نما كلّ منهما على الأرجح؟',o:['الأوّل في الظلّ، والثاني في الشمس','الأوّل في الشمس، والثاني في الظلّ','كلاهما في الظلام'],a:0,lvl:3,noShuffle:true,why:'أوراق الظلّ أوسع وأرقّ، وأوراق الشمس أصغر وأسمك وأغمق.'}]);
+
+/* ===== التقرير ===== */
+LX.open('#rub',[{q:'قيّم عملك: هل حقّقت معايير الأداء الآتية؟ (اكتب «نعم» أو «لا» لكلّ معيار)',lvl:1,a:'1. صياغة الفرضية صياغة صحيحة.<br>2. تدوين الملاحظات بوضوح لاختبار الفرضية.<br>3. مراعاة إجراءات السلامة في أثناء تنفيذ الاستقصاء.<br>4. تفسير أهمّية ضبط المتغيّرات.<br>5. تدوين النتائج بدقّة ووضوح.<br>6. التواصل مع المجموعات الأخرى بإيجابية.<br>(قائمة رصد من دليل المعلم)'}]);
+function report(){ if(!G.data.length) return; const last=G.data[G.data.length-1]; $('#report').innerHTML='<b>استقصاء علمي: أثر الضوء في حجم أوراق النبات</b><br><b>الفرضية:</b> '+(($('#hyp').value.trim())||'كلّما كانت كمّية الضوء التي تصل إلى النبات أقلّ، كان حجم الورقة أكبر.')+'<br><b>النبات:</b> '+(G.sp?SPEC[G.sp].n:'')+' · <b>المتغيّر المستقلّ:</b> كمّية الضوء · <b>التابع:</b> عرض الورقة · <b>المضبوطة:</b> نوع النبات، الوعاء، التربة، الماء، التهوية.<br><b>النتائج (اليوم '+last[0]+'):</b> بجوار النافذة <bdi>'+last[1].toFixed(1)+' cm</bdi> · أبعد قليلًا <bdi>'+last[2].toFixed(1)+' cm</bdi> · في الظلّ <bdi>'+last[3].toFixed(1)+' cm</bdi>'+(obsLog.length?'<br>'+obsLog.map(r=>'الخطوة '+r[0]+': '+r[2]).join('<br>'):''); }
+$('#hyp').oninput=report;
+$('#printBtn').onclick=()=>window.print();
+LX.init();
+</script>
+</body>
+</html>

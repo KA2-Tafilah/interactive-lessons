@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 9: الأحافير | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+
+.lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mini{font-size:13px;color:var(--muted)}
+.kwl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kwl .col{border:1.5px solid var(--line);border-radius:12px;padding:8px;background:#fff}
+.kwl .col h4{margin:0 0 6px;font-size:15px}
+.kwl textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit;font-size:14px}
+@media (max-width:620px){.kwl{grid-template-columns:1fr}}
+.meter{height:16px;border-radius:8px;background:#e9edf5;overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;width:0;transition:width .35s}
+.stage{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.stage button{flex:1;min-width:90px}
+.prob{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}
+.passage{background:#f7f9fc;border-right:4px solid #2f6fd6;border-radius:8px;padding:8px 12px;margin:8px 0;line-height:1.9}
+.mis{font-size:14px;line-height:1.9}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الفصل الثاني · الوحدة 9: السلوك والتكيّف</div><div class="ttl">الدرس 9: الأحافير</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 9 · الدرس الثالث (الأخير) · كتاب الطالب ص 101 إلى 111</div>
+  <h1>الأحافير <span class="en" style="color:#cfe3ff">Fossils</span></h1>
+  <p><b>الفكرة الرئيسة:</b> تصف الأحافير تركيب الكائنات الحيّة المختلفة، التي عاشت في التاريخ القديم، وظروف معيشتها.</p>
+  <div class="tags"><span class="tag">🦴 الجزء 1: تشكّل الأحافير وطرائق التحفّر</span><span class="tag">🔎 الجزء 2: أهمية الأحافير ومراجعة الوحدة و TIMSS</span><span class="tag">🔬 6 مختبرات تفاعلية</span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M50 12c-20 0-34 16-34 36s14 40 34 40 34-20 34-40S70 12 50 12Z"/><path d="M50 12v76M30 26l20 16 20-16M22 50l28 10 28-10M28 74l22-6 22 6"/></g></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: تشكّل الأحافير وطرائق التحفّر<small>المفهوم، الكهرمان والجليد والنفط، القوالب، البقايا، الآثار</small></button><button type="button" data-p="p2">الجزء 2: أهمية الأحافير ومراجعة الوحدة<small>محقّق الأحافير، التجربة، المراجعة، الإثراء، الاستقصاء، TIMSS</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc">
+  <a href="#a1">تمهيد</a><a href="#a2">تشكّل الأحافير</a><a href="#a3">طرائق التحفّر</a><a href="#a4">مختبر: هل يصبح أحفورة؟</a><a href="#a5">خلاصة الجزء 1</a>
+</nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>تمهيد الدرس <span class="book">ص 101 · دليل المعلم ص 101</span></h2>
+  <h3>نتاجات التعلّم</h3>
+  <ul>
+    <li>أوضّح مفهوم الأحافير.</li>
+    <li>أفسّر تشكّل أنواع الأحافير.</li>
+    <li>أستنتج أنّ الأحافير أدلّة مادّية على خصائص جسمية وسلوكية للحيوان.</li>
+    <li>أحلّل أدلّة على التغيّر في أشكال الحياة مع الزمن.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> الأحافير <span class="en">Fossils</span> · التحفّر <span class="en">Fossilization</span> · القوالب <span class="en">Molds</span> · البقايا المحفوظة <span class="en">Preserved Remains</span> · الآثار الأحفورية <span class="en">Trace Fossils</span></p>
+  <h3>🔗 الربط بالمعرفة السابقة <span class="book">دليل المعلم ص 101</span></h3>
+  <div id="linkQ"></div>
+  <h3>📋 جدول التعلّم: ماذا أعرف؟</h3>
+  <p class="mini">اكتب ما تعرفه الآن عن الأحافير، وما تريد أن تعرفه. عُد إلى العمود الثالث في نهاية الدرس. (يُحفظ ما تكتبه على جهازك فقط.)</p>
+  <div class="kwl">
+    <div class="col"><h4>ماذا أعرف؟</h4><textarea id="k1" placeholder="الأحفورة هي... رأيت أحفورة في..."></textarea></div>
+    <div class="col"><h4>ماذا أريد أن أعرف؟</h4><textarea id="k2" placeholder="كيف تتكوّن؟ كيف نعرف عمرها؟..."></textarea></div>
+    <div class="col"><h4>ماذا تعلّمت؟</h4><textarea id="k3" placeholder="أكمله في نهاية الدرس"></textarea></div>
+  </div>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>تشكّل الأحافير <span class="en">Fossils Formation</span> <span class="book">ص 101 · الشكل 17</span></h2>
+  <p>توصّل العلماء إلى الخصائص التركيبية والسلوكية للكائنات الحيّة المختلفة؛ عن طريق تشريحها ومراقبتها في بيئاتها، إلّا أنّ معظم أنواع الكائنات الحيّة التي عاشت قبل ملايين السنين انقرضت نتيجة عدّة عوامل. ولتعرّف خصائصها وأنماط معيشتها؛ اهتمّ العلماء بدراسة <span class="kw">الأحافير</span> <span class="en">Fossils</span>؛ وهي بقايا أو آثار محفوظة في طبقات الأرض لكائنات حيّة عاشت قديمًا وماتت قبل ملايين السنين، مثل الأسنان أو الأصداف.</p>
+  <p>وجد العلماء طبعات أقدام ديناصورات وأسنان حيوانات وبقايا نباتات في الصخور الرسوبية، يُعتقد أنّها تكوّنت في رسوبيات رطبة تصلّبت وبقيت محفوظة لملايين السنين. وقد عُثر على ماموث صوفي (وهو نوع منقرض من الفيلة) محفوظ في الجليد، وعلى نمر سيفي محفوظ في بركة نفط، وعلى حشرات محفوظة في صمغ نباتي تُفرزه أشجار الصنوبر يُسمّى <b>الكهرمان</b>. أنظر <b>الشكل (17)</b>: حشرات محفوظة في الكهرمان.</p>
+  <h3>🃏 أين حُفظت؟ ولماذا لم تتحلّل؟ <span class="mini">(انقر كلّ بطاقة)</span></h3>
+  <div class="flips">
+    <div class="flip"><div class="ic">🟠</div><div class="front">حشرات في الكهرمان</div><div class="back">يلتصق صمغ الشجر اللزج بالحشرة ويغلّفها، فيمنع وصول <b>الهواء والمحلّلات</b> إليها، ثم يتصلّب مع الزمن ويصبح كهرمانًا تُرى الحشرة داخله بتفاصيلها الدقيقة.</div></div>
+    <div class="flip"><div class="ic">🦣</div><div class="front">ماموث صوفي في الجليد</div><div class="back">البرودة الشديدة في الجليد الدائم توقف نشاط المحلّلات، فيُحفظ الحيوان كاملًا تقريبًا بجلده وشعره وأنسجته الرخوة.</div></div>
+    <div class="flip"><div class="ic">🛢</div><div class="front">نمر سيفي في بركة نفط</div><div class="back">يعلق الحيوان في النفط اللزج (القار) ويغوص فيه، فيمنع النفط وصول الهواء والمحلّلات إلى عظامه فتبقى محفوظة.</div></div>
+    <div class="flip"><div class="ic">🪨</div><div class="front">طبعات أقدام وأسنان في الصخور الرسوبية</div><div class="back">تكوّنت في رسوبيات رطبة (طين ووحل) غطّتها بسرعة، ثم تصلّبت الرسوبيات وأصبحت صخورًا حفظت الأثر ملايين السنين.</div></div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق: ما الأحافير؟</div><div id="chk1"></div></div>
+  <h3>✍ أكتب قصّة قصيرة على لسان الحشرات المحفوظة في الكهرمان <span class="book">دليل المعلم ص 101</span></h3>
+  <div id="storyQ"></div>
+  <div class="elite"><b>⭐ إثراء: كهرمان الأردن من أقدم الكهرمان في العالم!</b> الكهرمان صمغ (راتنج) أشجار قديمة تصلّب عبر ملايين السنين. وقد عُثر في الأردن ولبنان على كهرمان يعود إلى العصر الطباشيري المبكّر (قبل نحو <bdi>125</bdi> إلى <bdi>130</bdi> مليون سنة)، فيه حشرات دقيقة جدًّا، ويُعدّ من أقدم الكهرمان المحتوي على حشرات في العالم.
+    <div id="ambQ"></div></div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>طرائق التحفّر <span class="en">Fossilization Methods</span> <span class="book">ص 102 · الشكل 18</span></h2>
+  <h3>⚡ نشاط سريع: كيف أحفظ نموذجًا من المعجون؟ <span class="book">دليل المعلم ص 102</span></h3>
+  <div id="doughQ"></div>
+  <p>تُسمّى العملية التي تؤدّي إلى تكوّن الأحفورة ضمن شروط محدّدة <span class="kw">التحفّر</span> <span class="en">Fossilization</span>، ومن شروط حدوث التحفّر: <b>دفن الكائن الحيّ أو بقاياه بعد موته مباشرة</b> منعًا لتعرّضه للهواء أو المحلّلات، كما أنّ <b>وجود أجزاء صلبة في جسم الكائن الحيّ</b> يزيد من احتمالية حفظه. ومن أكثر طرائق التحفّر انتشارًا:</p>
+  <div class="grid3">
+    <div class="term"><b>1. القوالب</b> <span class="en">Molds</span>: تتشكّل بعد موت الكائن الحيّ ودفنه في الرسوبيات، حيث تتحلّل المادّة الرخوة في بادئ الأمر، ثم تعمل المياه المتخلّلة للصخور على إذابة الهيكل الصلب، فتتكوّن طبعة داخل الرسوبيات أو الصخر تعكس الشكل الخارجي للهيكل الصلب. فالقالب هو الطبعة الخارجية للهيكل الصلب، داخل الصخر التي تعكس الشكل الخارجي لهيكل الكائن الحيّ. <span class="book">الشكل 18/أ: قالب ثلاثي الفصوص (التريلوبيت) في الرسوبيات</span></div>
+    <div class="term"><b>2. البقايا المحفوظة</b> <span class="en">Preserved Remains</span>: تتشكّل نتيجة دفن الكائن الحيّ أو أجزاء منه بعد موته مباشرة في مادّة تمنع وصول الهواء والمحلّلات إليه كالنفط أو الجليد. <span class="book">الشكل 18/ب: بقايا جسم نمر سيفي وُجد في بركة نفط</span></div>
+    <div class="term"><b>3. الآثار الأحفورية</b> <span class="en">Trace Fossils</span>: مثل طبعات الأيدي والأقدام والممرّات والجحور التي تتركها بعض أنواع الكائنات الحيّة، وتقدّم وصفًا لنشاط الكائن الحيّ وما يدلّ على وجوده. <span class="book">الشكل 18/ج: آثار طبعات أقدام كائن حيّ</span></div>
+  </div>
+
+  <h3>🎬 مختبر: كيف يتكوّن القالب؟ (خطوة بخطوة)</h3>
+  <div class="lab2 lab">
+    <svg id="mold" viewBox="0 0 360 240" class="svgbox"></svg>
+    <div>
+      <div class="stage" id="mSt"></div>
+      <div class="note" id="mMsg"></div>
+      <div class="btnrow"><button class="btn sm ghost" id="mPrev" type="button">→ السابق</button><button class="btn sm" id="mNext" type="button">التالي ←</button></div>
+    </div>
+  </div>
+  <div id="moldQ"></div>
+
+  <div class="chk"><div class="h">✔ أتحقّق: ما شروط التحفّر؟</div><div id="chk2"></div></div>
+
+  <h3>🔬 لعبة التصنيف: ما طريقة التحفّر؟</h3>
+  <div id="sort1"></div>
+
+  <div class="note"><b>💡 إضاءة للمعلّم/ للمعلّمة: الأحافير المزيّفة</b> <span class="book">دليل المعلم ص 102</span><br>الأحافير المزيّفة علامات أو طبعات لبعض أنواع الرواسب المعدنية، التي تشبه الأشكال الحيّة وتتّسم بقدر عالٍ من التفصيل أو التنظيم. على سبيل المثال: قد تتبلور أكاسيد المنغنيز على شكل شجرة أو أغصان متفرّعة، كما قد تظهر في الأحجار الجيرية أشكال تشبه الأحافير، وأحيانًا يُفترض أنّ الكتل المتحجّرة نوع من أنواع الأحافير، ولكنّها ليست أحافير بحدّ ذاتها، على الرغم من أنّها قد تحتوي على أحافير.
+    <div id="pseudoQ"></div></div>
+
+  <div class="elite"><b>⭐ للعالِم الصغير: القالب والمصبوب والتحجّر</b>
+    <ul style="margin:6px 0 0">
+      <li><b>القالب</b> (في كتابك): تجويف فارغ في الصخر بشكل الهيكل الصلب بعد أن أذابته المياه.</li>
+      <li><b>المصبوب</b> <span class="en">Cast</span>: إذا تسرّبت مياه محمّلة بالمعادن إلى القالب وترسّبت فيه المعادن، امتلأ التجويف وتكوّنت «نسخة صخرية» بشكل الكائن الحيّ؛ كما تصبّ الجبس في قالب الحلوى.</li>
+      <li><b>التحجّر (الاستبدال المعدني)</b>: تحلّ المعادن (مثل السيليكا) محلّ مادّة الكائن الحيّ جزيئًا بعد جزيء، فيتحوّل جذع الشجرة إلى <b>خشب متحجّر</b> يحتفظ بحلقات النموّ، لكنّه صار حجرًا!</li>
+    </ul></div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>⭐ مختبر: هل سيصبح هذا الكائن أحفورة؟</h2>
+  <p class="mini">اختر الكائن الحيّ، والمكان الذي مات فيه، والمدّة التي مرّت قبل أن يُدفن أو يُغلَّف. سيقدّر المختبر احتمال تحفّره وطريقة التحفّر المتوقّعة، ثم جرّب 100 كائن مثله. (نموذج تعليمي مبسّط؛ الأرقام تقريبية للمقارنة فقط.)</p>
+  <div class="lab">
+    <b>الكائن الحيّ:</b><div class="chips" id="fO">
+      <button class="chip on" type="button" data-v="shell">🐚 صدفة بحرية</button><button class="chip" type="button" data-v="fish">🐟 سمكة</button><button class="chip" type="button" data-v="insect">🦟 حشرة</button><button class="chip" type="button" data-v="jelly">🪼 قنديل البحر</button><button class="chip" type="button" data-v="mam">🦣 ماموث</button></div>
+    <b>المكان الذي مات فيه:</b><div class="chips" id="fE">
+      <button class="chip on" type="button" data-v="sea">🌊 قاع بحر يتراكم فيه الطين بسرعة</button><button class="chip" type="button" data-v="land">☀ سطح أرض مكشوف</button><button class="chip" type="button" data-v="resin">🌲 صمغ شجر الصنوبر</button><button class="chip" type="button" data-v="ice">🧊 جليد دائم</button><button class="chip" type="button" data-v="tar">🛢 بركة نفط (قار)</button></div>
+    <b>المدّة قبل الدفن أو التغليف: <bdi id="fDV">0</bdi> يوم</b>
+    <input type="range" class="slider" id="fD" min="0" max="60" value="0" style="direction:ltr">
+    <div class="lab2" style="margin-top:8px">
+      <svg id="fos" viewBox="0 0 360 220" class="svgbox"></svg>
+      <div>
+        <div class="readout"><div class="m">احتمال التحفّر: <b id="fP">—</b></div><div class="m">طريقة التحفّر المتوقّعة: <b id="fT">—</b></div></div>
+        <div class="meter"><i id="fM"></i></div>
+        <div class="note" id="fMsg">—</div>
+        <div class="btnrow"><button class="btn sm" id="f100" type="button">🎲 جرّب 100 كائن مثله</button></div>
+        <div class="mini" id="f100r"></div>
+      </div>
+    </div>
+    <div class="term mis" id="fMis"></div>
+  </div>
+  <div id="fosQ"></div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>خلاصة الجزء 1</h2>
+  <div class="note"><b>🗺 الأحافير:</b> بقايا أو آثار محفوظة لكائنات حيّة عاشت قديمًا ← تتكوّن بعملية <b>التحفّر</b> (شرطاها: الدفن السريع بعيدًا عن الهواء والمحلّلات + الأجزاء الصلبة) ← طرائقها: <b>القوالب</b> (طبعة الهيكل الصلب بعد ذوبانه) · <b>البقايا المحفوظة</b> (في النفط أو الجليد أو الكهرمان) · <b>الآثار الأحفورية</b> (طبعات أقدام، ممرّات، جحور).</div>
+  <div id="sumQ"></div>
+  <div class="btnrow"><button class="btn" type="button" onclick="showPart('p2')">انتقل إلى الجزء 2: أهمية الأحافير ←</button></div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc">
+  <a href="#b1">أهمية الأحافير</a><a href="#b2">محقّق الأحافير ⭐</a><a href="#b3">تجربة الدرس</a><a href="#b4">مراجعة الدرس</a><a href="#b5">الإثراء والتوسّع</a><a href="#b6">استقصاء الوحدة</a><a href="#u9">مراجعة الوحدة 9</a><a href="#tm">TIMSS</a>
+</nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>أهمية الأحافير <span class="en">The Importance of Fossils</span> <span class="book">ص 103 · الشكل 19</span></h2>
+  <h3>💬 وجهًا لوجه: ما أهمية الأحافير؟ وما الذي استفاده الإنسان من دراستها؟ <span class="book">دليل المعلم ص 103</span></h3>
+  <div id="f2fQ"></div>
+  <p>تعرّف علماء الأحافير إلى خصائص تركيبية في أجسام الكائنات الحيّة، التي عاشت في العصور القديمة تتعلّق بأشكالها وأحجامها، وخصائص سلوكية تتعلّق بأنماط تغذيتها وطرائق حركتها. كما تمكّنوا من وصف العلاقات بين هذه الكائنات الحيّة والبيئات المختلفة التي عاشت فيها.</p>
+  <p>واستنتج العلماء من دراسة الأحافير تنوّع مجموعات النباتات والحيوانات التي عاشت قديمًا باختلاف الزمان والمكان، واستدلّوا على تمكّن جماعات حيوية مختلفة من التكاثر والبقاء نتيجة ملاءمة خصائص كلّ منها للبيئة التي عاشت فيها. فمثلًا، تمكّنت عصافير جزر غالاباغوس من الاستمرار في حياتها خلال مئات السنين نتيجة ملاءمة شكل مناقيرها لنوع الغذاء المتوافر. أنظر <b>الشكل (19)</b>: عصفور من إحدى جزر غالاباغوس. كما تمكّن العلماء من تقدير أعمار الصخور معتمدين على مبدأ تعاقب الأحافير والمضاهاة، كما درست سابقًا.</p>
+  <div class="chk"><div class="h">✔ أتحقّق: أحدّد أهمية الأحافير.</div><div id="chk3"></div></div>
+  <div class="note" style="background:#fff8ec;border-color:#f1d9a8"><b>📜 الربط بالتاريخ <span class="book">ص 103</span>:</b> عثر علماء الآثار على جثث محنّطة لفراعنة المصريين القدماء تجاوزت أعمارها آلاف السنين، من دون أن تتلف أو تتحلّل. أبحث في مصادر المعرفة المتاحة، عن الفرق بين التحفّر والتحنيط، وأعدّ تقريرًا أعرضه على زملائي/ زميلاتي في الصفّ.
+    <div id="mumQ"></div></div>
+  <div class="note"><b>🧠 مهارات التفكير (التحليل والإبداع والتنبّؤ)</b> <span class="book">دليل المعلم ص 103</span>: ندرس الماضي (الأحافير) لنفهم الحاضر، ونستشرف المستقبل؛ فمعرفة كيف انقرضت أنواع حين تغيّر مناخ الأرض قديمًا تساعدنا على توقّع ما قد يحدث لأنواع اليوم مع تغيّر المناخ.</div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>⭐ محقّق الأحافير: كيف يقرأ العلماء الماضي؟</h2>
+  <h3>🦷 المهمّة 1: ماذا كان يأكل؟ (الأسنان تكشف نمط التغذية)</h3>
+  <svg viewBox="0 0 360 130" class="svgbox" style="max-width:520px;display:block;margin:auto">
+    <g transform="translate(60 10)"><path d="M0 100 C 10 60 18 20 42 0 C 38 30 40 70 46 100 Z" fill="#efe6d2" stroke="#7a6440" stroke-width="2"/><path d="M42 0 C 40 30 41 66 46 100" fill="none" stroke="#7a6440" stroke-dasharray="2 3"/><text x="22" y="118" font-size="14" text-anchor="middle" font-weight="700">أ</text></g>
+    <g transform="translate(150 30)"><path d="M0 80 L0 20 Q 30 0 60 20 L60 80 Z" fill="#efe6d2" stroke="#7a6440" stroke-width="2"/><path d="M6 22 Q18 30 30 22 Q42 30 54 22 M10 34 Q30 42 50 34" fill="none" stroke="#7a6440"/><text x="30" y="98" font-size="14" text-anchor="middle" font-weight="700">ب</text></g>
+    <g transform="translate(270 10)"><path d="M0 100 L14 0 L28 100 Z" fill="#efe6d2" stroke="#7a6440" stroke-width="2"/><text x="14" y="118" font-size="14" text-anchor="middle" font-weight="700">ج</text></g>
+  </svg>
+  <p class="mini" style="text-align:center">أ: سنّ منحنية حادّة حوافها مسنّنة كالمنشار · ب: سنّ عريضة مسطّحة ذات نتوءات · ج: سنّ مخروطية مدبّبة ملساء</p>
+  <div id="teethQ"></div>
+
+  <h3>👣 المهمّة 2: آثار الأقدام تحكي القصّة (مختبر)</h3>
+  <p class="mini">وجد العلماء طبعات أقدام ديناصور في صخر رسوبي. من <b>طول القدم</b> يقدّرون ارتفاع وركه (نحو 4 أضعاف طول القدم)، ومن <b>طول الخطوة</b> (المسافة بين طبعتين متتاليتين للقدم نفسها) يقدّرون سرعته. غيّر القيمتين ولاحظ.</p>
+  <div class="lab2 lab">
+    <svg id="trk" viewBox="0 0 360 200" class="svgbox"></svg>
+    <div>
+      <b>طول القدم: <bdi id="tFV">40 cm</bdi></b><input type="range" class="slider" id="tF" min="20" max="80" step="5" value="40" style="direction:ltr">
+      <b>طول الخطوة: <bdi id="tSV">2.5 m</bdi></b><input type="range" class="slider" id="tS" min="1" max="8" step="0.5" value="2.5" style="direction:ltr">
+      <div class="readout"><div class="m">ارتفاع الورك المقدّر: <b id="tH">—</b></div><div class="m">السرعة المقدّرة: <b id="tV">—</b></div><div class="m">نمط الحركة: <b id="tG">—</b></div></div>
+      <div class="note" id="tMsg">—</div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ المعادلة التي يستخدمها العلماء</b> (معادلة ألكسندر): السرعة <bdi>v ≈ 0.25 × √g × SL<sup>1.67</sup> × h<sup>−1.17</sup></bdi>، حيث <bdi>SL</bdi> طول الخطوة و <bdi>h</bdi> ارتفاع الورك (بالمتر)، و <bdi>g = 9.8 m/s²</bdi>. وإذا كانت نسبة <bdi>SL ÷ h</bdi> أقلّ من 2 فالحيوان يمشي، وإذا زادت على 2.9 تقريبًا فهو يركض. هكذا يتحوّل «أثر» عمره ملايين السنين إلى معلومة عن <b>سلوك</b> الحيوان وحركته!</div>
+  <div id="trkQ"></div>
+
+  <h3>🪨 المهمّة 3: تعاقب الأحافير والمضاهاة</h3>
+  <p class="mini">تتراكم الطبقات الرسوبية فوق بعضها؛ فالطبقة السفلى أقدم من التي فوقها (إذا لم تتعرّض للقلب). وتساعد الأحافير المتشابهة على <b>مضاهاة</b> (مطابقة) طبقات في مواقع متباعدة. تأمّل الموقعين:</p>
+  <svg viewBox="0 0 360 230" class="svgbox" style="max-width:520px;display:block;margin:auto" id="corr"></svg>
+  <div id="corrQ"></div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>تجربة الدرس: نحن علماء الأحافير <span class="book">ص 104 · كتاب الأنشطة ص 46 – 47</span></h2>
+  <div class="note">🦴 نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%209%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%86%D8%AD%D9%86%20%D8%B9%D9%84%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A3%D8%AD%D8%A7%D9%81%D9%8A%D8%B1.html"><b>تجربة: نحن علماء الأحافير</b></a>: تصنع نموذج أحفورة من الجبس، ثم «تنقّب» عن أحفورة زميلك بالفرشاة وتتعرّف العيّنة التي تمثّلها، وتقارن بين ما نعرفه من الكائن الحيّ وما نعرفه من أحفورته.</div>
+  <p><b>الهدف:</b> أمارس دور علماء الأحافير في الكشف عنها في الميدان.</p>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>مراجعة الدرس <span class="book">ص 105</span></h2>
+  <div id="r1"></div>
+  <h3>3. أصمّم مخطّطًا مفاهيميًّا أوضّح فيه طرائق التحفّر</h3>
+  <div id="r3"></div>
+  <div id="r48"></div>
+  <div class="note" style="background:#fff5f2;border-color:#f3cfc3"><b>🔬 تطبيق العلوم <span class="book">ص 105</span>:</b> يُشير التاريخ الجيولوجي إلى أنّ الأردن كان يقع تحت مياه محيط يُسمّى (التيثس). أبحث في مصادر المعرفة المتاحة، عن أنواع الأحافير التي وُجدت في البيئة الأردنية، وأقدّم أدلّة تثبت صحّة ما يُشير إليه التاريخ الجيولوجي للمنطقة.
+    <div id="appQ"></div></div>
+  <h3>📋 جدول التعلّم: ماذا تعلّمت؟</h3>
+  <p class="mini">عُد إلى <a href="#a1" onclick="showPart('p1');setTimeout(()=>location.hash='a1',50);return false">جدول التعلّم في بداية الدرس</a> وأكمل العمود الثالث.</p>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="terms">
+    <div class="term"><b>الأحافير</b> <span class="en">Fossils</span>: بقايا أو آثار محفوظة في طبقات الأرض لكائنات حيّة عاشت قديمًا وماتت قبل ملايين السنين.</div>
+    <div class="term"><b>التحفّر</b> <span class="en">Fossilization</span>: العملية التي تؤدّي إلى تكوّن الأحفورة ضمن شروط محدّدة.</div>
+    <div class="term"><b>القوالب</b> <span class="en">Molds</span>: الطبعة الخارجية للهيكل الصلب داخل الصخر، التي تعكس الشكل الخارجي لهيكل الكائن الحيّ.</div>
+    <div class="term"><b>البقايا المحفوظة</b> <span class="en">Preserved Remains</span>: تتشكّل نتيجة دفن الكائن الحيّ أو أجزاء منه بعد موته مباشرة في مادّة تمنع وصول الهواء والمحلّلات إليه كالنفط أو الجليد.</div>
+    <div class="term"><b>الآثار الأحفورية</b> <span class="en">Trace Fossils</span>: طبعات الأيدي والأقدام والممرّات والجحور التي تتركها بعض الكائنات الحيّة، وتصف نشاطها وما يدلّ على وجودها.</div>
+  </div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">5</span>الإثراء والتوسّع: كيف تُسهم التكنولوجيا في تعرّف الكائنات الحيّة المنقرضة؟ <span class="book">ص 106</span></h2>
+  <p>تعتمد الدراسات الحديثة للكائنات الحيّة المنقرضة على تقنيات التصوير المتطوّرة، والنمذجة الثلاثية الأبعاد والتشريح الافتراضي، ما يُعزّز معرفتها وربطها بالأنواع الجديدة، ويُسهّل الحصول على بيانات أكثر وضوحًا ودقّة من أيّ وقت مضى. إذ يمكن للعلماء معالجة أجزاء معيّنة من الأحفورة، أو تركيب أجزاء افتراضية بدل الأجزاء المفقودة منها، وإعادة بناء الكائن رقميًّا مهما كانت أجزاؤه مشوّهة. كما يمكن إعادة بناء الأنسجة الرخوة ومنها الدماغ.</p>
+  <p>وعند إنشاء هذه النماذج؛ يمكن للعلماء تحديد كيفيّة حركة حيوان ما وطبيعة غذائه وسرعته، وغيرها من خصائصه.</p>
+  <div class="note"><b>💡 خلفية علمية</b> <span class="book">دليل المعلم ص 106</span>: تقنية النمذجة الثلاثية الأبعاد تعبّر عن التمثيل الرياضي لأيّ سطح ثلاثي الأبعاد لجسم ما، سواء أكان ساكنًا أم متحرّكًا؛ وذلك عن طريق برامج حاسوبية متخصّصة.</div>
+  <div class="note" style="background:#fff5f2;border-color:#f3cfc3"><b>🔎 أبحث <span class="book">ص 106</span>:</b> في مصادر المعرفة المتاحة، عن التحدّيات التي تواجه توظيف التكنولوجيا في التعرّف إلى الحيوانات المنقرضة والأحافير التي تدلّ عليها، وأذكر أمثلة على أحافير دُرست بهذه التقنيات، وأصمّم عرضًا تقديميًّا أعرضه على زملائي/ زميلاتي في الصفّ.
+    <div id="techQ"></div></div>
+  <div class="elite"><b>⭐ كيف «نرى» داخل الصخر دون أن نكسره؟</b> يضع العلماء الأحفورة داخل جهاز <b>التصوير المقطعي المحوسب (CT)</b> نفسه المستخدم في المستشفيات (أو أجهزة أقوى منه)، فيأخذ مئات الصور المقطعية الرقيقة بالأشعة السينية، ثم يجمعها الحاسوب في نموذج ثلاثي الأبعاد. بهذه الطريقة صُوّر تجويف الدماغ داخل جماجم ديناصورات، فعرف العلماء حجم أجزاء الدماغ المسؤولة عن الشمّ والبصر، واستنتجوا شيئًا عن سلوك الحيوان! ثم يمكن <b>طباعة</b> نسخة من الأحفورة بطابعة ثلاثية الأبعاد ليدرسها علماء في بلدان أخرى دون نقل الأصل الثمين.</div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">6</span>استقصاء علمي للوحدة: أثر الضوء في حجم أوراق النبات <span class="book">ص 107 – 108 · كتاب الأنشطة ص 48 – 50</span></h2>
+  <div class="note">🌿 نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%209%20-%20%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1%20%D8%B9%D9%84%D9%85%D9%8A%20-%20%D8%A3%D8%AB%D8%B1%20%D8%A7%D9%84%D8%B6%D9%88%D8%A1%20%D9%81%D9%8A%20%D8%AD%D8%AC%D9%85%20%D8%A3%D9%88%D8%B1%D8%A7%D9%82%20%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA.html"><b>استقصاء علمي: أثر الضوء في حجم أوراق النبات</b></a>: تزرع ثلاثة نباتات في أماكن تختلف في كمّية الضوء، وتقيس عرض أوراقها كلّ ثلاثة أيام مدّة شهر، ثم تحلّل النتائج وتضبط المتغيّرات. وفيه ⭐ مختبر حرّ عن الظلّ الكامل والظلام.</div>
+  <p><b>سؤال الاستقصاء:</b> تتشابه النباتات في تركيبها من جذور وسيقان وأوراق، وتختلف في أشكالها وحجومها وبيئاتها، وتشترك جميعها في حاجتها إلى الضوء والماء والتربة، إلّا أنّها تتباين في هذه الحاجة. فهل يختلف حجم أوراق النبات باختلاف كمّية الضوء التي تصل إليها؟</p>
+</section>
+
+<section class="sec" id="u9">
+  <h2><span class="num">7</span>مراجعة الوحدة 9: السلوك والتكيّف <span class="book">ص 109 – 111</span></h2>
+  <div class="note"><b>🗺 خريطة مفاهيم الوحدة:</b> <b>السلوك</b> (فطري · متعلّم) وأسبابه (مثيرات داخلية وخارجية) وأنواعه (الحصول على الغذاء، الدفاع عن النفس، رعاية الصغار، التلاؤم مع تغيّرات الفصول) ← <b>التكيّف</b> (تركيبي · سلوكي) في النباتات والحيوانات ← عدم التكيّف قد يؤدّي إلى <b>الانقراض</b> ← نعرف الكائنات المنقرضة من <b>الأحافير</b> (قوالب · بقايا محفوظة · آثار أحفورية).</div>
+  <h3>1. أكتب المفهوم المناسب لكلّ جملة من الجمل الآتية</h3>
+  <div id="u1"></div>
+  <h3>2. أختار رمز الإجابة الصحيحة في ما يأتي</h3>
+  <div id="u2"></div>
+  <h3>3. المهارات العلمية</h3>
+  <div id="u3"></div>
+  <h3>10) أنظّم معلوماتي حول التكيّف ضمن المخطّط</h3>
+  <div id="u10"></div>
+  <h3>11) أتأمّل الصور، وأحدّد سبب السلوك في كلّ منها</h3>
+  <div id="u11"></div>
+  <div id="u1214"></div>
+  <h3>15) أقارن بين السلوك الفطري والمتعلّم، من حيث الأوجه المبيّنة في الجدول</h3>
+  <div id="u15"></div>
+  <h3>16) أملأ الفراغ في المخطّط بناءً على دراستي التحفّر (طرائق التحفّر)</h3>
+  <div id="u16"></div>
+</section>
+
+<section class="sec" id="tm">
+  <h2><span class="num">8</span>أسئلة تحاكي الاختبارات الدولية TIMSS <span class="book">كتاب الأنشطة ص 51 – 52</span></h2>
+  <div id="t1"></div>
+  <div class="prob"><b>2.</b>
+    <div class="passage">في المؤتمر السنوي العالمي لتنظيم صيد الحيتان، الذي عُقد في كوريا الجنوبية في حزيران عام <bdi>2013 م</bdi>، كان التركيز على واقع البيئة البحرية في مضيق جبل طارق؛ إذ إنّها غنية بالكائنات الحيّة البحرية الفريدة وبالحيتان خاصّة. وبعض هذه الكائنات معرّض لخطر الانقراض نتيجة الصيد الجائر، وتلوّث المياه بالنفط، والمخاطر الناجمة عن الاصطدام بالسفن التي تعبر المضيق، والتي يزيد عددها على <bdi>200</bdi> سفينة يوميًّا. ويعتقد بعض العلماء أنّ مرور السفن عبر المضيق لا يشكّل خطرًا على حياة الحيتان؛ إذ إنّ الحيتان تتعايش مع السفن بصورة جيّدة، لأنّ السفن تسير في طرق محدّدة سابقًا، والحيتان قادرة على معرفة مسار السفن بدقّة. ويقول العلماء: إنّ الحيتان تلتهم الكثير من العوالق المجهرية الدقيقة التي كثيرًا ما تكون مسمّمة بفعل النفط المتسرّب من السفن؛ لذا، يجب المحافظة على نقاء مياه البحر وسلامة العوالق لضمان حياة الحيتان.</div>
+    <div id="t2"></div>
+  </div>
+  <div class="nextnav">
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%209%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%86%D8%AD%D9%86%20%D8%B9%D9%84%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A3%D8%AD%D8%A7%D9%81%D9%8A%D8%B1.html"><small>تجربة الدرس</small><b>نحن علماء الأحافير</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%209%20-%20%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1%20%D8%B9%D9%84%D9%85%D9%8A%20-%20%D8%A3%D8%AB%D8%B1%20%D8%A7%D9%84%D8%B6%D9%88%D8%A1%20%D9%81%D9%8A%20%D8%AD%D8%AC%D9%85%20%D8%A3%D9%88%D8%B1%D8%A7%D9%82%20%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA.html"><small>استقصاء علمي</small><b>أثر الضوء في حجم أوراق النبات</b></a>
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%208%20-%20%D8%A7%D9%84%D8%AA%D9%83%D9%8A%D9%81%20%D9%88%D8%A7%D9%84%D8%A7%D9%86%D9%82%D8%B1%D8%A7%D8%B6.html"><small>الدرس السابق</small><b>الدرس 8: التكيّف والانقراض</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2') showPart('p2');
+
+/* ---------- KWL (local only) ---------- */
+['k1','k2','k3'].forEach(k=>{ const t=$('#'+k); try{ t.value=localStorage.getItem('ka2-l9-'+k)||''; }catch(e){} t.oninput=()=>{ try{ localStorage.setItem('ka2-l9-'+k,t.value); }catch(e){} }; });
+
+/* ---------- PART 1 ---------- */
+LX.open('#linkQ',[
+ {q:'ما الخصائص التي تعرفها عن الكائنات الحيّة؟',lvl:1,a:'النموّ، التكاثر، التغذية، الحركة، التنفّس، الإحساس والاستجابة... (دليل المعلم: النموّ، التكاثر...).'},
+ {q:'اذكر كائنات حيّة لم تعد موجودة في هذا الزمن نتيجة انقراضها.',lvl:1,a:'الديناصورات (دليل المعلم)، ومنها أيضًا الماموث الصوفي والنمر السيفي.'},
+ {q:'كيف توصّل العلماء إلى معرفة الكائنات الحيّة التي عاشت قبل ملايين السنين، على الرغم من أنّها انقرضت منذ زمن؟',lvl:2,a:'عن طريق <b>دراسة الأحافير</b> (دليل المعلم).'}]);
+
+LX.quiz('#chk1',[{q:'الأحافير هي:',o:['بقايا أو آثار محفوظة لكائنات حيّة عاشت قديمًا وماتت قبل ملايين السنين','صخور رسوبية قديمة لا تحتوي على أيّ بقايا','كائنات حيّة تعيش اليوم في الكهوف','معادن تتبلور على شكل أغصان'],a:0,lvl:1,why:'أتحقّق (دليل المعلم): بقايا أو آثار محفوظة لكائنات حيّة عاشت قديمًا وماتت قبل ملايين السنين.'},
+ {q:'وُجد ماموث صوفي محفوظًا بجلده وشعره. أين وُجد على الأرجح؟',o:['في الجليد','في بركة نفط','في الكهرمان','على سطح صخرة مكشوفة'],a:0,lvl:1,why:'الماموث الصوفي (نوع منقرض من الفيلة) وُجد محفوظًا في الجليد، والبرودة أوقفت التحلّل.'}]);
+
+LX.open('#storyQ',[{q:'تخيّل أنّك واحدة من الحشرات في الشكل (17). اكتب قصّة قصيرة (5 أسطر) تحكي فيها كيف حُفظتِ في الكهرمان.',lvl:3,a:'نموذج: «كنتُ أطير بين أشجار الصنوبر قبل ملايين السنين، وحططتُ على جذع شجرة يسيل منه صمغ لامع. علقت أرجلي في الصمغ اللزج، وحاولت الإفلات فلم أستطع. انساب الصمغ فوق جسمي وغطّاني كلّي، فلم يصل إليّ الهواء ولا المحلّلات. مرّت ملايين السنين ودُفن الصمغ في التربة وتصلّب وأصبح كهرمانًا، وها أنا اليوم أظهر بتفاصيل أجنحتي وقرون استشعاري في متحف!»<br>الأفكار العلمية المطلوبة: صمغ لزج يُحيط بالحشرة ← يمنع الهواء والمحلّلات ← يتصلّب عبر الزمن ← كهرمان.'}]);
+
+LX.quiz('#ambQ',[{q:'⭐ في أحد الأفلام، استخرج العلماء دم ديناصور من بعوضة في الكهرمان وأعادوا الديناصورات إلى الحياة. لماذا يعدّ ذلك غير ممكن علميًّا اليوم؟',o:['لأنّ المادّة الوراثية (DNA) تتحلّل مع الزمن، ولا تبقى صالحة ملايين السنين','لأنّ البعوض لم يكن موجودًا زمن الديناصورات','لأنّ الكهرمان يذيب كلّ ما بداخله','لأنّ الديناصورات لم يكن لها دم'],a:0,lvl:3,noShuffle:true,why:'المادّة الوراثية جزيء هشّ يتفكّك تدريجيًّا حتى في أفضل ظروف الحفظ. وأقدم مادّة وراثية استخرجها العلماء حتى اليوم عمرها نحو مليوني سنة فقط، بينما انقرضت الديناصورات قبل نحو <bdi>66</bdi> مليون سنة.'}]);
+
+LX.open('#doughQ',[{q:'شكّلنا من معجون الأطفال أشكالًا لحيوانات. كيف يمكن الاحتفاظ بهذه النماذج أطول مدّة ممكنة؟ فكّر في البيئات التي تشكّلت فيها الأحافير.',lvl:2,a:'نمنع وصول <b>الهواء</b> إليها؛ بحفظها في وعاء محكم الإغلاق أو تغليفها، أو حفظها في البرودة (كما يُحفظ الماموث في الجليد). فإذا تُركت معرّضة للهواء تجفّ وتتشقّق وتتلف.<br>وكذلك الكائن الحيّ بعد موته: إذا تعرّض للهواء والمحلّلات تحلّل، وإذا دُفن بسرعة بعيدًا عنهما أمكن أن يُحفظ. وهذا هو مفهوم <b>التحفّر</b> (دليل المعلم).'}]);
+
+/* mold stepper */
+const MS=[
+ {t:'1. الموت',m:'تموت صدفة بحرية وتستقرّ على قاع البحر. تبدأ المادّة الرخوة (الجسم الطريّ داخلها) بالتحلّل.'},
+ {t:'2. الدفن',m:'تغطّيها الرسوبيات (الطين والرمل) <b>بسرعة</b>؛ فتُعزل عن الهواء والمحلّلات. وهذا أهمّ شرط للتحفّر.'},
+ {t:'3. التصلّب',m:'تتراكم طبقات فوقها، ويزداد الضغط عبر آلاف السنين، فتتصلّب الرسوبيات وتصبح <b>صخرًا رسوبيًّا</b> حول الصدفة.'},
+ {t:'4. الذوبان',m:'تتخلّل المياه مسامّ الصخر وتُذيب الهيكل الصلب (الصدفة) ببطء، فيبقى <b>تجويف</b> يعكس شكلها الخارجي: هذا هو <b>القالب</b>.'},
+ {t:'⭐ 5. المصبوب',m:'⭐ إذا تسرّبت مياه محمّلة بالمعادن إلى التجويف وترسّبت فيه، يمتلئ القالب ويتكوّن <b>مصبوب</b>: نسخة صخرية بشكل الصدفة.'},
+ {t:'6. الاكتشاف',m:'ترفع حركات الأرض الصخور، وتزيل عوامل التعرية الطبقات العليا، فيظهر الصخر وفيه القالب، ويجده عالم الأحافير.'}];
+let mi=0;
+$('#mSt').innerHTML=MS.map((s,i)=>'<button class="chip" type="button" data-i="'+i+'">'+s.t+'</button>').join('');
+$$('#mSt .chip').forEach(c=>c.onclick=()=>{ mi=+c.dataset.i; drawMold(); });
+function shellPath(x,y,s,fill,stroke){ let p='<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0 C -30 -4 -36 -34 0 -42 C 36 -34 30 -4 0 0 Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>'; for(let k=-3;k<=3;k++) p+='<path d="M0 -2 L'+(k*10)+' -38" stroke="'+stroke+'" stroke-width="1.2" opacity=".7"/>'; return p+'</g>'; }
+function drawMold(){ const i=mi; let s='';
+  s+='<rect width="360" height="240" fill="'+(i>=5?'#dfeefa':'#cfe8f3')+'"/>';
+  if(i<5){ s+='<rect y="0" width="360" height="'+(i>=2?60:110)+'" fill="#7fb8d6" opacity=".55"/>'; }
+  const floor=i<5?150:110;
+  // sediment layers
+  const nL=i===0?0:(i===1?1:4);
+  for(let k=0;k<nL;k++){ const y=floor-30-k*22; s+='<rect x="0" y="'+y+'" width="360" height="'+(k===0?60:22)+'" fill="'+['#c9ab7a','#b89566','#d3b98c','#a88457'][k%4]+'" opacity="'+(i>=2?1:.85)+'"/>'; }
+  s+='<rect x="0" y="'+floor+'" width="360" height="'+(240-floor)+'" fill="'+(i>=2?'#9d7b4c':'#c2a170')+'"/>';
+  if(i>=2) for(let k=0;k<26;k++) s+='<circle cx="'+((k*53)%360)+'" cy="'+(floor+10+(k*37)%60)+'" r="1.6" fill="#6e5432"/>';
+  const sx=180, sy=floor+ (i===0?0:4);
+  if(i<=2) s+=shellPath(sx,sy,1.2,i===0?'#f3e2c4':'#e8d4ad','#8a6a3a');
+  if(i===3||i===5) s+=shellPath(sx,sy,1.2,'#5e4526','#3b2a14')+'<text x="'+sx+'" y="'+(sy+22)+'" font-size="12" text-anchor="middle" fill="#fff">قالب (تجويف)</text>';
+  if(i===4) s+=shellPath(sx,sy,1.2,'#a9b4bf','#55606b')+'<text x="'+sx+'" y="'+(sy+22)+'" font-size="12" text-anchor="middle" fill="#fff">مصبوب (معادن)</text>';
+  if(i===3) for(let k=0;k<6;k++) s+='<path d="M'+(120+k*24)+' '+(floor-60)+' q6 20 0 40" stroke="#2f8fd6" stroke-width="2" fill="none" opacity=".8"/>';
+  if(i===0) s+='<text x="'+(sx+60)+'" y="'+(sy-30)+'" font-size="18">🦠</text>';
+  if(i===5){ s+='<text x="60" y="60" font-size="34">🔨</text><text x="280" y="58" font-size="30">🧑‍🔬</text>'; }
+  s+='<text x="10" y="232" font-size="12" fill="#fff" font-weight="700">'+MS[i].t+'</text>';
+  $('#mold').innerHTML=s; $('#mMsg').innerHTML=MS[i].m;
+  $$('#mSt .chip').forEach((c,k)=>c.classList.toggle('on',k===i)); }
+$('#mNext').onclick=()=>{ mi=Math.min(MS.length-1,mi+1); drawMold(); };
+$('#mPrev').onclick=()=>{ mi=Math.max(0,mi-1); drawMold(); };
+drawMold();
+LX.quiz('#moldQ',[{q:'لماذا يجب أن تُدفن الصدفة <b>بسرعة</b> بعد موتها حتى يتكوّن القالب؟',o:['لمنع تعرّضها للهواء والمحلّلات والتيارات التي تكسرها','لكي تذوب بسرعة','لكي تكبر قبل أن تتصلّب','لكي تتحوّل إلى نفط'],a:0,lvl:2,why:'الدفن السريع يعزلها عن الهواء والمحلّلات، وهو أوّل شروط التحفّر.'},
+ {q:'⭐ أحفورة «قالب» لصدفة: ماذا يوجد فيها فعلًا من مادّة الصدفة الأصلية؟',o:['لا شيء تقريبًا؛ فهي فراغ بشكل الصدفة بعد أن أذابتها المياه','الصدفة كاملة بلونها الأصلي','الجسم الرخو للحيوان فقط','الصدفة مع الحيوان داخلها'],a:0,lvl:3,noShuffle:true,why:'القالب طبعة (تجويف) تعكس الشكل الخارجي فقط؛ أمّا مادّة الصدفة فقد ذابت.'}]);
+
+LX.quiz('#chk2',[{q:'ما شروط التحفّر؟',o:['دفن الكائن الحيّ بعد موته مباشرة منعًا لتعرّضه للهواء أو المحلّلات، ووجود أجزاء صلبة في جسمه','ترك الكائن الحيّ مكشوفًا تحت الشمس مدّة طويلة','أن يكون الكائن الحيّ صغيرًا جدًّا فقط','أن يموت الكائن الحيّ في الهواء الطلق قرب الأشجار'],a:0,lvl:1,why:'أتحقّق (دليل المعلم): دفن الكائن الحيّ بعد موته مباشرة منعًا لتعرّضه للهواء أو المحلّلات، ووجود أجزاء صلبة يزيد من احتمالية حفظه.'}]);
+
+LX.sorter('#sort1',{title:'صنّف الأحافير الآتية حسب طريقة تحفّرها:',bins:[{id:'m',label:'🪨 قوالب',color:'#8a6a3a'},{id:'r',label:'🧊 بقايا محفوظة',color:'#2f6fd6'},{id:'t',label:'👣 آثار أحفورية',color:'#0e9f8e'}],
+ items:[{t:'طبعة ثلاثي الفصوص (التريلوبيت) في الصخر',bin:'m'},{t:'تجويف بشكل صدفة داخل صخر جيري',bin:'m'},{t:'طبعة الشكل الخارجي لهيكل قوقعة بعد ذوبانها',bin:'m'},{t:'ماموث صوفي في الجليد',bin:'r'},{t:'حشرات في الكهرمان',bin:'r'},{t:'نمر سيفي في بركة نفط',bin:'r'},{t:'طبعات أقدام ديناصور',bin:'t'},{t:'جحور ديدان في صخر رسوبي',bin:'t'},{t:'ممرّات زحف كائن على الطين المتصلّب',bin:'t'}],
+ why:'القالب طبعة الهيكل الصلب بعد ذوبانه، والبقايا المحفوظة جسم الكائن أو أجزاؤه في مادّة تمنع الهواء والمحلّلات، والآثار تصف نشاط الكائن لا جسمه.'});
+
+LX.quiz('#pseudoQ',[{q:'وجد طالب على سطح حجر جيري رسومًا سوداء دقيقة تشبه أغصان شجرة صغيرة. ما الاستنتاج الأدقّ؟',o:['قد تكون أحفورة مزيّفة: تبلور أكاسيد المنغنيز على شكل أغصان، ولا بدّ من فحصها قبل الحكم','هي حتمًا أحفورة نبات لأنّ شكلها يشبه الأغصان','هي آثار أقدام طائر','هي قالب لصدفة'],a:0,lvl:3,noShuffle:true,why:'التشابه في الشكل وحده لا يكفي. أكاسيد المنغنيز تتبلور غالبًا على شكل شجيرات دقيقة (تُسمّى «التشجّرات») وهي ليست أحافير.'}]);
+
+/* ---------- fossilization lab ---------- */
+const FX={ // [base%, type, msg]
+ shell:{sea:[85,'قالب','الصدفة صلبة، ودُفنت بسرعة تحت الطين بعيدًا عن الهواء والمحلّلات، ثم قد تُذيبها المياه المتخلّلة فيبقى <b>قالب</b> يعكس شكلها.'],land:[8,'—','على سطح الأرض المكشوف تتعرّض الصدفة للهواء والشمس والأمطار فتتفتّت قبل أن تُدفن.'],resin:[0,'غير ممكن','الصدفة البحرية أكبر من قطرة الصمغ، وهي لا تعيش على الأشجار أصلًا!'],ice:[0,'غير واقعي','الأصداف البحرية لا تعيش في مناطق الجليد الدائم على اليابسة.'],tar:[30,'بقايا محفوظة','قد تُحفظ قوقعة (حلزون برّي مثلًا) في القار، لكنّ الأصداف البحرية لا تصل إلى برك النفط عادة.']},
+ fish:{sea:[65,'قالب أو هيكل في الصخر','هيكل السمكة العظمي صلب، ودفنها السريع في الطين الناعم يحفظ شكلها، فيظهر هيكلها مطبوعًا في الصخر.'],land:[2,'—','تأكلها الحيوانات القمّامة وتحلّلها المحلّلات بسرعة.'],resin:[0,'غير ممكن','السمكة أكبر من قطرة الصمغ، ولا تعيش على الأشجار.'],ice:[35,'بقايا محفوظة','قد تُحفظ إذا تجمّدت بسرعة، لكنّ هذا نادر لأنّ الأسماك تعيش في الماء السائل.'],tar:[15,'بقايا محفوظة','نادر؛ فالأسماك لا تعيش قرب برك النفط عادة.']},
+ insect:{sea:[6,'طبعة نادرة','جسم الحشرة صغير وغير صلب، ونادرًا ما يُحفظ في رسوبيات البحر.'],land:[1,'—','جسمها رخو صغير، فتتحلّل أو تؤكل خلال أيام.'],resin:[90,'بقايا محفوظة (كهرمان)','يلتصق الصمغ بالحشرة ويغلّفها ويمنع الهواء والمحلّلات، ثم يتصلّب ويصبح <b>كهرمانًا</b>: تُحفظ الحشرة كاملة بتفاصيلها الدقيقة!'],ice:[25,'بقايا محفوظة','قد تُحفظ في الجليد، لكن الحشرات قليلة في البيئات المتجمّدة.'],tar:[45,'بقايا محفوظة','تعلق الحشرة في القار اللزج فتُحفظ.']},
+ jelly:{sea:[2,'طبعة نادرة جدًّا','قنديل البحر بلا أجزاء صلبة (معظم جسمه ماء)، فيتحلّل بسرعة كبيرة. ولا يُحفظ إلّا نادرًا جدًّا طبعةً في طين ناعم جدًّا.'],land:[0,'—','يجفّ ويتحلّل خلال ساعات.'],resin:[0,'غير ممكن','قنديل البحر يعيش في البحر، ولا يصل إلى صمغ الأشجار.'],ice:[0,'غير واقعي','قنديل البحر لا يعيش في الجليد الدائم على اليابسة.'],tar:[0,'غير واقعي','لا يصل قنديل البحر إلى برك النفط.']},
+ mam:{sea:[15,'عظام في الصخر','جسم ضخم يصعب دفنه بسرعة في البحر، لكن قد تُحفظ عظامه الصلبة.'],land:[4,'—','تأكله القمّامات وتتحلّل أنسجته وتتبعثر عظامه قبل أن تُدفن.'],resin:[0,'غير ممكن','الماموث أكبر بكثير من قطرة الصمغ!'],ice:[90,'بقايا محفوظة','البرودة الشديدة توقف نشاط المحلّلات، فيُحفظ الماموث كاملًا بجلده وشعره وأنسجته الرخوة.'],tar:[75,'بقايا محفوظة','يعلق الحيوان في القار اللزج ويغوص فيه، فيمنع النفط وصول الهواء والمحلّلات إلى عظامه (مثل النمر السيفي).']}};
+const TAU={shell:120,fish:8,insect:2,jelly:0.6,mam:6};
+const EM={shell:'🐚',fish:'🐟',insect:'🦟',jelly:'🪼',mam:'🦣'};
+const FS={o:'shell',e:'sea',d:0,seen:{}};
+function fchips(id,key){ $$(id+' .chip').forEach(c=>c.onclick=()=>{ $$(id+' .chip').forEach(x=>x.classList.toggle('on',x===c)); FS[key]=c.dataset.v; fdraw(); }); }
+fchips('#fO','o'); fchips('#fE','e');
+$('#fD').oninput=()=>{ FS.d=+$('#fD').value; fdraw(); };
+function fprob(){ const r=FX[FS.o][FS.e]; return {p:r[0]*Math.exp(-FS.d/TAU[FS.o]),t:r[1],m:r[2],base:r[0]}; }
+function fdraw(){ const R=fprob(), e=FS.e; let s='';
+  const bg={sea:'#bfe0ee',land:'#fbe9c6',resin:'#e6f2df',ice:'#eef6fc',tar:'#e8e2d6'}[e];
+  s+='<rect width="360" height="220" fill="'+bg+'"/>';
+  if(e==='sea'){ s+='<rect y="150" width="360" height="70" fill="#b89566"/>'; const cov=Math.max(0,1-FS.d/30); s+='<rect y="'+(150-24*cov)+'" width="360" height="'+(24*cov)+'" fill="#c9ab7a" opacity=".9"/>'; }
+  if(e==='land'){ s+='<circle cx="310" cy="40" r="22" fill="#f6b73c"/><rect y="160" width="360" height="60" fill="#d9b77e"/>'+(FS.d>3?'<text x="70" y="130" font-size="28">🦅</text><text x="250" y="150" font-size="22">🐜</text>':''); }
+  if(e==='resin'){ s+='<rect x="140" y="0" width="80" height="220" fill="#8a6a3a"/><path d="M190 40 q10 60 0 120 q-14 30 -6 50" stroke="#e8a33c" stroke-width="22" fill="none" stroke-linecap="round" opacity=".85"/>'; }
+  if(e==='ice'){ s+='<rect y="120" width="360" height="100" fill="#dbeefa" stroke="#a9cbe3"/>'+[30,90,250,320].map(x=>'<text x="'+x+'" y="40" font-size="16" fill="#9bb7d4">❄</text>').join(''); }
+  if(e==='tar'){ s+='<ellipse cx="180" cy="170" rx="160" ry="40" fill="#1f1b16"/><ellipse cx="150" cy="160" rx="40" ry="6" fill="#3a332b"/>'; }
+  const ox=e==='resin'?190:180, oy=e==='resin'?120:(e==='sea'?148:(e==='tar'?175:(e==='ice'?160:158)));
+  const decay=1-Math.exp(-FS.d/Math.max(1,TAU[FS.o]));
+  s+='<text x="'+ox+'" y="'+oy+'" font-size="'+(FS.o==='mam'?48:34)+'" text-anchor="middle" opacity="'+(1-0.75*decay).toFixed(2)+'">'+EM[FS.o]+'</text>';
+  if(decay>0.3) s+='<text x="'+(ox+34)+'" y="'+(oy-26)+'" font-size="18">🦠</text>';
+  s+='<text x="10" y="18" font-size="12" fill="#333">بعد '+FS.d+' يوم من الموت</text>';
+  $('#fos').innerHTML=s;
+  const p=R.p; $('#fP').innerHTML='<bdi>'+(p<1&&p>0?p.toFixed(1):Math.round(p))+'%</bdi>'; $('#fT').innerHTML=p<0.5?'—':R.t;
+  const bar=$('#fM'); bar.style.width=Math.min(100,p)+'%'; bar.style.background=p>=60?'var(--ok,#1aa36b)':(p>=20?'#f0a43c':'#d6453d');
+  let msg=R.m; if(FS.d>0&&R.base>0){ msg+=' <br>⏳ تأخّر الدفن '+FS.d+' يوم'+(p<R.base*0.5?': بدأت المحلّلات عملها فقلّ الاحتمال كثيرًا'+(FS.o==='shell'?'':'، خاصّة للأنسجة الرخوة')+'.':(FS.o==='shell'?': الصدفة صلبة، فلم يتأثّر الاحتمال كثيرًا.':'.')); }
+  $('#fMsg').innerHTML=msg; $('#f100r').textContent='';
+  if(p>80) FS.seen.hi=1; if(FS.o==='jelly') FS.seen.jelly=1; if(FS.d>=20&&FS.o!=='shell'&&R.base>=50) FS.seen.delay=1; if(FS.o==='insect'&&FS.e==='resin') FS.seen.amber=1; if(FS.e==='land') FS.seen.land=1;
+  const M=[['احصل على احتمال تحفّر أكبر من <bdi>80%</bdi>.',FS.seen.hi],['اكتشف لماذا تندر أحافير قنديل البحر.',FS.seen.jelly],['اكتشف ماذا يحدث للاحتمال إذا تأخّر الدفن 20 يومًا لكائن جسمه رخو.',FS.seen.delay],['كوّن أحفورة مثل الشكل (17).',FS.seen.amber],['جرّب سطح الأرض المكشوف.',FS.seen.land]];
+  $('#fMis').innerHTML='<b>🎯 المهمّات:</b><br>'+M.map((m,i)=>(m[1]?'✅ ':'⬜ ')+(i+1)+'. '+m[0]).join('<br>'); }
+$('#f100').onclick=()=>{ const p=fprob().p/100; let n=0; for(let i=0;i<100;i++) if(Math.random()<p) n++; $('#f100r').innerHTML='من 100 '+'كائن مثله: تحفّر <b>'+n+'</b>، وتحلّل أو تلف <b>'+(100-n)+'</b>.'+(n===0?' لهذا لا نجد أحافير لكلّ الكائنات التي عاشت!':''); };
+fdraw();
+LX.quiz('#fosQ',[{q:'بناءً على المختبر: أيّ الكائنات الآتية <b>أقلّ</b> احتمالًا لأن يترك أحفورة؟',o:['قنديل البحر','الصدفة البحرية','السمكة','الماموث في الجليد'],a:0,lvl:2,why:'لا يمتلك أجزاء صلبة، ويتحلّل بسرعة كبيرة.'},
+ {q:'⭐ يقول العلماء إنّ «سجلّ الأحافير ناقص». ماذا يقصدون؟',o:['أنّ نسبة صغيرة جدًّا من الكائنات التي عاشت قديمًا تحفّرت، وأغلبها ذوات أجزاء صلبة دُفنت بسرعة؛ فالأحافير لا تمثّل كلّ الكائنات','أنّ الأحافير كلّها مزيّفة','أنّ العلماء أضاعوا كثيرًا من الأحافير في المتاحف','أنّ الكائنات القديمة لم يكن لها أجزاء صلبة'],a:0,lvl:3,noShuffle:true,why:'شروط التحفّر لا تتحقّق إلّا نادرًا؛ لذلك نعرف عن الكائنات ذات الأصداف والعظام أكثر بكثير ممّا نعرف عن ذوات الأجسام الرخوة.'}]);
+
+LX.quiz('#sumQ',[
+ {q:'العملية التي تؤدّي إلى تكوّن الأحفورة ضمن شروط محدّدة تُسمّى:',o:['التحفّر','التحنيط','التحلّل','الانقراض'],a:0,lvl:1,why:'التحفّر Fossilization.'},
+ {q:'الطبعة الخارجية للهيكل الصلب داخل الصخر، التي تعكس شكل هيكل الكائن الحيّ:',o:['القالب','البقايا المحفوظة','الأثر الأحفوري','الكهرمان'],a:0,lvl:1,why:'القوالب Molds.'},
+ {q:'طبعات أقدام ديناصور في صخر رسوبي، مثال على:',o:['الآثار الأحفورية','القوالب','البقايا المحفوظة','الأحافير المزيّفة'],a:0,lvl:1,why:'الآثار الأحفورية تصف نشاط الكائن الحيّ وما يدلّ على وجوده.'},
+ {q:'لماذا يزيد وجود أجزاء صلبة في جسم الكائن الحيّ من احتمالية حفظه؟',o:['لأنّ الأجزاء الرخوة أكثر عرضة للتحلّل، والأجزاء الصلبة تحتفظ بشكل الجسم مدّة أطول','لأنّ الأجزاء الصلبة تجذب الرسوبيات إليها','لأنّ الأجزاء الصلبة لا تحتاج إلى دفن','لأنّ الأجزاء الصلبة تذوب بسرعة'],a:0,lvl:2,why:'دليل المعلم: الأجزاء الرخوة عرضة أكثر للتحلّل، ووجود أجزاء صلبة يساعد على الاحتفاظ بشكل جسم الكائن الحيّ.'}]);
+
+/* ---------- PART 2 ---------- */
+LX.open('#f2fQ',[{q:'ناقش زميلك: ما أهمية الأحافير؟ وما الذي استفاده الإنسان من دراستها؟',lvl:2,a:'من أهمّيتها (كتاب الطالب ودليل المعلم): تعرّف الخصائص التركيبية والسلوكية للكائنات الحيّة التي عاشت قديمًا، ووصف علاقتها ببيئاتها، واستنتاج تنوّع النباتات والحيوانات باختلاف الزمان والمكان، وتقدير أعمار الصخور.<br>⭐ ومن فوائدها العملية أيضًا: البحث عن النفط (فبعض الأحافير الدقيقة تدلّ على طبقات النفط)، ومعرفة مناخ الأرض قديمًا، وفهم أسباب الانقراض لحماية الأنواع اليوم.'}]);
+
+LX.open('#chk3',[{q:'أحدّد أهمية الأحافير.',lvl:2,a:'(دليل المعلم) تعرّف الخصائص التركيبية والخصائص السلوكية للكائنات الحيّة التي عاشت في العصور القديمة، ووصف العلاقات بين هذه الكائنات والبيئات التي عاشت فيها، واستنتاج تنوّع مجموعات النباتات والحيوانات التي عاشت قديمًا باختلاف الزمان والمكان، وتمكّن العلماء من تقدير أعمار الصخور معتمدين على مبدأ تعاقب الأحافير والمضاهاة.'}]);
+
+LX.open('#mumQ',[{q:'ما الفرق بين التحفّر والتحنيط؟',lvl:3,a:'<b>التحنيط</b> عملية يقوم بها <b>الإنسان</b> لحفظ الجثّة؛ فقد كان المصريون القدماء يُزيلون الأعضاء الداخلية، ويجفّفون الجثّة بالأملاح (النطرون)، ويلفّونها باللفائف، فتبقى الأنسجة الأصلية محفوظة آلاف السنين.<br><b>التحفّر</b> عملية <b>طبيعية</b> تحدث دون تدخّل الإنسان، وتستغرق آلاف إلى ملايين السنين، وغالبًا لا تبقى فيها مادّة الكائن الأصلية؛ بل طبعتها (قالب) أو آثاره، إلّا في البقايا المحفوظة كالكهرمان والجليد والنفط.<br>⭐ يتشابهان في الفكرة نفسها: منع التحلّل بإبعاد الماء والهواء والمحلّلات.'}]);
+
+/* teeth */
+LX.quiz('#teethQ',[{q:'السنّ (أ) منحنية حادّة وحوافها مسنّنة كالمنشار. على الأرجح كان صاحبها:',o:['آكل لحوم يمزّق فرائسه','آكل أعشاب يطحن النباتات','يتغذّى على الرحيق','لا أسنان له'],a:0,lvl:2,why:'الحافّة المسنّنة تقطع اللحم كالسكّين، والانحناء يمنع الفريسة من الإفلات.'},
+ {q:'السنّ (ب) عريضة مسطّحة ذات نتوءات. على الأرجح كان صاحبها:',o:['آكل أعشاب يطحن النباتات القاسية','آكل لحوم','يبتلع الأسماك كاملة','يمتصّ الدم'],a:0,lvl:2,why:'السطح العريض ذو النتوءات يعمل كالرحى لطحن الأوراق والأعشاب (مثل أضراس الماموث).'},
+ {q:'⭐ السنّ (ج) مخروطية مدبّبة ملساء، ووُجدت في صخر فيه أحافير أسماك كثيرة وأصداف بحرية. ماذا تستنتج؟',o:['كان صاحبها مفترسًا بحريًّا يُمسك الفرائس الزلقة كالأسماك ويبتلعها، وكانت المنطقة بحرًا','كان يطحن الأعشاب في صحراء','كان يأكل الحشرات على الأشجار','لا يمكن استنتاج أيّ شيء من السنّ'],a:0,lvl:3,noShuffle:true,why:'الأسنان المخروطية تُمسك ولا تقطع (مثل التماسيح والدلافين)، والأحافير المرافقة (أسماك وأصداف) تدلّ على بيئة بحرية. هكذا يربط العلماء الكائن ببيئته.'}]);
+
+/* trackway */
+function tdraw(){ const FL=+$('#tF').value/100, SL=+$('#tS').value; const h=4*FL; const v=0.25*Math.sqrt(9.8)*Math.pow(SL,1.67)*Math.pow(h,-1.17); const r=SL/h;
+  $('#tFV').innerHTML=Math.round(FL*100)+' cm'; $('#tSV').innerHTML=SL+' m'; $('#tH').innerHTML='<bdi>'+h.toFixed(1)+' m</bdi>'; $('#tV').innerHTML='<bdi>'+(v*3.6).toFixed(1)+' km/h</bdi>';
+  const g=r<2?'يمشي 🚶':(r<2.9?'يهرول':'يركض 🏃'); $('#tG').innerHTML=g+' <span class="mini">(<bdi>SL/h = '+r.toFixed(2)+'</bdi>)</span>';
+  $('#tMsg').innerHTML=r<2?'الخطوات قصيرة نسبة إلى طول الساق: حركة هادئة.':(r<2.9?'خطوات أطول: سرعة متوسّطة.':'خطوات طويلة جدًّا نسبة إلى طول الساق: كان <b>يركض</b>؛ ربّما يطارد فريسة أو يهرب!');
+  const sc=36; let s='<rect width="360" height="200" fill="#d8c19a"/><rect width="360" height="200" fill="url(#none)"/>';
+  for(let k=0;k<30;k++) s+='<circle cx="'+((k*67)%360)+'" cy="'+((k*41)%200)+'" r="1.5" fill="#b49b72"/>';
+  const L=FL*sc*1.4; let x=20, side=0;
+  while(x<350){ const y=side?118:82; s+='<g transform="translate('+x.toFixed(1)+' '+y+') rotate(90)"><path d="M0 '+(L*0.5)+' L0 0 M0 0 L'+(-L*0.35)+' '+(-L*0.5)+' M0 0 L0 '+(-L*0.6)+' M0 0 L'+(L*0.35)+' '+(-L*0.5)+'" stroke="#6e5432" stroke-width="'+Math.max(3,L*0.22).toFixed(1)+'" stroke-linecap="round" fill="none"/></g>'; x+=SL*sc/2; side=1-side; }
+  const x1=20, x2=20+SL*sc; if(x2<350){ s+='<line x1="'+x1+'" y1="160" x2="'+x2+'" y2="160" stroke="#d6453d" stroke-width="2"/><line x1="'+x1+'" y1="152" x2="'+x1+'" y2="168" stroke="#d6453d" stroke-width="2"/><line x1="'+x2+'" y1="152" x2="'+x2+'" y2="168" stroke="#d6453d" stroke-width="2"/><text x="'+((x1+x2)/2)+'" y="182" font-size="12" text-anchor="middle" fill="#d6453d">طول الخطوة '+SL+' m</text>'; }
+  s+='<text x="350" y="194" font-size="11" text-anchor="end" fill="#5e4a2c">مقياس الرسم: 1 m ≈ '+sc+' px</text>';
+  $('#trk').innerHTML=s; }
+$('#tF').oninput=tdraw; $('#tS').oninput=tdraw; tdraw();
+LX.quiz('#trkQ',[{q:'مساران لطبعات أقدام الديناصور نفسه: طول الخطوة في الأوّل <bdi>2 m</bdi>، وفي الثاني <bdi>6 m</bdi>. ماذا تستنتج؟',o:['كان يمشي في المسار الأوّل، ويركض في الثاني','كان يركض في المسار الأوّل، ويمشي في الثاني','المساران لديناصورين مختلفين حتمًا','لا علاقة لطول الخطوة بالسرعة'],a:0,lvl:2,why:'بالساق نفسها، كلّما طالت الخطوة زادت السرعة. وهذا مثال على أنّ الآثار الأحفورية تصف <b>نشاط</b> الكائن الحيّ (سلوكه).'},
+ {q:'⭐ وُجدت عشرات المسارات المتوازية لطبعات أقدام ديناصورات من النوع نفسه، تسير في الاتّجاه نفسه وفي الوقت نفسه تقريبًا. ما السلوك الذي تدلّ عليه؟',o:['أنّها كانت تعيش وتتنقّل في قطعان (سلوك جماعي)','أنّها كانت تعيش منفردة','أنّها كانت تطير','أنّها كانت تسبت'],a:0,lvl:3,noShuffle:true,why:'هكذا استنتج العلماء أنّ بعض الديناصورات كانت تتحرّك في قطعان، مثل الخيول البرّية اليوم (دفاعًا عن النفس).'}]);
+
+/* correlation */
+(function(){ const A=[['#c9ab7a','سنّ قرش 🦈'],['#b89566','أمونيت 🐚'],['#a88457','ثلاثي الفصوص 🪲']], B=[['#e0c9a0','عظم ثديي 🦴'],['#c9ab7a','سنّ قرش 🦈'],['#b89566','أمونيت 🐚']];
+  let s='<rect width="360" height="230" fill="#f4f8fc"/>';
+  const col=(x,L,name)=>{ let t='<text x="'+(x+60)+'" y="20" font-size="13" text-anchor="middle" font-weight="700">'+name+'</text>'; L.forEach((l,i)=>{ const y=30+i*60; t+='<rect x="'+x+'" y="'+y+'" width="120" height="60" fill="'+l[0]+'" stroke="#7a6440"/><text x="'+(x+60)+'" y="'+(y+35)+'" font-size="12" text-anchor="middle">'+l[1]+'</text>'; }); return t; };
+  s+=col(20,A,'الموقع (أ)')+col(220,B,'الموقع (ب)');
+  s+='<path d="M140 120 L220 150" stroke="#2f6fd6" stroke-dasharray="4 3" stroke-width="1.5"/><path d="M140 60 L220 90" stroke="#2f6fd6" stroke-dasharray="4 3" stroke-width="1.5"/><text x="180" y="132" font-size="10" text-anchor="middle" fill="#2f6fd6">مضاهاة</text>';
+  s+='<line x1="180" y1="205" x2="180" y2="40" stroke="#555" stroke-width="1.5"/><path d="M174 46 L180 34 L186 46 Z" fill="#555"/><text x="180" y="28" font-size="11" text-anchor="middle">أحدث</text><text x="180" y="218" font-size="11" text-anchor="middle">أقدم</text>';
+  $('#corr').innerHTML=s; })();
+LX.quiz('#corrQ',[{q:'في الموقع (أ): أيّ الأحافير أقدم؟',o:['ثلاثي الفصوص (الطبقة السفلى)','سنّ القرش (الطبقة العليا)','الأمونيت (الطبقة الوسطى)','كلّها بالعمر نفسه'],a:0,lvl:1,why:'الطبقة السفلى ترسّبت أوّلًا، فهي الأقدم.'},
+ {q:'طبقة الأمونيت في الموقع (أ) تقابلها (تضاهيها) في الموقع (ب):',o:['الطبقة السفلى في (ب)','الطبقة العليا في (ب)','لا توجد طبقة مقابلة','طبقة عظم الثديي'],a:0,lvl:2,why:'الأحفورة نفسها تدلّ على أنّ الطبقتين ترسّبتا في الزمن نفسه تقريبًا، وهذه هي <b>المضاهاة</b>.'},
+ {q:'⭐ رتّب الأحافير من الأقدم إلى الأحدث بالاعتماد على الموقعين معًا:',o:['ثلاثي الفصوص ← أمونيت ← سنّ قرش ← عظم ثديي','عظم ثديي ← سنّ قرش ← أمونيت ← ثلاثي الفصوص','أمونيت ← ثلاثي الفصوص ← عظم ثديي ← سنّ قرش','سنّ قرش ← عظم ثديي ← أمونيت ← ثلاثي الفصوص'],a:0,lvl:3,noShuffle:true,why:'لا يوجد موقع واحد فيه الأربعة، لكنّ المضاهاة تربط الموقعين في عمود واحد: ثلاثي الفصوص تحت الأمونيت (أ)، والأمونيت تحت سنّ القرش (أ و ب)، وسنّ القرش تحت عظم الثديي (ب). هذا هو مبدأ <b>تعاقب الأحافير</b>.'}]);
+
+/* lesson review */
+LX.open('#r1',[
+ {q:'1. <b>الفكرة الرئيسة:</b> أصف كيف تمكّن علماء الأحافير من معرفة خصائص الكائنات الحيّة التي عاشت قديمًا.',lvl:2,a:'عن طريق دراسة الأحافير التي وجدوها لهذه الكائنات، تعرّف العلماء إلى خصائص تركيبية في أجسام الكائنات الحيّة تتعلّق بأشكالها وأحجامها، وخصائص سلوكية تتعلّق بأنماط تغذيتها وطرائق حركتها، ووصف العلاقات بين هذه الكائنات الحيّة والبيئات المختلفة التي عاشت فيها.'},
+ {q:'2. <b>أفسّر:</b> لماذا توجد الأحافير غالبًا في الصخور الرسوبية دون النارية أو المتحوّلة؟',lvl:2,a:'لأنّ طريقة تكوين الصخور الرسوبية في البيئة تسمح بالاحتفاظ بآثار وبقايا الكائنات الحيّة التي ماتت قبل ملايين السنين، أمّا طريقة تكوين الصخور النارية والمتحوّلة فلا تسمح بذلك؛ إذ إنّها تحتاج إلى درجة مرتفعة من الحرارة تمنع الاحتفاظ بالأحافير (دليل المعلم).<br>⭐ الصخور النارية تتكوّن من صهارة حرارتها أكثر من <bdi>700 °C</bdi> فتحرق أيّ بقايا، والمتحوّلة تتعرّض لحرارة وضغط كبيرين يشوّهان الأحافير أو يُتلفانها.'}]);
+LX.open('#r3',[{q:'أكمل المخطّط في دفترك، ثم قارنه بالإجابة: طرائق التحفّر ← ؟ ، ؟ ، ؟',lvl:2,a:'<svg viewBox="0 0 320 110" style="max-width:340px;display:block;margin:4px auto;direction:ltr"><rect x="110" y="5" width="100" height="28" rx="6" fill="#2f6fd6"/><text x="160" y="24" font-size="13" fill="#fff" text-anchor="middle">طرائق التحفّر</text><path d="M160 33 V50 M50 50 H270 M50 50 V70 M160 50 V70 M270 50 V70" stroke="#333" fill="none"/><rect x="5" y="70" width="90" height="28" rx="6" fill="#e8eefc" stroke="#2f6fd6"/><text x="50" y="89" font-size="12" text-anchor="middle">الآثار</text><rect x="115" y="70" width="90" height="28" rx="6" fill="#e8eefc" stroke="#2f6fd6"/><text x="160" y="89" font-size="12" text-anchor="middle">البقايا المحفوظة</text><rect x="225" y="70" width="90" height="28" rx="6" fill="#e8eefc" stroke="#2f6fd6"/><text x="270" y="89" font-size="12" text-anchor="middle">القوالب</text></svg>'}]);
+LX.open('#r48',[
+ {q:'4. <b>أقارن</b> بين القوالب والآثار الأحفورية، من حيث كيفيّة التحفّر.',lvl:2,a:'<b>القوالب:</b> تتشكّل نتيجة إذابة الماء للأجزاء الصلبة من الكائن الحيّ المدفونة في الطين أو الوحل الذي يتصلّب بمرور الزمن، فلا يتبقّى سوى تجاويف تصف الشكل الخارجي للكائن الحيّ.<br><b>الآثار:</b> تكوّنت في رسوبيات رطبة تصلّبت وبقيت محفوظة لملايين السنين، مثل طبعات الأقدام ومسارات بعض الكائنات الحيّة، التي تصف نشاط الكائن الحيّ وما يدلّ على وجوده (دليل المعلم).'},
+ {q:'5. <b>أقترح سؤالًا</b> إجابته: الماموث الصوفي.',lvl:3,a:'أعطي مثالًا على نوع منقرض من الفيلة وُجد محفوظًا في الجليد (دليل المعلم).'},
+ {q:'6. <b>أتوقّع</b> أسماء ثلاثة من الكائنات الحيّة، يمكن أن يتكوّن لها أحافير بعد ملايين السنين.',lvl:3,a:'الدببة القطبية، الأسماك، النمور (دليل المعلم).<br>⭐ والأرجح تلك التي لها أجزاء صلبة وتعيش حيث يحدث دفن سريع: المحار والقواقع البحرية، والأسماك، والمرجان.'},
+ {q:'7. <b>التفكير الناقد:</b> لماذا يصعب العثور على أحفورة أخطبوط؟',lvl:3,a:'لأنّ وجود أجزاء صلبة في جسم الكائن الحيّ يزيد من احتمالية حفظه، والأخطبوط من الحيوانات التي لا تحتوي على هيكل صلب (دليل المعلم).<br>⭐ ومع ذلك وُجدت أحافير نادرة جدًّا لأخطبوطات في صخور لبنان عمرها نحو <bdi>95</bdi> مليون سنة، حُفظت لأنّها دُفنت فورًا في طين ناعم جدًّا خالٍ من الأكسجين.'},
+ {q:'8. <b>أصمّم استقصاءً علميًّا</b>، يوضّح دور تركيب الكائن في تكوّن الأحافير.',lvl:3,a:'تختلف النتائج حسب العيّنات المستخدمة، ولكن يجب أن تتضمّن غمر بعض من العيّنات الصلبة، أو الرخوة، أو شبه الصلبة في طبقة من الجبس المحلول في الماء، ثم الضغط عليها، وبعد جفاف الجبس يتمّ إخراج العيّنات، وملاحظة شكل العيّنة المتكوّن في الجبس والذي يمثّل أحفورة العيّنة، ومن ثم مقارنة شكل الأحفورة بالعيّنة الأصلية (دليل المعلم).<br>⭐ <b>المتغيّر المستقلّ:</b> صلابة العيّنة (صدفة، ورقة نبات، قطعة جيلي). <b>التابع:</b> وضوح الطبعة وتفاصيلها. <b>الضوابط:</b> كمّية الجبس ونسبة الماء، قوّة الضغط، زمن الجفاف.'}]);
+LX.open('#appQ',[{q:'⭐ اقترح أدلّة من الأحافير الأردنية على أنّ الأردن كان مغمورًا بمياه بحر التيثس.',lvl:3,a:'وجود أحافير <b>كائنات بحرية</b> في صخور اليابسة الأردنية اليوم، ومنها: الأصداف البحرية (كالمحار) وقنافذ البحر والأمونيت في الصخور الجيرية في مناطق كثيرة من الأردن، وأسنان أسماك القرش وعظام زواحف بحرية في صخور الفوسفات (مثل مناجم <b>الحسا في محافظة الطفيلة</b> والشيدية). فالكائنات البحرية لا تعيش على اليابسة؛ إذن كانت هذه المناطق قاع بحر حين عاشت وماتت ودُفنت.'}]);
+
+LX.open('#techQ',[{q:'اذكر تحدّيًا واحدًا يواجه توظيف التكنولوجيا في التعرّف إلى الحيوانات المنقرضة.',lvl:3,a:'أمثلة: الأجهزة (مثل التصوير المقطعي القويّ) مكلفة وغير متوافرة في كلّ مكان؛ الأحافير غالبًا ناقصة أو مشوّهة، فتعتمد الأجزاء الافتراضية على <b>تقديرات</b> قد تكون خاطئة؛ الأنسجة الرخوة (الجلد والعضلات واللون) نادرًا ما تُحفظ، فإعادة بنائها تعتمد على مقارنة بكائنات حيّة اليوم؛ الملفّات الرقمية ضخمة وتحتاج إلى حواسيب قوية وخبراء.'}]);
+
+/* ---------- unit review ---------- */
+LX.quiz('#u1',[
+ {q:'سلوك الحيوانات عند تعرّضها لمثير ما للمرّة الأولى، نتيجة عوامل وراثية من دون تأثّرها بخبرة سابقة:',o:['السلوك الفطري','السلوك المتعلّم','التكيّف التركيبي','الانقراض'],a:0,lvl:1,why:'السلوك الفطري.'},
+ {q:'استجابة الكائن الحيّ لمثير عن طريق سلوك ما:',o:['السلوك','التحفّر','الهجرة','الأحافير'],a:0,lvl:1,why:'السلوك (دليل المعلم).<br>⭐ لاحظ أنّ تعريف «التكيّف السلوكي» قريب جدًّا منه؛ وإجابة الدليل هنا: <b>السلوك</b>.'},
+ {q:'موت أفراد نوع من الكائنات الحيّة واختفاؤهم من البيئة:',o:['الانقراض','السبات','التكيّف','التحفّر'],a:0,lvl:1,why:'الانقراض.'},
+ {q:'بقايا أو آثار محفوظة لكائنات حيّة عاشت قديمًا وماتت قبل ملايين السنين:',o:['الأحافير','الكهرمان','الصخور النارية','المحلّلات'],a:0,lvl:1,why:'الأحافير.'}]);
+LX.quiz('#u2',[
+ {q:'1- وجد العلماء نمرًا سيفيًّا محفوظًا في:',o:['أ) النفط','ب) الكهرمان','ج) الرسوبيات'],a:0,lvl:1,noShuffle:true,why:'أ) النفط (بركة نفط).'},
+ {q:'2- الأحافير التي تصف الممرّات أو الجحور التي تتركها بعض أنواع الكائنات الحيّة، تُعدّ مثالًا على:',o:['أ) الآثار الأحفورية','ب) البقايا المحفوظة','ج) القوالب'],a:0,lvl:1,noShuffle:true,why:'أ) الآثار الأحفورية.'},
+ {q:'3- تجمّع الخيول البرّية في قطيع، يُعدّ مثالًا على:',o:['أ) الرعاية','ب) الدفاع عن النفس','ج) الحصول على الغذاء'],a:1,lvl:2,noShuffle:true,why:'ب) الدفاع عن النفس.'},
+ {q:'4- إحدى الآتية ليست من تكيّفات نبات التين الشوكي:',o:['أ) أوراق إبرية صغيرة','ب) ساق خضراء سميكة','ج) قلّة تفرّع جذورها'],a:2,lvl:2,noShuffle:true,why:'ج) قلّة تفرّع جذورها؛ فجذور نباتات الصحراء متفرّعة لامتصاص أكبر كمّية من الماء. (قلّة تفرّع الجذور من تكيّفات النباتات المائية).'},
+ {q:'5- الحيوانات التي لديها عظام مجوّفة صلبة وقويّة، هي:',o:['أ) الفهود','ب) الطيور','ج) الأسماك'],a:1,lvl:1,noShuffle:true,why:'ب) الطيور.'},
+ {q:'6- الجناح للطير، مثل:',o:['أ) الخفّ للجمل','ب) الزعانف للسمكة','ج) الفرو للذئب'],a:1,lvl:3,noShuffle:true,why:'ب) الزعانف للسمكة (دليل المعلم): كلاهما تركيب يساعد على <b>الحركة</b> في البيئة (الجناح في الهواء، والزعانف في الماء).'}]);
+LX.open('#u3',[
+ {q:'1) <b>أستنتج</b> كيفيّة تحفّر الحشرات في الكهرمان.',lvl:2,a:'انسياب الكهرمان (صمغ الشجر) فوق أجسام الحشرات، ما يؤدّي إلى اختناقها وموتها، ومن ثمّ جفاف الكهرمان والاحتفاظ بالحشرات داخله (دليل المعلم).'},
+ {q:'2) <b>أفسّر</b> أهمّية وجود أجزاء صلبة في عملية التحفّر.',lvl:2,a:'لأنّ الأجزاء الرخوة عرضة أكثر للتحلّل، ووجود أجزاء صلبة يساعد على الاحتفاظ بشكل جسم الكائن الحيّ.'},
+ {q:'3) <b>أقارن</b> بين تكيّف الجمل واليربوع للعيش في الصحراء.',lvl:2,a:'<b>الجمل (تكيّف تركيبي):</b> سيقان طويلة لإبعاد أجسامها عن الحرارة المنبعثة من الرمال الحارّة، وتفيد في اتّساع خطواتها، ويغطّي أجسامها الوبر ليقيها من ارتفاع الحرارة، ويمنع الخفّ العريض المسطّح أجسامها من الغوص في الرمال.<br><b>اليربوع (تكيّف سلوكي):</b> يختبئ نهارًا في الجحور الرطبة وينشط ليلًا.'},
+ {q:'4) <b>أقدّم دليلًا</b> على تكيّف نبات زنبق الماء.',lvl:2,a:'قلّة تفرّع جذوره وصغر حجمها، واتّساع سطح أوراقه، ما يساعده على الطفو وامتصاص أكبر كمّية من أشعّة الشمس.'},
+ {q:'5) <b>أصمّم مطوية</b> أنظّم فيها معلوماتي حول السلوك وأنواعه وأسبابه.',lvl:3,a:'يصمّم الطلبة مطوية بـ (3) عناوين فرعية، هي: <b>مفهوم السلوك</b> (استجابة الكائن الحيّ لمثير)، <b>أنواع السلوك</b> (فطري ومتعلّم؛ ومن حيث الهدف: الحصول على الغذاء، الدفاع عن النفس، رعاية الصغار، التلاؤم مع تغيّرات الفصول)، <b>أسباب السلوك</b> (مثيرات داخلية كالجوع والعطش، ومثيرات خارجية كالضوء والحرارة والخطر).'},
+ {q:'6) <b>أتوقّع</b> إمكانية تكوّن أحافير لبصمة إنسان، وأحدّد شروط التحفّر.',lvl:3,a:'يمكن أن تتكوّن أحافير لبصمة إنسان؛ إذا حُفظت في الكهرمان مثلًا ضمن التحفّر المسمّى (الآثار)، الذي يمكن أن يصف نشاط الكائن الحيّ أو ما يدلّ على وجوده، على الرغم من أنّ شروط التحفّر تتضمّن دفن الكائن الحيّ أو آثاره بعد موته مباشرة منعًا لتعرّضه للهواء أو المحلّلات، كما أنّ وجود أجزاء صلبة في جسم الكائن الحيّ يزيد من احتمالية حفظه (دليل المعلم).<br>⭐ وأوضح مثال حقيقي: طبعات أقدام بشرية في طين رطب غطّاه رماد بركاني فتصلّب، مثل آثار أقدام «لايتولي» في تنزانيا التي يبلغ عمرها نحو <bdi>3.6</bdi> مليون سنة.'},
+ {q:'7) <b>أصف</b> سلوكًا فطريًّا وآخر متعلّمًا لحيوان في مدينتي.',lvl:2,a:'القطّة: السلوك الفطري الهرب عند الشعور بالخطر، والمتعلّم فتح الباب (دليل المعلم).'},
+ {q:'8) <b>أعدّد</b> (3) فوائد لدراسة الأحافير.',lvl:2,a:'- تعرّف علماء الأحافير خصائص تركيبية في أجسام الكائنات الحيّة التي عاشت في العصور القديمة تتعلّق بأشكالها وأحجامها، وخصائص سلوكية تتعلّق بأنماط تغذيتها وطرائق حركتها.<br>- تمكّن العلماء من وصف العلاقات بين هذه الكائنات الحيّة والبيئات المختلفة التي عاشت فيها.<br>- استنتج العلماء تنوّع مجموعات النباتات والحيوانات باختلاف الزمان والمكان.<br>- تمكّن العلماء من تقدير أعمار الصخور معتمدين على مبدأ تعاقب الأحافير والمضاهاة.'},
+ {q:'9) <b>أستنتج:</b> لِمَ تُعدّ مطاردة الفهد فرائسه سلوكًا فطريًّا؟',lvl:2,a:'لأنّه يطارد فرائسه للحصول على الغذاء نتيجة تعرّضه لمثير داخلي هو الجوع، وهذه من خصائص السلوك الفطري.'}]);
+LX.open('#u10',[{q:'التكيّف ← نوعان، ولكلّ منهما مثال. أكمل المخطّط.',lvl:2,a:'<b>تركيبي</b>، مثل: خفّ الجمل.<br><b>سلوكي</b>، مثل: الاختباء في الجحور نهارًا والنشاط ليلًا.'}]);
+LX.quiz('#u11',[
+ {q:'الصورة الأولى: قطيع كبير من الحيوانات العاشبة في سهل عشبي. سبب السلوك:',o:['الدفاع عن النفس','رعاية الصغار','التلاؤم مع تغيّرات الفصول','الحصول على الغذاء'],a:0,lvl:2,why:'الأولى: الدفاع عن النفس (دليل المعلم).'},
+ {q:'الصورة الثانية: عشّ طائر فيه بيض. سبب السلوك:',o:['رعاية الصغار','الدفاع عن النفس','الحصول على الغذاء','التلاؤم مع تغيّرات الفصول'],a:0,lvl:1,why:'الثانية: رعاية الصغار.'},
+ {q:'الصورة الثالثة: دبّ قطبي نائم في كهف من الثلج. سبب السلوك:',o:['التلاؤم مع تغيّرات الفصول','رعاية الصغار','الحصول على الغذاء','الدفاع عن النفس'],a:0,lvl:2,why:'الثالثة: التلاؤم مع تغيّرات الفصول (السبات الشتوي).'}]);
+LX.open('#u1214',[
+ {q:'12) <b>أتوقّع</b> سبب تشابه ألوان أجسام الحيوانات في الصحراء، مع البيئة المحيطة بها.',lvl:2,a:'تساعد الحيوانات على الاختفاء للحماية من الأعداء (التخفّي).'},
+ {q:'13) <b>أصف</b> تكيّف بعض النباتات؛ لحماية نفسها من آكلات الأعشاب.',lvl:2,a:'تحوي أوراق بعض النباتات مثل نبات الدفلى سمومًا تحميها من آكلات الأعشاب، كما أنّ شكل أوراق نباتات الصحراء (أشواك) يحميها من الحيوانات.'},
+ {q:'14) <b>أعمل نموذجًا</b> لحيوان تكيّف للعيش في البيئة الباردة.',lvl:3,a:'يمكن استخدام الفرو في عمل النموذج لحيوان يعيش في بيئة باردة (دليل المعلم). ⭐ مثل نموذج دبّ قطبي: فرو كثيف أبيض، طبقة دهن سميكة تحت الجلد، أذنان صغيرتان تقلّلان فقدان الحرارة.'}]);
+LX.quiz('#u15',[
+ {q:'من حيث <b>التلقائية</b>:',o:['الفطري: تلقائي · المتعلّم: غير تلقائي','الفطري: غير تلقائي · المتعلّم: تلقائي','كلاهما تلقائي','كلاهما غير تلقائي'],a:0,lvl:2,noShuffle:true,why:'الفطري تلقائي، والمتعلّم غير تلقائي.'},
+ {q:'من حيث <b>انتشاره بين أفراد النوع</b>:',o:['الفطري: منتشر · المتعلّم: غير منتشر (يميّز أفراد النوع الواحد عن بعضهم)','الفطري: غير منتشر · المتعلّم: منتشر','كلاهما منتشر بين جميع الأفراد بالتساوي'],a:0,lvl:2,noShuffle:true,why:'الفطري منتشر بين أفراد النوع، والمتعلّم غير منتشر؛ فهو يميّز أفراد النوع الواحد عن بعضهم.'},
+ {q:'من حيث <b>ارتباطه بتعقيد تركيب الجسم</b>:',o:['الفطري: لا يرتبط · المتعلّم: مرتبط بتعقيد الجسم','الفطري: مرتبط · المتعلّم: لا يرتبط','لا يرتبط أيّ منهما'],a:0,lvl:2,noShuffle:true,why:'الفطري لا يرتبط بتعقيد تركيب الجسم، والمتعلّم مرتبط به (الحيوانات الأكثر تعقيدًا تتعلّم أكثر).'}]);
+LX.quiz('#u16',[
+ {q:'الصورة 1: حيوان ثلاثي الفصوص (تريلوبيت) مطبوع في صخر.',o:['قوالب','بقايا محفوظة','آثار'],a:0,lvl:1,noShuffle:true,why:'قوالب.'},
+ {q:'الصورة 2: حشرات داخل قطعة كهرمان.',o:['قوالب','بقايا محفوظة','آثار'],a:1,lvl:1,noShuffle:true,why:'بقايا محفوظة.'},
+ {q:'الصورة 3: يد طفل بجوار طبعة قدم كبيرة في صخر.',o:['قوالب','بقايا محفوظة','آثار'],a:2,lvl:1,noShuffle:true,why:'آثار.'},
+ {q:'الصورة 4: جمجمة نمر سيفي بأنيابه الطويلة.',o:['قوالب','بقايا محفوظة','آثار'],a:1,lvl:1,noShuffle:true,why:'بقايا محفوظة (دليل المعلم: قوالب، بقايا محفوظة، آثار، بقايا محفوظة).'}]);
+
+/* ---------- TIMSS ---------- */
+LX.quiz('#t1',[{q:'1. أيّ التكيّفات الآتية تساعد الطيور على الطيران بصورة أفضل؟',o:['أ) المنقار الطويل','ب) المخالب القويّة','ج) الأكياس الهوائية','د) درجة الحرارة المنخفضة'],a:2,lvl:2,noShuffle:true,why:'ج) الأكياس الهوائية: تتّصل بالرئتين وتقلّل كثافة جسم الطائر.'}]);
+LX.quiz('#t2',[{q:'<b>السؤال (1):</b> ورد في النصّ أنّ الحيتان تتضرّر نتيجة التهامها الكثير من العوالق المجهرية الدقيقة المسمّمة. أيّ الجمل الآتية تفسّر سبب التهام الحيتان للعوالق؟',o:['أ) تشكّل غذاءها الرئيس','ب) تأخذها مع الماء الذي تشربه','ج) تدخل إلى جوفها عندما تتنفّس','د) تتعايش مع الحيتان'],a:1,lvl:2,noShuffle:true,why:'ب) تأخذها مع الماء الذي تشربه (إجابة دليل المعلم).<br>⭐ للدقّة: الحيتان البالينية تفتح فمها وتأخذ كمّيات هائلة من ماء البحر ثم تُخرجه عبر صفائح «البالين» فتحتجز العوالق؛ أي إنّ العوالق تدخل مع الماء، وهي في الوقت نفسه غذاؤها.'}]);
+LX.open('#t2',[{q:'<b>السؤال (2):</b> أذكر طريقة واحدة يستطيع العلماء بها تحديد أيّ عامل من العوامل الآتية، يشكّل الخطر الأكبر على حيتان مضيق جبل طارق: الصيد الجائر، الاصطدام بالسفن، التهام العوالق المسمّمة.',lvl:3,a:'فحص أجسام الحيتان الميّتة لمعرفة سبب موتها (دليل المعلم).<br>⭐ مثلًا: كسور وجروح من مراوح السفن ← اصطدام؛ نسبة سموم عالية في الأنسجة ← عوالق مسمّمة؛ آثار أدوات صيد ← صيد جائر. ثم إحصاء عدد الحالات لكلّ سبب.'}]);
+LX.quiz('#t2',[{q:'<b>السؤال (3):</b> ما الجملة التي تفسّر سبب معرفة الحيتان مسار السفن بدقّة؟',o:['أ) لها حاسّة إبصار قويّة','ب) تسبح في أفواج كالأسماك','ج) تمتلك جهازًا عصبيًّا متطوّرًا وذاكرة قويّة','د) تُحسّ بالمجال المغناطيسي المتولّد عن حركة السفن'],a:3,lvl:3,noShuffle:true,why:'د) تُحسّ بالمجال المغناطيسي المتولّد عن حركة السفن (إجابة دليل المعلم).<br>⭐ ملاحظة للمتميّز: يرى العلماء أنّ إحساس الحيتان بالمجال المغناطيسي للأرض يساعدها في الهجرة، أمّا معرفتها بوجود السفن فتعتمد غالبًا على <b>السمع</b>؛ فضجيج المحرّكات والمراوح ينتقل في الماء مسافات بعيدة.'}]);
+LX.open('#t2',[{q:'<b>السؤال (4):</b> أذكر توصية يمكن أن يصدرها مؤتمر كهذا، تساعد على المحافظة على حيتان مضيق جبل طارق.',lvl:3,a:'المحافظة على نقاء مياه البحر وسلامة العوالق المجهرية (دليل المعلم).<br>⭐ توصيات أخرى: منع تسرّب النفط من السفن ومعاقبة المخالفين، وتخفيض سرعة السفن في المضيق لتقليل الاصطدامات، ومنع صيد الحيتان.'}]);
+
+LX.init();
+</script>
+</body>
+</html>
