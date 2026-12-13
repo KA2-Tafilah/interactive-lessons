@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 8: التكيّف والانقراض | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+
+.lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mini{font-size:13px;color:var(--muted)}
+.kwl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kwl .col{border:1.5px solid var(--line);border-radius:12px;padding:8px;background:#fff}
+.kwl .col h4{margin:0 0 6px;font-size:15px}
+.kwl textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit;font-size:14px}
+@media (max-width:620px){.kwl{grid-template-columns:1fr}}
+.trait{margin:6px 0}
+.trait>b{display:block;font-size:14px;margin-bottom:2px}
+.envbtn{display:flex;gap:6px;flex-wrap:wrap}
+.score-bar{height:14px;border-radius:7px;background:#e9edf5;overflow:hidden;margin:6px 0}
+.score-bar i{display:block;height:100%;width:0;transition:width .3s}
+.fbl{list-style:none;padding:0;margin:6px 0;font-size:14px}
+.fbl li{padding:3px 0}
+.tally{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px}
+.tally .bar{height:14px;border-radius:7px;background:#e9edf5;overflow:hidden}
+.tally .bar i{display:block;height:100%;width:0;transition:width .3s}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin:4px 0}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{width:14px;height:4px;border-radius:2px;display:inline-block}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:620px){.grid4{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الفصل الثاني · الوحدة 9: السلوك والتكيّف</div><div class="ttl">الدرس 8: التكيّف والانقراض</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 9 · الدرس الثاني · كتاب الطالب ص 95 إلى 100</div>
+  <h1>التكيّف والانقراض <span class="en" style="color:#cfe3ff">Adaptation and Extinction</span></h1>
+  <p><b>الفكرة الرئيسة:</b> تتمكّن النباتات والحيوانات من العيش في البيئات المختلفة؛ بناءً على قدرتها على التكيّف.</p>
+  <div class="tags"><span class="tag">🌵 الجزء 1: التكيّف وأنواعه وتكيّف النباتات</span><span class="tag">🐪 الجزء 2: تكيّف الحيوانات والانقراض والمراجعة</span><span class="tag">🔬 8 مختبرات تفاعلية</span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M50 92V30"/><path d="M50 60H32V40"/><path d="M50 50H68V28"/><path d="M50 30c0-12 0-18 0-18"/></g></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: التكيّف وتكيّف النباتات<small>المفهوم، التركيبي، السلوكي، النباتات في البيئات المختلفة</small></button><button type="button" data-p="p2">الجزء 2: تكيّف الحيوانات والانقراض<small>الصحراء، البرد، الماء، الانقراض، التجربة، ورقة العمل، المراجعة</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc">
+  <a href="#a1">تمهيد</a><a href="#a2">التكيّف التركيبي</a><a href="#a3">التكيّف السلوكي</a><a href="#a4">النباتات والبيئة</a><a href="#a5">تكيّفات أخرى للنباتات</a><a href="#a6">خلاصة الجزء 1</a>
+</nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>تمهيد الدرس <span class="book">ص 95</span></h2>
+  <h3>نتاجات التعلّم</h3>
+  <ul>
+    <li>أتعرّف مفهوم التكيّف.</li>
+    <li>أستكشف تكيّفات في الحيوانات، تُساعدها على العيش في بيئات مختلفة.</li>
+    <li>أستكشف تكيّفات في النباتات، تُساعدها على التكاثر والحماية من الأعداء.</li>
+    <li>أربط بين عدم قدرة النوع على التكيّف مع ظروف البيئة وانقراضه.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> التكيّف <span class="en">Adaptation</span> · التكيّف التركيبي <span class="en">Structural Adaptation</span> · التكيّف السلوكي <span class="en">Behavioural Adaptation</span> · الانقراض <span class="en">Extinction</span></p>
+  <h3>📋 جدول التعلّم: ماذا أعرف؟ <span class="book">دليل المعلم ص 95</span></h3>
+  <p class="mini">اكتب ما تعرفه الآن عن التكيّف والانقراض، وما تريد أن تعرفه. عُد إلى العمود الثالث في نهاية الدرس. (يُحفظ ما تكتبه على جهازك فقط.)</p>
+  <div class="kwl">
+    <div class="col"><h4>ماذا أعرف؟</h4><textarea id="k1" placeholder="التكيّف هو... الانقراض هو..."></textarea></div>
+    <div class="col"><h4>ماذا أريد أن أعرف؟</h4><textarea id="k2" placeholder="أنواع التكيّف؟ تكيّفات النباتات؟..."></textarea></div>
+    <div class="col"><h4>ماذا تعلّمت؟</h4><textarea id="k3" placeholder="أكمله في نهاية الدرس"></textarea></div>
+  </div>
+  <h3>💬 أفكّر، أنتقي زميلًا، أشارك <span class="book">دليل المعلم ص 95</span></h3>
+  <div id="whyQ"></div>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>التكيّف والتكيّف التركيبي <span class="en">Structural Adaptation</span> <span class="book">ص 95 · الشكل 7</span></h2>
+  <p>تشترك الحيوانات والنباتات في حاجتها إلى الماء والهواء والمأوى لتبقى حيّة، وتحتاج النباتات إلى الضوء لتصنع غذاءها، بينما تحصل الحيوانات عليه جاهزًا. و<span class="kw">التكيّف</span> <span class="en">Adaptation</span> هو وجود خصائص ضرورية عند الكائن الحيّ تمكّنه من البقاء في بيئته. وقد صنّفه علماء البيئة إلى أنواع عدّة، من أهمّها:</p>
+  <p>يُعرف <span class="kw">التكيّف التركيبي</span> <span class="en">Structural Adaptation</span> بأنه صفة جسمية للكائن الحيّ أو تركيب معيّن في جسمه يزيد من فرصة بقائه حيًّا. ومن أمثلة ذلك: تكيّفات الطيور التي تمكّنها من الطيران، مثل الأجنحة والأكياس الهوائية المتّصلة بالرئتين، التي تقلّل كثافتها فتزيد ارتفاعها، وعظامها المجوّفة والرقيقة على الرغم من كونها صلبة وقوية.</p>
+  <p>يمتلك الفهد الصيّاد أرجلًا طويلة وقوية تمكّنه من الجري بسرعة هائلة خلف فريسته للإمساك بها كما في <b>الشكل (7)</b>، بينما تمتلك الصقور مناقير قويّة وحادّة تمكّنها من تمزيق الفريسة بعد أن تنقضّ عليها بوساطة مخالبها.</p>
+  <h3>❓ هل يختلف التكيّف؟ <span class="book">دليل المعلم ص 95</span></h3>
+  <div id="figQ"></div>
+
+  <h3>⭐ مختبر: لماذا العظم المجوّف قويّ رغم خفّته؟</h3>
+  <p class="mini">عندنا الكمّية نفسها من مادّة العظم (المساحة نفسها للمقطع، أي الكتلة نفسها). حرّك المنزلق لتجعل العظم أكثر تجويفًا، وراقب انحناءه تحت الحمل نفسه.</p>
+  <div class="lab2 lab">
+    <svg id="bone" viewBox="0 0 360 230" class="svgbox"></svg>
+    <div>
+      <b>نسبة التجويف (نصف القطر الداخلي ÷ الخارجي): <bdi id="hV">0%</bdi></b>
+      <input type="range" class="slider" id="hS" min="0" max="90" step="5" value="0" style="direction:ltr">
+      <div class="readout"><div class="m">كتلة العظم: <b>ثابتة</b></div><div class="m">قطره الخارجي: <b id="hD">—</b></div><div class="m">مقاومته للانحناء: <b id="hK">—</b></div></div>
+      <div class="note" id="hN">العظم المصمت: أصغر قطرًا، وينحني أكثر.</div>
+    </div>
+  </div>
+  <div id="boneQ"></div>
+  <div class="elite"><b>⭐ للمهندسين الصغار:</b> مقاومة القضيب للانحناء لا تعتمد على كمّية المادّة فقط، بل على <b>مكان توزيعها</b>: كلّما ابتعدت المادّة عن المركز قاومت الانحناء أكثر. لذلك تصنع الطبيعة عظام الطيور أنابيب مجوّفة (وفي بعضها دعامات داخلية دقيقة)، ويصنع الإنسان أعمدة الدرّاجات وأنابيب السقالات وسيقان الطائرات مجوّفة للسبب نفسه. والمعادلة: مقاومة الانحناء تتناسب مع <bdi>R² + r²</bdi> عند ثبات المساحة؛ فكلّما زاد نصف القطر الداخلي <bdi>r</bdi> زادت المقاومة.</div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>التكيّف السلوكي <span class="en">Behavioural Adaptation</span> <span class="book">ص 96 · الشكل 8</span></h2>
+  <p>يُعرف <span class="kw">التكيّف السلوكي</span> <span class="en">Behavioural Adaptation</span> بأنه استجابة الكائن الحيّ لمثير عن طريق سلوك أو أداء ما، مثل تظاهر بعض الحشرات بالموت لحماية نفسها من المفترسات. أنظر <b>الشكل (8)</b>: حشرة تتظاهر بالموت أمام عنكبوت. وتُعدّ الأمثلة على تلاؤم سلوك الحيوانات مع تغيّر الفصول التي درستها (الهجرة والسبات) أمثلة على التكيّف السلوكي.</p>
+
+  <h3>🔬 مختبر: أهرب أم أتظاهر بالموت؟</h3>
+  <p class="mini">أنت خنفساء صغيرة، والمفترس (عنكبوت) يهاجم ما يتحرّك، ولا يهتمّ غالبًا بالفريسة الساكنة التي تبدو ميتة. اختر سلوكك في كلّ هجوم، أو نفّذ 20 هجومًا دفعة واحدة. (نموذج تعليمي مبسّط.)</p>
+  <div class="lab2 lab">
+    <svg id="dead" viewBox="0 0 360 200" class="svgbox"></svg>
+    <div>
+      <div class="btnrow"><button class="btn sm" id="dRun" type="button">🏃 أهرب</button><button class="btn sm" id="dPlay" type="button">🪲 أتظاهر بالموت</button></div>
+      <div class="btnrow"><button class="btn sm ghost" id="d20" type="button">⏩ 20 هجومًا لكلّ سلوك</button><button class="btn sm ghost" id="dRst" type="button">صفّر</button></div>
+      <div class="tally" id="dTally"></div>
+      <div class="note" id="dMsg">اختر سلوكًا.</div>
+    </div>
+  </div>
+  <div id="deadQ"></div>
+  <div class="chk"><div class="h">✔ أتحقّق: ما نوعا التكيّف؟</div><div id="chk1"></div></div>
+
+  <h3>🔬 لعبة التصنيف: تركيبي أم سلوكي؟</h3>
+  <div id="sort1"></div>
+
+  <div class="elite"><b>⭐ إضاءة للمعلّم: نوع ثالث هو التكيّف الوظيفي</b> <span class="book">دليل المعلم ص 98</span><br>
+    يُعدّ <b>التكيّف الوظيفي</b> أحد أنواع التكيّف، ويتضمّن استجابات كيميائية داخل جسم الكائن الحيّ تمكّنه من هضم طعامه والإحساس والاستجابة للعامل الخارجي، ومن الأمثلة عليه: قدرة الجمل على السير أيّامًا طويلة في الصحراء من دون شرب الماء، وإفراز الغدد العرقية في جسم الإنسان للمحافظة على التوازن الحراري للجسم، وإفراز السمّ من غدد متخصّصة في الأفاعي، والقدرة على إنتاج خيوط العنكبوت، وتغيير الحرباء لون جسمها.
+    <div id="funcQ"></div></div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>تكيّف النباتات في البيئات المختلفة <span class="en">Adaptation of Plants in Different Environments</span> <span class="book">ص 96 – 97 · الأشكال 9 – 11</span></h2>
+  <p>تختلف النباتات التي تعيش في بيئات مختلفة عن بعضها في خصائصها؛ فأوراق نباتات الصحراء إبرية صغيرة على شكل أشواك تحميها من الحيوانات وتقلّل من فقدانها الماء، وسيقانها سميكة خضراء تخزّن الماء وتصنع الغذاء، وتُحاط بطبقة شمعية تحميها من الجفاف، وجذورها متفرّعة لامتصاص أكبر كمّية من الماء، ومن الأمثلة عليها نبات التين الشوكي. أنظر <b>الشكل (9)</b>.</p>
+  <p>وتعيش بعض النباتات الزهرية في البيئات الباردة إلّا أن مدّة نموّها قصيرة؛ فتزهر في الصيف وتموت في الشتاء، بينما تتّخذ المخروطيّات الشكل المخروطي ليمنع تراكم الثلوج على أغصانها، وتكون أوراقها إبرية الشكل. أنظر <b>الشكل (10)</b>.</p>
+  <p>وتتّصف النباتات الطافية في البيئة المائية بقلّة تفرّع جذورها وصغر حجمها، واتّساع سطح أوراقها، الذي يُساعدها على الطفو وامتصاص أكبر كمّية من أشعّة الشمس، مثل نبات زنبق الماء. أنظر <b>الشكل (11)</b>.</p>
+
+  <h3>💬 مناقشة: الرؤوس المرقّمة <span class="book">دليل المعلم ص 96</span></h3>
+  <div id="plantD"></div>
+
+  <h3>🔬 مختبر: صمّم نباتًا يعيش في بيئته</h3>
+  <p class="mini">اختر البيئة، ثم اختر لكلّ جزء من النبات الصفة التي تساعده على البقاء فيها. يرسم المختبر نباتك ويقيّم فرصة بقائه، ويشرح كلّ اختيار.</p>
+  <div class="lab2 lab">
+    <svg id="plant" viewBox="0 0 360 300" class="svgbox"></svg>
+    <div>
+      <div class="trait"><b>البيئة:</b><div class="chips" id="pEnv"><button class="chip on" data-v="d" type="button">🏜 صحراء حارّة</button><button class="chip" data-v="c" type="button">❄ بيئة باردة</button><button class="chip" data-v="w" type="button">💧 بيئة مائية</button></div></div>
+      <div class="trait"><b>الأوراق:</b><div class="chips" id="pLeaf"><button class="chip on" data-v="broad" type="button">عريضة رقيقة</button><button class="chip" data-v="needle" type="button">إبرية صغيرة</button><button class="chip" data-v="float" type="button">واسعة طافية</button></div></div>
+      <div class="trait"><b>الساق:</b><div class="chips" id="pStem"><button class="chip on" data-v="thin" type="button">رفيعة طرية</button><button class="chip" data-v="fleshy" type="button">سميكة خضراء شمعية تخزّن الماء</button><button class="chip" data-v="woody" type="button">خشبية قوية</button></div></div>
+      <div class="trait"><b>الجذور:</b><div class="chips" id="pRoot"><button class="chip on" data-v="few" type="button">قليلة التفرّع صغيرة</button><button class="chip" data-v="branch" type="button">متفرّعة منتشرة</button></div></div>
+      <div class="trait"><b>الشكل العامّ:</b><div class="chips" id="pShape"><button class="chip on" data-v="spread" type="button">منتشر</button><button class="chip" data-v="cone" type="button">مخروطي</button></div></div>
+      <div class="score-bar"><i id="pBar"></i></div>
+      <div class="readout"><div class="m">فرصة البقاء: <b id="pScore">—</b></div></div>
+      <ul class="fbl" id="pFb"></ul>
+    </div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق: كيف تكيّفت النباتات في البيئة المائية؟</div><div id="chk2"></div></div>
+
+  <h3>⭐ مختبر: لماذا أوراق زنبق الماء واسعة؟ <span class="book">نشاط سريع · دليل المعلم ص 97</span></h3>
+  <p class="mini">يقترح دليل المعلم قصّ أوراق متفاوتة المساحة ووضعها على سطح الماء لمراقبة أيّها تنغمر أوّلًا. هنا ورقة طافية سمكها <bdi>3 mm</bdi>، وعليها ضفدع. غيّر مساحة الورقة وكتلة الضفدع، وراقب عمق انغمار الورقة.</p>
+  <div class="lab2 lab">
+    <svg id="lily" viewBox="0 0 360 200" class="svgbox"></svg>
+    <div>
+      <b>مساحة الورقة: <bdi id="lAV">300 cm²</bdi></b>
+      <input type="range" class="slider" id="lA" min="20" max="600" step="10" value="300" style="direction:ltr">
+      <b>كتلة الضفدع فوقها: <bdi id="lMV">20 g</bdi></b>
+      <input type="range" class="slider" id="lM" min="0" max="60" step="5" value="20" style="direction:ltr">
+      <div class="readout"><div class="m">عمق الانغمار: <b id="lD">—</b></div><div class="m">الحالة: <b id="lS">—</b></div></div>
+      <div class="note mini">النموذج: الورقة تحوي فراغات هوائية فتنغمر وحدها <bdi>1.8 mm</bdi> تقريبًا من سمكها، ويضيف الحمل عمقًا = كتلة الحمل ÷ (كثافة الماء × مساحة الورقة).</div>
+    </div>
+  </div>
+  <div id="lilyQ"></div>
+  <div class="note" style="background:#fff5f2;border-color:#f3cfc3"><b>⚠ أخطاء شائعة</b> <span class="book">دليل المعلم ص 96</span>: يظنّ بعض الطلبة خطأً أن النباتات الصحراوية بمجملها صغيرة الحجم ودورة حياتها قصيرة؛ لكن توجد نباتات صحراوية يصل طولها إلى <bdi>2 m</bdi>، مثل نبات (الرأس القافز) وهو نوع من الصبّار يعيش في أمريكا الجنوبية. كما توجد بعض النباتات الصحراوية يصل متوسّط دورة حياتها إلى <bdi>200</bdi> عام، مثل شجرة (جوشوا) التي تعيش في صحاري كاليفورنيا.</div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>تكيّفات أخرى للنباتات <span class="book">ص 97 · الشكل 12</span></h2>
+  <p>ومن التكيّفات الأخرى للنباتات: ألوان أزهارها الجميلة والجاذبة وروائحها العطرة التي تجذب الحشرات بهدف إتمام التلقيح، وتحوي أوراق بعض النباتات مثل نبات الدفلى سمومًا تحميها من آكلات الأعشاب.</p>
+  <p>ومن تكيّفات النباتات للمحافظة على بقائها، أنها تنشر بذورها في البيئة؛ فبعض البذور خفيف جدًّا ينتشر عبر الرياح مثل بذور الهندباء البرّية. أنظر <b>الشكل (12)</b>. وبعضها الآخر مزوّد بخطّافات صغيرة تمكّنه من الالتصاق بالأجسام المختلفة، ومنها ما لا يمكن هضمه في أجسام الحيوانات، فيخرج مع فضلاتها إلى البيئة مرّة أخرى.</p>
+  <h3>🃏 بطاقات: كيف تنتشر البذرة؟</h3>
+  <div class="flips">
+    <div class="flip"><div class="ic">🌬</div><div class="front">بذور الهندباء البرّية</div><div class="back">خفيفة جدًّا ولها «مظلّة» من شعيرات دقيقة، فتحملها <b>الرياح</b> بعيدًا عن النبات الأمّ.</div></div>
+    <div class="flip"><div class="ic">🪝</div><div class="front">بذور بخطّافات صغيرة</div><div class="back">تلتصق بفراء الحيوانات وملابس الإنسان، فتنتقل معها. ⭐ ومنها استوحى المهندس (دي ميسترال) فكرة الشريط اللاصق «الفيلكرو».</div></div>
+    <div class="flip"><div class="ic">🍒</div><div class="front">بذور داخل ثمار لذيذة</div><div class="back">يأكل الحيوان الثمرة، ولا تُهضم البذرة، فتخرج مع فضلاته في مكان بعيد ومعها سماد.</div></div>
+    <div class="flip"><div class="ic">🥥</div><div class="front">⭐ ثمرة جوز الهند</div><div class="back">قشرتها الليفية مملوءة بالهواء، فتطفو في ماء البحر أسابيع حتى تصل إلى شاطئ جديد (انتشار بالماء).</div></div>
+  </div>
+  <div id="seedQ"></div>
+  <div class="note"><b>🔌 الربط بالتكنولوجيا</b> <span class="book">ص 97</span>: توصّل العلماء إلى إمكانية توليد الطاقة الكهربائية عن طريق النباتات؛ وذلك بدراسة العمليات التي تحدث داخل الأوراق. أبحث في الخصائص التركيبية والوظيفية للنباتات التي مكّنت العلماء من التوصّل إلى هذا الإنجاز.<div id="techQ"></div></div>
+  <div class="note">💡 <b>مهارات التفكير: الإبداع</b> <span class="book">دليل المعلم ص 97</span>: الإبداع من مهارات التفكير المهمّة في تطوّر حياة الإنسان؛ فهو العامل المساعد على تحسّن الحياة الإنسانية وازدهارها، ويُعدّ توصّل العلماء إلى توليد الطاقة الكهربائية عن طريق النباتات من الإنجازات الإبداعية.</div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>خلاصة الجزء 1</h2>
+  <div class="grid3">
+    <div class="term"><b>التكيّف</b><br>خصائص ضرورية تمكّن الكائن الحيّ من البقاء في بيئته.</div>
+    <div class="term"><b>التركيبي</b><br>صفة جسمية أو تركيب في الجسم (أجنحة، منقار، أوراق إبرية).</div>
+    <div class="term"><b>السلوكي</b><br>استجابة لمثير بسلوك أو أداء (التظاهر بالموت، الهجرة، السبات).</div>
+  </div>
+  <div id="sum1"></div>
+  <div class="note">➡ انتقل إلى <a href="#p2" onclick="showPart('p2');return false"><b>الجزء 2: تكيّف الحيوانات والانقراض</b></a>.</div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc">
+  <a href="#b1">الصحراء والبرد</a><a href="#b2">البيئة المائية</a><a href="#b3">الانقراض</a><a href="#b4">التجربة</a><a href="#ws">ورقة العمل</a><a href="#b6">مراجعة الدرس</a>
+</nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>تكيّف الحيوانات في البيئات المختلفة <span class="en">Animals Adaptation in Different Environments</span> <span class="book">ص 98 · الشكلان 13 و14</span></h2>
+  <p>تتنوّع الحيوانات في مظاهر تكيّفها حسب البيئة التي تعيش فيها؛ لتحصل على الغذاء وتحمي أنفسها من الأخطار التي تُحيط بها. وتتكيّف الحيوانات، مثل اليربوع، التي تعيش في الصحراء لتتحمّل الشحّ الكبير في المياه والارتفاع الشديد في درجات الحرارة نهارًا وانخفاضها ليلًا؛ فتختبئ نهارًا في الجحور الرطبة وتنشط ليلًا. أنظر <b>الشكل (13)</b>.</p>
+  <p>تُساعد السيقان الطويلة الجمال في إبعاد أجسامها عن الحرارة المنبعثة من الرمال الحارّة، وتُفيد في اتّساع خطواتها، ويغطّي أجسامها الوبر ليقيها من ارتفاع الحرارة، ويمنع الخفّ العريض المسطّح أجسامها من الغوص في الرمال.</p>
+  <p>تُغطّي أجسام الحيوانات التي تعيش في المناطق الباردة طبقة سميكة من الفرو الأبيض؛ لتمنع فقدانها الحرارة في البرد الشديد، وتحميها من الافتراس، ولديها أقدام مسطّحة تُسهّل جريها على الجليد للحصول على الغذاء كما في الذئاب، أنظر <b>الشكل (14)</b>، أو للهرب من الأعداء كما في الأرانب.</p>
+
+  <h3>🔬 مختبر: سرّ الخفّ العريض والقدم المسطّحة</h3>
+  <p class="mini">اختر الحيوان، ثم غيّر مساحة قدمه الواحدة. القوّة (الوزن) ثابتة، فكيف يتغيّر الضغط على الرمل أو الثلج؟ (الضغط = الوزن ÷ مساحة القدمين على الأرض. نموذج تقريبي.)</p>
+  <div class="lab2 lab">
+    <svg id="foot" viewBox="0 0 360 220" class="svgbox"></svg>
+    <div>
+      <div class="chips" id="fAn"><button class="chip on" data-v="camel" type="button">🐪 جمل على الرمل</button><button class="chip" data-v="wolf" type="button">🐺 ذئب قطبي على الثلج</button><button class="chip" data-v="hare" type="button">🐇 أرنب قطبي على الثلج</button></div>
+      <b>مساحة القدم الواحدة: <bdi id="fAV">—</bdi></b>
+      <input type="range" class="slider" id="fA" min="0" max="100" value="70" style="direction:ltr">
+      <div class="readout"><div class="m">الضغط: <b id="fP">—</b></div><div class="m">عمق الغوص: <b id="fD">—</b></div></div>
+      <div class="note" id="fN">—</div>
+    </div>
+  </div>
+  <div id="footQ"></div>
+  <div class="chk"><div class="h">✔ أتحقّق: كيف تكيّفت الجمال للعيش في الصحراء؟</div><div id="chk3"></div></div>
+
+  <div class="elite"><b>⭐ تحدٍّ لطلبة التميز: لماذا أذنا ثعلب الصحراء كبيرتان؟</b>
+    <div class="grid2" style="margin-top:8px">
+      <div class="term">🦊 <b>ثعلب الفنك (الصحراء الكبرى)</b><br>أذنان كبيرتان جدًّا رقيقتان مليئتان بالأوعية الدموية، وجسم صغير وأطراف طويلة نسبيًّا: <b>مساحة سطح كبيرة</b> تطرد الحرارة إلى الهواء.</div>
+      <div class="term">🦊 <b>الثعلب القطبي</b><br>أذنان صغيرتان مستديرتان، وخطم وأرجل قصيرة، وجسم مكتنز مغطّى بفرو كثيف: <b>مساحة سطح قليلة</b> تقلّل فقدان الحرارة.</div>
+    </div>
+    <p style="margin:8px 0 0">تُسمّى هذه الملاحظة <b>قاعدة ألين</b>: الحيوانات من الأنواع المتقاربة في البيئات الحارّة لها أطراف وآذان أطول من مثيلاتها في البيئات الباردة.</p>
+    <div id="allenQ"></div></div>
+  <div class="note">🤔 <b>التأمّل والتساؤل</b> <span class="book">دليل المعلم ص 100</span>: التأمّل والتساؤل من المهارات الذهنية التي لا بدّ من ممارستها باستمرار. تأمّل التكيّفات التركيبية في حيوانات من اختيارك بطريقة إبداعية:<div id="whatIf"></div></div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>تكيّف الحيوانات للعيش في الماء <span class="book">ص 99 · الشكل 15</span></h2>
+  <p>تتكيّف الحيوانات للعيش في الماء؛ إذ تحصل على الأكسجين المذاب فيه عن طريق الخياشيم، وتمكّنها الزعانف بالإضافة إلى شكل أجسامها الانسيابي من السباحة، كما يبيّن <b>الشكل (15)</b>: حبّار يسبح في الماء. وتحوي بعض الأسماك كيسًا رقيقًا تملؤه بالهواء أو تفرّغه منه؛ يساعدها على الارتفاع والانخفاض داخل الماء.</p>
+
+  <h3>🔬 مختبر: سباق الأشكال تحت الماء</h3>
+  <p class="mini">ثلاثة أجسام لها مساحة المقطع الأمامي نفسها، وتدفعها القوّة نفسها. اضغط «ابدأ السباق» وراقب أيّها يصل أوّلًا. (السرعة محسوبة من معامل مقاومة الماء لكلّ شكل.)</p>
+  <div class="lab">
+    <svg id="race" viewBox="0 0 360 200" class="svgbox"></svg>
+    <div class="btnrow"><button class="btn sm" id="rGo" type="button">▶ ابدأ السباق</button></div>
+    <div class="readout" id="rOut"></div>
+  </div>
+  <div id="raceQ"></div>
+
+  <h3>🃏 نشاط سريع: بطاقات التراكيب <span class="book">دليل المعلم ص 99</span></h3>
+  <div id="sort2"></div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>الانقراض <span class="en">Extinction</span> <span class="book">ص 99 · الشكل 16</span></h2>
+  <p>تعرّفت إلى الطرائق التي تُحافظ فيها الكائنات الحيّة المختلفة على بقاء أنواعها في البيئات المتنوّعة، إلّا أن هذه الكائنات إن لم تتمكّن من التكيّف مع الظروف المتغيّرة، ولم تستطع الهجرة من بيئتها التي لم تعد تناسبها؛ فإنها ستواجه خطر <span class="kw">الانقراض</span> <span class="en">Extinction</span>؛ وهو موت أفراد نوعها واختفاؤها من البيئة. وتُعدّ الديناصورات من أبرز الأمثلة على الحيوانات المنقرضة في تاريخ الأرض. أنظر <b>الشكل (16)</b>. أمّا النمر العربي فيُعدّ من الحيوانات التي انقرضت من بيئة محدّدة هي الصحراء العربية.</p>
+  <div id="extD"></div>
+
+  <h3>⭐ مختبر: البيئة تتغيّر… مَن يبقى؟</h3>
+  <p class="mini">ترتفع درجة حرارة بيئة ما تدريجيًّا. عندنا أربعة أنواع افتراضية مختلفة في قدرتها على التكيّف والهجرة. اختر مقدار التغيّر وسرعته، ثم شغّل الزمن. (نموذج تعليمي مبسّط.)</p>
+  <div class="lab">
+    <div class="grid2">
+      <div><b>مقدار ارتفاع الحرارة: <bdi id="xTV">6 °C</bdi></b><input type="range" class="slider" id="xT" min="1" max="12" value="6" style="direction:ltr"></div>
+      <div><b>المدّة التي يحدث فيها التغيّر: <bdi id="xYV">100</bdi> سنة</b><input type="range" class="slider" id="xY" min="10" max="400" step="10" value="100" style="direction:ltr"></div>
+    </div>
+    <div class="btnrow"><button class="btn sm" id="xGo" type="button">▶ شغّل 400 سنة</button></div>
+    <svg id="ext" viewBox="0 0 360 230" class="svgbox"></svg>
+    <div class="legend" id="xLeg"></div>
+    <div class="note" id="xMsg">اضغط «شغّل».</div>
+  </div>
+  <div id="extQ"></div>
+  <div class="chk"><div class="h">✔ أتحقّق: أعطي أمثلة على كائنات حيّة منقرضة.</div><div id="chk4"></div></div>
+
+  <div class="elite"><b>⭐ إثراء: انقراض محلّي أم انقراض تامّ؟</b>
+    <ul style="margin:6px 0 0">
+      <li><b>الانقراض التامّ:</b> يختفي النوع من الأرض كلّها، مثل الديناصورات الكبيرة. ويرى أغلب العلماء أن اصطدام كويكب ضخم بالأرض قبل نحو <bdi>66</bdi> مليون سنة غيّر المناخ بسرعة لم تستطع معها أنواع كثيرة التكيّف. ومن المدهش أن <b>الطيور</b> تنحدر من مجموعة من الديناصورات الصغيرة التي نجت!</li>
+      <li><b>الانقراض المحلّي:</b> يختفي النوع من منطقة ما ويبقى في غيرها. فالنمر العربي اختفى من معظم الجزيرة العربية وبلاد الشام، ولم يبقَ منه في البرّية إلّا أعداد قليلة جدًّا (في عُمان واليمن)، وهو مهدّد بالانقراض بشكل حرج.</li>
+      <li><b>قصّة نجاح أردنية: المها العربي.</b> انقرض من البرّية في سبعينيّات القرن الماضي بسبب الصيد الجائر، ثم أُكثر في الأسر وأُعيد إطلاقه، ومنها محمية الشومري في الأردن؛ فخرج من قائمة «المنقرض في البرّية». الإنسان قد يكون سببًا في الانقراض، وقد يكون سببًا في الإنقاذ.</li>
+    </ul></div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>تجربة الدرس: كيف تتكيّف بعض الحيوانات؟ <span class="book">ص 99 · كتاب الأنشطة ص 45</span></h2>
+  <div class="note">🦎 نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%208%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%83%D9%8A%D9%81%20%D8%AA%D8%AA%D9%83%D9%8A%D9%81%20%D8%A8%D8%B9%D8%B6%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA.html"><b>تجربة الدرس: كيف تتكيّف بعض الحيوانات؟</b></a> لتبيّن أهمّية سلوك التخفّي في الحفاظ على حياة بعض أنواع الحيوانات، وفيها ⭐ مختبر حرّ عن الانتخاب الطبيعي.</div>
+  <p>تذكّر عنكبوت الأزهار الذي يغيّر لونه ليشبه لون الزهرة (الدرس السابق)، والحرباء، وحشرة ورقة الشجر، والبومة التي يشبه ريشها لحاء الشجر: كلّها أمثلة على <b>التخفّي</b>.</p>
+</section>
+
+<section class="sec" id="ws">
+  <h2><span class="num">5</span>ورقة العمل (2): أنواع التكيّف <span class="book">دليل المعلم · ملحق A18</span></h2>
+  <h3>السؤال الأوّل: من دراستي مفهوم التكيّف وأنواعه، أقارن بين نوعَي التكيّف عن طريق تحديد أوجه الشبه والاختلاف في ما بينهما باستخدام الشكل المجاور.</h3>
+  <svg viewBox="0 0 360 150" class="svgbox" style="max-width:420px;margin:auto"><circle cx="135" cy="75" r="68" fill="#0e9f8e" fill-opacity=".18" stroke="#0e9f8e" stroke-width="2"/><circle cx="225" cy="75" r="68" fill="#7a4fd6" fill-opacity=".18" stroke="#7a4fd6" stroke-width="2"/><text x="245" y="70" font-size="13" text-anchor="middle" font-weight="700" fill="#0b7a6d">التكيّف التركيبي</text><text x="115" y="70" font-size="13" text-anchor="middle" font-weight="700" fill="#5a35a8">التكيّف السلوكي</text><text x="180" y="80" font-size="12" text-anchor="middle">التشابه</text></svg>
+  <p class="mini" style="text-align:center">(في الشكل: الدائرة اليمنى للتركيبي، واليسرى للسلوكي، والمنطقة المشتركة للتشابه.)</p>
+  <div id="w1"></div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">6</span>مراجعة الدرس <span class="book">ص 100</span></h2>
+  <div id="r1"></div>
+  <h3>2. أصنّف التكيّفات الآتية إلى سلوكية أو تركيبية</h3>
+  <div id="r2"></div>
+  <div id="r38"></div>
+  <div class="note" style="background:#fff5f2;border-color:#f3cfc3"><b>🔬 تطبيق العلوم <span class="book">ص 100</span>: أبحث:</b> تُعدّ شجرة السيكويا من أضخم الأشجار في العالم، إذ يبلغ قطر ساقها <bdi>9 m</bdi> ويصل ارتفاعها إلى <bdi>112 m</bdi>، وتمتاز بقشرة ساقها السميكة التي يصل سمكها إلى <bdi>30 cm</bdi>. ويصفها العلماء بالشجرة التي لا تحترق. أبحث في مصادر المعرفة المتاحة عن سبب وصف العلماء لها بهذه الصفة، وأكتب تقريرًا أعرضه على زملائي/زميلاتي في الصف.<div id="appQ"></div></div>
+  <h3>📋 جدول التعلّم: ماذا تعلّمت؟</h3>
+  <p class="mini">عُد إلى <a href="#a1" onclick="showPart('p1');setTimeout(()=>location.hash='a1',50);return false">جدول التعلّم في بداية الدرس</a> وأكمل العمود الثالث.</p>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="terms">
+    <div class="term"><b>التكيّف</b> <span class="en">Adaptation</span>: وجود خصائص ضرورية عند الكائن الحيّ تمكّنه من البقاء في بيئته.</div>
+    <div class="term"><b>التكيّف التركيبي</b> <span class="en">Structural Adaptation</span>: صفة جسمية للكائن الحيّ أو تركيب معيّن في جسمه يزيد من فرصة بقائه حيًّا.</div>
+    <div class="term"><b>التكيّف السلوكي</b> <span class="en">Behavioural Adaptation</span>: استجابة الكائن الحيّ لمثير عن طريق سلوك أو أداء ما.</div>
+    <div class="term"><b>الانقراض</b> <span class="en">Extinction</span>: موت أفراد نوع من الكائنات الحيّة واختفاؤها من البيئة.</div>
+  </div>
+  <div class="nextnav">
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%208%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%83%D9%8A%D9%81%20%D8%AA%D8%AA%D9%83%D9%8A%D9%81%20%D8%A8%D8%B9%D8%B6%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA.html"><small>تجربة الدرس</small><b>كيف تتكيّف بعض الحيوانات؟</b></a>
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%207%20-%20%D8%B3%D9%84%D9%88%D9%83%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA.html"><small>الدرس السابق</small><b>الدرس 7: سلوك الحيوانات</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2') showPart('p2');
+function chips(sel,cb){ $$(sel+' .chip').forEach(c=>c.onclick=()=>{ $$(sel+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v); }); }
+
+/* ---------- KWL (local only) ---------- */
+['k1','k2','k3'].forEach(k=>{ const t=$('#'+k); try{ t.value=localStorage.getItem('ka2-l8-'+k)||''; }catch(e){} t.oninput=()=>{ try{ localStorage.setItem('ka2-l8-'+k,t.value); }catch(e){} }; });
+LX.open('#whyQ',[{q:'ما سبب قدرة بعض أنواع الكائنات الحيّة على البقاء في البيئة، وعدم قدرة أنواع أخرى على ذلك؟',lvl:3,a:'<b>التكيّف</b> (دليل المعلم): الأنواع التي تمتلك خصائص تناسب ظروف بيئتها تبقى، والتي لا تمتلكها ولا تستطيع الهجرة تواجه خطر الانقراض.'}]);
+
+/* ---------- figures 7,8 ---------- */
+LX.quiz('#figQ',[{q:'بعد تأمّل الشكلين (7) و(8): هل يختلف التكيّف من كائن حيّ إلى آخر؟ وهل تختلف أشكال التكيّف في الكائن الحيّ الواحد؟',o:['نعم، ونعم','نعم، ولا','لا، ونعم','لا، ولا'],a:0,lvl:2,noShuffle:true,why:'يختلف التكيّف من كائن حيّ إلى آخر، وتختلف أشكال التكيّف في الكائن الحيّ الواحد (دليل المعلم)؛ فالفهد مثلًا له أرجل طويلة (تركيبي) ويتسلّل قبل المطاردة (سلوكي).'}]);
+
+/* ---------- hollow bone ---------- */
+function drawBone(){ const k=+$('#hS').value/100; const A=1; // fixed area (normalised): R^2 - r^2 = 1  -> R = sqrt(1/(1-k^2))
+  const R=Math.sqrt(1/(1-k*k)), r=k*R; const I=(R*R+r*r)/2; // relative to solid (R=1 -> I=0.5)
+  const stiff=I/0.5; const defl=1/stiff;
+  $('#hV').textContent=Math.round(k*100)+'%'; $('#hD').innerHTML='<bdi>× '+R.toFixed(2)+'</bdi>'; $('#hK').innerHTML='<bdi>× '+stiff.toFixed(1)+'</bdi>';
+  $('#hN').innerHTML=k<0.05?'العظم المصمت: أصغر قطرًا، وينحني أكثر.':(stiff<3?'بدأ العظم يقاوم الانحناء أكثر بالكتلة نفسها.':'<b>لاحظ:</b> بالكتلة نفسها صار العظم يقاوم الانحناء أكثر من '+Math.floor(stiff)+' أضعاف! ⭐ لكن الجدار الرقيق جدًّا قد ينبعج؛ لذلك لعظام الطيور جدران رقيقة مع دعامات داخلية.');
+  const s0=22; let s='<rect width="360" height="230" fill="#fff"/>';
+  // cross-section
+  const cx=70, cy=80; s+='<text x="'+cx+'" y="18" font-size="12" text-anchor="middle">المقطع العرضي</text><circle cx="'+cx+'" cy="'+cy+'" r="'+(s0*R).toFixed(1)+'" fill="#e9dcc0" stroke="#8a7350" stroke-width="2"/>';
+  if(r>0.01) s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(s0*r).toFixed(1)+'" fill="#fff" stroke="#8a7350" stroke-width="1"/>';
+  // beam
+  const x0=150,x1=340,y=70, d=Math.min(110,70*defl), th=Math.max(6,Math.min(26,2*s0*R*0.45));
+  s+='<rect x="'+(x0-14)+'" y="'+(y-30)+'" width="14" height="60" fill="#9aa6b8"/><rect x="'+(x1)+'" y="'+(y-30)+'" width="10" height="60" fill="#9aa6b8"/>';
+  const mid=(x0+x1)/2; s+='<path d="M'+x0+' '+y+' Q'+mid+' '+(y+2*d)+' '+x1+' '+y+'" stroke="#8a7350" stroke-width="'+th.toFixed(1)+'" fill="none" stroke-linecap="butt"/>';
+  s+='<line x1="'+mid+'" y1="'+(y+d+th/2)+'" x2="'+mid+'" y2="'+(y+d+th/2+24)+'" stroke="#d6453d" stroke-width="2"/><rect x="'+(mid-16)+'" y="'+(y+d+th/2+24)+'" width="32" height="22" rx="3" fill="#d6453d"/><text x="'+mid+'" y="'+(y+d+th/2+39)+'" font-size="11" fill="#fff" text-anchor="middle">حمل</text>';
+  s+='<text x="'+mid+'" y="222" font-size="12" text-anchor="middle">الانحناء: '+Math.round(defl*100)+'% من انحناء العظم المصمت</text>';
+  $('#bone').innerHTML=s; }
+$('#hS').oninput=drawBone; drawBone();
+LX.quiz('#boneQ',[{q:'⭐ ماذا يبيّن المختبر عن عظام الطيور المجوّفة؟',o:['بالكتلة نفسها من مادّة العظم، يقاوم العظم المجوّف الانحناء أكثر؛ فيجمع الخفّة والقوّة','العظم المجوّف أضعف دائمًا من المصمت','العظم المجوّف أثقل من المصمت','التجويف لا يؤثّر في قوّة العظم'],a:0,lvl:3,why:'توزيع المادّة بعيدًا عن المركز يزيد مقاومة الانحناء؛ فيحصل الطائر على عظام قويّة دون زيادة كتلته، وهذا تكيّف تركيبي يُساعد على الطيران.'}]);
+
+/* ---------- play dead ---------- */
+const DP={run:0.30, play:0.80}; // survival probabilities (model)
+let dT={run:{n:0,s:0},play:{n:0,s:0}}, dAnim=null;
+function drawDead(state,beh){ let s='<rect width="360" height="200" fill="#f3ead2"/><rect y="150" width="360" height="50" fill="#c9b48a"/>';
+  s+='<text x="300" y="70" font-size="46" text-anchor="middle">🕷</text>';
+  const bx=beh==='run'&&state!=='idle'?80:130; const flip=beh==='play'&&state!=='idle';
+  s+='<g transform="translate('+bx+' 140)'+(flip?' rotate(180)':'')+'"><ellipse cx="0" cy="0" rx="18" ry="11" fill="#3a2a1a"/><line x1="0" y1="-11" x2="0" y2="11" stroke="#6b5233"/>'; for(let i=-1;i<=1;i++){ s+='<line x1="'+(i*8)+'" y1="'+(flip?-10:8)+'" x2="'+(i*12)+'" y2="'+(flip?-20:18)+'" stroke="#3a2a1a" stroke-width="2"/>'; } s+='</g>';
+  if(state==='live') s+='<text x="180" y="40" font-size="16" text-anchor="middle" fill="#0b7a6d" font-weight="700">نجت الخنفساء ✔</text>';
+  if(state==='dead') s+='<text x="180" y="40" font-size="16" text-anchor="middle" fill="#d6453d" font-weight="700">افترسها العنكبوت ✘</text>';
+  $('#dead').innerHTML=s; }
+function dTally(){ const row=(k,l,c)=>{ const t=dT[k], p=t.n?Math.round(100*t.s/t.n):0; return '<span>'+l+'</span><div class="bar"><i style="width:'+p+'%;background:'+c+'"></i></div><b><bdi>'+t.s+' / '+t.n+'</bdi></b>'; };
+  $('#dTally').innerHTML=row('run','🏃 الهرب','#2f6fd6')+row('play','🪲 التظاهر بالموت','#0e9f8e'); }
+function dOne(beh){ const ok=Math.random()<DP[beh]; dT[beh].n++; if(ok) dT[beh].s++; return ok; }
+$('#dRun').onclick=()=>{ const ok=dOne('run'); drawDead(ok?'live':'dead','run'); dTally(); $('#dMsg').innerHTML=ok?'هربت هذه المرّة، لكن العنكبوت أسرع منها غالبًا والحركة تلفت انتباهه.':'الحركة جذبت انتباه العنكبوت فلحق بها.'; };
+$('#dPlay').onclick=()=>{ const ok=dOne('play'); drawDead(ok?'live':'dead','play'); dTally(); $('#dMsg').innerHTML=ok?'انقلبت الخنفساء وسكنت؛ فلم يعد العنكبوت يراها فريسة حيّة فتركها.':'لم تنجح الحيلة هذه المرّة؛ فبعض المفترسات تتأكّد من فريستها.'; };
+$('#d20').onclick=()=>{ for(let i=0;i<20;i++){ dOne('run'); dOne('play'); } dTally(); drawDead('idle'); const pr=Math.round(100*dT.run.s/dT.run.n), pp=Math.round(100*dT.play.s/dT.play.n); $('#dMsg').innerHTML='نسبة النجاة بالهرب: <b><bdi>'+pr+'%</bdi></b>، وبالتظاهر بالموت: <b><bdi>'+pp+'%</bdi></b>. كلّما زاد عدد المحاولات اقتربت النسب من قيمها الحقيقية في النموذج.'; };
+$('#dRst').onclick=()=>{ dT={run:{n:0,s:0},play:{n:0,s:0}}; dTally(); drawDead('idle'); $('#dMsg').textContent='اختر سلوكًا.'; };
+dTally(); drawDead('idle');
+LX.quiz('#deadQ',[{q:'التظاهر بالموت عند الحشرة مثال على:',o:['تكيّف سلوكي','تكيّف تركيبي','سلوك متعلّم بالتدريب','انقراض'],a:0,lvl:1,why:'هو استجابة لمثير (المفترس) عن طريق سلوك أو أداء؛ فهو <b>تكيّف سلوكي</b>.'},
+ {q:'⭐ لماذا لا تتظاهر كلّ الحيوانات بالموت عند الخطر؟',o:['لأنه لا ينجح إلّا مع مفترسات تهاجم ما يتحرّك فقط، أمّا مع غيرها فالهرب أو الدفاع أنسب','لأنه سلوك متعلّم لا يعرفه إلّا القليل','لأن الحيوانات الكبيرة لا تُفترس','لأنه تكيّف تركيبي'],a:0,lvl:3,why:'قيمة أيّ تكيّف تعتمد على <b>البيئة</b> التي يعيش فيها الكائن (ومنها نوع المفترس)؛ لذلك يختلف التكيّف من كائن إلى آخر.'}]);
+LX.quiz('#chk1',[{q:'نوعا التكيّف هما:',o:['التركيبي والسلوكي','الفطري والمتعلّم','الهجرة والسبات','الطفو والغوص'],a:0,lvl:1,why:'أتحقّق (دليل المعلم): التركيبي والسلوكي.'}]);
+LX.sorter('#sort1',{title:'صنّف التكيّفات الآتية:',bins:[{id:'s',label:'🦴 تكيّف تركيبي',color:'#0e9f8e'},{id:'b',label:'🏃 تكيّف سلوكي',color:'#7a4fd6'}],
+ items:[{t:'أجنحة الطيور',bin:'s'},{t:'عظام الطيور المجوّفة',bin:'s'},{t:'أرجل الفهد الطويلة',bin:'s'},{t:'مناقير الصقور الحادّة',bin:'s'},{t:'تظاهر الحشرة بالموت',bin:'b'},{t:'هجرة الطيور',bin:'b'},{t:'سبات السلاحف شتاءً',bin:'b'},{t:'انقضاض الصقر على فريسته',bin:'b'}],
+ why:'التركيبي صفة أو تركيب في الجسم، والسلوكي شيء «يفعله» الكائن استجابة لمثير.'});
+LX.open('#funcQ',[{q:'⭐ صنّف: إفراز العرق عند الإنسان في يوم حارّ، هل هو تكيّف تركيبي أم سلوكي أم وظيفي؟ ولماذا؟',lvl:3,a:'<b>وظيفي</b>؛ لأنه عملية تحدث داخل الجسم (إفراز من الغدد العرقية) تحافظ على التوازن الحراري، فليس شكلًا أو تركيبًا ظاهرًا، ولا سلوكًا يؤدّيه الإنسان بإرادته. أمّا جلوسه في الظلّ فتكيّف سلوكي، ووجود الغدد العرقية نفسها تركيب.'}]);
+
+/* ---------- plant discussion ---------- */
+LX.open('#plantD',[{q:'الرقم 1: ما الحاجات الأساسية اللازمة للنباتات لتبقى حيّة؟',lvl:1,a:'ضوء الشمس، ثاني أكسيد الكربون، التربة والهواء (لحاجات أخرى مثل التنفّس والحصول على الماء...) (دليل المعلم).'},
+ {q:'الرقم 2: ما الخصائص التي تختلف فيها النباتات التي تعيش في بيئات مختلفة عن بعضها؟',lvl:2,a:'شكل الأوراق، حجمها، سمك السيقان، تفرّع الجذور، طول مدّة النموّ، شكل النبات... (دليل المعلم).'},
+ {q:'الرقم 3: لماذا تختلف النباتات التي تعيش في البيئات المختلفة عن بعضها في خصائصها؟',lvl:2,a:'كي تتمكّن من التكيّف مع الظروف المحيطة وتبقى حيّة (دليل المعلم).'}]);
+
+/* ---------- plant builder ---------- */
+const P={env:'d',leaf:'broad',stem:'thin',root:'few',shape:'spread'};
+const PS={ // score 0..2 and reason per env
+ d:{leaf:{broad:[0,'الأوراق العريضة الرقيقة تفقد كثيرًا من الماء بالتبخّر في حرّ الصحراء.'],needle:[2,'الأوراق الإبرية الصغيرة (الأشواك) تقلّل فقدان الماء وتحمي النبات من الحيوانات.'],float:[0,'لا يوجد ماء تطفو عليه الأوراق في الصحراء!']},
+    stem:{thin:[0,'الساق الرفيعة الطرية لا تخزّن الماء وتجفّ بسرعة.'],fleshy:[2,'الساق السميكة الخضراء تخزّن الماء وتصنع الغذاء، والطبقة الشمعية تحميها من الجفاف.'],woody:[1,'الساق الخشبية تتحمّل، لكنها لا تخزّن الماء كالساق اللحمية.']},
+    root:{few:[0,'الجذور القليلة الصغيرة لا تجمع ما يكفي من الماء النادر.'],branch:[2,'الجذور المتفرّعة تمتصّ أكبر كمّية من الماء.']},
+    shape:{spread:[1,'الشكل المنتشر مناسب.'],cone:[1,'الشكل المخروطي لا يضرّ، لكن لا ثلوج هنا.']}},
+ c:{leaf:{broad:[0,'الأوراق العريضة الرقيقة يتجمّد ماؤها وتتراكم عليها الثلوج.'],needle:[2,'الأوراق الإبرية مناسبة للبيئة الباردة (كما في المخروطيّات).'],float:[0,'الأوراق الطافية للبيئة المائية، لا للثلج.']},
+    stem:{thin:[0,'الساق الطرية تتكسّر تحت ثقل الثلج.'],fleshy:[0,'الساق المليئة بالماء قد يتجمّد ماؤها فتتلف.'],woody:[2,'الساق الخشبية القوية تتحمّل البرد وثقل الثلج.']},
+    root:{few:[1,'الجذور القليلة تكفي بالكاد.'],branch:[2,'الجذور المتفرّعة تثبّت الشجرة وتمتصّ الماء.']},
+    shape:{spread:[0,'الأغصان المنتشرة الأفقية تتراكم عليها الثلوج فتنكسر.'],cone:[2,'الشكل المخروطي يمنع تراكم الثلوج على الأغصان.']}},
+ w:{leaf:{broad:[1,'الأوراق العريضة الرقيقة قد تغرق ولا تطفو.'],needle:[0,'الأوراق الإبرية لا تطفو ولا تلتقط ضوءًا كافيًا على سطح الماء.'],float:[2,'الأوراق الواسعة تُساعد على الطفو وامتصاص أكبر كمّية من أشعّة الشمس.']},
+    stem:{thin:[2,'الساق الرفيعة الطرية تتمايل مع الماء ولا تحتاج إلى أن تكون قوية.'],fleshy:[0,'لا حاجة إلى تخزين الماء؛ فالماء متوافر حولها.'],woody:[0,'الساق الخشبية الثقيلة غير مناسبة للنبات الطافي.']},
+    root:{few:[2,'الماء متوافر؛ لذلك تكون الجذور قليلة التفرّع وصغيرة الحجم.'],branch:[1,'لا حاجة إلى جذور متفرّعة كثيرة لامتصاص الماء.']},
+    shape:{spread:[2,'الشكل المنتشر يبسط الأوراق على سطح الماء.'],cone:[0,'الشكل المخروطي لا يناسب نباتًا طافيًا.']}}};
+function drawPlant(){ const e=P.env; let s='';
+  if(e==='d') s+='<rect width="360" height="300" fill="#fbe9c6"/><circle cx="310" cy="40" r="24" fill="#f6b73c"/><rect y="200" width="360" height="100" fill="#e3c084"/>';
+  if(e==='c') s+='<rect width="360" height="300" fill="#e7f1fa"/><rect y="200" width="360" height="100" fill="#fafcff"/>'+[30,90,160,240,300,60,200,330].map((x,i)=>'<text x="'+x+'" y="'+(30+i*19%120)+'" font-size="14" fill="#9bb7d4">❄</text>').join('');
+  if(e==='w') s+='<rect width="360" height="300" fill="#e8f6fb"/><rect y="150" width="360" height="150" fill="#7ec4dc"/><rect y="285" width="360" height="15" fill="#8a7350"/>';
+  const ground=e==='w'?150:200, cx=180;
+  // roots
+  const rc='#8a6a3a';
+  if(P.root==='branch'){ for(let i=-3;i<=3;i++) s+='<path d="M'+cx+' '+ground+' q'+(i*14)+' 30 '+(i*30)+' '+(60+Math.abs(i)*6)+'" stroke="'+rc+'" stroke-width="3" fill="none"/>'; for(let i=-3;i<=3;i+=2) s+='<path d="M'+(cx+i*18)+' '+(ground+40)+' l'+(i*6)+' 18" stroke="'+rc+'" stroke-width="2" fill="none"/>'; }
+  else { for(let i=-1;i<=1;i++) s+='<path d="M'+cx+' '+(e==='w'?ground+4:ground)+' q'+(i*4)+' 12 '+(i*8)+' 22" stroke="'+rc+'" stroke-width="2" fill="none"/>'; }
+  // stem
+  const top=e==='w'?ground-2:(P.stem==='fleshy'?110:70);
+  if(e==='w'&&P.leaf==='float'){ /* floating plant: no tall stem */ }
+  else if(P.stem==='fleshy') s+='<rect x="'+(cx-22)+'" y="'+top+'" width="44" height="'+(ground-top)+'" rx="20" fill="#4f9a4a" stroke="#2f6b2c" stroke-width="2"/><rect x="'+(cx-22)+'" y="'+top+'" width="44" height="'+(ground-top)+'" rx="20" fill="#fff" opacity=".12"/>';
+  else if(P.stem==='woody') s+='<rect x="'+(cx-7)+'" y="'+top+'" width="14" height="'+(ground-top)+'" fill="#7a5530"/>';
+  else s+='<path d="M'+cx+' '+ground+' Q'+(cx+10)+' '+((ground+top)/2)+' '+cx+' '+top+'" stroke="#6bb35f" stroke-width="4" fill="none"/>';
+  // leaves
+  const lc='#3f8f4a';
+  const spots=[];
+  if(e==='w'&&P.leaf==='float'){ s+='<ellipse cx="'+cx+'" cy="'+(ground-2)+'" rx="70" ry="9" fill="'+lc+'"/><ellipse cx="'+(cx-95)+'" cy="'+(ground-1)+'" rx="40" ry="6" fill="'+lc+'"/><ellipse cx="'+(cx+100)+'" cy="'+(ground-1)+'" rx="36" ry="6" fill="'+lc+'"/><text x="'+cx+'" y="'+(ground-10)+'" font-size="26" text-anchor="middle">🪷</text>'; }
+  else {
+    if(P.shape==='cone'){ for(let j=0;j<5;j++){ const y=top+10+j*((ground-top-30)/5), w=12+j*16; spots.push([cx-w,y+8],[cx+w,y+8],[cx,y]); s+='<path d="M'+(cx-w)+' '+(y+22)+' L'+cx+' '+(y-4)+' L'+(cx+w)+' '+(y+22)+'" stroke="#2f6b2c" stroke-width="3" fill="none"/>'; } }
+    else { for(let j=0;j<3;j++){ const y=top+15+j*28; spots.push([cx-60-j*6,y],[cx+60+j*6,y]); s+='<line x1="'+cx+'" y1="'+(y+10)+'" x2="'+(cx-55-j*6)+'" y2="'+y+'" stroke="'+(P.stem==='woody'?'#7a5530':'#4f9a4a')+'" stroke-width="3"/><line x1="'+cx+'" y1="'+(y+10)+'" x2="'+(cx+55+j*6)+'" y2="'+y+'" stroke="'+(P.stem==='woody'?'#7a5530':'#4f9a4a')+'" stroke-width="3"/>'; } spots.push([cx,top]); }
+    spots.forEach(([x,y])=>{ if(P.leaf==='needle') s+='<g stroke="#2f6b2c" stroke-width="1.5">'+[-40,-15,15,40].map(a=>'<line x1="'+x+'" y1="'+y+'" x2="'+(x+10*Math.sin(a*Math.PI/180)).toFixed(1)+'" y2="'+(y-10*Math.cos(a*Math.PI/180)).toFixed(1)+'"/>').join('')+'</g>';
+      else if(P.leaf==='broad') s+='<ellipse cx="'+x+'" cy="'+y+'" rx="16" ry="9" fill="#6fc35f" stroke="#3f8f4a"/>';
+      else s+='<ellipse cx="'+x+'" cy="'+y+'" rx="20" ry="5" fill="'+lc+'"/>'; });
+    if(e==='c'&&P.shape==='spread'){ spots.forEach(([x,y])=>s+='<ellipse cx="'+x+'" cy="'+(y-6)+'" rx="14" ry="5" fill="#fff" stroke="#cfe0f0"/>'); }
+  }
+  $('#plant').innerHTML=s;
+  // score
+  let sc=0, fb=''; ['leaf','stem','root','shape'].forEach(k=>{ const [v,why]=PS[e][k][P[k]]; sc+=v; fb+='<li>'+(v===2?'✅':(v===1?'🟡':'❌'))+' '+why+'</li>'; });
+  const pct=Math.round(100*sc/8); $('#pBar').style.width=pct+'%'; $('#pBar').style.background=pct>=85?'var(--ok)':(pct>=55?'#e0a400':'var(--bad)'); $('#pScore').innerHTML='<bdi>'+pct+'%</bdi>'+(pct===100?' 🌟 تصميم ممتاز':''); $('#pFb').innerHTML=fb; }
+chips('#pEnv',v=>{P.env=v;drawPlant();}); chips('#pLeaf',v=>{P.leaf=v;drawPlant();}); chips('#pStem',v=>{P.stem=v;drawPlant();}); chips('#pRoot',v=>{P.root=v;drawPlant();}); chips('#pShape',v=>{P.shape=v;drawPlant();});
+drawPlant();
+LX.quiz('#chk2',[{q:'كيف تكيّفت النباتات في البيئة المائية (مثل زنبق الماء)؟',o:['قلّة تفرّع جذورها وصغر حجمها، واتّساع سطح أوراقها الذي يساعدها على الطفو وامتصاص أكبر كمّية من أشعّة الشمس','جذورها متفرّعة كثيرًا لامتصاص أكبر كمّية من الماء','أوراقها إبرية لتقليل فقدان الماء','سيقانها سميكة تخزّن الماء'],a:0,lvl:1,why:'أتحقّق (دليل المعلم): قلّة تفرّع جذورها وصغر حجمها، وامتصاصها أكبر كمّية من أشعّة الشمس.'}]);
+
+/* ---------- lily pad ---------- */
+function drawLily(){ const A=+$('#lA').value, M=+$('#lM').value; $('#lAV').textContent=A+' cm²'; $('#lMV').textContent=M+' g';
+  const d=0.18+M/A; // cm (water density 1 g/cm3), own leaf sinks 0.18 cm of 0.3
+  const sunk=d>=0.3; $('#lD').innerHTML='<bdi>'+(Math.min(d,0.3)*10).toFixed(1)+' mm</bdi>'+(sunk?'':' من <bdi>3 mm</bdi>'); $('#lS').innerHTML=sunk?'<span style="color:var(--bad)">غمر الماء سطح الورقة ✘</span>':'<span style="color:var(--ok)">تطفو وسطحها جافّ ✔</span>';
+  const W=Math.min(330,40+Math.sqrt(A)*12), wl=100, scale=60; // px per cm for thickness
+  const th=0.3*scale, sub=Math.min(d,0.3)*scale; const top=wl-(th-sub);
+  let s='<rect width="360" height="200" fill="#e8f6fb"/><rect y="'+wl+'" width="360" height="100" fill="#7ec4dc"/>';
+  s+='<rect x="'+(180-W/2)+'" y="'+top.toFixed(1)+'" width="'+W.toFixed(1)+'" height="'+th+'" rx="'+(th/2)+'" fill="#3f8f4a"/>';
+  if(sunk) s+='<rect x="'+(180-W/2)+'" y="'+(wl-3)+'" width="'+W.toFixed(1)+'" height="6" fill="#7ec4dc" opacity=".8"/>';
+  s+='<rect y="'+wl+'" width="360" height="100" fill="#7ec4dc" opacity=".55"/>';
+  if(M>0) s+='<text x="180" y="'+(top-2).toFixed(1)+'" font-size="'+(16+M/4)+'" text-anchor="middle">🐸</text>';
+  s+='<text x="10" y="'+(wl-4)+'" font-size="11" fill="#2a6f88">سطح الماء</text><text x="180" y="190" font-size="12" text-anchor="middle">الضغط على الماء تحت الورقة يقلّ كلّما زادت المساحة</text>';
+  $('#lily').innerHTML=s; }
+$('#lA').oninput=drawLily; $('#lM').oninput=drawLily; drawLily();
+LX.quiz('#lilyQ',[{q:'ضفدع كتلته <bdi>30 g</bdi>. ما أصغر مساحة للورقة تقريبًا تُبقي سطحها جافًّا؟ (جرّب في المختبر)',o:['<bdi>250 cm²</bdi>','<bdi>50 cm²</bdi>','<bdi>100 cm²</bdi>','<bdi>30 cm²</bdi>'],a:0,lvl:3,why:'يجب أن يبقى عمق الانغمار أقلّ من <bdi>3 mm</bdi>: <bdi>1.8 + 300 ÷ A &lt; 3 mm</bdi>، أي <bdi>A &gt; 250 cm²</bdi>. فكلّما اتّسعت الورقة توزّع الحمل على مساحة أكبر وطفت أعلى.'},
+ {q:'⭐ لماذا يهمّ النبات المائي الطافي أن يبقى سطح ورقته العلوي جافًّا فوق الماء؟',o:['لأن ثغوره التي يتبادل عبرها الغازات تقع على السطح العلوي، ويحتاج إلى ضوء الشمس المباشر','لأن الماء يذيب الأوراق','حتى لا تأكله الأسماك فقط','لأن الجذور تمتصّ الماء من الأوراق'],a:0,lvl:3,why:'بخلاف معظم النباتات البرّية، تقع ثغور أوراق النباتات الطافية على سطحها <b>العلوي</b> المعرّض للهواء؛ فإذا غُمر بالماء تعطّل تبادل الغازات. واتّساع الورقة يرفعها ويُعرّضها لأكبر كمّية من الضوء. ويقول دليل المعلم: كلّما زادت مساحة السطح للأوراق ساعد ذلك على تقليل كثافتها، ومن ثمّ طفوها.'}]);
+
+/* ---------- seeds & tech ---------- */
+LX.quiz('#seedQ',[{q:'لماذا يُعدّ انتشار البذور بعيدًا عن النبات الأمّ تكيّفًا مهمًّا؟',o:['حتى لا تتنافس النباتات الصغيرة مع النبات الأمّ على الضوء والماء والغذاء، ولتصل إلى أماكن جديدة','لأن البذور لا تنبت قرب النبات الأمّ أبدًا','لأن الرياح تحبّ البذور','حتى تأكلها الحيوانات كلّها'],a:0,lvl:2,why:'انتشار البذور يقلّل التنافس ويزيد فرصة بقاء النوع وانتشاره في بيئات جديدة.'},
+ {q:'تحوي أوراق نبات الدفلى سمومًا. هذا التكيّف يساعد النبات على:',o:['الحماية من آكلات الأعشاب','جذب الحشرات للتلقيح','نشر البذور عبر الرياح','الطفو على الماء'],a:0,lvl:1,why:'كما في الكتاب: تحوي أوراق بعض النباتات مثل الدفلى سمومًا تحميها من آكلات الأعشاب. ⚠ الدفلى نبات زينة شائع في الأردن، فلا تقطفه ولا تضع أوراقه في فمك.'}]);
+LX.open('#techQ',[{q:'إجابتك (تقرير قصير):',lvl:3,a:'يوجّه دليل المعلم الطلبة إلى البحث في مصادر المعرفة الموثوقة وكتابة تقرير.<br>⭐ <b>فكرة مختصرة:</b> تصنع الأوراق الغذاء بعملية البناء الضوئي، ويُرسل النبات جزءًا من هذا الغذاء إلى الجذور، فتُفرز الجذور بعضه في التربة. تتغذّى بكتيريا التربة على هذه المواد وتحرّر في أثناء ذلك إلكترونات، فيلتقطها قطبان موضوعان في التربة الرطبة ويمرّ تيار كهربائي صغير، ويستمرّ النبات في النموّ دون أن يتضرّر. يُسمّى ذلك <b>خلية الوقود الميكروبية النباتية</b>. وتكيّفات النبات التي تجعل ذلك ممكنًا: الأوراق الخضراء الواسعة التي تلتقط الضوء، والجذور التي تفرز موادّ عضوية في التربة.'}]);
+
+/* ---------- summary 1 ---------- */
+LX.quiz('#sum1',[{q:'تتّخذ المخروطيّات الشكل المخروطي:',o:['ليمنع تراكم الثلوج على أغصانها','لتخزين الماء','لجذب الحشرات','لتطفو على الماء'],a:0,lvl:1,why:'الشكل المخروطي يمنع تراكم الثلوج على أغصانها.'},
+ {q:'أيّ ممّا يأتي تكيّف تركيبي لنبات صحراوي؟',o:['سيقان سميكة خضراء محاطة بطبقة شمعية','أوراق واسعة طافية','جذور قليلة التفرّع صغيرة','الإزهار في الصيف والموت في الشتاء'],a:0,lvl:2,why:'السيقان السميكة تخزّن الماء، والطبقة الشمعية تحميها من الجفاف (التين الشوكي).'},
+ {q:'⭐ نبات صحراوي يفتح ثغوره ليلًا فقط ويغلقها نهارًا. هذا مثال على:',o:['تكيّف يقلّل فقدان الماء في حرّ النهار','تكيّف للعيش في الماء','سلوك متعلّم','انقراض'],a:0,lvl:3,why:'فتح الثغور ليلًا حين يكون الجوّ أبرد يقلّل فقدان الماء بالتبخّر، وهو تكيّف شائع في الصبّار ونباتات صحراوية أخرى.'}]);
+
+/* ---------- foot pressure ---------- */
+const AN={camel:{m:500,n:4,min:80,max:500,real:350,hoof:120,k:10,sub:'رمل',e:'🐪',cmp:'حافر حيوان بالكتلة نفسها'},wolf:{m:40,n:4,min:15,max:80,real:55,hoof:25,k:3,sub:'ثلج',e:'🐺',cmp:'قدم كلب بالكتلة نفسها'},hare:{m:4,n:2,min:5,max:70,real:50,hoof:10,k:3,sub:'ثلج',e:'🐇',cmp:'قدم أرنب صحراوي بالكتلة نفسها'}};
+let an='camel';
+function drawFoot(){ const a=AN[an]; const t=+$('#fA').value/100; const area=Math.round(a.min+(a.max-a.min)*t); $('#fAV').textContent=area+' cm²';
+  const P=a.m*9.8/(a.n*area/10000)/1000; const depth=Math.min(30,P/a.k); const Ph=a.m*9.8/(a.n*a.hoof/10000)/1000, dh=Math.min(30,Ph/a.k);
+  $('#fP').innerHTML='<bdi>'+P.toFixed(P<10?1:0)+' kPa</bdi>'; $('#fD').innerHTML='<bdi>'+depth.toFixed(1)+' cm</bdi>';
+  $('#fN').innerHTML='الكتلة: <bdi>'+a.m+' kg</bdi>، الأقدام على الأرض: '+a.n+'. مساحة القدم الحقيقية تقريبًا: <bdi>'+a.real+' cm²</bdi>.<br>للمقارنة ('+a.cmp+'، مساحتها <bdi>'+a.hoof+' cm²</bdi>): يغوص <bdi>'+dh.toFixed(1)+' cm</bdi>.';
+  let s='<rect width="360" height="220" fill="#f6f8fb"/>'; const g=120, col=a.sub==='رمل'?'#e3c084':'#ffffff';
+  s+='<rect y="'+g+'" width="360" height="100" fill="'+col+'" stroke="#c9d6e6"/>';
+  const w=Math.max(16,Math.min(110,Math.sqrt(area)*4.6)); const dp=depth*3;
+  s+='<rect x="'+(120-w/2)+'" y="'+(g-60+dp)+'" width="'+w.toFixed(1)+'" height="60" rx="6" fill="#b08a5a" opacity=".85"/><text x="120" y="'+(g-66+dp)+'" font-size="26" text-anchor="middle">'+a.e+'</text>';
+  s+='<line x1="'+(120-w/2-8)+'" y1="'+(g+dp)+'" x2="'+(120+w/2+8)+'" y2="'+(g+dp)+'" stroke="#d6453d" stroke-dasharray="3 3"/><text x="120" y="'+(g+dp+16)+'" font-size="11" text-anchor="middle" fill="#d6453d">'+depth.toFixed(1)+' cm</text>';
+  const wh=Math.max(12,Math.sqrt(a.hoof)*4.6), dph=dh*3; s+='<rect x="'+(270-wh/2)+'" y="'+(g-60+dph)+'" width="'+wh.toFixed(1)+'" height="60" rx="4" fill="#8a8f99" opacity=".8"/><text x="270" y="'+(g-66+dph)+'" font-size="11" text-anchor="middle">للمقارنة</text><text x="270" y="'+(g+dph+16)+'" font-size="11" text-anchor="middle" fill="#555">'+dh.toFixed(1)+' cm</text>';
+  $('#foot').innerHTML=s; }
+chips('#fAn',v=>{an=v; const a=AN[v]; $('#fA').value=Math.round(100*(a.real-a.min)/(a.max-a.min)); drawFoot();}); $('#fA').oninput=drawFoot;
+$('#fA').value=Math.round(100*(AN.camel.real-AN.camel.min)/(AN.camel.max-AN.camel.min)); drawFoot();
+LX.quiz('#footQ',[{q:'عندما تتضاعف مساحة الخفّ مع بقاء كتلة الجمل ثابتة، فإن الضغط على الرمل:',o:['يقلّ إلى النصف','يتضاعف','يبقى كما هو','يصبح صفرًا'],a:0,lvl:2,why:'الضغط = القوّة ÷ المساحة؛ فمضاعفة المساحة مع ثبات الوزن تجعل الضغط نصف ما كان، فيغوص الجمل أقلّ.'},
+ {q:'⭐ الأرنب القطبي يقف على قدميه الخلفيّتين الكبيرتين. أيّ العبارات أدقّ؟',o:['قدماه الكبيرتان تقلّلان الضغط على الثلج فيجري فوقه هاربًا من أعدائه','قدماه الكبيرتان تزيدان الضغط فيغوص ليختبئ','حجم القدم لا علاقة له بالجري على الثلج','قدماه كبيرتان لتخزين الدهون'],a:0,lvl:3,why:'كما في الكتاب: الأقدام المسطّحة تُسهّل الجري على الجليد للهرب من الأعداء كما في الأرانب. وتفسيرها العلمي: توزيع الوزن على مساحة أكبر يقلّل الضغط.'}]);
+LX.open('#chk3',[{q:'كيف تكيّفت الجمال للعيش في الصحراء؟',lvl:1,a:'عن طريق سيقانها الطويلة التي تبعد أجسامها عن الحرارة المنبعثة من الرمال وتفيد في اتّساع خطواتها، ويغطّي جسمها الوبر الذي يحميها من ارتفاع درجات الحرارة، ويمنع الخفّ العريض أقدامها من الغوص في الرمال (دليل المعلم).<br>⭐ وتكيّفات وظيفية أيضًا: تتحمّل فقدان نسبة كبيرة من ماء جسمها، وتشرب كمّية كبيرة جدًّا من الماء دفعة واحدة، ويخزّن سنامها <b>دهونًا</b> (لا ماءً كما يظنّ كثيرون) تُعدّ مخزونًا للطاقة.'}]);
+LX.quiz('#allenQ',[{q:'أيّهما يفقد حرارة جسمه أسرع في الهواء: ثعلب الفنك أم الثعلب القطبي؟ ولماذا؟',o:['ثعلب الفنك؛ لأن أذنيه الكبيرتين تزيدان مساحة سطح جسمه','الثعلب القطبي؛ لأن فروه أبيض','كلاهما متساويان','الثعلب القطبي؛ لأن أذنيه صغيرتان'],a:0,lvl:3,why:'كلّما زادت مساحة السطح المعرّضة للهواء زاد فقدان الحرارة؛ وهذا مفيد في الصحراء، ومضرّ في القطب.'}]);
+LX.open('#whatIf',[{q:'ماذا لو كانت سيقان الجمال مثل سيقان القطط؟',lvl:3,a:'سيقترب جسم الجمل من الرمال الحارّة جدًّا فيمتصّ حرارة أكثر، وستقصر خطواته فيحتاج إلى طاقة أكثر لقطع المسافات الطويلة بين مصادر الماء والغذاء، وقد تغوص أقدامه الصغيرة في الرمال. لذلك فسيقان الجمل الطويلة وخفّه العريض تكيّفات تركيبية ضرورية لبقائه في الصحراء.'}]);
+
+/* ---------- race ---------- */
+const SH=[{n:'مكعّب',cd:1.05,c:'#d6453d'},{n:'كرة',cd:0.47,c:'#e0a400'},{n:'شكل انسيابي (سمكة)',cd:0.04,c:'#0e9f8e'}];
+let rT=null;
+function drawRace(pos){ let s='<rect width="360" height="200" fill="#9fd3e6"/><line x1="330" y1="10" x2="330" y2="190" stroke="#fff" stroke-width="3" stroke-dasharray="6 4"/><text x="330" y="12" font-size="10" text-anchor="middle" fill="#fff">النهاية</text>';
+  SH.forEach((h,i)=>{ const y=40+i*60, x=20+pos[i]*290; s+='<line x1="10" y1="'+(y+20)+'" x2="350" y2="'+(y+20)+'" stroke="#fff" opacity=".4"/>';
+    if(i===0) s+='<rect x="'+(x-14)+'" y="'+(y-14)+'" width="28" height="28" fill="'+h.c+'"/>';
+    if(i===1) s+='<circle cx="'+x+'" cy="'+y+'" r="15" fill="'+h.c+'"/>';
+    if(i===2) s+='<path d="M'+(x+16)+' '+y+' Q'+(x)+' '+(y-14)+' '+(x-22)+' '+y+' Q'+(x)+' '+(y+14)+' '+(x+16)+' '+y+'Z" fill="'+h.c+'"/><path d="M'+(x-22)+' '+y+' l-8 -8 l0 16z" fill="'+h.c+'"/>';
+    s+='<text x="'+(x)+'" y="'+(y+32)+'" font-size="10" text-anchor="middle">'+h.n+'</text>'; });
+  $('#race').innerHTML=s; }
+drawRace([0,0,0]);
+$('#rGo').onclick=()=>{ cancelAnimationFrame(rT); const v=SH.map(h=>Math.sqrt(0.04/h.cd)); const t0=performance.now(); const T=v.map(x=>1/x); // time in units
+  (function f(t){ const el=(t-t0)/1000*0.45; const pos=v.map(x=>Math.min(1,el*x)); drawRace(pos); $('#rOut').innerHTML=SH.map((h,i)=>'<div class="m">'+h.n+': <b>'+(pos[i]>=1?('<bdi>'+(T[i]/0.45).toFixed(1)+' s</bdi>'):'…')+'</b></div>').join(''); if(pos.some(p=>p<1)) rT=requestAnimationFrame(f); })(t0); };
+LX.quiz('#raceQ',[{q:'بحسب السباق، الشكل الانسيابي أسرع من المكعّب بنحو:',o:['5 أضعاف','ضعفين','10 أضعاف','لا فرق'],a:0,lvl:3,why:'معامل المقاومة للمكعّب نحو <bdi>1.05</bdi> وللشكل الانسيابي نحو <bdi>0.04</bdi>. والسرعة عند القوّة نفسها تتناسب مع الجذر التربيعي لمقلوب المعامل: <bdi>√(1.05 ÷ 0.04) ≈ 5</bdi>. لذلك يوفّر الشكل الانسيابي للسمكة والحبّار طاقة كبيرة.'}]);
+LX.sorter('#sort2',{title:'صِل كلّ أهمّية بالتركيب المناسب للحيوانات التي تعيش في الماء:',bins:[{id:'g',label:'خياشيم',color:'#2f6fd6'},{id:'f',label:'زعانف',color:'#0e9f8e'},{id:'s',label:'شكل انسيابي',color:'#7a4fd6'},{id:'b',label:'كيس هوائي',color:'#e0a400'}],
+ items:[{t:'الحصول على الأكسجين المذاب في الماء',bin:'g'},{t:'التحكّم في اتّجاه السباحة وتوازن الجسم',bin:'f'},{t:'تقليل مقاومة الماء للحركة',bin:'s'},{t:'الارتفاع والانخفاض داخل الماء',bin:'b'}],
+ why:'يقترح دليل المعلم توزيع بطاقات (زعانف، خياشيم، أكياس هوائية، الشكل الانسيابي) وتحديد أهمّية كلّ منها في أقصر زمن ممكن.'});
+
+/* ---------- extinction ---------- */
+LX.open('#extD',[{q:'لماذا لم تنقرض الكائنات الحيّة جميعها التي عاشت في زمن الديناصورات؟',lvl:3,a:'لأن الكائنات الحيّة التي لم تنقرض تمكّنت من التكيّف مع تغيّرات البيئة أو هاجرت إلى بيئة أخرى (دليل المعلم).'}]);
+const SP=[{n:'نوع واسع التحمّل',tol:9,ad:0,mig:0,c:'#2f6fd6'},{n:'نوع ضيّق التحمّل لا يهاجر',tol:3,ad:0,mig:0,c:'#d6453d'},{n:'نوع ضيّق التحمّل يهاجر',tol:3,ad:0,mig:5,c:'#0e9f8e'},{n:'نوع يتكيّف عبر الأجيال (أجيال قصيرة)',tol:3,ad:0.06,mig:0,c:'#e0a400'}];
+$('#xLeg').innerHTML=SP.map(s=>'<span><i style="background:'+s.c+'"></i>'+s.n+'</span>').join('');
+function simExt(){ const dT=+$('#xT').value, Y=+$('#xY').value; const res=SP.map(()=>[]); const st=SP.map(()=>({N:1000,opt:0,dead:false,year:null}));
+  for(let y=0;y<=400;y++){ const env=Math.min(dT,dT*y/Y);
+    SP.forEach((sp,i)=>{ const s=st[i]; if(s.dead){res[i].push(0);return;}
+      s.opt+=Math.max(-sp.ad,Math.min(sp.ad,env-s.opt));
+      const diff=Math.max(0,Math.abs(env-s.opt)-sp.mig);
+      const r=0.25*(1-(diff/sp.tol)**2); s.N=s.N+r*s.N*(1-s.N/1000); if(r<0) s.N=s.N*(1+r);
+      if(s.N<2){ s.N=0; s.dead=true; s.year=y; } res[i].push(s.N); }); }
+  return {res,st}; }
+function drawExt(upto,sim){ const X0=40,Y0=200,W=305,H=170; let s='<rect width="360" height="230" fill="#fff"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+(X0+W)+'" y2="'+Y0+'" stroke="#222"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+(Y0-H)+'" stroke="#222"/><text x="'+(X0+W)+'" y="'+(Y0+16)+'" font-size="10" text-anchor="end">الزمن (سنة)</text><text x="'+(X0+2)+'" y="'+(Y0-H-4)+'" font-size="10">عدد الأفراد</text>';
+  [0,100,200,300,400].forEach(t=>s+='<text x="'+(X0+t/400*W)+'" y="'+(Y0+12)+'" font-size="9" text-anchor="middle">'+t+'</text>');
+  const Y=+$('#xY').value; s+='<rect x="'+X0+'" y="'+(Y0-H)+'" width="'+(Math.min(400,Y)/400*W)+'" height="'+H+'" fill="#fff1e0"/><text x="'+(X0+Math.min(400,Y)/400*W/2)+'" y="'+(Y0-8)+'" font-size="9" text-anchor="middle" fill="#a86f00">فترة التغيّر</text>';
+  sim.res.forEach((arr,i)=>{ let d=''; for(let y=0;y<=upto;y+=2){ d+=(y?'L':'M')+(X0+y/400*W).toFixed(1)+' '+(Y0-arr[y]/1000*H*0.82-(arr[y]>0?i*4:0)).toFixed(1); } s+='<path d="'+d+'" stroke="'+SP[i].c+'" stroke-width="2.5" fill="none"/>'; });
+  $('#ext').innerHTML=s; }
+let xRaf=null;
+function xLabels(){ $('#xTV').textContent=$('#xT').value+' °C'; $('#xYV').textContent=$('#xY').value; }
+$('#xT').oninput=xLabels; $('#xY').oninput=xLabels;
+$('#xGo').onclick=()=>{ cancelAnimationFrame(xRaf); const sim=simExt(); let y=0; (function f(){ y=Math.min(400,y+5); drawExt(y,sim); if(y<400) xRaf=requestAnimationFrame(f); else { const dead=sim.st.map((s,i)=>s.dead?SP[i].n+' (بعد <bdi>'+s.year+'</bdi> سنة)':null).filter(Boolean); $('#xMsg').innerHTML=dead.length?'<b>انقرض:</b> '+dead.join('، ')+'.<br>جرّب تغيّرًا أبطأ (مدّة أطول) أو أصغر، ولاحظ الفرق.':'<b>بقيت كلّ الأنواع!</b> التغيّر كان صغيرًا أو بطيئًا بما يكفي. جرّب تغيّرًا أكبر وأسرع.'; } })(); };
+xLabels(); drawExt(0,simExt());
+LX.quiz('#extQ',[{q:'في المختبر، أيّ نوعين يبقيان غالبًا حتى مع تغيّر كبير؟',o:['النوع الواسع التحمّل حين يكون التغيّر ضمن قدرته، والنوع الذي يهاجر','النوع الضيّق التحمّل الذي لا يهاجر','كلّ الأنواع تنقرض دائمًا','كلّ الأنواع تبقى دائمًا'],a:0,lvl:2,why:'كما في الكتاب: الكائنات التي لا تتمكّن من التكيّف مع الظروف المتغيّرة، ولا تستطيع الهجرة، تواجه خطر الانقراض.'},
+ {q:'⭐ النوع الذي «يتكيّف عبر الأجيال» ينجو عندما يكون التغيّر بطيئًا، وينقرض عندما يكون سريعًا. ماذا نستنتج؟',o:['سرعة تغيّر البيئة لا تقلّ أهمّية عن مقدار التغيّر','مقدار التغيّر وحده هو المهمّ','الأنواع لا تتكيّف أبدًا','التغيّر البطيء أخطر من السريع'],a:0,lvl:3,why:'إذا تغيّرت البيئة أسرع ممّا يستطيع النوع أن يتكيّف، انقرض. لهذا يقلق العلماء من سرعة التغيّرات الحالية في المناخ وتدمير المواطن الطبيعية.'}]);
+LX.quiz('#chk4',[{q:'من الأمثلة على كائنات حيّة منقرضة:',o:['النمر العربي من الصحراء العربية، والديناصورات','الجمل والذئب القطبي','التين الشوكي وزنبق الماء','الفهد الصيّاد والصقر'],a:0,lvl:1,why:'أتحقّق (دليل المعلم): النمر العربي من الصحراء العربية، الديناصور.'}]);
+
+/* ---------- worksheet 2 ---------- */
+LX.sorter('#w1',{title:'ضع كلّ عبارة في مكانها من الشكل:',bins:[{id:'s',label:'التكيّف التركيبي',color:'#0e9f8e'},{id:'c',label:'التشابه بينهما',color:'#2f6fd6'},{id:'b',label:'التكيّف السلوكي',color:'#7a4fd6'}],
+ items:[{t:'صفة جسمية أو تركيب معيّن',bin:'s'},{t:'مثل خفّ الجمل ومنقار الصقر',bin:'s'},{t:'يزيد فرصة بقاء الكائن حيًّا في بيئته',bin:'c'},{t:'نوع من أنواع التكيّف',bin:'c'},{t:'سلوك أو أداء يقوم به الكائن الحيّ',bin:'b'},{t:'مثل تظاهر الحشرات بالموت',bin:'b'}],
+ why:'إجابة ورقة العمل (دليل المعلم A19): التركيبي: صفة جسمية أو تركيب معيّن يزيد فرصة بقاء الكائن حيًّا. السلوكي: سلوك أو أداء يقوم به الكائن الحيّ. التشابه: يزيد فرصة بقاء الكائن حيًّا في بيئته.'});
+
+/* ---------- review ---------- */
+LX.open('#r1',[{q:'1. <b>الفكرة الرئيسة:</b> أوضّح التكيّفات التركيبية للنباتات، في كلّ من البيئة الباردة والصحراوية.',lvl:1,a:'<b>البيئة الباردة:</b> الشكل المخروطي للنبات، أوراق إبرية الشكل.<br><b>البيئة الصحراوية:</b> أوراق إبرية، سيقان سميكة محاطة بطبقة شمعية، جذور متفرّعة (دليل المعلم).'}]);
+LX.sorter('#r2',{bins:[{id:'b',label:'سلوكية',color:'#7a4fd6'},{id:'s',label:'تركيبية',color:'#0e9f8e'}],items:[{t:'خفّ الجمل',bin:'s'},{t:'تظاهر الحشرات بالموت',bin:'b'},{t:'منقار الصقر',bin:'s'},{t:'نشاط اليربوع ليلًا',bin:'b'},{t:'لون الذئاب القطبية',bin:'s'},{t:'الأكياس الهوائية في الطيور',bin:'s'},{t:'الهجرة',bin:'b'},{t:'مطاردة الفريسة',bin:'b'},{t:'الاختباء في الجحور',bin:'b'}],
+ why:'حسب دليل المعلم: السلوكية: تظاهر الحشرات بالموت، نشاط اليربوع ليلًا، الهجرة، مطاردة الفريسة، الاختباء في الجحور. التركيبية: خفّ الجمل، منقار الصقر، لون الذئاب القطبية، الأكياس الهوائية في الطيور.'});
+LX.open('#r38',[{q:'3. <b>أطرح سؤالًا</b> إجابته: النمر العربي.',lvl:2,a:'أعطي مثالًا على حيوان انقرض من الصحراء العربية (دليل المعلم).<br>⭐ سؤال آخر بمستوى أعلى: «ما الحيوان المفترس الذي يُعدّ مثالًا على الانقراض المحلّي في الجزيرة العربية؟»'},
+ {q:'4. <b>أفسّر:</b> يُعدّ تلوّن الحرباء مثالًا على التكيّف.',lvl:2,a:'لأن ذلك يمكّنها من البقاء في بيئتها (دليل المعلم).<br>⭐ بتفصيل أكبر: تحتوي جلد الحرباء على خلايا خاصّة تغيّر طريقة انعكاس الضوء عنها (تكيّف تركيبي ووظيفي)، فتتخفّى عن المفترسات والفرائس. وقد وجد العلماء أنها تغيّر لونها أيضًا لتنظيم حرارتها (اللون الداكن يمتصّ حرارة أكثر) ولإرسال إشارات إلى بني نوعها.'},
+ {q:'5. أعطي مثالًا على حيوان يعيش في بيئتي، وأصف تكيّفه.',lvl:2,a:'ستختلف إجابات الطلبة وفق البيئة التي يعيشون فيها؛ مثلًا الطلبة الذين يعيشون في بيئات صحراوية: الجمال تتكيّف بالسيقان الطويلة والخفّ العريض (دليل المعلم).<br>⭐ من بيئة الطفيلة: الوعل النوبي في محمية ضانا: حوافره قاسية من الخارج ولها باطن مرن يلتصق بالصخور، فيتسلّق المنحدرات الحادّة هربًا من المفترسات (تكيّف تركيبي)، ويرعى في الصباح الباكر والمساء ويستريح في الظلّ وقت الحرّ (تكيّف سلوكي).'},
+ {q:'6. <b>أستنتج:</b> لماذا تأكل الدببة الآسيوية كمّيات كبيرة من الطعام صيفًا؟',lvl:3,a:'لأنها تمضي فصل الشتاء في حالة سبات (دليل المعلم).<br>⭐ فهي تخزّن الطعام على شكل طبقة سميكة من الدهون تحت الجلد، تستهلكها مصدرًا للطاقة والماء طوال الشتاء حين يندر الغذاء، دون أن تأكل أو تشرب.'},
+ {q:'7. <b>التفكير الناقد:</b> ما علاقة اتّساع مساحة سطح أوراق النباتات المائية بالطفو؟',lvl:3,a:'كلّما زادت مساحة السطح للأوراق، ساعد ذلك على تقليل كثافتها، ومن ثمّ طفوها على سطح الماء (دليل المعلم).<br>⭐ وكما رأيت في المختبر: الورقة الواسعة توزّع وزنها (ووزن ما عليها) على مساحة كبيرة من الماء، فتنغمر عمقًا قليلًا ويبقى سطحها العلوي فوق الماء معرّضًا للضوء والهواء. كما تحوي أنسجتها فراغات هوائية تقلّل كثافتها.'},
+ {q:'8. <b>السبب والنتيجة:</b> كيف ساعد الشكل المخروطي للمخروطيّات على التكيّف مع البيئات الباردة؟',lvl:2,a:'الشكل المخروطي للمخروطيّات يمنع تراكم الثلوج على أغصانها، وبالتالي تستطيع العيش في البيئات الباردة (دليل المعلم).<br>⭐ فالأغصان المائلة إلى الأسفل تجعل الثلج ينزلق عنها قبل أن يتراكم ويكسرها بثقله.'}]);
+LX.open('#appQ',[{q:'إجابتك (تقرير قصير):',lvl:3,a:'يوجّه دليل المعلم الطلبة إلى البحث عبر مصادر المعرفة الموثوقة عن سبب وصف العلماء للسيكويا بأنها الشجرة التي لا تحترق، وكتابة تقرير ومناقشته.<br>⭐ <b>أبرز الأسباب:</b><br>1. قشرتها سميكة جدًّا (حتى <bdi>30 cm</bdi>) وإسفنجية ليفية، تعزل الساق الحيّة عن حرارة النار.<br>2. القشرة فقيرة بالراتنج (المادّة الصمغية سريعة الاشتعال)، وغنية بمادّة «التانين» التي تقاوم الاحتراق، وتحتفظ بالرطوبة.<br>3. أغصانها الحيّة عالية جدًّا عن الأرض، فلا تصلها نيران الأعشاب على سطح الأرض.<br>4. بل تستفيد من الحرائق الصغيرة: الحرارة تفتح مخاريطها فتتحرّر البذور، والنار تنظّف التربة من النباتات المنافسة.<br>وهذه كلّها <b>تكيّفات تركيبية</b> مع بيئة تتكرّر فيها الحرائق الطبيعية.'}]);
+
+LX.flips(); LX.init();
+</script>
+</body>
+</html>

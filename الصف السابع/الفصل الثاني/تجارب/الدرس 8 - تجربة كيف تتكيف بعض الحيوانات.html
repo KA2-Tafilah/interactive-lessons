@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تجربة الدرس: كيف تتكيّف بعض الحيوانات؟ | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+
+.labgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.stepbox{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.55}
+.stepbox h4{margin:0 0 4px;font-size:16px}
+.stepbox.cur{opacity:1;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.15)}
+.stepbox.done{opacity:1;border-color:var(--ok);background:var(--ok-soft)}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+svg{direction:ltr}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.free[hidden]{display:none}
+.mini{font-size:13px;color:var(--muted)}
+textarea.hyp{width:100%;min-height:60px;border:1.5px solid var(--line);border-radius:10px;padding:8px;font:inherit}
+#board{cursor:crosshair;touch-action:manipulation;border-radius:10px}
+.timer{font-size:22px;font-weight:800;text-align:center;margin:4px 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin:4px 0}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{width:14px;height:10px;border-radius:2px;display:inline-block}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الوحدة 9 · الدرس 8 · تجربة الدرس</div><div class="ttl">كيف تتكيّف بعض الحيوانات؟</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+<div class="hero"><div class="wrap">
+  <div class="kicker">تجربة الدرس · المختبر الافتراضي</div>
+  <h1>كيف تتكيّف بعض الحيوانات؟</h1>
+  <p><b>الهدف:</b> أبيّن أهمّية سلوك التخفّي في الحفاظ على حياة بعض أنواع الحيوانات.</p><p style="opacity:.85;font-size:14px">كتاب الطالب ص 99 · كتاب الأنشطة والتمارين ص 45 · الزمن: 15 دقيقة</p>
+  <div class="tags"><span class="tag">⏱ 15 دقيقة</span><span class="tag">🦎 لعبة البحث عن الحيوانات المتخفّية</span><span class="tag">📊 جدول نتائج تلقائي</span><span class="tag">⭐ مختبر حرّ: الانتخاب الطبيعي</span><span class="tag">🖨 تقرير قابل للطباعة</span></div>
+</div></div>
+<div class="wrap">
+<nav class="toc"><a href="#s1">التحضير</a><a href="#s2">فرضيّتي</a><a href="#s3">أختبر فرضيّتي</a><a href="#s4">النتائج</a><a href="#s5">التحليل</a><a href="#s6">المختبر الحرّ ⭐</a><a href="#s7">التقرير</a></nav>
+
+<section class="sec" id="s1">
+  <h2><span class="num">1</span>التحضير</h2>
+  <div class="grid2">
+    <div class="term"><b>المواد والأدوات:</b> أوراق ملوّنة، قلم، مقصّ، لاصق.</div>
+    <div class="term" style="background:#fff8f7;border-color:#f3c2bd"><b style="color:var(--acid)">⚠ إرشادات السلامة:</b> أتعامل مع المقصّ بانتباه وحذر.</div>
+  </div>
+  <p class="note">في الصفّ: ترسم أشكال حيوانات على أوراق ملوّنة وتقصّها وتثبّتها في أنحاء الصفّ، بعضها على خلفية تشبهها في اللون وبعضها على خلفية مختلفة، ثم يبحث عنها زملاؤك. هنا نفّذنا الفكرة نفسها: المختبر يثبّت <b>12</b> حيوانًا على ثلاث خلفيّات، و<b>أنت</b> الباحث (أو المفترس!).</p>
+</section>
+
+<section class="sec" id="s2">
+  <h2><span class="num">2</span>أصوغ فرضيّتي</h2>
+  <p>أصوغ فرضيّتي حول أهمّية سلوك التخفّي في الحفاظ على حياة بعض أنواع الكائنات الحيّة.</p>
+  <textarea class="hyp" id="hyp" placeholder="مثال: إذا كان لون الحيوان يشبه لون خلفيّته، فإن..."></textarea>
+  <div class="btnrow"><button class="btn sm ghost" id="hypB" type="button">اعرض فرضيّة نموذجية</button></div>
+  <div class="reveal-a" id="hypA">فرضيّة نموذجية (دليل المعلم): <b>لسلوك التخفّي أثر في الحفاظ على حياة بعض أنواع الكائنات الحيّة.</b> ⭐ وبصيغة قابلة للقياس: «إذا كان لون الحيوان مماثلًا للون خلفيّته، فسيحتاج الباحث إلى زمن أطول لإيجاده، وقد لا يجده أبدًا.»</div>
+</section>
+
+<section class="sec" id="s3">
+  <h2><span class="num">3</span>أختبر فرضيّتي</h2>
+  <div class="labgrid lab">
+    <div>
+      <div class="timer" id="timer"><bdi>40 s</bdi></div>
+      <svg id="board" viewBox="0 0 440 300" class="svgbox"></svg>
+      <p class="mini">انقر على أيّ حيوان تجده. الحيوانات المكتشفة يظهر حولها إطار أبيض.</p>
+    </div>
+    <div id="steps"></div>
+  </div>
+</section>
+
+<section class="sec" id="s4">
+  <h2><span class="num">4</span>أدوّن ملاحظاتي ونتائجي</h2>
+  <table class="data"><thead><tr><th>الجولة</th><th>نوع الحيوانات</th><th>عددها</th><th>وجدتُ منها</th><th>متوسّط زمن الإيجاد</th></tr></thead><tbody id="resT"><tr><td colspan="5">—</td></tr></tbody></table>
+  <div id="obsNote" class="note" hidden></div>
+</section>
+
+<section class="sec" id="s5">
+  <h2><span class="num">5</span>التحليل والاستنتاج</h2>
+  <div id="an"></div>
+</section>
+
+<section class="sec" id="s6">
+  <h2><span class="num">6</span>⭐ المختبر الحرّ: كيف «يصنع» المفترس حيوانات متخفّية؟</h2>
+  <p id="freeLock" class="note">أكمل خطوات التجربة أوّلًا ليُفتح المختبر الحرّ.</p>
+  <div class="free" id="free" hidden>
+    <p>تعيش على جذوع الأشجار عثّات (فراشات ليلية) ألوانها متفاوتة بين الفاتح والداكن، ويرث الصغار لون آبائهم تقريبًا. في كل جيل تأكل الطيور نصف العثّات، وتلتقط غالبًا <b>الأوضح</b> على الجذع. الناجيات فقط تتكاثر. ماذا يحدث للون العثّات عبر الأجيال؟</p>
+    <div class="labgrid lab">
+      <div><svg id="trunk" viewBox="0 0 440 220" class="svgbox"></svg><svg id="hist" viewBox="0 0 440 160" class="svgbox" style="margin-top:8px"></svg></div>
+      <div>
+        <b>لون جذوع الأشجار:</b>
+        <div class="chips" id="bgK"><button class="chip on" data-v="0.15" type="button">🌳 فاتح (أشنات)</button><button class="chip" data-v="0.85" type="button">🏭 داكن (سُخام)</button></div>
+        <div class="btnrow"><button class="btn sm" id="g1" type="button">🐦 جيل واحد</button><button class="btn sm" id="g10" type="button">⏩ 10 أجيال</button><button class="btn sm ghost" id="gR" type="button">ابدأ من جديد</button></div>
+        <div class="readout"><div class="m">الجيل: <b id="gN">0</b></div><div class="m">متوسّط الدكنة: <b id="gM">—</b></div></div>
+        <div class="note" id="gMsg">ابدأ بجيل واحد وراقب أيّ العثّات تلتقطها الطيور.</div>
+      </div>
+    </div>
+    <div id="qx"></div>
+    <div class="elite"><b>⭐ قصّة حقيقية: العثّة المرقّطة</b> في بريطانيا قبل الثورة الصناعية كانت معظم هذه العثّات فاتحة، تتخفّى على جذوع الأشجار المغطّاة بالأشنات الفاتحة. وحين غطّى سُخام المصانع الجذوع باللون الأسود في القرن التاسع عشر، صارت العثّات الداكنة هي الأكثر انتشارًا في المدن الصناعية خلال عقود قليلة. وبعد قوانين الهواء النظيف عادت العثّات الفاتحة لتنتشر من جديد. يُسمّي العلماء ذلك <b>الانتخاب الطبيعي</b>: البيئة «تختار» الأفراد الأكثر تكيّفًا، فينتقل تكيّفهم إلى الأجيال اللاحقة.</div>
+  </div>
+</section>
+
+<section class="sec" id="s7">
+  <h2><span class="num">7</span>تقريري</h2>
+  <div class="term" id="report">أكمل التجربة لتظهر هنا خلاصة تقريرك.</div>
+  <div class="btnrow"><button class="btn" id="printBtn" type="button">🖨 اطبع التقرير أو احفظه PDF</button></div>
+  <div class="nextnav">
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%208%20-%20%D8%A7%D9%84%D8%AA%D9%83%D9%8A%D9%81%20%D9%88%D8%A7%D9%84%D8%A7%D9%86%D9%82%D8%B1%D8%A7%D8%B6.html"><small>الدرس</small><b>الدرس 8: التكيّف والانقراض</b></a>
+  </div>
+</section>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+/* ===== board ===== */
+const ZONES=[{n:'أوراق خضراء',x0:0,x1:147,base:['#3f7f34','#4c8f3d','#356d2c','#5a9a48']},{n:'لحاء بنّي',x0:147,x1:293,base:['#6b4a2b','#7a5530','#5c3f24','#866041']},{n:'رمل',x0:293,x1:440,base:['#d4b47a','#c9a86c','#dcc08c','#bf9d63']}];
+const BRIGHT=['#d6453d','#2f6fd6','#8e44ad','#f0c419','#ff7f2a','#e84393'];
+let bgSvg='', animals=[], round=0, running=false, t0=0, tick=null, found=0, rounds=[];
+function seeded(){ return Math.random(); }
+function makeBg(){ let s=''; ZONES.forEach(z=>{ s+='<rect x="'+z.x0+'" y="0" width="'+(z.x1-z.x0)+'" height="300" fill="'+z.base[0]+'"/>';
+  for(let i=0;i<170;i++){ const x=z.x0+Math.random()*(z.x1-z.x0), y=Math.random()*300, c=z.base[1+Math.floor(Math.random()*3)];
+    if(z.n==='أوراق خضراء') s+='<ellipse cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" rx="'+(6+Math.random()*9).toFixed(0)+'" ry="'+(3+Math.random()*4).toFixed(0)+'" transform="rotate('+(Math.random()*180).toFixed(0)+' '+x.toFixed(0)+' '+y.toFixed(0)+')" fill="'+c+'"/>';
+    else if(z.n==='لحاء بنّي') s+='<rect x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" width="'+(3+Math.random()*6).toFixed(0)+'" height="'+(10+Math.random()*24).toFixed(0)+'" rx="2" fill="'+c+'"/>';
+    else s+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(2+Math.random()*5).toFixed(1)+'" fill="'+c+'"/>'; } });
+  return s; }
+function shape(kind,x,y,c,rot){ const g='<g transform="translate('+x.toFixed(0)+' '+y.toFixed(0)+') rotate('+rot+')">';
+  if(kind===0) return g+'<path d="M0 0 C-14 -14 -22 -4 -16 6 C-10 12 -4 6 0 2 C4 6 10 12 16 6 C22 -4 14 -14 0 0Z" fill="'+c+'"/><rect x="-1.5" y="-7" width="3" height="16" rx="1.5" fill="'+c+'"/></g>';
+  if(kind===1) return g+'<ellipse cx="0" cy="0" rx="13" ry="5" fill="'+c+'"/><circle cx="14" cy="0" r="4" fill="'+c+'"/><path d="M-12 0 q-8 0 -14 6" stroke="'+c+'" stroke-width="3" fill="none"/><path d="M-6 -4 l-4 -7 M-6 4 l-4 7 M6 -4 l4 -7 M6 4 l4 7" stroke="'+c+'" stroke-width="2.5"/></g>';
+  return g+'<ellipse cx="0" cy="0" rx="9" ry="12" fill="'+c+'"/><circle cx="0" cy="-13" r="4" fill="'+c+'"/><path d="M-8 -6 l-7 -4 M-9 2 l-8 0 M-8 8 l-7 5 M8 -6 l7 -4 M9 2 l8 0 M8 8 l7 5" stroke="'+c+'" stroke-width="2"/></g>'; }
+function newRound(){ bgSvg=makeBg(); animals=[]; const used=[];
+  for(let i=0;i<12;i++){ const z=ZONES[i%3]; const cam=i<6; let x,y,ok=false,tries=0;
+    while(!ok&&tries<200){ x=z.x0+22+Math.random()*(z.x1-z.x0-44); y=22+Math.random()*256; ok=used.every(p=>Math.hypot(p[0]-x,p[1]-y)>44); tries++; }
+    used.push([x,y]); const c=cam?z.base[Math.floor(Math.random()*4)]:BRIGHT[Math.floor(Math.random()*BRIGHT.length)];
+    animals.push({x,y,c,cam,kind:Math.floor(Math.random()*3),rot:Math.floor(Math.random()*360),t:null,zone:z.n}); }
+  found=0; drawBoard(false); }
+function drawBoard(reveal){ let s=bgSvg; animals.forEach((a,i)=>{ s+='<g data-i="'+i+'">'+shape(a.kind,a.x,a.y,a.c,a.rot)+'<circle cx="'+a.x.toFixed(0)+'" cy="'+a.y.toFixed(0)+'" r="20" fill="transparent"/></g>';
+  if(a.t!==null) s+='<circle cx="'+a.x.toFixed(0)+'" cy="'+a.y.toFixed(0)+'" r="21" fill="none" stroke="#fff" stroke-width="3"/><text x="'+a.x.toFixed(0)+'" y="'+(a.y-24).toFixed(0)+'" font-size="11" text-anchor="middle" fill="#fff" stroke="#000" stroke-width=".4" font-weight="700">'+a.t.toFixed(1)+' s</text>';
+  else if(reveal) s+='<circle cx="'+a.x.toFixed(0)+'" cy="'+a.y.toFixed(0)+'" r="21" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-dasharray="5 3"/>'; });
+  if(!running&&!reveal&&cur===0) s+='<rect width="440" height="300" fill="#000" opacity=".35"/><text x="220" y="155" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">اضغط «ابدأ البحث»</text>';
+  $('#board').innerHTML=s; }
+$('#board').addEventListener('click',e=>{ if(!running) return; const g=e.target.closest('g[data-i]'); if(!g) return; const a=animals[+g.dataset.i]; if(a.t!==null) return; a.t=(performance.now()-t0)/1000; found++; drawBoard(false); if(found===12) endRound(); });
+const LIMIT=40;
+function startRound(){ newRound(); running=true; t0=performance.now(); clearInterval(tick); tick=setInterval(()=>{ const left=Math.max(0,LIMIT-(performance.now()-t0)/1000); $('#timer').innerHTML='<bdi>'+left.toFixed(0)+' s</bdi>'; if(left<=0) endRound(); },200); }
+function endRound(){ if(!running) return; running=false; clearInterval(tick); drawBoard(true); round++;
+  const st=k=>{ const g=animals.filter(a=>a.cam===k), f=g.filter(a=>a.t!==null); return {n:g.length,f:f.length,avg:f.length?f.reduce((s,a)=>s+a.t,0)/f.length:null}; };
+  rounds.push({cam:st(true),vis:st(false)}); renderRes(); onRoundDone(); }
+function renderRes(){ $('#resT').innerHTML=rounds.map((r,i)=>'<tr><td rowspan="2">'+(i+1)+'</td><td>🎨 متخفّية (لونها يشبه الخلفية)</td><td>'+r.cam.n+'</td><td><b>'+r.cam.f+'</b></td><td>'+(r.cam.avg===null?'—':'<bdi>'+r.cam.avg.toFixed(1)+' s</bdi>')+'</td></tr><tr><td>🔴 مختلفة اللون عن الخلفية</td><td>'+r.vis.n+'</td><td><b>'+r.vis.f+'</b></td><td>'+(r.vis.avg===null?'—':'<bdi>'+r.vis.avg.toFixed(1)+' s</bdi>')+'</td></tr>').join('');
+  const C=rounds.reduce((s,r)=>s+r.cam.f,0), V=rounds.reduce((s,r)=>s+r.vis.f,0), N=rounds.length*6;
+  $('#obsNote').hidden=false; $('#obsNote').innerHTML='<b>المجموع في '+rounds.length+' جولة:</b> وجدتُ <b>'+V+'</b> من '+N+' حيوانًا مختلف اللون، و<b>'+C+'</b> فقط من '+N+' حيوانًا متخفّيًا.'; report(); }
+
+/* ===== steps ===== */
+const STEPS=[
+ {h:'1. <b>أطبّق:</b> ثبّت المختبر 12 حيوانًا ورقيًّا على ثلاث خلفيّات (أوراق، لحاء، رمل): ستّة منها بلون مماثل للخلفية، وستّة بلون مختلف. ابحث عنها خلال <bdi>40 s</bdi>.',b:'▶ ابدأ البحث'},
+ {h:'2. <b>ألاحظ</b> عدم قدرتي على إيجاد الأشكال كافّة (الدوائر الحمراء المتقطّعة = حيوانات لم أجدها).',b:'✔ لاحظت'},
+ {h:'3. <b>أقارن</b> بين سرعة إيجاد الأشكال المختلفة. ⭐ لنتائج أدقّ، كرّر جولة أخرى بترتيب جديد (كما لو بحث زميل آخر).',b:'🔁 جولة ثانية'}];
+let cur=0, finished=false;
+function renderSteps(){ $('#steps').innerHTML=STEPS.map((st,i)=>'<div class="stepbox '+(i<cur?'done':(i===cur?'cur':''))+'"><h4>'+st.h+'</h4>'+(i===cur?'<button class="btn sm" type="button" id="stb">'+st.b+'</button>':'')+'</div>').join('')+(cur>=STEPS.length?'<div class="note">🎉 أكملت خطوات التجربة. انتقل إلى التحليل. ويمكنك اللعب جولات أخرى: <button class="btn sm ghost" type="button" id="more">🔁 جولة إضافية</button></div>':'');
+  const b=$('#stb'); if(b) b.onclick=()=>{ if(cur===0||cur===2){ b.disabled=true; b.textContent='⏳ ابحث الآن...'; startRound(); } else { cur++; renderSteps(); } };
+  const m=$('#more'); if(m) m.onclick=()=>{ if(!running) startRound(); }; }
+function onRoundDone(){ if(cur===0||cur===2){ cur++; renderSteps(); if(cur>=STEPS.length&&!finished){ finished=true; $('#freeLock').hidden=true; $('#free').hidden=false; startFree(); report(); } } }
+newRound(); renderSteps();
+
+/* ===== analysis ===== */
+LX.quiz('#an',[{q:'1. <b>أضبط المتغيّرات:</b> المتغيّر المستقلّ والمتغيّر التابع:',o:['المستقلّ: لون الأشكال (مماثل للون الخلفية أو مختلف)، والتابع: صعوبة إيجاد الأشكال (عدد ما وُجد وزمن إيجاده)','المستقلّ: صعوبة إيجاد الأشكال، والتابع: لون الأشكال','المستقلّ: عدد الطلبة، والتابع: حجم الصفّ','لا يوجد متغيّرات في هذه التجربة'],a:0,lvl:2,why:'دليل المعلم: المتغيّر المستقلّ: لون الأشكال المماثل للون الخلفية، المتغيّر التابع: صعوبة إيجاد الأشكال. ⭐ ومن المتغيّرات المضبوطة: حجم الأشكال، والزمن المتاح للبحث، وعدد الأشكال في كلّ مجموعة.'},
+ {q:'⭐ لماذا وضعنا حيوانات متخفّية وأخرى مختلفة اللون على <b>كلّ</b> خلفية، وكرّرنا الجولة؟',o:['لنقارن بعدل، ولا يكون الفرق بسبب الخلفية نفسها أو بسبب الحظّ في جولة واحدة','لتصبح اللعبة أطول فقط','لأن الحيوانات المختلفة اللون أكبر حجمًا','لا يوجد سبب علمي'],a:0,lvl:3,why:'هكذا نضمن أن المتغيّر الوحيد المختلف هو <b>تشابه اللون مع الخلفية</b>، والتكرار يقلّل أثر الصدفة.'}]);
+LX.open('#an',[{q:'2. <b>أبحث</b> عن وصف لهذه الطريقة في التكيّف، وأسمّي حيوانات تكيّفت بطريقة مماثلة لتبقى حيّة.',lvl:2,a:'يمكن وصف هذه الطريقة بـ<b>التخفّي</b>، مثل سلوك بعض العناكب والحشرات والحرباء (دليل المعلم).<br>⭐ أمثلة أخرى: حشرة ورقة الشجر، والعصويّة (حشرة العصا)، والبومة التي يشبه ريشها لحاء الشجر، والأخطبوط الذي يغيّر لون جلده وملمسه، والدبّ القطبي والثعلب القطبي بفروهما الأبيض، وسمك موسى الذي يشبه لون قاع البحر.'},
+ {q:'3. <b>أصدر حكمًا</b> عمّا إذا توافقت نتائجي مع فرضيّتي أم لا.',lvl:3,a:'يعتمد الحكم على النتائج التي حصلت عليها من النشاط (دليل المعلم). يُتوقّع أن تكون الحيوانات المتخفّية أقلّ عددًا في ما وجدته، وأطول زمنًا في الإيجاد؛ فتتوافق النتائج مع الفرضيّة: <b>للتخفّي أثر في الحفاظ على حياة الكائن الحيّ</b>، لأن المفترس لا يرى ما لا يميّزه عن خلفيّته.'},
+ {q:'⭐ هل التخفّي تكيّف سلوكي أم تركيبي؟',lvl:3,a:'كلاهما معًا غالبًا: <b>اللون والشكل</b> المماثلان للخلفية تكيّف <b>تركيبي</b>، و<b>اختيار</b> الحيوان أن يقف على الخلفية المناسبة ويبقى ساكنًا تكيّف <b>سلوكي</b> (فلو وقفت عثّة بيضاء على جذع أسود لانكشفت). لذلك يسمّي كتابك التخفّي «سلوكًا».'}]);
+
+/* ===== free lab: natural selection ===== */
+let moths=[], gen=0, bg=0.15, hist=[];
+function shade(v){ const c=Math.round(235-205*v); return 'rgb('+c+','+Math.round(c*0.97)+','+Math.round(c*0.9)+')'; }
+function initMoths(){ moths=[]; for(let i=0;i<60;i++) moths.push({v:Math.min(1,Math.max(0,0.5+(Math.random()-.5)*0.9)),x:20+Math.random()*400,y:15+Math.random()*190,eaten:false}); gen=0; hist=[mean()]; }
+function mean(){ return moths.reduce((s,m)=>s+m.v,0)/moths.length; }
+function drawTrunk(){ let s='<rect width="440" height="220" fill="'+shade(bg)+'"/>'; for(let i=0;i<60;i++){ const x=(i*37)%440, y=(i*53)%220; s+='<rect x="'+x+'" y="'+y+'" width="6" height="26" rx="3" fill="'+shade(Math.min(1,Math.max(0,bg+((i%5)-2)*0.05)))+'"/>'; }
+  moths.forEach(m=>{ s+='<g transform="translate('+m.x.toFixed(0)+' '+m.y.toFixed(0)+')" opacity="'+(m.eaten?0.25:1)+'"><path d="M0 0 C-12 -10 -18 -2 -13 6 C-8 10 -3 5 0 2 C3 5 8 10 13 6 C18 -2 12 -10 0 0Z" fill="'+shade(m.v)+'" stroke="'+shade(Math.min(1,m.v+0.08))+'" stroke-width=".6"/></g>'; if(m.eaten) s+='<text x="'+m.x.toFixed(0)+'" y="'+(m.y+5).toFixed(0)+'" font-size="12" text-anchor="middle" fill="#d6453d">✘</text>'; });
+  $('#trunk').innerHTML=s; }
+function drawHist(){ const X0=40,Y0=140,W=380,H=110; let s='<rect width="440" height="160" fill="#fff"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+(X0+W)+'" y2="'+Y0+'" stroke="#222"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+(Y0-H)+'" stroke="#222"/>';
+  s+='<text x="'+(X0+W)+'" y="'+(Y0+15)+'" font-size="10" text-anchor="end">الجيل</text><text x="'+(X0+2)+'" y="'+(Y0-H-4)+'" font-size="10">متوسّط دكنة العثّات</text><text x="'+(X0-4)+'" y="'+(Y0)+'" font-size="9" text-anchor="end">فاتح</text><text x="'+(X0-4)+'" y="'+(Y0-H+8)+'" font-size="9" text-anchor="end">داكن</text>';
+  const n=Math.max(10,hist.length-1); s+='<line x1="'+X0+'" y1="'+(Y0-bg*H)+'" x2="'+(X0+W)+'" y2="'+(Y0-bg*H)+'" stroke="#a86f00" stroke-dasharray="4 3"/><text x="'+(X0+W)+'" y="'+(Y0-bg*H-3)+'" font-size="9" text-anchor="end" fill="#a86f00">لون الجذع</text>';
+  let d=''; hist.forEach((v,i)=>{ d+=(i?'L':'M')+(X0+i/n*W).toFixed(1)+' '+(Y0-v*H).toFixed(1); }); s+='<path d="'+d+'" stroke="#0e9f8e" stroke-width="2.5" fill="none"/>'; hist.forEach((v,i)=>s+='<circle cx="'+(X0+i/n*W).toFixed(1)+'" cy="'+(Y0-v*H).toFixed(1)+'" r="2.5" fill="#0e9f8e"/>');
+  $('#hist').innerHTML=s; $('#gN').textContent=gen; $('#gM').innerHTML='<bdi>'+Math.round(mean()*100)+'%</bdi>'; }
+function predate(){ const alive=moths.slice(); const k=alive.length/2; for(let e=0;e<k;e++){ const cand=alive.filter(m=>!m.eaten); const w=cand.map(m=>(Math.abs(m.v-bg)+0.04)**2); const tot=w.reduce((a,b)=>a+b,0); let r=Math.random()*tot, j=0; while(r>w[j]){ r-=w[j]; j++; } cand[Math.min(j,cand.length-1)].eaten=true; } }
+function breed(){ const surv=moths.filter(m=>!m.eaten); const next=[]; for(let i=0;i<60;i++){ const p=surv[Math.floor(Math.random()*surv.length)]; next.push({v:Math.min(1,Math.max(0,p.v+(Math.random()-.5)*0.25)),x:20+Math.random()*400,y:15+Math.random()*190,eaten:false}); } moths=next; gen++; hist.push(mean()); }
+let gBusy=false;
+function oneGen(cb){ predate(); drawTrunk(); setTimeout(()=>{ breed(); drawTrunk(); drawHist(); cb&&cb(); },700); }
+function startFree(){ initMoths(); drawTrunk(); drawHist(); }
+$('#g1').onclick=()=>{ if(gBusy) return; gBusy=true; oneGen(()=>{ gBusy=false; msg(); }); $('#gMsg').innerHTML='✘ = عثّات التقطتها الطيور. لاحظ: معظمها من الألوان <b>الأوضح</b> على الجذع.'; };
+$('#g10').onclick=()=>{ if(gBusy) return; gBusy=true; for(let i=0;i<10;i++){ predate(); breed(); } drawTrunk(); drawHist(); gBusy=false; msg(); };
+$('#gR').onclick=()=>{ startFree(); $('#gMsg').textContent='عثّات جديدة متنوّعة الألوان.'; };
+$$('#bgK .chip').forEach(c=>c.onclick=()=>{ $$('#bgK .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); bg=+c.dataset.v; drawTrunk(); drawHist(); $('#gMsg').innerHTML=bg>0.5?'🏭 غطّى السُّخام الجذوع! تابع الأجيال وراقب ماذا يحدث للعثّات الفاتحة.':'🌳 عادت الجذوع فاتحة بعد تنظيف الهواء.'; });
+function msg(){ report(); const m=mean(); if(Math.abs(m-bg)<0.15) $('#gMsg').innerHTML='<b>لاحظ:</b> صار متوسّط لون العثّات قريبًا من لون الجذع؛ أصبحت معظمها <b>متخفّية</b>. لم تغيّر أيّ عثّة لونها، لكن الطيور أكلت الواضحة فتكاثرت المتخفّية.'; }
+LX.quiz('#qx',[{q:'بعد عدّة أجيال على الجذوع الفاتحة، أصبحت معظم العثّات فاتحة. لماذا؟',o:['لأن الطيور التقطت الداكنة الواضحة، فنجت الفاتحة وتكاثرت ونقلت لونها إلى صغارها','لأن كلّ عثّة غيّرت لونها بإرادتها','لأن الطيور تحبّ اللون الداكن فقط','لأن العثّات الفاتحة أكبر حجمًا'],a:0,lvl:3,why:'هذا هو <b>الانتخاب الطبيعي</b>: الأفراد الأكثر تكيّفًا مع البيئة تنجو وتتكاثر أكثر، فيزداد تكيّفها في الأجيال التالية.'},
+ {q:'غيّرنا لون الجذوع إلى داكن فجأة. ماذا يحدث للعثّات لو لم يكن بينها أيّ أفراد داكنة أو متوسّطة اللون؟',o:['ستُكتشف كلّها بسهولة وقد ينقرض النوع في هذه البيئة إن لم يهاجر','ستصبح داكنة فورًا','لن يتأثّر النوع أبدًا','ستأكل الطيور الجذوع'],a:0,lvl:3,why:'التنوّع داخل النوع هو ما يسمح له بالتكيّف مع تغيّر البيئة؛ فإن غاب التنوّع ولم يستطع النوع الهجرة، واجه خطر <b>الانقراض</b> كما تعلّمت في الدرس.'}]);
+
+/* ===== report ===== */
+function report(){ if(!rounds.length) return; const h=$('#hyp').value.trim(); const C=rounds.reduce((s,r)=>s+r.cam.f,0), V=rounds.reduce((s,r)=>s+r.vis.f,0), N=rounds.length*6;
+  const ac=rounds.map(r=>r.cam.avg).filter(x=>x!==null), av=rounds.map(r=>r.vis.avg).filter(x=>x!==null); const m=a=>a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1)+' s':'—';
+  $('#report').innerHTML='<b>تجربة الدرس: كيف تتكيّف بعض الحيوانات؟</b><br>الهدف: أبيّن أهمّية سلوك التخفّي في الحفاظ على حياة بعض أنواع الحيوانات.<br><b>فرضيّتي:</b> '+(h?h.replace(/</g,'&lt;'):'(لم أكتبها)')+'<br><b>النتائج (عدد الجولات: '+rounds.length+'):</b> وجدتُ '+V+' من '+N+' حيوانًا مختلف اللون (متوسّط الزمن <bdi>'+m(av)+'</bdi>)، و'+C+' من '+N+' حيوانًا متخفّيًا (متوسّط الزمن <bdi>'+m(ac)+'</bdi>).<br><b>المتغيّر المستقلّ:</b> لون الأشكال المماثل للون الخلفية. <b>التابع:</b> صعوبة إيجاد الأشكال.<br><b>الاستنتاج:</b> '+(C<V?'الحيوانات المتخفّية أصعب في الإيجاد؛ فالتخفّي يساعد على الحفاظ على حياة الحيوان.':'لم يظهر فرق واضح في جولاتي؛ أحتاج إلى جولات أكثر أو باحثين آخرين.')+(finished?'<br><b>⭐ المختبر الحرّ:</b> بعد عدد من الأجيال = '+gen+'، أصبح متوسّط دكنة العثّات <bdi>'+Math.round(mean()*100)+'%</bdi> ولون الجذع <bdi>'+Math.round(bg*100)+'%</bdi>.':''); }
+$('#hypB').onclick=()=>{ $('#hypA').classList.toggle('show'); }; $('#hyp').oninput=report;
+$('#printBtn').onclick=()=>{ report(); window.print(); };
+LX.init();
+</script>
+</body>
+</html>
