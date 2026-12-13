@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 7: سلوك الحيوانات | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+
+.lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.verse{text-align:center;font-size:19px;line-height:2.1}
+.prob{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdff;margin:8px 0}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.calc input{width:84px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;font:inherit;text-align:center;direction:ltr}
+.calc input.ok{border-color:var(--ok);background:var(--ok-soft)}.calc input.no{border-color:var(--bad);background:var(--bad-soft)}
+.animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:8px 0}
+.animals button{border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:8px 4px;font:inherit;cursor:pointer;text-align:center}
+.animals button .e{font-size:30px;display:block;line-height:1.2}
+.animals button.on{border-color:var(--teal);background:#eefaf8;box-shadow:0 0 0 3px rgba(14,159,142,.15)}
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:stretch;margin:8px 0}
+.chain .box{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;text-align:center}
+.chain .box small{display:block;color:var(--muted);font-weight:700}
+.chain .arr{align-self:center;font-size:22px;color:var(--muted)}
+@media (max-width:620px){.chain{grid-template-columns:1fr}.chain .arr{transform:rotate(-90deg);justify-self:center}}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;font-size:11px;text-align:center;margin:4px 0}
+.months span{padding:3px 0;border-radius:6px;background:#eef2f8;color:var(--muted)}
+.months span.on{background:var(--navy);color:#fff;font-weight:700}
+.stat{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+.stat .e{font-size:26px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:700}
+.pill.g{background:var(--ok-soft);color:var(--ok)}.pill.b{background:#e8f0ff;color:var(--base)}.pill.r{background:var(--bad-soft);color:var(--bad)}.pill.y{background:#fff4d6;color:#8a6100}
+.cube-wrap{perspective:900px;display:flex;justify-content:center;margin:14px 0 8px}
+.cube{width:190px;height:190px;position:relative;transform-style:preserve-3d;transition:transform .8s ease}
+.cube .f{position:absolute;inset:0;border:2px solid #fff;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;color:#fff;font-weight:700;font-size:15px;backface-visibility:hidden}
+.cube .f .e{font-size:40px;margin-bottom:6px}
+.cubetxt{min-height:60px}
+.mini{font-size:13px;color:var(--muted)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:620px){.grid4{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الفصل الثاني · الوحدة 9: السلوك والتكيّف</div><div class="ttl">الدرس 7: سلوك الحيوانات</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 9 · الدرس الأول · كتاب الطالب ص 86 إلى 94</div>
+  <h1>سلوك الحيوانات <span class="en" style="color:#cfe3ff">Animals Behaviour</span></h1>
+  <p><b>الفكرة الرئيسة:</b> تتباين أنماط سلوك الحيوانات لضمان استمرار حياتها، وبقائها في بيئاتها المختلفة.</p>
+  <div class="tags"><span class="tag">🐾 الجزء 1: مفهوم السلوك، والسلوك الفطري والمتعلّم</span><span class="tag">🦓 الجزء 2: أسباب السلوك والمراجعة</span><span class="tag">🔬 9 مختبرات تفاعلية</span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-width="4"><ellipse cx="50" cy="66" rx="16" ry="13"/><ellipse cx="26" cy="42" rx="7" ry="9"/><ellipse cx="42" cy="28" rx="7" ry="9"/><ellipse cx="60" cy="28" rx="7" ry="9"/><ellipse cx="75" cy="42" rx="7" ry="9"/></g></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: ما السلوك؟ وأنماطه<small>تمهيد الوحدة، السلوك، الفطري، المتعلّم</small></button><button type="button" data-p="p2">الجزء 2: أسباب سلوك الحيوانات<small>الرعاية، الغذاء، الدفاع، الفصول، ورقة العمل، المراجعة</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc">
+  <a href="#a1">تمهيد الوحدة</a><a href="#a2">ما السلوك؟</a><a href="#a3">السلوك الفطري</a><a href="#a4">السلوك المتعلّم</a><a href="#a5">أقارن وأصنّف</a><a href="#a6">خلاصة الجزء 1</a>
+</nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>الوحدة 9: السلوك والتكيّف <span class="en">Behaviour and Adaptation</span> <span class="book">ص 86 – 89</span></h2>
+  <div class="note verse">قال تعالى: ﴿وَأَوْحَىٰ رَبُّكَ إِلَى النَّحْلِ أَنِ اتَّخِذِي مِنَ الْجِبَالِ بُيُوتًا وَمِنَ الشَّجَرِ وَمِمَّا يَعْرِشُونَ﴾ <small>(سورة النحل، الآية 68)</small></div>
+  <p>تُظهر صورة الوحدة مجموعة من <b>النحل</b> تتماسك ببعضها مكوّنة سلسلة. فما الذي يدفع النحل إلى هذا السلوك؟ ولماذا يتصرّف كل حيوان بطريقة خاصّة به؟</p>
+  <div class="q" id="poll">
+    <div class="qt">🐝 أتأمّل الصورة: لماذا يلجأ النحل أحيانًا إلى التماسك ببعضه بهذه الطريقة؟ (اختر ما تراه، ثم اقرأ التعليق)</div>
+    <div class="chips"><button class="chip" data-v="a" type="button">للّعب فقط</button><button class="chip" data-v="b" type="button">لحماية بعضه، ولبناء خليّة النحل</button><button class="chip" data-v="c" type="button">لأنه تائه</button></div>
+    <div class="fb" id="pollfb"></div>
+  </div>
+  <p><b>الفكرة العامة للوحدة:</b> تستجيب الكائنات الحيّة للمثيرات المختلفة بطرائق عدّة، تُشكّل بمجموعها السلوك الذي قد يؤدّي إلى بقائها أو انقراضها.</p>
+  <div class="grid3">
+    <div class="term"><b>الدرس الأول: سلوك الحيوانات</b><br>تتباين أنماط سلوك الحيوانات لضمان استمرار حياتها، وبقائها في بيئاتها المختلفة.</div>
+    <div class="term"><b>الدرس الثاني: التكيّف والانقراض</b><br>تتمكّن النباتات والحيوانات من العيش في البيئات المختلفة؛ بناءً على قدرتها على التكيّف.</div>
+    <div class="term"><b>الدرس الثالث: الأحافير</b><br>تصف الأحافير تركيب الكائنات الحيّة المختلفة، التي عاشت في التاريخ القديم، وظروف معيشتها.</div>
+  </div>
+  <h3>🖼 أتأمّل الصورة: عنكبوت الأزهار <span class="book">ص 88</span></h3>
+  <p>يمتلك عنكبوت الأزهار القدرة على التخفّي عن طريق تغيير لونه ليتوافق مع لون الزهرة التي يعيش فيها؛ بهدف افتراس الحشرات التي تتغذّى على الرحيق، ولحماية نفسه من الأعداء. فما تكيّفات الحيوانات المختلفة التي تمكّنها من الحصول على الغذاء والحماية من الأعداء؟</p>
+  <div class="lab2 lab">
+    <svg id="spider" viewBox="0 0 360 220" class="svgbox"></svg>
+    <div>
+      <b>لون الزهرة:</b>
+      <div class="chips" id="flw"><button class="chip on" data-v="y" type="button">🌼 صفراء</button><button class="chip" data-v="w" type="button">🤍 بيضاء</button><button class="chip" data-v="p" type="button">🌸 وردية</button></div>
+      <b>لون العنكبوت:</b>
+      <div class="chips" id="spc"><button class="chip on" data-v="y" type="button">أصفر</button><button class="chip" data-v="w" type="button">أبيض</button></div>
+      <div class="readout"><div class="m">هل يراه الطائر المفترس بسهولة؟ <b id="spRes">—</b></div></div>
+      <div class="note mini">💡 إجابة سؤال الصورة (دليل المعلم): وجود تراكيب في أجسام الحيوانات تُساعدها على الحصول على الغذاء، مثل المناقير للطيور والمخالب لبعض المفترسات. أمّا للحماية من الأعداء، فبعض الحيوانات صغيرة الحجم يمكنها الاختباء في أماكن مختلفة، وبعضها لديه أرجل قويّة تمكّنه من الهرب.</div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: هل يغيّر العنكبوت لونه فورًا كالحرباء؟</b> لا. عنكبوت الأزهار يغيّر لونه ببطء، وقد يستغرق ذلك <b>أيّامًا</b>؛ لأنه يُنتج صبغة صفراء داخل جسمه أو يتخلّص منها، ولا يغيّر لونه بلمح البصر. لذا فهو «يختار» غالبًا زهرة تقارب لونه الحالي. سترى في الدرس الثاني أن هذا مثال على <b>التكيّف</b>.</div>
+  <div class="note"><b>📌 مشروعات الوحدة <span class="book">ص 87</span>:</b> أبحث في المصادر المتنوّعة وشبكة الإنترنت لتنفيذ المشروعات المقترحة الآتية:
+  <ul style="margin:6px 0 0">
+    <li><b>التاريخ:</b> ارتبط الإنسان مع الحيوانات المختلفة بعلاقات متعدّدة عبر الزمن، استفاد خلالها من بنية هذه الحيوانات أو سلوكها. أبحث في تاريخ استفادة الإنسان من الحيوانات في النواحي العسكرية وغيرها، وأكتب تقريرًا بذلك.</li>
+    <li><b>المهن:</b> أبحث في دور الطبيب البيطري في العناية بالحيوانات، وأستنتج أهمّية معرفته بسلوك الحيوانات؛ لتشخيص أمراضها ومعالجتها، وأعمل مطويّة أوضّح فيها ما توصّلت إليه من معلومات، وأشارك زملائي/زميلاتي فيها.</li>
+    <li><b>التقنية:</b> تمكّن الإنسان من النجاح في التحليق في السماء، مستفيدًا من معرفته بتركيب أجسام الطيور والحركات التي تؤدّيها في أثناء الطيران. أبحث في التقنية التي توصّل إليها الإنسان عن طريق دراسة سلوك الطيور؛ للتقليل من أثر المطبّات الهوائية في الطائرات في أثناء الطيران، وأصمّم بالتعاون مع زملائي/زميلاتي نموذجًا لطائرة بناءً على ذلك.</li>
+    <li><b>🖥 رعاية الحيوانات:</b> أبحث في شبكة الإنترنت عن هيئات ومنظّمات أردنية تهتمّ برعاية الحيوانات وحماية حقوقها، وألخّص أبرز أنشطتهم وأعمالهم في تقرير، أعرضه على زملائي/زميلاتي في الصف. <span class="mini">(يقترح دليل المعلم الاستفادة من موقع مؤسسة «نوى»، المركز الإنساني لرعاية الحيوان، إحدى مؤسسات وليّ العهد.)</span></li>
+  </ul></div>
+  <h3>نتاجات التعلّم <span class="book">ص 90</span></h3>
+  <ul>
+    <li>أوضّح مفهوم السلوك.</li>
+    <li>أميّز بين السلوك الفطري والسلوك المتعلّم.</li>
+    <li>أستكشف أنماط سلوك تُساعد الحيوانات على: الحصول على الغذاء، والدفاع عن النفس، والتخفّي، والتكاثر، ورعاية الصغار، والتلاؤم مع تغيّر الفصول.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> السلوك <span class="en">Behaviour</span> · السلوك الفطري <span class="en">Innate Behaviour</span> · السلوك المتعلّم <span class="en">Learned Behaviour</span></p>
+  <div class="note">🪱 قبل أن تبدأ، نفّذ نشاط <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%207%20-%20%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D8%B3%D8%AA%D9%83%D8%B4%D8%A7%D9%81%D9%8A%20-%20%D9%83%D9%8A%D9%81%20%D8%AA%D8%AD%D8%A7%D9%81%D8%B8%20%D8%AF%D9%88%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B1%D8%B6%20%D8%B9%D9%84%D9%89%20%D8%AD%D9%8A%D8%A7%D8%AA%D9%87%D8%A7.html"><b>أستكشف: كيف تحافظ دودة الأرض على حياتها؟</b></a> (ص 89).</div>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>ما سلوك الحيوان؟ <span class="en">What is Animal Behaviour?</span> <span class="book">ص 90 · الشكل 1</span></h2>
+  <p>أراقب أسراب النمل في الصيف، وهي تحمل ما استطاعت من الغذاء لتخزينه، ويجذب انتباهي اختفاؤها بشكل كلّي في الشتاء. إن الأعمال والحركات التي تقوم بها الحيوانات استجابةً لمثير ما؛ تُسمّى <span class="kw">سلوكًا</span> <span class="en">Behaviour</span>.</p>
+  <p>ويختلف سلوك الحيوانات باختلاف أنواعها وإن تشابه المثير؛ فالدبّ القطبي مثلًا يلجأ إلى السبات استجابةً لانخفاض درجة الحرارة شتاءً، بينما تلجأ طيور الكركي إلى الهجرة من موطنها للسبب نفسه، كما يلجأ العنكبوت لبناء شبكة من الخيوط للحصول على فرائسه، ويطارد الأسد فريسته ليتغذّى عليها.</p>
+  <h3>🔬 مختبر: مثير ← استجابة</h3>
+  <p class="mini">انقر حيوانًا لترى المثير والاستجابة (السلوك)، ونوع المثير: داخلي (من داخل جسم الحيوان) أم خارجي (من البيئة).</p>
+  <div class="animals" id="anim"></div>
+  <div class="chain"><div class="box"><small>المثير</small><b id="chS">—</b></div><div class="arr">←</div><div class="box"><small>الحيوان</small><b id="chA">—</b></div><div class="arr">←</div><div class="box"><small>الاستجابة (السلوك)</small><b id="chR">—</b></div></div>
+  <div class="readout"><div class="m">نوع المثير: <b id="chT">—</b></div></div>
+  <div class="note">🦆 أتساءل عن السبب الذي يجعل صغار البطّ تتبع أمّها بعد خروجها من البيض كما في <b>الشكل (1)</b>. وهذا تمامًا ما أثار فضول علماء سلوك الحيوان؛ فدفعهم للبحث في ذلك ومراقبة أنواع مختلفة من الحيوانات لمدّة طويلة؛ سعيًا منهم لإيجاد إجابات لتساؤلاتهم.</div>
+  <div id="duckQ"></div>
+  <div class="chk"><div class="h">✔ أتحقّق: ما المقصود بسلوك الحيوان؟</div><div id="chk1"></div></div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>أنماط السلوك: السلوك الفطري <span class="en">Innate Behaviour</span> <span class="book">ص 91</span></h2>
+  <p><span class="kw">السلوك الفطري</span> <span class="en">Innate Behaviour</span>: هو تصرّف بعض الحيوانات عند تعرّضها لمثير داخلي مثل الجوع والعطش، أو بيئي خارجي مثل البرد والجفاف بطريقة معيّنة؛ نتيجة عوامل وراثية من دون أن يكون لها خبرة سابقة، أو أن يعلّمها أحد ذلك.</p>
+  <p>ويُعدّ هذا السلوك <b>تلقائيًّا وثابتًا</b> عند الحيوانات؛ إذ تؤدّيه دائمًا بالطريقة نفسها، ما يُسهّل على العلماء التنبّؤ به، ويرتبط بشكل مباشر بتمكين الحيوانات من رعاية صغارها والحصول على الغذاء والتكاثر والدفاع عن نفسها، ويُعدّ سلوكًا <b>مشتركًا بين أفراد النوع الواحد</b>.</p>
+  <h3>⭐ مختبر: الإوزّة والبيضة (سلوك فطري «مبرمج»)</h3>
+  <p>درس العالمان (لورنس) و(تينبرجن) إوزّة تجلس على عشّها؛ فإذا تدحرجت بيضة خارجه مدّت رقبتها ودحرجتها بمنقارها إلى العشّ. جرّب بنفسك:</p>
+  <div class="lab2 lab">
+    <svg id="goose" viewBox="0 0 360 200" class="svgbox"></svg>
+    <div>
+      <b>ماذا تضع خارج العشّ؟</b>
+      <div class="chips" id="gObj"><button class="chip on" data-v="egg" type="button">🥚 بيضة</button><button class="chip" data-v="ball" type="button">⚽ كرة صغيرة</button><button class="chip" data-v="can" type="button">🥫 علبة</button></div>
+      <div class="btnrow"><button class="btn sm" id="gGo" type="button">▶ ابدأ</button><button class="btn sm ghost" id="gSteal" type="button">✋ اسحب الجسم في منتصف الحركة</button></div>
+      <div class="note" id="gNote">اختر جسمًا ثم اضغط «ابدأ».</div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ ماذا نستنتج؟</b> عندما سُحبت البيضة في منتصف الحركة، <b>أكملت الإوزّة حركة الدحرجة كاملة</b> نحو العشّ ولا شيء أمام منقارها! وهي تدحرج أيضًا أجسامًا لا تشبه البيض تمامًا. هذا يعني أن السلوك الفطري <b>سلسلة حركات ثابتة</b> تبدأ بمثير معيّن وتستمرّ حتى نهايتها، ولا يعتمد على تفكير أو خبرة. ويُسمّي العلماء هذا «نمط الفعل الثابت» <span class="en">Fixed Action Pattern</span>.</div>
+  <div id="innQ"></div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>أنماط السلوك: السلوك المتعلّم <span class="en">Learned Behaviour</span> <span class="book">ص 91 · الشكلان 2 و3</span></h2>
+  <p>أمّا <span class="kw">السلوك المتعلّم</span> <span class="en">Learned Behaviour</span>؛ فهو تعديل الحيوان لسلوكه الفطري، أو تأديةُ حركات جديدة نتيجة التدريب أو المرور بالموقف نفسه مرّات عدّة، بهدف المحافظة على حياته نتيجة تغيّر الظروف المحيطة أو تأثير البيئة. ويرتبط هذا النمط <b>بمستوى تعقيد تركيب جسم الحيوان</b>، كما أنه <b>يميّز أفراد النوع الواحد عن بعضهم</b>؛ فالقطّة التي تستطيع فتح الباب تختلف عن القطّة التي لم تكتسب هذا السلوك. أنظر <b>الشكل (2)</b>.</p>
+  <p>ومن أمثلة السلوك المتعلّم أن يؤدّي الدلفين بعض الحركات الاستعراضية كما يوضّح <b>الشكل (3)</b>. ويستخدم الشمبانزي الحجارة لكسر قشور الثمار، ويستجيب الصقر للإشارات التي يؤدّيها مدرّبه ليصطاد فرائسه.</p>
+  <h3>⭐ مختبر: كيف تتعلّم القطّة فتح الباب؟ (المحاولة والخطأ)</h3>
+  <p>في تجربة شهيرة للعالم (ثورندايك) وُضعت قطّة في صندوق بابه يُفتح بسحب حلقة، وقيس الزمن الذي تحتاجه لتخرج في كل محاولة. اضغط «محاولة جديدة» عدّة مرّات وراقب الرسم:</p>
+  <div class="lab2 lab">
+    <svg id="cat" viewBox="0 0 360 220" class="svgbox"></svg>
+    <div>
+      <div class="btnrow"><button class="btn sm" id="catGo" type="button">🐱 محاولة جديدة</button><button class="btn sm ghost" id="catRst" type="button">قطّة جديدة</button></div>
+      <div class="readout"><div class="m">المحاولة: <b id="catN">0</b></div><div class="m">زمن الخروج: <b id="catT">—</b></div></div>
+      <div class="note" id="catNote">في المحاولات الأولى تتحرّك القطّة عشوائيًّا حتى تسحب الحلقة مصادفةً.</div>
+    </div>
+  </div>
+  <div id="catQ"></div>
+  <div class="elite"><b>⭐ إثراء: صور أخرى من التعلّم عند الحيوانات</b>
+    <div class="tscroll"><table class="data"><thead><tr><th>نوع التعلّم</th><th>ماذا يحدث؟</th><th>مثال</th></tr></thead><tbody>
+      <tr><th>المحاولة والخطأ</th><td>يكرّر الحيوان المحاولات، فيثبت السلوك الناجح ويختفي الفاشل.</td><td>القطّة تفتح الباب (الشكل 2).</td></tr>
+      <tr><th>الإشراط (الاقتران)</th><td>يربط الحيوان بين إشارة ونتيجة (مكافأة أو عقاب).</td><td>الصقر يستجيب لإشارات مدرّبه، والدلفين يؤدّي حركاته مقابل سمكة.</td></tr>
+      <tr><th>التعوّد</th><td>يتوقّف الحيوان تدريجيًّا عن الاستجابة لمثير يتكرّر دون أن يضرّه.</td><td>سرطان البحر الناسك في «تطبيق العلوم» آخر الدرس.</td></tr>
+      <tr><th>الاستبصار (حلّ المشكلات)</th><td>يحلّ الحيوان مشكلة جديدة دون محاولات كثيرة، مستفيدًا من خبرات سابقة.</td><td>الشمبانزي يستخدم الحجارة لكسر قشور الثمار.</td></tr>
+    </tbody></table></div></div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>أقارن وأصنّف: فطري أم متعلّم؟</h2>
+  <div class="tscroll"><table class="data"><thead><tr><th>وجه المقارنة</th><th>السلوك الفطري</th><th>السلوك المتعلّم</th></tr></thead><tbody>
+    <tr><th>مصدره</th><td>عوامل وراثية، دون خبرة سابقة أو تعليم</td><td>التدريب، أو المرور بالموقف نفسه مرّات عدّة</td></tr>
+    <tr><th>طبيعته</th><td>تلقائي وثابت، يمكن التنبّؤ به</td><td>تعديل للسلوك الفطري، أو حركات جديدة</td></tr>
+    <tr><th>بين أفراد النوع</th><td>مشترك بين أفراد النوع الواحد</td><td>يميّز أفراد النوع الواحد عن بعضهم</td></tr>
+    <tr><th>يرتبط بـ</th><td>رعاية الصغار، والحصول على الغذاء، والتكاثر، والدفاع عن النفس</td><td>مستوى تعقيد تركيب جسم الحيوان، والتكيّف مع تغيّر الظروف</td></tr>
+  </tbody></table></div>
+  <h3>🔬 لعبة التصنيف</h3>
+  <div id="sort1"></div>
+  <div class="chk"><div class="h">✔ أتحقّق: ما خصائص كلّ من السلوك الفطري والسلوك المتعلّم؟</div><div id="chk2"></div></div>
+  <div class="elite"><b>⭐ تحدٍّ: هل صغار البطّ «تعرف» أمّها فطريًّا؟</b> اكتشف العالم (كونراد لورنس) أن صغار الإوزّ تتبع <b>أوّل جسم متحرّك</b> تراه بعد خروجها من البيض مباشرة؛ حتى إن مجموعة منها تبعته هو نفسه كأنه أمّها! يُسمّى ذلك <b>الطبع</b> <span class="en">Imprinting</span>.
+    <ul style="margin:6px 0 0"><li><b>الميل</b> إلى تتبّع جسم متحرّك: <b>فطري</b> (لم يعلّمه أحد للصغار).</li><li><b>أيّ جسم</b> سيتبعه الصغير: <b>متعلّم</b> في فترة قصيرة جدًّا بعد الفقس.</li></ul>
+    فكثير من السلوكات ليست فطرية «خالصة» ولا متعلّمة «خالصة». ويُعدّ لورنس مؤسّس علم سلوك الحيوان الحديث، وقد حصل مع العالمين (تينبرجن) و(فون فريش) على <b>جائزة نوبل عام <bdi>1973</bdi></b> لأبحاثهم في هذا المجال. <span class="book">إضاءة للمعلّم · دليل المعلم ص 91</span></div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>خلاصة الجزء 1</h2>
+  <div class="grid3">
+    <div class="term"><b>السلوك</b><br>الأعمال والحركات التي تقوم بها الحيوانات استجابةً لمثير ما.</div>
+    <div class="term"><b>الفطري</b><br>وراثي، تلقائي، ثابت، مشترك بين أفراد النوع.</div>
+    <div class="term"><b>المتعلّم</b><br>بالتدريب والتكرار، يعدّل الفطري، ويميّز الأفراد.</div>
+  </div>
+  <div id="sum1"></div>
+  <div class="note">➡ انتقل إلى <a href="#p2" onclick="showPart('p2');return false"><b>الجزء 2: أسباب سلوك الحيوانات</b></a>.</div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc">
+  <a href="#b1">الرعاية والغذاء</a><a href="#b2">الدفاع عن النفس</a><a href="#b3">تغيّر الفصول</a><a href="#b4">رقصة النحل ⭐</a><a href="#b5">التجربة والمكعّب</a><a href="#ws">ورقة العمل</a><a href="#b6">مراجعة الدرس</a>
+</nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>أسباب سلوك الحيوانات <span class="en">Causes of Animals Behaviour</span> <span class="book">ص 92 · الشكلان 4 و5</span></h2>
+  <p>يختلف السلوك عند الحيوان باختلاف أسبابه، ومنها:</p>
+  <h3>الرعاية <span class="en">Caring</span></h3>
+  <p>تصف الرعاية عناية الكبار بالصغار وحمايتهم من الخطر، مثل بناء الطيور أعشاشًا لتضع بيضها فيها بعيدًا عن المفترسات، ودفاع الغزال عن صغاره إذا تعرّضوا للهجوم، ودفع أنثى الحصان مولودها فور ولادته لتعلّمه المشي. أنظر <b>الشكل (4)</b>.</p>
+  <h3>الحصول على الغذاء <span class="en">Getting Food</span></h3>
+  <p>تختلف الحيوانات في طرائق حصولها على الغذاء؛ فيطارد الفهد فريسته في الغابة، بينما يبقى التمساح في الماء من دون حراك إلى أن تقترب فريسته مسافة تمكّنه من الإمساك بها. أنظر <b>الشكل (5)</b>.</p>
+  <h3>⭐ مختبر: المطاردة أم الكمين؟</h3>
+  <p class="mini">نموذج مبسّط: الفهد يعدو بسرعة <bdi>29 m/s</bdi> لكنه لا يستطيع الاستمرار بأقصى سرعته أكثر من نحو <bdi>20 s</bdi>، والغزال يهرب بسرعة <bdi>22 m/s</bdi>.</p>
+  <div class="lab2 lab">
+    <svg id="chase" viewBox="0 0 360 170" class="svgbox"></svg>
+    <div>
+      <b>المسافة بين الفهد والغزال عند بدء المطاردة: <bdi id="dV">200 m</bdi></b>
+      <input type="range" class="slider" id="dS" min="40" max="300" step="10" value="200" style="direction:ltr">
+      <div class="btnrow"><button class="btn sm" id="chGo" type="button">🐆 ابدأ المطاردة</button><button class="btn sm ghost" id="chSt" type="button">🌾 تسلّل واقترب 50 m</button></div>
+      <div class="readout"><div class="m">النتيجة: <b id="chRes">—</b></div></div>
+    </div>
+  </div>
+  <div id="chQ"></div>
+  <div class="elite"><b>⭐ لماذا يختار التمساح الكمين؟</b> المطاردة تستهلك طاقة كبيرة في وقت قصير، وتفشل كثيرًا. أمّا الانتظار بلا حراك فيستهلك طاقة قليلة جدًّا، ويناسب حيوانًا بطيئًا على اليابسة لكنه شديد الانقضاض في الماء. فكل حيوان «يختار» بسلوكه الطريقة التي تحقّق له <b>أكبر فائدة غذائية مقابل أقلّ طاقة وخطر</b>.</div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>الدفاع عن النفس <span class="en">Self-Defense</span> <span class="book">ص 93</span></h2>
+  <p>يتّخذ الدفاع عن النفس أشكالًا مختلفة؛ منها تجمّع بعض أنواع الحيوانات في قطعان مثل الخيول البرّية والحُمُر الوحشية، أو في أسراب مثل الطيور أو النمل. أمّا الوعل فيعارك خصومه بقرونه المتشابكة، وتُدافع الزرافة والنعامة عن نفسيهما عن طريق رفس من يهاجمهما بأرجلهما.</p>
+  <h3>⭐ مختبر: لماذا تعيش الحُمُر الوحشية في قطيع؟</h3>
+  <p class="mini">الحمار الوحشي المحدّد باللون الأحمر هو «أنت». المفترس يصطاد فردًا واحدًا في كل هجوم. غيّر حجم القطيع، ثم نفّذ 10 هجمات.</p>
+  <div class="lab2 lab">
+    <svg id="herd" viewBox="0 0 360 200" class="svgbox"></svg>
+    <div>
+      <b>عدد أفراد القطيع: <bdi id="hV">20</bdi></b>
+      <input type="range" class="slider" id="hS" min="1" max="60" value="20" style="direction:ltr">
+      <div class="btnrow"><button class="btn sm" id="hGo" type="button">🦁 نفّذ 10 هجمات</button></div>
+      <div class="readout"><div class="m">احتمال أن تكون «أنت» الضحية في الهجوم الواحد: <b id="hP">—</b></div><div class="m">النتيجة: <b id="hRes">—</b></div></div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ ماذا نستنتج؟</b> في القطيع الكبير يتوزّع الخطر على أفراد كثيرين (احتمال الإصابة = <bdi>1 ÷ عدد الأفراد</bdi>)، كما أن العيون والآذان الكثيرة تكتشف المفترس أبكر، وتُربك الخطوط المتحرّكة للحُمُر الوحشية المفترسَ فيصعب عليه تحديد فرد واحد.</div>
+  <div class="note"><b>🔎 أبحث <span class="book">ص 93</span>:</b> أبحث في تفسير قوله تعالى في سورة النمل: ﴿حَتَّىٰ إِذَا أَتَوْا عَلَىٰ وَادِ النَّمْلِ قَالَتْ نَمْلَةٌ يَا أَيُّهَا النَّمْلُ ادْخُلُوا مَسَاكِنَكُمْ لَا يَحْطِمَنَّكُمْ سُلَيْمَانُ وَجُنُودُهُ وَهُمْ لَا يَشْعُرُونَ﴾، وأربط ما تشير إليه الآية الكريمة بسلوك النمل؛ محدّدًا نمطه.</div>
+  <div id="antQ"></div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>التلاؤم مع تغيّر الفصول <span class="en">Adapting to Seasons Changes</span> <span class="book">ص 93 · الشكل 6</span></h2>
+  <p>تُهاجر بعض الحيوانات في فصل الخريف من المناطق الباردة إلى أخرى أكثر دفئًا، ومنها بعض أنواع الأسماك كما يوضّح <b>الشكل (6)</b>. بينما يقلّ نشاط أنواع أخرى طوال الشتاء في ما يُعرف <b>بالسبات الشتوي</b> مثل الثعابين وبعض السلاحف.</p>
+  <h3>🔬 مختبر: تقويم الحيوانات</h3>
+  <p class="mini">حرّك الشهر وراقب ماذا يفعل كل حيوان.</p>
+  <div class="lab">
+    <input type="range" class="slider" id="mS" min="0" max="11" value="0" style="direction:ltr">
+    <div class="months" id="mBar"></div>
+    <div class="stat" id="mStat"></div>
+  </div>
+  <div class="note">🇯🇴 <b>من بيئتنا:</b> يقع الأردن على أحد أهمّ طرق هجرة الطيور في العالم (وادي الأردن ووادي عربة والعقبة)؛ إذ تعبر سماءه ملايين الطيور مثل اللقالق والنسور والصقور في الربيع والخريف من كل عام.</div>
+  <div class="grid2">
+    <div class="note"><b>🤔 أفكّر <span class="book">ص 93</span>:</b> ماذا يمكنني أن أطلق على تلاؤم الكائنات الحيّة مع تغيّر الفصول؟<div id="thinkQ"></div></div>
+    <div class="elite"><b>⭐ دقّة علمية:</b> يذكر الكتاب أن الدبّ القطبي يلجأ إلى السبات شتاءً. والأدقّ أن معظم الدببة القطبية تبقى نشطة في الشتاء تصطاد الفقمات على الجليد، وأن <b>الأنثى الحامل</b> هي التي تحفر وكرًا في الثلج وتبقى فيه أشهرًا تلد فيه صغارها، في حالة تشبه السبات لكن درجة حرارة جسمها لا تنخفض كثيرًا. أمّا السبات الحقيقي فمثاله القنفذ: تنخفض حرارة جسمه ونبضات قلبه انخفاضًا كبيرًا.</div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق: أعطي أمثلة على أنماط سلوك تُساعد الحيوانات على التلاؤم مع تغيّر الفصول</div><div id="chk3"></div></div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>⭐ تحدٍّ لطلبة التميز: رقصة النحل</h2>
+  <p>عدنا إلى النحل في صورة الوحدة! اكتشف العالم (كارل فون فريش) أن النحلة العاملة التي تجد غذاءً تعود إلى الخليّة و<b>ترقص</b> على قرص الشمع العمودي رقصة على شكل الرقم 8، تهزّ فيها بطنها في الجزء المستقيم:</p>
+  <ul>
+    <li><b>زاوية</b> الجزء المستقيم عن الاتّجاه الرأسي (إلى أعلى) = زاوية الغذاء عن اتّجاه <b>الشمس</b>.</li>
+    <li><b>مدّة</b> الهزّ تدلّ على <b>بُعد</b> الغذاء: كلّما طالت، كان الغذاء أبعد (نحو ثانية لكل كيلومتر تقريبًا).</li>
+  </ul>
+  <div class="lab2 lab">
+    <div><svg id="bee" viewBox="0 0 360 230" class="svgbox"></svg></div>
+    <div>
+      <b>اتّجاه الغذاء عن اتّجاه الشمس: <bdi id="bAV">60°</bdi></b>
+      <input type="range" class="slider" id="bA" min="-180" max="180" step="15" value="60" style="direction:ltr">
+      <b>بُعد الغذاء عن الخليّة: <bdi id="bDV">1.5 km</bdi></b>
+      <input type="range" class="slider" id="bD" min="0.5" max="4" step="0.5" value="1.5" style="direction:ltr">
+      <div class="readout"><div class="m">زاوية الرقصة عن الرأسي: <b id="bOut1">—</b></div><div class="m">مدّة الهزّ: <b id="bOut2">—</b></div></div>
+      <p class="mini">الرسم الأيسر: الحقل من فوق (☀ الشمس، 🌼 الغذاء). الرسم الأيمن: قرص الشمع العمودي داخل الخليّة المظلمة.</p>
+    </div>
+  </div>
+  <div id="beeQ"></div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">5</span>تجربة الدرس ونموذج المكعّب <span class="book">ص 92 · كتاب الأنشطة ص 44</span></h2>
+  <div class="note">🐟 نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%207%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%B3%D9%84%D9%88%D9%83%20%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D8%A7%D9%83.html"><b>تجربة الدرس: سلوك الأسماك</b></a> لتفسّر أثر عوامل خارجية معيّنة في تغيّر سلوك الأسماك.</div>
+  <h3>🧊 نشاط سريع: نموذج المكعّب <span class="book">دليل المعلم ص 93</span></h3>
+  <p>يلخّص المكعّب أفكار الدرس على أوجهه الستّة. انقر وجهًا ليدور المكعّب إليه:</p>
+  <div class="chips" id="cubeBtns" style="justify-content:center"></div>
+  <div class="cube-wrap"><div class="cube" id="cube"></div></div>
+  <div class="term cubetxt" id="cubeTxt">انقر أحد الأوجه.</div>
+</section>
+
+<section class="sec" id="ws">
+  <h2><span class="num">6</span>ورقة العمل (1): سلوك الحيوانات <span class="book">دليل المعلم · ملحق A16</span></h2>
+  <h3>السؤال الأوّل: من دراستي لأنواع السلوك لدى الحيوانات، أنظّم في جدول الفروق بين السلوك الفطري والسلوك المتعلّم.</h3>
+  <div id="w1"></div>
+  <h3>السؤال الثاني: أعطي أمثلة على سلوكات مختلفة للحيوانات في الدفاع عن نفسها.</h3>
+  <div id="w2"></div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">7</span>مراجعة الدرس <span class="book">ص 94</span></h2>
+  <div id="r1"></div>
+  <h3>2. أصنّف السلوكات الآتية إلى فطرية ومتعلّمة</h3>
+  <div id="r2"></div>
+  <div id="r34"></div>
+  <h3>5. أتأمّل الشكل الآتي لنتائج دراسة سلوك أسماك الجوبي النهرية استجابةً لوجود المفترسات، وأجيب عن الأسئلة</h3>
+  <div class="lab2 lab">
+    <svg id="guppy" viewBox="0 0 360 240" class="svgbox"></svg>
+    <div>
+      <b>عدد المفترسات: <bdi id="gV">1</bdi></b>
+      <input type="range" class="slider" id="gS" min="1" max="5" value="1" style="direction:ltr">
+      <div class="readout"><div class="m">متوسّط عدد أفراد سرب السمك الواحد: <b id="gOut">—</b></div></div>
+      <p class="mini">الخطوط الرأسية على كل نقطة تبيّن مدى تفاوت النتائج بين المرّات المختلفة للتجربة.</p>
+    </div>
+  </div>
+  <div id="r5"></div>
+  <div class="note" style="background:#fff5f2;border-color:#f3cfc3"><b>🔬 تطبيق العلوم <span class="book">ص 94</span>:</b> يعيش (سرطان البحر الناسك) وهو أحد المفصليّات بكثرة على شواطئ البحر الأحمر، ويتّجه إلى الماء بحثًا عن الطعام، ثم يعود إلى الشاطئ مرّة أخرى ليدفن نفسه في الرمال بحثًا عن الهدوء والراحة. لقد خضع هذا النوع من المفصليّات لتجارب علمية كثيرة، منها تعريضه للضوضاء بشكل مفاجئ، ما أدّى إلى إصابته بالهلع والاضطراب، ولكن مع تكرار تعريضه للمثير نفسه، لم يَعُد يُظهر أيّ ردّة فعل. أصف نمط سلوك (سرطان البحر الناسك)، وأبحث عن سلوكات أخرى تميّزه عن غيره وأصنّفها إلى متعلّمة وفطرية.<div id="appQ"></div></div>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="terms">
+    <div class="term"><b>السلوك</b> <span class="en">Behaviour</span>: الأعمال والحركات التي تقوم بها الحيوانات استجابةً لمثير ما.</div>
+    <div class="term"><b>السلوك الفطري</b> <span class="en">Innate Behaviour</span>: تصرّف الحيوانات عند تعرّضها لمثير داخلي أو خارجي بطريقة معيّنة؛ نتيجة عوامل وراثية من دون خبرة سابقة أو تعليم.</div>
+    <div class="term"><b>السلوك المتعلّم</b> <span class="en">Learned Behaviour</span>: تعديل الحيوان لسلوكه الفطري، أو تأدية حركات جديدة نتيجة التدريب أو المرور بالموقف نفسه مرّات عدّة.</div>
+  </div>
+  <div class="note">🐪 <b>قضايا أخلاقية: الجمال</b> <span class="book">دليل المعلم ص 94</span>: الجمال من القضايا الأخلاقية المهمّة التي تضفي رونقًا على حياة الإنسان، ومن ذلك جمال بعض الحيوانات وأنماط سلوكها في الطبيعة. أُعدّ مع زملائي/زميلاتي مجلّة حائط تتضمّن صورًا لحيوانات جميلة المنظر، مع وصف لسلوك كلّ منها.</div>
+  <div class="nextnav">
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%207%20-%20%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D8%B3%D8%AA%D9%83%D8%B4%D8%A7%D9%81%D9%8A%20-%20%D9%83%D9%8A%D9%81%20%D8%AA%D8%AD%D8%A7%D9%81%D8%B8%20%D8%AF%D9%88%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B1%D8%B6%20%D8%B9%D9%84%D9%89%20%D8%AD%D9%8A%D8%A7%D8%AA%D9%87%D8%A7.html"><small>أستكشف</small><b>كيف تحافظ دودة الأرض على حياتها؟</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%207%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%B3%D9%84%D9%88%D9%83%20%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D8%A7%D9%83.html"><small>تجربة الدرس</small><b>سلوك الأسماك</b></a>
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%206%20-%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%B1%D9%83%D8%A9.html"><small>الدرس السابق</small><b>الدرس 6: الكهرباء المتحرّكة</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2') showPart('p2');
+function chips(sel,cb){ $$(sel+' .chip').forEach(c=>c.onclick=()=>{ $$(sel+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v); }); }
+
+/* ---------- poll ---------- */
+$$('#poll .chip').forEach(c=>c.onclick=()=>{ $$('#poll .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); const f=$('#pollfb'); f.className='fb show '+(c.dataset.v==='b'?'ok':'no'); f.innerHTML=c.dataset.v==='b'?'<b>أحسنت.</b> يتماسك النحل لحماية بعضه، ولبناء خليّة النحل (دليل المعلم). ⭐ ويُسمّى هذا «التسلسل»: يكوّن النحل بأجسامه جسورًا وسلاسل حيّة يقيس بها الفراغات ويبني عبرها أقراص الشمع.':'فكّر مرّة أخرى: هل هذا سلوك عشوائي؟ النحل حشرات اجتماعية يعمل أفرادها معًا لهدف.'; });
+
+/* ---------- spider ---------- */
+const FL={y:'#f6c915',w:'#f4f4f0',p:'#f29bc4'}, SPC={y:'#f2c200',w:'#fbfbf7'};
+let fl='y', sp='y';
+function drawSpider(){ let s='<rect width="360" height="220" fill="#2f5d3a"/>';
+  for(let i=0;i<14;i++){ const a=i/14*Math.PI*2; s+='<ellipse cx="'+(180+Math.cos(a)*62).toFixed(1)+'" cy="'+(112+Math.sin(a)*62).toFixed(1)+'" rx="40" ry="13" transform="rotate('+(a*180/Math.PI).toFixed(1)+' '+(180+Math.cos(a)*62).toFixed(1)+' '+(112+Math.sin(a)*62).toFixed(1)+')" fill="'+FL[fl]+'" stroke="rgba(0,0,0,.12)"/>'; }
+  s+='<circle cx="180" cy="112" r="30" fill="'+(fl==='w'?'#f2d36b':LX.mix(FL[fl],'#b07a00',.35))+'"/>';
+  const c=SPC[sp]; for(let k=-1;k<=1;k+=2){ for(let j=0;j<4;j++){ const y=100+j*8; s+='<path d="M'+(180+k*8)+' '+y+' q'+(k*26)+' '+(-18+j*9)+' '+(k*40)+' '+(-6+j*12)+'" stroke="'+LX.mix(c,'#000',.18)+'" stroke-width="'+(j<2?4:3)+'" fill="none" stroke-linecap="round"/>'; } }
+  s+='<ellipse cx="180" cy="122" rx="16" ry="18" fill="'+c+'" stroke="'+LX.mix(c,'#000',.15)+'"/><circle cx="180" cy="98" r="9" fill="'+c+'" stroke="'+LX.mix(c,'#000',.15)+'"/><circle cx="177" cy="96" r="1.6" fill="#a33"/><circle cx="183" cy="96" r="1.6" fill="#a33"/>';
+  $('#spider').innerHTML=s;
+  const match=(fl===sp)||(fl==='w'&&sp==='w'); $('#spRes').innerHTML=match?'<span class="pill g">لا، يكاد يختفي 🙈</span>':'<span class="pill r">نعم، واضح جدًّا 👀</span>'; }
+chips('#flw',v=>{fl=v;drawSpider();}); chips('#spc',v=>{sp=v;drawSpider();}); drawSpider();
+
+/* ---------- stimulus-response ---------- */
+const AN=[{e:'🐜',n:'النمل',s:'وفرة الغذاء في الصيف',r:'يجمع الغذاء ويخزّنه، ثم يختفي في الشتاء',t:'خارجي'},
+ {e:'🐻‍❄️',n:'الدبّ القطبي',s:'انخفاض درجة الحرارة شتاءً',r:'يلجأ إلى السبات (حسب الكتاب)',t:'خارجي'},
+ {e:'🕊️',n:'طيور الكركي',s:'انخفاض درجة الحرارة شتاءً',r:'تهاجر من موطنها',t:'خارجي'},
+ {e:'🕷️',n:'العنكبوت',s:'الحاجة إلى الغذاء (الجوع)',r:'يبني شبكة من الخيوط ليصيد فرائسه',t:'داخلي'},
+ {e:'🦁',n:'الأسد',s:'الجوع',r:'يطارد فريسته ليتغذّى عليها',t:'داخلي'},
+ {e:'🦆',n:'صغار البطّ',s:'رؤية الأمّ بعد الخروج من البيض',r:'تتبع أمّها',t:'خارجي'},
+ {e:'🐪',n:'الجمل',s:'العطش',r:'يبحث عن الماء ويشرب كمّيات كبيرة',t:'داخلي'},
+ {e:'🦔',n:'القنفذ',s:'اقتراب مفترس',r:'يلتفّ على نفسه كالكرة فتبرز أشواكه',t:'خارجي'}];
+AN.forEach((a,i)=>{ const b=document.createElement('button'); b.type='button'; b.innerHTML='<span class="e">'+a.e+'</span>'+a.n; b.onclick=()=>{ $$('#anim button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); $('#chS').textContent=a.s; $('#chA').textContent=a.e+' '+a.n; $('#chR').textContent=a.r; $('#chT').innerHTML=a.t==='داخلي'?'<span class="pill y">داخلي (من داخل الجسم)</span>':'<span class="pill b">خارجي (من البيئة)</span>'; }; $('#anim').appendChild(b); });
+LX.open('#duckQ',[{q:'هل تتوقّع أن البطّة قد علّمت صغارها هذا السلوك؟ هل يحتاج هذا السلوك إلى التعليم؟',lvl:2,a:'لا؛ فمثل هذا السلوك يظهر مع الفرد من دون أن يتعلّمه (دليل المعلم). ⭐ لكن انتظر المفاجأة في نهاية الجزء 1 (تحدّي الطبع).'}]);
+LX.quiz('#chk1',[{q:'المقصود بسلوك الحيوان:',o:['الأعمال والحركات التي تقوم بها الكائنات الحيّة استجابةً لمثير ما','الصفات الجسمية التي يرثها الحيوان من أبويه','المكان الذي يعيش فيه الحيوان','الغذاء الذي يتناوله الحيوان'],a:0,lvl:1,why:'السلوك: الأعمال والحركات التي تقوم بها الكائنات الحيّة استجابةً لمثير ما.'},
+ {q:'يلجأ الدبّ القطبي إلى السبات، وتهاجر طيور الكركي، استجابةً للمثير نفسه. ماذا نستنتج؟',o:['يختلف سلوك الحيوانات باختلاف أنواعها وإن تشابه المثير','المثير الواحد يسبّب دائمًا السلوك نفسه','الطيور لا تشعر بالبرد','السبات والهجرة سلوك واحد'],a:0,lvl:2,why:'المثير واحد (انخفاض درجة الحرارة) والاستجابات مختلفة؛ فالسلوك يختلف باختلاف نوع الحيوان.'}]);
+
+/* ---------- goose FAP ---------- */
+let gObj='egg', gT=0, gRun=false, gStolen=false, gRaf=0;
+chips('#gObj',v=>{gObj=v; gT=0; gStolen=false; drawGoose(); $('#gNote').textContent='اضغط «ابدأ».';});
+function drawGoose(){ const t=Math.min(1,gT); const neck=t<.3?t/.3:1; const pull=t<.3?0:(t-.3)/.7;
+  let s='<rect width="360" height="200" fill="#e8f1df"/><rect y="160" width="360" height="40" fill="#b9a27a"/><ellipse cx="110" cy="162" rx="70" ry="16" fill="#8a6a3a"/><ellipse cx="110" cy="158" rx="56" ry="10" fill="#a98450"/>';
+  s+='<path d="M48 120 l-22 -10 l6 18z" fill="#7f7f78"/><ellipse cx="95" cy="128" rx="58" ry="30" fill="#a7a79f"/><path d="M60 122 q35 -22 70 0" stroke="#86867e" stroke-width="3" fill="none"/>';
+  const ox=270-pull*110, rx=158, ry=62, tx=ox-22, ty=146; const hx=rx+(tx-rx)*neck, hy=ry+(ty-ry)*neck;
+  s+='<path d="M132 112 Q'+(150+neck*40)+' '+(90-neck*10)+' '+hx.toFixed(1)+' '+hy.toFixed(1)+'" stroke="#a7a79f" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M132 112 Q'+(150+neck*40)+' '+(90-neck*10)+' '+hx.toFixed(1)+' '+hy.toFixed(1)+'" stroke="#2b2b2b" stroke-width="3" stroke-dasharray="2 5" fill="none" opacity=".35"/><circle cx="'+hx.toFixed(1)+'" cy="'+hy.toFixed(1)+'" r="10" fill="#4a4a46"/><path d="M'+(hx+7).toFixed(1)+' '+(hy-3).toFixed(1)+' l15 4 l-15 5z" fill="#e48b2a"/><circle cx="'+(hx+2).toFixed(1)+'" cy="'+(hy-4).toFixed(1)+'" r="2" fill="#fff"/>';
+  if(!gStolen){ const y=152; if(gObj==='egg') s+='<ellipse cx="'+ox+'" cy="'+y+'" rx="10" ry="13" fill="#fffbea" stroke="#c8bf9a"/>'; else if(gObj==='ball') s+='<circle cx="'+ox+'" cy="'+(y+2)+'" r="11" fill="#fff" stroke="#222"/><path d="M'+(ox-5)+' '+(y-2)+'l5 -4 l5 4 l-2 6 h-6z" fill="#222"/>'; else s+='<rect x="'+(ox-10)+'" y="'+(y-12)+'" width="20" height="26" rx="3" fill="#d6453d"/><rect x="'+(ox-10)+'" y="'+(y-4)+'" width="20" height="8" fill="#f4d35e"/>'; }
+  else s+='<text x="300" y="60" font-size="13" fill="#7a2a24" text-anchor="middle">✋ سُحب الجسم!</text>';
+  $('#goose').innerHTML=s; }
+function gStep(){ gT+=0.012; drawGoose(); if(gT<1) gRaf=requestAnimationFrame(gStep); else { gRun=false; $('#gNote').innerHTML=gStolen?'<b>لاحظ:</b> أكملت الإوزّة حركة الدحرجة حتى العشّ رغم أن الجسم سُحب! السلوك يكتمل بمجرّد أن يبدأ.':(gObj==='egg'?'أعادت الإوزّة البيضة إلى العشّ.':'<b>لاحظ:</b> دحرجت الإوزّة '+(gObj==='ball'?'الكرة':'العلبة')+' إلى العشّ كأنها بيضة! المثير (جسم مستدير قرب العشّ) يكفي لبدء السلوك.'); } }
+$('#gGo').onclick=()=>{ cancelAnimationFrame(gRaf); gT=0; gStolen=false; gRun=true; $('#gNote').textContent='الإوزّة تمدّ رقبتها...'; gStep(); };
+$('#gSteal').onclick=()=>{ if(!gRun||gT<.3){ LX.toast('ابدأ الحركة أوّلًا، واسحب الجسم بعد أن يلمسه المنقار'); return;} gStolen=true; };
+drawGoose();
+LX.quiz('#innQ',[{q:'أيّ ممّا يأتي <b>ليس</b> من خصائص السلوك الفطري؟',o:['يميّز أفراد النوع الواحد عن بعضهم','تلقائي وثابت','يحدث نتيجة عوامل وراثية','مشترك بين أفراد النوع الواحد'],a:0,lvl:2,why:'تمييز أفراد النوع الواحد عن بعضهم من خصائص السلوك <b>المتعلّم</b>؛ أمّا الفطري فمشترك بين أفراد النوع.'},
+ {q:'⭐ لماذا يسهل على العلماء التنبّؤ بالسلوك الفطري؟',o:['لأن الحيوان يؤدّيه دائمًا بالطريقة نفسها','لأن الحيوان يتعلّمه من العلماء','لأنه يتغيّر كل يوم','لأنه نادر الحدوث'],a:0,lvl:3,why:'لأنه تلقائي وثابت؛ يتكرّر بالطريقة نفسها كلّما ظهر المثير.'}]);
+
+/* ---------- cat learning ---------- */
+let catTimes=[];
+function catTime(n){ return Math.max(6, Math.round(160*Math.exp(-0.42*(n-1))+8+(Math.random()*22-11)*Math.exp(-0.15*(n-1)))); }
+function drawCat(){ const X0=40,Y0=190,W=300,H=160,N=12,maxT=180; let s='<rect width="360" height="220" fill="#fff"/>';
+  for(let v=0;v<=180;v+=60){ const y=Y0-v/maxT*H; s+='<line x1="'+X0+'" y1="'+y+'" x2="'+(X0+W)+'" y2="'+y+'" stroke="#e6ebf3"/><text x="'+(X0-5)+'" y="'+(y+4)+'" font-size="10" text-anchor="end">'+v+'</text>'; }
+  s+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+(X0+W)+'" y2="'+Y0+'" stroke="#222"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+(Y0-H-8)+'" stroke="#222"/><text x="'+(X0+4)+'" y="14" font-size="10">زمن الخروج (s)</text><text x="'+(X0+W)+'" y="'+(Y0+16)+'" font-size="10" text-anchor="end">رقم المحاولة</text>';
+  const px=i=>X0+(i-0.5)*W/N; let d='';
+  catTimes.forEach((t,i)=>{ const x=px(i+1), y=Y0-Math.min(t,maxT)/maxT*H; d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1); s+='<text x="'+x+'" y="'+(Y0+12)+'" font-size="9" text-anchor="middle">'+(i+1)+'</text>'; });
+  if(d) s+='<path d="'+d+'" stroke="#2f6fd6" stroke-width="2.2" fill="none"/>'; catTimes.forEach((t,i)=>{ s+='<circle cx="'+px(i+1)+'" cy="'+(Y0-Math.min(t,maxT)/maxT*H)+'" r="4" fill="#e0337e"/>'; });
+  $('#cat').innerHTML=s; }
+$('#catGo').onclick=()=>{ if(catTimes.length>=12){ LX.toast('اكتملت 12 محاولة؛ اضغط «قطّة جديدة» لتكرّر'); return;} const n=catTimes.length+1, t=catTime(n); catTimes.push(t); $('#catN').textContent=n; $('#catT').innerHTML='<bdi>'+t+' s</bdi>'; $('#catNote').innerHTML=n<3?'تتحرّك القطّة عشوائيًّا وتخدش وتعضّ حتى تسحب الحلقة مصادفةً.':(n<7?'بدأت القطّة تتّجه إلى الحلقة أسرع؛ الحركات غير المفيدة تقلّ.':'<b>تعلّمت القطّة!</b> صارت تسحب الحلقة مباشرة تقريبًا.'); drawCat(); };
+$('#catRst').onclick=()=>{ catTimes=[]; $('#catN').textContent=0; $('#catT').textContent='—'; drawCat(); };
+drawCat();
+LX.quiz('#catQ',[{q:'ماذا يبيّن شكل المنحنى بعد عدّة محاولات؟',o:['يقلّ زمن الخروج مع تكرار المحاولات؛ أي إن القطّة تتعلّم','يزداد زمن الخروج؛ لأن القطّة تتعب','يبقى الزمن ثابتًا؛ لأن السلوك فطري','لا علاقة بين عدد المحاولات وزمن الخروج'],a:0,lvl:2,why:'تناقص الزمن مع التكرار دليل على <b>التعلّم</b>: المرور بالموقف نفسه مرّات عدّة.'},
+ {q:'⭐ قطّتان من النوع نفسه: الأولى مرّت بالتجربة 10 مرّات، والثانية لم تمرّ بها. لماذا تخرج الأولى أسرع؟',o:['لأن السلوك المتعلّم يميّز أفراد النوع الواحد عن بعضهم','لأن الأولى ورثت السلوك من أمّها','لأن السلوك الفطري يختلف بين القطط','لأن الثانية أصغر حجمًا'],a:0,lvl:3,why:'السلوك المتعلّم يكتسبه الفرد بخبرته، فيميّز أفراد النوع الواحد عن بعضهم (القطّة التي تفتح الباب تختلف عن القطّة التي لم تكتسب هذا السلوك).'}]);
+
+/* ---------- sorter ---------- */
+LX.sorter('#sort1',{title:'صنّف السلوكات الآتية:',bins:[{id:'i',label:'🧬 سلوك فطري',color:'#0e9f8e'},{id:'l',label:'🎓 سلوك متعلّم',color:'#7a4fd6'}],
+ items:[{t:'العنكبوت يبني شبكته أوّل مرّة',bin:'i'},{t:'قطّة تفتح الباب',bin:'l'},{t:'دلفين يؤدّي حركات استعراضية',bin:'l'},{t:'صغير الطائر يفتح منقاره طلبًا للغذاء',bin:'i'},{t:'الشمبانزي يكسر الثمار بالحجارة',bin:'l'},{t:'الصقر يستجيب لإشارات مدرّبه',bin:'l'},{t:'هجرة أسماك السردين',bin:'i'},{t:'النحل يبني خلايا سداسية',bin:'i'},{t:'كلب يجلس عند سماع أمر صاحبه',bin:'l'},{t:'سلحفاة صغيرة تتّجه نحو البحر بعد الفقس',bin:'i'}],
+ why:'الفطري يظهر دون خبرة سابقة ولا تعليم، والمتعلّم يحتاج إلى تدريب أو تكرار.'});
+LX.open('#chk2',[{q:'ما خصائص كلّ من السلوك الفطري والسلوك المتعلّم؟',lvl:1,a:'<b>خصائص السلوك الفطري:</b> سلوك تلقائي وثابت، ومرتبط ارتباطًا مباشرًا بتمكين الحيوانات من رعاية صغارها والحصول على الغذاء والتكاثر والدفاع عن نفسها، ويُعدّ سلوكًا مشتركًا بين أفراد النوع الواحد.<br><b>خصائص السلوك المتعلّم:</b> يرتبط هذا النمط من السلوك بمستوى تعقيد تركيب جسم الحيوان، ويميّز أفراد النوع الواحد عن بعضهم، كما يهدف إلى المحافظة على حياة الحيوان نتيجة تغيّر الظروف المحيطة أو تأثير البيئة.'}]);
+LX.quiz('#sum1',[{q:'الجوع والعطش أمثلة على:',o:['مثيرات داخلية','مثيرات خارجية','سلوك متعلّم','استجابات'],a:0,lvl:1,why:'الجوع والعطش مثيرات داخلية، أمّا البرد والجفاف فمثيرات بيئية خارجية.'},
+ {q:'أيّ الحيوانات الآتية يُتوقّع أن يكون لديه قدرة أكبر على السلوك المتعلّم؟',o:['الشمبانزي','دودة الأرض','قنديل البحر','النملة'],a:0,lvl:3,why:'السلوك المتعلّم يرتبط بمستوى تعقيد تركيب جسم الحيوان؛ والشمبانزي أعقدها تركيبًا (وخاصّة جهازه العصبي).'},
+ {q:'يرى صغير طائر الوقواق النور لأوّل مرّة فيدفع بيض العشّ خارجه. هذا السلوك:',o:['فطري؛ لأنه بلا خبرة سابقة ولم يعلّمه أحد','متعلّم؛ لأنه تعلّمه من أمّه','متعلّم؛ لأنه يتكرّر','ليس سلوكًا'],a:0,lvl:3,why:'صغير الوقواق يفقس في عشّ طائر آخر ولم يرَ أمّه قطّ؛ فسلوكه وراثي فطري.'}]);
+
+/* ---------- chase ---------- */
+let dist=200;
+function drawChase(cx,gx,msg){ let s='<rect width="360" height="170" fill="#f3e3b5"/><rect y="120" width="360" height="50" fill="#d9c08a"/>';
+  for(let m=0;m<=300;m+=50){ const x=20+m*1.0; s+='<line x1="'+x+'" y1="140" x2="'+x+'" y2="146" stroke="#7a6436"/><text x="'+x+'" y="160" font-size="9" text-anchor="middle" fill="#7a6436">'+m+'</text>'; }
+  s+='<text x="'+(20+cx)+'" y="125" font-size="28" text-anchor="middle">🐆</text><text x="'+(20+gx)+'" y="125" font-size="26" text-anchor="middle" transform="scale(-1,1) translate('+(-2*(20+gx))+',0)">🦌</text>';
+  if(msg) s+='<text x="180" y="40" font-size="15" text-anchor="middle" fill="#5a3b0a" font-weight="700">'+msg+'</text>';
+  $('#chase').innerHTML=s; }
+function chUpd(){ $('#dV').textContent=dist+' m'; $('#dS').value=dist; drawChase(0,Math.min(dist,330)*1.0,''); $('#chRes').textContent='—'; }
+$('#dS').oninput=e=>{dist=+e.target.value; chUpd();};
+$('#chSt').onclick=()=>{ dist=Math.max(40,dist-50); chUpd(); LX.toast('تسلّل الفهد مختبئًا بين الأعشاب (سلوك يقلّل المسافة دون أن تنتبه الفريسة)'); };
+let chRaf=0;
+$('#chGo').onclick=()=>{ cancelAnimationFrame(chRaf); const vC=29,vG=22,T=20; let t=0; const d0=dist; const scale=Math.min(1,300/(d0+vG*T));
+  const step=()=>{ t+=0.25; const c=vC*t, g=d0+vG*t; const caught=c>=g; drawChase(c*scale,g*scale, caught?'تمكّن الفهد من الإمساك بالغزال':(t>=T?'تعب الفهد وتوقّف، ونجا الغزال':''));
+    if(caught){ $('#chRes').innerHTML='<span class="pill g">نجح الصيد بعد <bdi>'+(d0/(vC-vG)).toFixed(1)+' s</bdi></span>'; return; }
+    if(t>=T){ $('#chRes').innerHTML='<span class="pill r">فشل الصيد: بقي بينهما <bdi>'+Math.round(g-c)+' m</bdi></span>'; return; }
+    chRaf=requestAnimationFrame(step); }; step(); };
+chUpd();
+LX.quiz('#chQ',[{q:'⭐ وفق النموذج، ما أبعد مسافة بدء يمكن للفهد أن ينجح عندها؟ (الفهد يقلّص المسافة <bdi>29 − 22 = 7 m</bdi> كل ثانية، مدّة <bdi>20 s</bdi>)',o:['<bdi>140 m</bdi>','<bdi>580 m</bdi>','<bdi>440 m</bdi>','<bdi>20 m</bdi>'],a:0,lvl:3,why:'<bdi>7 m/s × 20 s = 140 m</bdi>. لذا يتسلّل الفهد مختبئًا ليقترب من فريسته أقلّ من هذه المسافة قبل أن يبدأ العدو؛ فالسلوك (التسلّل) يعوّض محدودية التحمّل.'}]);
+
+/* ---------- herd ---------- */
+let hN=20, hPts=[];
+function hLayout(){ hPts=[]; for(let i=0;i<hN;i++){ hPts.push({x:40+Math.random()*280,y:40+Math.random()*130,dead:false}); } drawHerd(); $('#hV').textContent=hN; $('#hP').innerHTML='<bdi>1 ÷ '+hN+' = '+(100/hN).toFixed(hN>=10?1:0)+'%</bdi>'; $('#hRes').textContent='—'; }
+function drawHerd(){ let s='<rect width="360" height="200" fill="#e6d7a6"/>'; hPts.forEach((p,i)=>{ s+='<text x="'+p.x.toFixed(0)+'" y="'+p.y.toFixed(0)+'" font-size="20" text-anchor="middle" opacity="'+(p.dead?.18:1)+'">🦓</text>'; if(i===0) s+='<circle cx="'+p.x.toFixed(0)+'" cy="'+(p.y-7).toFixed(0)+'" r="14" fill="none" stroke="#d6453d" stroke-width="2.5"/>'; }); $('#herd').innerHTML=s; }
+$('#hS').oninput=e=>{hN=+e.target.value; hLayout();};
+$('#hGo').onclick=()=>{ let me=true, k=0; hPts.forEach(p=>p.dead=false); for(let a=0;a<10;a++){ const alive=hPts.map((p,i)=>i).filter(i=>!hPts[i].dead); if(!alive.length) break; const v=alive[Math.floor(Math.random()*alive.length)]; hPts[v].dead=true; k++; if(v===0){me=false;break;} } drawHerd(); $('#hRes').innerHTML=me?'<span class="pill g">نجوتَ من الهجمات العشر 🎉</span>':'<span class="pill r">أُصبتَ في الهجوم رقم '+k+'</span>'; };
+hLayout();
+LX.open('#antQ',[{q:'ما نمط السلوك الذي تشير إليه الآية الكريمة؟',lvl:3,a:'تشير الآية إلى سلوك <b>الدفاع عن النفس</b>؛ إذ حذّرت النملة بقيّة النمل من الخطر القادم فدخلت مساكنها لتحمي نفسها، وهو سلوك جماعي يعيش فيه النمل في أسراب ويتواصل أفراده لحماية بعضهم. (يوجّه دليل المعلم الطلبة إلى البحث في مصادر التفسير الموثوقة وكتابة تقرير ومناقشته.)'}]);
+
+/* ---------- months ---------- */
+const MN=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+const MS=['ك2','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','ت1','ت2','ك1'];
+MS.forEach(m=>{ const s=document.createElement('span'); s.textContent=m; $('#mBar').appendChild(s); });
+const CAL=[{e:'🪿',n:'اللقلق الأبيض',f:m=>[2,3].includes(m)?['b','يعبر سماء الأردن مهاجرًا شمالًا إلى أوروبا']:[7,8,9].includes(m)?['b','يعبر سماء الأردن مهاجرًا جنوبًا إلى أفريقيا']:(m>=4&&m<=6)?['g','يتكاثر في أوروبا']:['y','يقضي الشتاء في أفريقيا الدافئة']},
+ {e:'🦔',n:'القنفذ (في المناطق الباردة)',f:m=>(m<=1||m>=10)?['r','سبات شتوي: تنخفض حرارة جسمه ونبضات قلبه']:m===2||m===9?['y','يستيقظ أو يستعدّ للسبات ويخزّن الدهون']:['g','نشط يبحث عن الحشرات ليلًا']},
+ {e:'🐢',n:'السلحفاة البرّية',f:m=>(m<=1||m===11)?['r','سبات شتوي تحت التراب']:['g','نشطة تتغذّى على النباتات']},
+ {e:'🐍',n:'الثعابين',f:m=>(m<=1||m===11)?['r','سبات شتوي (يقلّ نشاطها)']:['g','نشطة']},
+ {e:'🐟',n:'بعض أنواع الأسماك',f:m=>(m>=8&&m<=10)?['b','تهاجر إلى مياه أدفأ']:['g','في موطنها']},
+ {e:'🐜',n:'النمل',f:m=>(m>=4&&m<=8)?['g','يجمع الغذاء ويخزّنه']:(m<=1||m===11)?['r','يختفي داخل مساكنه']:['y','نشاط متوسّط']}];
+function drawMonths(){ const m=+$('#mS').value; $$('#mBar span').forEach((s,i)=>s.classList.toggle('on',i===m)); let h=''; CAL.forEach(c=>{ const [k,t]=c.f(m); h+='<span class="e">'+c.e+'</span><div><b>'+c.n+':</b> <span class="pill '+k+'">'+t+'</span></div>'; }); $('#mStat').innerHTML=h; }
+$('#mS').oninput=drawMonths; drawMonths();
+LX.open('#thinkQ',[{q:'إجابتك:',lvl:3,a:'<b>سلوك فطري</b> (دليل المعلم).<br>⭐ وعند بعض الطيور مثل طيور الكركي، تتعلّم الصغار مسار الهجرة بمرافقة الكبار؛ فيجتمع فيها الفطري (الدافع إلى الهجرة) والمتعلّم (المسار).'}]);
+LX.quiz('#chk3',[{q:'أيّ ممّا يأتي مثال على أنماط سلوك تُساعد الحيوانات على التلاؤم مع تغيّر الفصول؟',o:['هجرة الطيور والأسماك، والسبات الشتوي مثل سبات الثعابين والسلاحف','بناء الطيور أعشاشها','مطاردة الفهد فريسته','رفس الزرافة من يهاجمها'],a:0,lvl:1,why:'الهجرة مثل هجرة الطيور والأسماك، والسبات الشتوي مثل سبات الثعابين وبعض السلاحف.'}]);
+
+/* ---------- bee dance ---------- */
+function drawBee(){ const a=+$('#bA').value, d=+$('#bD').value; $('#bAV').textContent=a+'°'; $('#bDV').textContent=d+' km';
+  const rad=a*Math.PI/180; let s='<rect width="360" height="230" fill="#fff"/>';
+  // field (left)
+  s+='<rect x="8" y="8" width="168" height="214" rx="12" fill="#e9f5dc" stroke="#cfe3bb"/><text x="92" y="24" font-size="11" text-anchor="middle" fill="#4a6b2a">الحقل (من فوق)</text>';
+  const hx=92,hy=140; s+='<text x="'+hx+'" y="'+(hy+8)+'" font-size="20" text-anchor="middle">🏠</text>';
+  s+='<text x="'+hx+'" y="52" font-size="20" text-anchor="middle">☀</text><line x1="'+hx+'" y1="'+hy+'" x2="'+hx+'" y2="58" stroke="#e0a400" stroke-dasharray="4 3"/>';
+  const L=20+d*18, fx=hx+Math.sin(rad)*L, fy=hy-Math.cos(rad)*L; s+='<line x1="'+hx+'" y1="'+hy+'" x2="'+fx.toFixed(1)+'" y2="'+fy.toFixed(1)+'" stroke="#2f6fd6" stroke-width="2"/><text x="'+fx.toFixed(1)+'" y="'+(fy+7).toFixed(1)+'" font-size="18" text-anchor="middle">🌼</text>';
+  // comb (right)
+  s+='<rect x="186" y="8" width="166" height="214" rx="12" fill="#f6d77b" stroke="#d9ae3d"/><text x="269" y="24" font-size="11" text-anchor="middle" fill="#6a4a00">قرص الشمع (عمودي)</text><line x1="269" y1="200" x2="269" y2="40" stroke="#8a6a1a" stroke-dasharray="4 3"/><text x="276" y="44" font-size="10" fill="#6a4a00">أعلى ↑</text>';
+  const cx=269,cy=125, Lw=20+d*10; const ux=Math.sin(rad), uy=-Math.cos(rad); const p1x=cx-ux*Lw, p1y=cy-uy*Lw, p2x=cx+ux*Lw, p2y=cy+uy*Lw; const nx=-uy, ny=ux, R=30;
+  s+='<path d="M'+p2x.toFixed(1)+' '+p2y.toFixed(1)+' C'+(p2x+nx*R*1.6).toFixed(1)+' '+(p2y+ny*R*1.6).toFixed(1)+' '+(p1x+nx*R*1.6).toFixed(1)+' '+(p1y+ny*R*1.6).toFixed(1)+' '+p1x.toFixed(1)+' '+p1y.toFixed(1)+' M'+p2x.toFixed(1)+' '+p2y.toFixed(1)+' C'+(p2x-nx*R*1.6).toFixed(1)+' '+(p2y-ny*R*1.6).toFixed(1)+' '+(p1x-nx*R*1.6).toFixed(1)+' '+(p1y-ny*R*1.6).toFixed(1)+' '+p1x.toFixed(1)+' '+p1y.toFixed(1)+'" fill="none" stroke="#8a6a1a" stroke-width="1.6" stroke-dasharray="3 3"/>';
+  let z='M'+p1x.toFixed(1)+' '+p1y.toFixed(1); const n=Math.round(4+d*3); for(let i=1;i<=n;i++){ const t=i/n, w=(i%2?1:-1)*6; z+=' L'+(p1x+(p2x-p1x)*t+nx*w).toFixed(1)+' '+(p1y+(p2y-p1y)*t+ny*w).toFixed(1); } s+='<path d="'+z+'" fill="none" stroke="#c0392b" stroke-width="2"/><text x="'+p2x.toFixed(1)+'" y="'+(p2y+6).toFixed(1)+'" font-size="16" text-anchor="middle">🐝</text>';
+  $('#bee').innerHTML=s; $('#bOut1').innerHTML='<bdi>'+Math.abs(a)+'°</bdi> '+(a===0?'(إلى أعلى مباشرة)':(a>0?'يمين الاتّجاه الرأسي':'يسار الاتّجاه الرأسي')); $('#bOut2').innerHTML='نحو <bdi>'+d+' s</bdi>'; }
+$('#bA').oninput=drawBee; $('#bD').oninput=drawBee; drawBee();
+LX.quiz('#beeQ',[{q:'رقصت نحلة رقصة جزؤها المستقيم يتّجه إلى <b>أسفل</b> القرص مباشرة. أين الغذاء؟',o:['في الاتّجاه المعاكس للشمس تمامًا','باتّجاه الشمس مباشرة','داخل الخليّة','لا يمكن معرفة ذلك'],a:0,lvl:3,why:'أعلى القرص يمثّل اتّجاه الشمس؛ فالرقص إلى أسفل يعني الطيران عكس الشمس (زاوية <bdi>180°</bdi>).'},
+ {q:'رقصت نحلتان بالزاوية نفسها، لكن هزّ الأولى استمرّ <bdi>1 s</bdi> والثانية <bdi>3 s</bdi>. ماذا نستنتج؟',o:['الغذاءان في الاتّجاه نفسه، والثاني أبعد','الغذاء الأوّل أبعد','الغذاءان في اتّجاهين متعاكسين','الثانية أكثر جوعًا'],a:0,lvl:3,why:'الزاوية تحدّد الاتّجاه، ومدّة الهزّ تحدّد البعد.'},
+ {q:'رقصة النحل مثال على سلوك:',o:['فطري؛ تؤدّيه كل العاملات بالطريقة نفسها دون تعليم','متعلّم؛ تعلّمه من مربّي النحل','لا علاقة له بالغذاء','خاصّ بالملكة فقط'],a:0,lvl:2,why:'الرقصة سلوك فطري مشترك بين أفراد النوع، يرتبط بالحصول على الغذاء. ⭐ ولهذا الاكتشاف نال فون فريش جائزة نوبل عام <bdi>1973</bdi>.'}]);
+
+/* ---------- cube ---------- */
+const CF=[{e:'💡',t:'مفهوم السلوك',c:'#2f6fd6',r:'rotateY(0deg)',d:'الأعمال والحركات التي تقوم بها الحيوانات استجابةً لمثير ما (داخلي كالجوع والعطش، أو خارجي كالبرد والجفاف).'},
+ {e:'🧬',t:'أنواع السلوك',c:'#7a4fd6',r:'rotateY(-90deg)',d:'<b>فطري:</b> وراثي، تلقائي وثابت، مشترك بين أفراد النوع. <b>متعلّم:</b> بالتدريب أو التكرار، يعدّل الفطري ويميّز الأفراد.'},
+ {e:'🐣',t:'الرعاية',c:'#0e9f8e',r:'rotateY(-180deg)',d:'عناية الكبار بالصغار وحمايتهم: بناء الأعشاش، دفاع الغزال عن صغاره، دفع أنثى الحصان مولودها ليتعلّم المشي.'},
+ {e:'🍖',t:'الحصول على الغذاء',c:'#d6453d',r:'rotateY(90deg)',d:'الفهد يطارد فريسته، والتمساح يكمن في الماء بلا حراك حتى تقترب الفريسة.'},
+ {e:'🛡️',t:'الدفاع عن النفس',c:'#b27a00',r:'rotateX(-90deg)',d:'التجمّع في قطعان (الخيول البرّية، الحمر الوحشية) أو أسراب (الطيور، النمل)، وقرون الوعل، ورفس الزرافة والنعامة.'},
+ {e:'❄️',t:'التلاؤم مع الفصول',c:'#3a8fb7',r:'rotateX(90deg)',d:'الهجرة (الطيور، بعض الأسماك) والسبات الشتوي (الثعابين، بعض السلاحف).'}];
+const TF=['rotateY(0deg) translateZ(95px)','rotateY(90deg) translateZ(95px)','rotateY(180deg) translateZ(95px)','rotateY(-90deg) translateZ(95px)','rotateX(90deg) translateZ(95px)','rotateX(-90deg) translateZ(95px)'];
+CF.forEach((f,i)=>{ const d=document.createElement('div'); d.className='f'; d.style.background=f.c; d.style.transform=TF[i]; d.innerHTML='<span class="e">'+f.e+'</span>'+f.t; $('#cube').appendChild(d);
+  const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=f.e+' '+f.t; b.onclick=()=>{ $$('#cubeBtns .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); $('#cube').style.transform='rotateX(-12deg) '+f.r; $('#cubeTxt').innerHTML='<b>'+f.t+':</b> '+f.d; }; $('#cubeBtns').appendChild(b); });
+$('#cube').style.transform='rotateX(-18deg) rotateY(-28deg)';
+
+/* ---------- worksheet ---------- */
+LX.sorter('#w1',{title:'صنّف العبارات الآتية في عمودَي الجدول:',bins:[{id:'i',label:'الفطري',color:'#0e9f8e'},{id:'l',label:'المتعلّم',color:'#7a4fd6'}],
+ items:[{t:'تصرّف بعض الحيوانات عند تعرّضها لمؤثّر داخلي أو خارجي',bin:'i'},{t:'يحدث نتيجة عوامل وراثية لا علاقة لها بالخبرة أو التعليم',bin:'i'},{t:'يُعدّ سلوكًا تلقائيًّا وثابتًا',bin:'i'},{t:'يهدف إلى رعاية الصغار والتكاثر والدفاع عن النفس',bin:'i'},{t:'يُعدّ سلوكًا مشتركًا بين أفراد النوع الواحد',bin:'i'},{t:'تعديل السلوك الفطري',bin:'l'},{t:'تأدية حركات جديدة نتيجة التدريب',bin:'l'},{t:'يهدف للحفاظ على الحياة نتيجة تغيّر الظروف المحيطة',bin:'l'},{t:'يرتبط بمستوى تعقيد جسم الحيوان',bin:'l'},{t:'يميّز أفراد النوع الواحد عن بعضهم',bin:'l'}],
+ why:'هذا هو جدول الإجابة النموذجية في دليل المعلم (ملحق A17).'});
+LX.open('#w2',[{q:'أكتب ثلاثة أمثلة:',lvl:1,a:'1. تجمّع الحيوانات في قطعان مثل الخيول البرّية والحمر الوحشية.<br>2. تدافع النعامة عن نفسها عن طريق رفس من يهاجمها.<br>3. يعارك الوعل خصومه بقرون متشابكة.<br><span class="mini">ومن الأمثلة الأخرى: رفس الزرافة، وتجمّع الطيور والنمل في أسراب، والتفاف القنفذ على نفسه.</span>'}]);
+
+/* ---------- review ---------- */
+LX.open('#r1',[{q:'1. <b>الفكرة الرئيسة:</b> أوضّح كلًّا من: السلوك الفطري والسلوك المتعلّم.',lvl:1,a:'<b>السلوك الفطري:</b> تصرّف بعض الحيوانات عند تعرّضها لمثير داخلي مثل الجوع والعطش، أو بيئي خارجي مثل البرد والجفاف بطريقة معيّنة؛ نتيجة عوامل وراثية من دون أن يكون لها خبرة سابقة، أو أن يعلّمها أحد ذلك. وهو سلوك تلقائي ومشترك بين أفراد النوع الواحد.<br><b>السلوك المتعلّم:</b> تعديل الحيوان لسلوكه الفطري، أو تأدية حركات جديدة نتيجة التدريب أو المرور بالموقف نفسه مرّات عدّة؛ بهدف المحافظة على الحياة نتيجة تغيّر الظروف المحيطة أو تأثير البيئة. ويرتبط هذا النمط بمستوى تعقيد تركيب جسم الحيوان، كما أنه يميّز أفراد النوع الواحد عن بعضهم.'}]);
+LX.sorter('#r2',{bins:[{id:'i',label:'فطرية',color:'#0e9f8e'},{id:'l',label:'متعلّمة',color:'#7a4fd6'}],items:[{t:'حفر الخُلد جحرًا',bin:'i'},{t:'التقاط القطّة كرة الصوف',bin:'l'},{t:'مطاردة الأسد فريسته',bin:'i'},{t:'هجرة أسماك السردين',bin:'i'}],why:'حسب دليل المعلم: الفطرية: حفر الخلد جحرًا، مطاردة الأسد فريسته، هجرة أسماك السردين. المتعلّمة: التقاط القطّة كرة الصوف.'});
+LX.open('#r34',[{q:'3. <b>أفسّر:</b> لِمَ يُعدّ نسج العنكبوت بيتًا لها سلوكًا فطريًّا؟',lvl:2,a:'لأنه سلوك تلقائي لم تتعلّمه وليس لديها خبرة فيه، كما أنه يمكّنها من الدفاع عن نفسها (دليل المعلم).<br>⭐ بعبارة أدقّ: العنكبوت الصغير ينسج شبكة كاملة متقنة أوّل مرّة دون أن يرى عنكبوتًا آخر ينسج، ودون خبرة سابقة؛ فالسلوك وراثي، وهو مشترك بين أفراد النوع (كل نوع ينسج شبكة بشكل مميّز له)، ويمكّنه من الحصول على الغذاء وحماية نفسه.'},
+ {q:'4. <b>أقدّم دليلًا</b> على قدرة الحيوانات على التعلّم.',lvl:2,a:'قدرة الحصان على فهم ملامح وجه مدرّبه نتيجة التدريب (دليل المعلم). ومن الأدلّة أيضًا في الدرس: الدلفين يؤدّي حركات استعراضية، والقطّة تفتح الباب، والشمبانزي يكسر الثمار بالحجارة، والصقر يستجيب لإشارات مدرّبه.'}]);
+const GP=[[1,4.6,.45],[2,5.0,.55],[3,5.75,.5],[4,6.4,.45],[5,6.65,.5]];
+function drawGuppy(){ const k=+$('#gS').value; $('#gV').textContent=k; const X0=50,Y0=210,W=280,H=180, px=n=>X0+(n-0.5)*W/5.2, py=v=>Y0-(v-3.5)/(7.5-3.5)*H; let s='<rect width="360" height="240" fill="#fff"/>';
+  for(let v=3.5;v<=7.51;v+=0.5){ s+='<line x1="'+X0+'" y1="'+py(v)+'" x2="'+(X0+W)+'" y2="'+py(v)+'" stroke="#eef1f6"/><text x="'+(X0-5)+'" y="'+(py(v)+4)+'" font-size="10" text-anchor="end">'+v.toFixed(1)+'</text>'; }
+  s+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+(X0+W)+'" y2="'+Y0+'" stroke="#222"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+(Y0-H-6)+'" stroke="#222"/>';
+  let d=''; GP.forEach((p,i)=>{ d+=(i?'L':'M')+px(p[0]).toFixed(1)+' '+py(p[1]).toFixed(1); s+='<text x="'+px(p[0])+'" y="'+(Y0+14)+'" font-size="10" text-anchor="middle">'+p[0]+'</text>'; });
+  s+='<path d="'+d+'" stroke="#2f6fd6" stroke-width="2" fill="none"/>';
+  GP.forEach(p=>{ const x=px(p[0]); s+='<line x1="'+x+'" y1="'+py(p[1]+p[2])+'" x2="'+x+'" y2="'+py(p[1]-p[2])+'" stroke="#555"/><line x1="'+(x-5)+'" y1="'+py(p[1]+p[2])+'" x2="'+(x+5)+'" y2="'+py(p[1]+p[2])+'" stroke="#555"/><line x1="'+(x-5)+'" y1="'+py(p[1]-p[2])+'" x2="'+(x+5)+'" y2="'+py(p[1]-p[2])+'" stroke="#555"/><circle cx="'+x+'" cy="'+py(p[1])+'" r="'+(p[0]===k?7:4)+'" fill="'+(p[0]===k?'#e0337e':'#2f6fd6')+'"/>'; });
+  s+='<text x="'+(X0+W)+'" y="'+(Y0+28)+'" font-size="10" text-anchor="end">عدد المفترسات</text><text x="12" y="'+(Y0-H/2)+'" font-size="10" text-anchor="middle" transform="rotate(-90 12 '+(Y0-H/2)+')">عدد أفراد سرب السمك الواحد</text>';
+  const n=Math.round(GP[k-1][1]); let fish=''; for(let i=0;i<n;i++) fish+='🐟'; s+='<text x="'+(X0+10)+'" y="22" font-size="14">'+fish+'</text>';
+  $('#guppy').innerHTML=s; $('#gOut').innerHTML='نحو <bdi>'+GP[k-1][1]+'</bdi> سمكات'; }
+$('#gS').oninput=drawGuppy; drawGuppy();
+LX.quiz('#r5',[{q:'أ) <b>أضبط المتغيّرات:</b> المتغيّر المستقلّ في هذه الدراسة هو:',o:['عدد المفترسات','عدد أفراد سرب أسماك الجوبي','نوع السمك','حجم الحوض'],a:0,lvl:2,noShuffle:true,why:'المتغيّر المستقلّ: عدد المفترسات، والمتغيّر التابع: عدد أفراد أسماك الجوبي النهرية في السرب.'},
+ {q:'المتغيّر التابع هو:',o:['عدد المفترسات','عدد أفراد سرب أسماك الجوبي الواحد','لون الأسماك','درجة حرارة الماء'],a:1,lvl:2,noShuffle:true,why:'التابع هو ما نقيسه: عدد أفراد السرب.'}]);
+LX.open('#r5',[{q:'ب) <b>أتوقّع</b> سبب سلوك أسماك الجوبي عند ارتفاع عدد المفترسات.',lvl:3,a:'عند ارتفاع عدد المفترسات يزداد عدد أسماك الجوبي، وهذا السلوك كي تتكيّف مع المثيرات الخارجية (المفترسات) وضمان بقاء نوعها في البيئة (دليل المعلم).<br>⭐ أي إن الأسماك تتجمّع في أسراب أكبر كلّما زاد الخطر، وهذا من سلوك <b>الدفاع عن النفس</b> الذي رأيته في مختبر القطيع: احتمال اصطياد السمكة الواحدة يقلّ كلّما كبر السرب.'},
+ {q:'⭐ تحدٍّ: بنسبة كم زاد متوسّط حجم السرب تقريبًا عند زيادة المفترسات من 1 إلى 5؟ ولماذا يضع العلماء الخطوط الرأسية على النقاط؟',lvl:3,a:'من نحو <bdi>4.6</bdi> إلى نحو <bdi>6.65</bdi>؛ الزيادة <bdi>≈ 2</bdi> سمكة، أي نحو <bdi>45%</bdi> تقريبًا (<bdi>2.05 ÷ 4.6</bdi>).<br>الخطوط الرأسية تبيّن مدى تفاوت النتائج بين مرّات التكرار؛ ولاحظ أنها متداخلة بين النقطتين 1 و2، فلا نستطيع الجزم بوجود فرق بينهما، أمّا بين 1 و5 فالفرق واضح.'}]);
+LX.open('#appQ',[{q:'إجابتك:',lvl:3,a:'يوجّه دليل المعلم الطلبة إلى وصف نمط سلوك سرطان البحر الناسك، والبحث عن سلوكات أخرى تميّزه، ثم تصنيفها إلى متعلّمة وفطرية.<br><b>نمط السلوك:</b> توقّفه عن الاستجابة للضوضاء بعد تكرارها سلوك <b>متعلّم</b> (لأنه تعدّل نتيجة المرور بالموقف نفسه مرّات عدّة). ⭐ ويُسمّى هذا النوع <b>التعوّد</b>: يتوقّف الحيوان عن الاستجابة لمثير متكرّر لم يتبعه ضرر، فيوفّر طاقته للمثيرات المهمّة.<br><b>سلوكات أخرى:</b> اتّجاهه إلى الماء بحثًا عن الطعام، ودفن نفسه في الرمال للراحة والحماية، وبحثه عن أصداف فارغة ليسكنها وتغييرها بأكبر منها كلّما كبر (سلوكات <b>فطرية</b>).'}]);
+
+LX.flips(); LX.init();
+</script>
+</body>
+</html>
