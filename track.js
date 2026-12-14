@@ -7,6 +7,8 @@
   var info = { grade: '', term: '', type: 'الرئيسية', page: 'الصفحة الرئيسية' };
   if (seg.length >= 5) {
     info.grade = seg[seg.length - 4]; info.term = seg[seg.length - 3];
+    /* التاسع والعاشر فيهم مجلد للمادة: الصف/المادة/الفصل/دروس */
+    if (seg.length >= 6 && /^الصف/.test(seg[seg.length - 5])) info.grade = seg[seg.length - 5] + ' - ' + seg[seg.length - 4];
     var folder = seg[seg.length - 2];
     info.type = folder === 'دروس' ? 'درس' : (/نشاط/.test(file) ? 'نشاط' : 'تجربة');
     info.page = file;
