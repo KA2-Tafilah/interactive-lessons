@@ -421,7 +421,7 @@ function ech(){
       '<label class="full">إجابتي<textarea name="ans" maxlength="3000" placeholder="اكتب إجابتك هنا بالتفصيل: (أ) ... (ب) ... (ج) ..."></textarea></label>'+
       '<label class="full">الاسم الثلاثي<input name="nm" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد العمري"></label>'+
       '<label>الصف<select name="gr">'+grades.map(x=>'<option'+(x===g?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
-      '<label>الشعبة<select name="sc"><option value="">اختر الشعبة</option>'+['أ','ب','ج','د','هـ','و'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
+      '<label>الشعبة<select name="sc"><option value="">اختر الشعبة</option>'+['أ','ب','ج'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
       '<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
       '<div class="full ech-ok" hidden></div><div class="full"><button class="btn ech-send" type="submit">أرسل إجابتي</button><div class="ech-msg" aria-live="polite"></div><div class="ech-note">تُرسَل إجابتك مع اسمك وصفّك وشعبتك إلى معلّمك فقط، ولا تظهر لأحد على الموقع.</div></div></form>');
     const f=$('form',box), msg=$('.ech-msg',box), btn=$('.ech-send',box);
