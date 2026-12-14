@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 4: خلايا التحليل الكهربائي | كيمياء التاسع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
+
+.lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+.lab2>*{min-width:0}
+.eq{overflow-x:auto;max-width:100%}
+@media (max-width:520px){.eq .f{font-size:15px}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+sub,sup{font-size:.72em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.chips .lbl{font-size:13px;color:var(--muted);align-self:center;margin-inline-end:4px}
+.chip[disabled]{opacity:.4;cursor:not-allowed}
+.mini{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:700}
+.pill.g{background:var(--ok-soft);color:var(--ok)}.pill.b{background:#e8f0ff;color:var(--base)}.pill.r{background:var(--bad-soft);color:var(--bad)}.pill.y{background:#fff4d6;color:#8a6100}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.series{display:flex;flex-direction:column;align-items:stretch;gap:3px;max-width:300px;margin:8px auto}
+.series .s{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;border-radius:8px;color:#123;font-weight:700;background:#e9f3ff;border:1px solid #c9dcf3}
+.series .s .sym{font-family:"Segoe UI",Arial,sans-serif;direction:ltr}
+.series .s.w{background:#fff1e0;border-color:#f0c48a}.series .s.d{background:#e6f6ea;border-color:#9fd3ae}.series .s.h{background:#f3f3f3;border-color:#ccc}
+.series .top,.series .bot{text-align:center;font-size:13px;font-weight:800;border-radius:8px;padding:3px}
+.series .top{background:#ffd6e7;color:#9b1d55}.series .bot{background:#d6f1ff;color:#0a5b85}
+.cmps{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin:6px 0}
+.cmps button{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:6px 2px;cursor:pointer;font-weight:700;font-family:"Segoe UI",Arial,sans-serif;line-height:1.2;touch-action:manipulation;font-size:15px}
+.cmps button small{display:block;font-weight:500;font-size:11px;color:var(--muted);font-family:inherit}
+.cmps button.on{border-color:#1f6fb2;background:#e8f3ff}
+.cmps button.star{border-style:dashed}
+.eqs .eq{margin:6px 0}
+.tag-an{color:#c0392b;font-weight:800}.tag-ca{color:#1f6fb2;font-weight:800}
+table.data select.pick{font-size:14px;max-width:100%}
+.hotinfo{min-height:70px}
+.hot{cursor:pointer}
+.hot:hover{opacity:.8}
+.tester{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin:6px 0}
+.tester button{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:7px 6px;cursor:pointer;font-weight:700;line-height:1.3;touch-action:manipulation}
+.tester button.on{border-color:#1f6fb2;background:#e8f3ff}
+.tester button.y{border-color:var(--ok)}.tester button.n{border-color:#bbb}
+.ladder{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.rung{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff;cursor:pointer;min-height:38px}
+.rung.ok{border-color:var(--ok);background:var(--ok-soft)}.rung.no{border-color:var(--bad);background:var(--bad-soft)}
+.rung .k{font-weight:800;font-family:"Segoe UI",Arial,sans-serif;direction:ltr}
+.rung .p{font-size:12px;color:var(--muted);min-width:70px}
+.cmpT td,.cmpT th{text-align:center}
+.lens-steps .st{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;background:#fff;opacity:.45;transition:.3s}
+.lens-steps .st.on{opacity:1;border-color:#1f6fb2;background:#f2f8ff}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">كيمياء التاسع · الفصل الثاني · الوحدة 4: الكيمياء الكهربائية</div><div class="ttl">الدرس 4: خلايا التحليل الكهربائي</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 4 · الدرس الثاني · كتاب الطالب ص 59 إلى 73</div>
+  <h1>خلايا التحليل الكهربائي <span class="en" style="color:#cfe3ff">Electrolysis Cells</span></h1>
+  <p><b>الفكرة الرئيسة:</b> تُستخدَم الطاقة الكهربائية في إحداث تفاعل التأكسد والاختزال في خلايا التحليل الكهربائي، ويمكن توظيف ذلك في مجالات عدّة، منها الطلاء الكهربائي، واستخلاص بعض الفلزات من خاماتها.</p>
+  <div class="tags"><span class="tag">⚡ الجزء 1: التحليل الكهربائي للمصاهير والمحاليل</span><span class="tag">🥄 الجزء 2: التطبيقات، النظّارات، مراجعة الوحدة</span><span class="tag">🔬 مختبر التحليل الكهربائي</span><span class="tag">🌍 أسئلة تحاكي TIMSS</span><span class="tag">⭐ إثراء لطلبة التميّز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-width="4"><path d="M20 30v58h60V30"/><path d="M38 14v60M62 14v60M32 14h12M56 14h12"/><path d="M44 8h12"/></g></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: التحليل الكهربائي ومبدأ عمله<small>المواد الكهرلية، خلية التحليل، المصاهير، المحاليل، ورقة العمل 3</small></button><button type="button" data-p="p2">الجزء 2: التطبيقات ومراجعة الوحدة<small>خلية داون، الطلاء الكهربائي، النظّارات ذاتية التلوّن، مراجعة الوحدة، TIMSS</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc">
+  <a href="#a1">مدخل الدرس</a><a href="#a2">المواد الكهرلية</a><a href="#a3">التحليل الكهربائي</a><a href="#a4">المصاهير</a><a href="#a5">المحاليل</a><a href="#a6">مختبر التحليل</a><a href="#ws3">ورقة العمل 3</a><a href="#a7">خلاصة الجزء 1</a>
+</nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>مدخل الدرس <span class="book">ص 59</span></h2>
+  <h3>نتاجات التعلّم</h3>
+  <ul>
+    <li>أوضّح المقصود بالمفاهيم الآتية: المادّة الكهرلية، المادّة غير الكهرلية، التحليل الكهربائي، الطلاء الكهربائي.</li>
+    <li>أستقصي أثر مرور التيار الكهربائي في محلول أو مصهور مادّة كهرلية.</li>
+    <li>أكتب معادلات كيميائية تمثّل التفاعلات التي تحدث على الأقطاب لمصهور أو محلول مادّة كهرلية.</li>
+    <li>أتنبّأ بنواتج التحليل الكهربائي لمحلول أو مصهور مادّة كهرلية.</li>
+    <li>أتعرّف بعض تطبيقات خلايا التحليل الكهربائي، مثل استخلاص بعض الفلزات والطلاء الكهربائي.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> المادّة الكهرلية <span class="en">Electrolyte</span> · المادّة غير الكهرلية <span class="en">Non–Electrolyte</span> · التحليل الكهربائي <span class="en">Electrolysis</span> · الطلاء الكهربائي <span class="en">Electroplating</span></p>
+  <div class="grid2">
+    <div class="term"><b>🔁 الربط بالمعرفة السابقة</b> <span class="book">دليل المعلم ص 59</span><div id="prevQ"></div></div>
+    <div class="term"><b>💡 تقديم الدرس</b> <span class="book">دليل المعلم ص 59</span><div id="introQ"></div></div>
+  </div>
+  <div class="note">🔗 في <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%A7%D9%84%D8%AA%D8%A3%D9%83%D8%B3%D8%AF%20%D9%88%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%B2%D8%A7%D9%84%20%D9%88%D8%A7%D9%84%D8%AE%D9%84%D8%A7%D9%8A%D8%A7%20%D8%A7%D9%84%D8%AC%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A9.html"><b>الدرس 3</b></a> درست الخلية الجلفانية التي <b>تُنتج</b> الكهرباء من تفاعل تأكسد واختزال تلقائي. في هذا الدرس نعكس الفكرة: نستخدم الكهرباء <b>لنُجبر</b> تفاعل تأكسد واختزال على الحدوث.</div>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>المواد الكهرلية والمواد غير الكهرلية <span class="en">Electrolytes and Non-Electrolytes</span> <span class="book">ص 59 – 60 · الأشكال 11 – 13</span></h2>
+  <p>درستُ سابقًا أنّ المركّبات الأيونية تتفكّك في الماء إلى أيونات موجبة وسالبة، وأنّ محاليلها موصلة للتيار الكهربائي، وأنّ محاليل الحموض ومحاليل القواعد موصلة للتيار الكهربائي، وأنّ هناك مركّبات أخرى محاليلها غير موصلة للتيار الكهربائي. فماذا تُسمّى هذه الموادّ؟ وما الخصائص المشتركة بينها؟</p>
+  <p>تُعرَّف <b class="kw">المادّة الكهرلية The Electrolyte</b> بأنّها مادّة تتفكّك إلى أيونات موجبة وسالبة حرّة الحركة عند صهرها أو إذابتها في الماء. وقدرة هذه الأيونات على التحرّك في جميع الاتّجاهات وباتّجاه الأقطاب المخالفة لها في الشحنة يجعل مصاهيرها ومحاليلها موصلة للتيار الكهربائي، انظر إلى الشكل (11).</p>
+  <h3>🔦 جهاز فحص التوصيل <span class="book">نشاط سريع · دليل المعلم ص 59</span></h3>
+  <p class="mini">انقر كلّ مادّة لتضعها في الوعاء وتغلق الدارة. راقب المصباح، ثمّ اقرأ التفسير. (افحص المواد كلّها.)</p>
+  <div class="tester" id="tst"></div>
+  <div class="lab2 lab">
+    <svg id="tSvg" viewBox="0 0 300 220" class="svgbox"></svg>
+    <div class="term" id="tOut" style="min-height:120px">اختر مادّة لفحصها.</div>
+  </div>
+  <p>ينطبق ذلك على المركّبات الأيونية، مثل: <span class="chem">NaCl، KBr، AgNO<sub>3</sub>، KOH</span>؛ فمثلًا، يتفكّك ملح كلوريد الصوديوم <span class="chem">NaCl</span> في الماء بحسب المعادلة الآتية:</p>
+  <div class="eq"><span class="f">NaCl<sub>(s)</sub> —H<sub>2</sub>O→ Na<sup>+</sup><sub>(aq)</sub> + Cl<sup>−</sup><sub>(aq)</sub></span></div>
+  <p>ألاحظ من المعادلة أنّه يَنتُج من ذوبانه في الماء أيونات الصوديوم <span class="chem">Na<sup>+</sup></span> وأيونات الكلوريد <span class="chem">Cl<sup>−</sup></span> حرّة الحركة. ويوضّح الشكل (12) أنّ ملح <span class="chem">NaCl</span> يتفكّك إلى أيونات حرّة الحركة عند إذابته في الماء. وكذلك عند صهره بالحرارة فإنّه يتفكّك إلى أيونات حرّة الحركة بحسب المعادلة:</p>
+  <div class="eq"><span class="f">NaCl<sub>(s)</sub> —Δ→ Na<sup>+</sup><sub>(l)</sub> + Cl<sup>−</sup><sub>(l)</sub></span></div>
+  <p>إنّ وجود هذه الأيونات حرّة الحركة يفسّر توصيل محلول ملح <span class="chem">NaCl</span> ومصهوره للتيار الكهربائي، وعليه، فإنّ <span class="chem">NaCl</span> مادّة كهرلية. وكذلك فإنّ الحموض مثل حمض <span class="chem">HCl، H<sub>2</sub>SO<sub>4</sub>، HNO<sub>3</sub></span> وغيرها تُعدّ موادّ كهرلية على الرغم من أنّها جزيئات متعادلة وليست أيونية؛ وذلك لأنّها تتأيّن في الماء مُنتِجة أيونات حرّة الحركة كما في الشكل (13):</p>
+  <div class="eq"><span class="f">HCl<sub>(g)</sub> → H<sup>+</sup><sub>(aq)</sub> + Cl<sup>−</sup><sub>(aq)</sub></span></div>
+  <p>أمّا <b class="kw">المادّة غير الكهرلية Non–Electrolytes</b> فهي مادّة لا تتفكّك إلى أيونات حرّة الحركة عند صهرها أو ذوبانها في الماء؛ لذلك فإنّ مصاهيرها ومحاليلها غير موصلة للتيار الكهربائي، مثل السكّر.</p>
+  <div id="ionizeQ"></div>
+  <div id="sortEl"></div>
+  <div class="chk"><div class="h">💭 أفكّر <span class="book">ص 60</span>: هل يُعدّ مصهور الشمع مادّة كهرلية؟</div><div id="thinkWax"></div></div>
+  <div class="chk"><div class="h">✅ أتحقّق <span class="book">ص 60</span>: ما الشروط الواجب توافرها في المادّة لوصفها بالكهرلية؟</div><div id="chkEl"></div></div>
+  <div class="elite"><b>⭐ لماذا الماء المقطّر شبه عازل، وماء الصنبور موصل؟</b> جزيئات الماء النقي تتأيّن بنسبة ضئيلة جدًّا (نحو جزيء واحد من كلّ 500 مليون جزيء تقريبًا) إلى <span class="chem">H<sup>+</sup></span> و<span class="chem">OH<sup>−</sup></span>؛ فتركيز الأيونات لا يكفي لإضاءة المصباح. أمّا ماء الصنبور فيحتوي أملاحًا ذائبة (أيونات <span class="chem">Ca<sup>2+</sup>، Mg<sup>2+</sup>، Cl<sup>−</sup></span>...)؛ لذلك يوصل الكهرباء، وهذا سبب خطورة الأجهزة الكهربائية قرب الماء. وفي تجربة التحليل الكهربائي للماء نضيف قطرات من حمض الكبريتيك لهذا السبب تحديدًا.</div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>التحليل الكهربائي وخلية التحليل الكهربائي <span class="en">Electrolysis</span> <span class="book">ص 61 · الشكل 14</span></h2>
+  <p>يؤدّي مرور تيار كهربائي في مصهور أو محلول مادّة كهرلية إلى إحداث تفاعل التأكسد والاختزال، وتُسمّى هذه العملية <b class="kw">التحليل الكهربائي Electrolysis</b>. أمّا الدارة الكهربائية المستخدمة في ذلك، فتُسمّى <b class="kw">خلية تحليل كهربائي Electrolysis Cell</b>، وهي النوع الثاني من الخلايا الكهركيميائية، حيث تتحوّل فيها الطاقة الكهربائية إلى طاقة كيميائية.</p>
+  <div class="lab2">
+    <div>
+      <p>تتكوّن خلية التحليل الكهربائي من وعاء يحتوي محلولًا أو مصهورًا لمادّة كهرلية، وقطبَي جرافيت خاملين لا يشتركان في التفاعل، إنّما ينقلان الإلكترونات من المحلول أو المصهور الكهرلي وإليه، ويتّصلان ببطارية عبر أسلاك توصيل؛ بحيث يتّصل أحد القطبين بالقطب الموجب للبطارية، ويُسمّى <b class="tag-an">المصعد Anode</b>، أمّا الآخر فيتّصل بالقطب السالب للبطارية، ويُسمّى <b class="tag-ca">المهبط Cathode</b>.</p>
+      <p>وعند مرور التيار الكهربائي في المحلول أو المصهور، تتحرّك <b>الأيونات السالبة</b> باتّجاه القطب الموجب (المصعد)، وتتحرّك <b>الأيونات الموجبة</b> باتّجاه القطب السالب (المهبط).</p>
+    </div>
+    <svg id="f14" viewBox="0 0 300 260" class="svgbox"></svg>
+  </div>
+  <div class="btnrow"><button class="btn sm" id="f14Go" type="button">⚡ أغلق الدارة</button><button class="btn sm ghost" id="f14Lbl" type="button">🏷 أظهر/أخفِ الأسماء</button></div>
+  <p>أمّا التفاعلات التي تحدث في خلية التحليل الكهربائي لمصهور المادّة الكهرلية، فإنّ الأيونات السالبة تتأكسد عند المصعد، أمّا الأيونات الموجبة فتُختزَل عند المهبط. أمّا في محلول المادّة الكهرلية، فيحتمل اختزال الأيون الموجب أو الماء عند المهبط، وكذلك يحتمل تأكسد الأيون السالب أو الماء عند المصعد، وعليه، قد تختلف نواتج عملية التحليل الكهربائي بسبب وجود الماء.</p>
+  <div id="cellQ"></div>
+  <div class="chk"><div class="h">✅ أتحقّق <span class="book">ص 61</span></div>
+    <p class="mini">1- أقارن بين تحوّلات الطاقة في الخلية الجلفانية وخلية التحليل الكهربائي. 2- أحدّد التفاعل الذي يحدث عند كلّ من المصعد والمهبط في خلية التحليل الكهربائي.</p>
+    <table class="data cmpT" id="chkT"></table>
+    <div class="btnrow"><button class="btn sm" id="chkTGo" type="button">تحقّق من الجدول</button></div><div class="fb" id="chkTFb"></div>
+  </div>
+  <div class="elite"><b>⭐ فخّ الإشارات:</b> في <b>الخلية الجلفانية</b> المصعد سالب والمهبط موجب، أمّا في <b>خلية التحليل</b> فالمصعد موجب والمهبط سالب! لكنّ الثابت في الخليّتين: <b>المصعد = تأكسد</b> و<b>المهبط = اختزال</b>، والإلكترونات تسير في السلك الخارجي دائمًا من المصعد إلى المهبط. الإشارة تتبدّل لأنّ البطارية في خلية التحليل «تسحب» الإلكترونات من المصعد بالقوّة فتجعله موجبًا، و«تدفعها» إلى المهبط فتجعله سالبًا.</div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>التحليل الكهربائي لمصهور مادّة كهرلية <span class="en">Electrolysis of Molten Electrolyte</span> <span class="book">ص 62 – 63</span></h2>
+  <p>عند تمرير تيار كهربائي في مصهور مادّة كهرلية، فإنّ الأيونات السالبة تتأكسد عند المصعد، أمّا الأيونات الموجبة، فتختزل عند المهبط، والأمثلة الآتية توضّح ذلك.</p>
+  <div class="term" style="background:#fffaf0;border-color:#f0d49a"><b>📌 المثال 7</b> <span class="book">ص 62</span>: أكتب معادلات كيميائية تمثّل التفاعلات التي تحدث على الأقطاب والتفاعل الكلّي عند التحليل الكهربائي لمصهور يوديد الرصاص <span class="chem">PbI<sub>2</sub></span>، ثمّ أكتب نواتج التحليل الكهربائي له.
+    <p class="mini">ابنِ الحلّ خطوة خطوة: انقر «الخطوة التالية».</p>
+    <div class="eqs" id="ex7"></div>
+    <div class="btnrow"><button class="btn sm" id="ex7Go" type="button">▶ الخطوة التالية</button><button class="btn sm ghost" id="ex7R" type="button">↺</button></div>
+  </div>
+  <div class="term"><b>📌 مثال إضافي</b> <span class="book">دليل المعلم ص 62</span>: عند التحليل الكهربائي لمصهور كلوريد الصوديوم <span class="chem">NaCl</span>:<div id="exNaCl"></div></div>
+  <div class="term" style="background:#fffaf0;border-color:#f0d49a"><b>📌 المثال 8</b> <span class="book">ص 63</span>: أكتب معادلات كيميائية تمثّل التفاعلات التي تحدث على الأقطاب عند التحليل الكهربائي لمصهور بروميد البوتاسيوم <span class="chem">KBr</span>، ثمّ أكتب نواتج التحليل الكهربائي له.
+    <div class="eqs">
+      <div class="eq"><span class="mini">التفكّك بالحرارة:</span> <span class="f">KBr<sub>(s)</sub> —Δ→ K<sup>+</sup><sub>(l)</sub> + Br<sup>−</sup><sub>(l)</sub></span></div>
+      <div class="eq"><span class="mini tag-ca">نصف تفاعل الاختزال/مهبط:</span> <span class="f">K<sup>+</sup><sub>(l)</sub> + e<sup>−</sup> → K<sub>(l)</sub></span></div>
+      <div class="eq"><span class="mini tag-an">نصف تفاعل التأكسد/مصعد:</span> <span class="f">2Br<sup>−</sup><sub>(l)</sub> → Br<sub>2(g)</sub> + 2e<sup>−</sup></span></div>
+    </div>
+    <p class="mini">لاحظ: نصف تفاعل الاختزال فيه إلكترون واحد، ونصف تفاعل التأكسد فيه إلكترونان؛ فماذا نفعل قبل الجمع؟</p>
+    <div id="ex8"></div>
+  </div>
+  <div class="chk"><div class="h">✅ أتحقّق <span class="book">ص 63</span>: عند التحليل الكهربائي لمصهور كلوريد الكالسيوم <span class="chem">CaCl<sub>2</sub></span>: 1- أكتب نصفَي تفاعل المصعد والمهبط والتفاعل الكلّي. 2- أحدّد نواتج التحليل الكهربائي للمصهور.</div><div id="chkCa"></div></div>
+  <div class="term"><b>📌 مثال إضافي</b> <span class="book">دليل المعلم ص 63</span>: عند التحليل الكهربائي لمصهور فلوريد الليثيوم <span class="chem">LiF</span>:<div id="exLiF"></div></div>
+  <div class="elite"><b>⭐ عدّ الإلكترونات (تحدّي التميّز):</b> الإلكترونات التي تخرج من المصعد هي نفسها التي تدخل المهبط، لذلك عدد الإلكترونات المفقودة = عدد الإلكترونات المكتسبة دائمًا. هذا يسمح بحساب كمّيات النواتج دون معرفة شيء آخر!<div id="eCount"></div></div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>التحليل الكهربائي لمحلول مادّة كهرلية <span class="en">Electrolysis of an Electrolyte Solution</span> <span class="book">ص 64 – 65</span></h2>
+  <p>عند إذابة المادّة الكهرلية في الماء، فإنّها تتفكّك إلى أيونات موجبة وسالبة حرّة الحركة، وعند تمرير تيار كهربائي في المحلول، يتحرّك الأيون الموجب وهو أيون الفلزّ باتّجاه المهبط. وهناك احتمالان: إمّا أن تختزل أيونات الفلزّ الموجبة ويتكوّن الفلزّ، وإمّا أن يختزل الماء ويتكوّن غاز الهيدروجين، واعتمادًا على سلسلة النشاط الكيميائي (الشكل 7)، فإنّ الفلزات مثل: <bdi>(Au، Ag، Cu، Pb، Sn، Fe، Zn)</bdi> هي التي تترسّب نتيجة اختزال أيوناتها الموجبة.</p>
+  <p>أمّا الفلزات مثل: <bdi>(K، Na، Li، Ca، Mg، Al)</bdi> في السلسلة، فلا تُختزَل أيوناتها ويُختزَل الماء ويتصاعد غاز الهيدروجين. أمّا عند المصعد، فإنّ أيونات الكلوريد <span class="chem">Cl<sup>−</sup></span> وأيونات البروميد <span class="chem">Br<sup>−</sup></span> وأيونات اليوديد <span class="chem">I<sup>−</sup></span> تتأكسد مُكوّنة جزيئات <span class="chem">Cl<sub>2</sub>، Br<sub>2</sub>، I<sub>2</sub></span>.</p>
+  <div class="grid2">
+    <div>
+      <div class="series" id="ser"></div>
+      <p class="mini" style="text-align:center">انقر أيّ فلزّ لتعرف ماذا يحدث عند المهبط في محلول أحد أملاحه.</p>
+    </div>
+    <div>
+      <div class="term" id="serOut" style="min-height:90px">اختر فلزًّا من السلسلة.</div>
+      <div class="term"><b>📐 قاعدة المهبط في المحاليل:</b><br>• فلزّ <b>فوق</b> الهيدروجين (أنشط): يُختزَل الماء: <span class="chem">2H<sub>2</sub>O<sub>(l)</sub> + 2e<sup>−</sup> → H<sub>2(g)</sub> + 2OH<sup>−</sup><sub>(aq)</sub></span><br>• فلزّ <b>تحت</b> الألمنيوم (من Zn إلى Au): تُختزَل أيوناته ويترسّب.<br><b>📐 قاعدة المصعد:</b> الهاليدات <span class="chem">Cl<sup>−</sup>، Br<sup>−</sup>، I<sup>−</sup></span> تتأكسد إلى هالوجين.</div>
+    </div>
+  </div>
+  <div class="term" style="background:#fffaf0;border-color:#f0d49a"><b>📌 المثال 9</b> <span class="book">ص 64</span>: أستنتج نواتج التحليل الكهربائي لمحلول بروميد النحاس <span class="chem">CuBr<sub>2</sub> (II)</span>.
+    <div class="eqs">
+      <div class="eq"><span class="mini">التفكّك في الماء:</span> <span class="f">CuBr<sub>2(s)</sub> → Cu<sup>2+</sup><sub>(aq)</sub> + 2Br<sup>−</sup><sub>(aq)</sub></span></div>
+    </div>
+    <div id="ex9"></div>
+  </div>
+  <div class="term" style="background:#fffaf0;border-color:#f0d49a"><b>📌 المثال 10</b> <span class="book">ص 65</span>: أستنتج نواتج التحليل الكهربائي لمحلول كلوريد البوتاسيوم <span class="chem">KCl</span>.
+    <div class="eqs"><div class="eq"><span class="mini">التفكّك في الماء:</span> <span class="f">KCl<sub>(s)</sub> → K<sup>+</sup><sub>(aq)</sub> + Cl<sup>−</sup><sub>(aq)</sub></span></div></div>
+    <div id="ex10"></div>
+  </div>
+  <div class="chk"><div class="h">✅ أتحقّق <span class="book">ص 65</span>: أستنتج نواتج التحليل الكهربائي لمحلول يوديد الصوديوم <span class="chem">NaI</span>.</div><div id="chkNaI"></div></div>
+  <div class="term"><b>📌 مثال إضافي</b> <span class="book">دليل المعلم ص 65</span>: ما نواتج التحليل الكهربائي لمحلول بروميد الصوديوم <span class="chem">NaBr</span>؟<div id="exNaBr"></div></div>
+  <div class="term"><b>📌 مثال إضافي</b> <span class="book">دليل المعلم ص 64</span>: ما نواتج التحليل الكهربائي لمحلول كلوريد النحاس <span class="chem">CuCl<sub>2</sub></span>؟<div id="exCuCl2"></div></div>
+  <div class="term"><b>🧩 تعزيز</b> <span class="book">دليل المعلم ص 64</span>: لوحة جدارية للمحاليل <span class="chem">KBr، MgCl<sub>2</sub>، AgBr، CuCl<sub>2</sub></span>: صنّف كلّ ناتج حسب القطب الذي يتكوّن عنده.<div id="sortWall"></div></div>
+  <div class="elite"><b>⭐ هل يتكوّن الكلور دائمًا عند المصعد؟</b> الكتاب يفترض محاليل مركّزة نسبيًّا. لكن في محلول <b>مخفّف جدًّا</b> من <span class="chem">NaCl</span> يتأكسد الماء عند المصعد فيتصاعد غاز الأكسجين <span class="chem">O<sub>2</sub></span> بدل الكلور: <span class="chem">2H<sub>2</sub>O → O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>−</sup></span>. ومع زيادة التركيز يغلب تكوّن الكلور. أمّا الأيونات متعدّدة الذرّات مثل <span class="chem">SO<sub>4</sub><sup>2−</sup></span> و<span class="chem">NO<sub>3</sub><sup>−</sup></span> فلا تتأكسد، ويتأكسد الماء بدلًا منها دائمًا (جرّبها في المختبر أدناه: المركّبات ذات الإطار المنقّط ⭐).</div>
+  <div class="elite"><b>⭐ ملاحظة على حالة اليود:</b> في دليل المعلم كُتب ناتج أتحقّق <span class="chem">I<sub>2(l)</sub></span>، لكنّ اليود صُلب عند درجة حرارة الغرفة (ينصهر عند <bdi>114 °C</bdi>)؛ وفي المحلول يذوب اليود الناتج مع أيونات اليوديد مكوّنًا لونًا بنّيًّا، فالأدقّ كتابته <span class="chem">I<sub>2(aq)</sub></span>. وبالمثل، الكلور الناتج من مصهور <span class="chem">CaCl<sub>2</sub></span> غاز <span class="chem">Cl<sub>2(g)</sub></span> (يغلي عند <bdi>−34 °C</bdi>) وليس سائلًا كما كُتب في دليل المعلم.</div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>🔬 مختبر التحليل الكهربائي</h2>
+  <p class="mini">① اختر مركّبًا. ② اختر: مصهور أم محلول. ③ <b>توقّع</b> ناتج المهبط وناتج المصعد. ④ شغّل الخلية وراقب الأيونات والنواتج، ثمّ اقرأ المعادلات. 🎯 التحدّي: أصِب في توقّع 6 حالات مختلفة (منها 3 محاليل على الأقلّ).</p>
+  <div class="cmps" id="eC"></div>
+  <div class="chips" id="eS"><span class="lbl">الحالة:</span><button class="chip on" data-v="m" type="button">🔥 مصهور</button><button class="chip" data-v="s" type="button">💧 محلول مائي</button></div>
+  <div class="lab2 lab">
+    <svg id="eSvg" viewBox="0 0 420 320" class="svgbox"></svg>
+    <div>
+      <div class="chips" id="pCa"><span class="lbl tag-ca">توقّعي عند المهبط (−):</span></div>
+      <div class="chips" id="pAn"><span class="lbl tag-an">توقّعي عند المصعد (+):</span></div>
+      <div class="chips" id="eInd"><span class="lbl">إضافة:</span><button class="chip" data-v="ph" type="button">💧 قطرات فينولفثالين</button></div>
+      <div class="btnrow"><button class="btn sm" id="eGo" type="button">⚡ شغّل الخلية</button><button class="btn sm ghost" id="eStop" type="button">⏹ أوقف</button></div>
+      <div class="readout"><div class="m">التوقّعات الصحيحة: <b id="eScore">0</b> · حالات مختلفة: <b id="eCases">0 / 6</b></div></div>
+    </div>
+  </div>
+  <div class="term" id="eOut" style="min-height:80px">اختر مركّبًا.</div>
+  <div class="eqs" id="eEq"></div>
+  <p class="mini">⭐ حالة الفلزّ الناتج من المصهور (صُلب أم سائل) تعتمد على درجة حرارة المصهور مقارنة بدرجة انصهار الفلزّ؛ لذلك لا نكتب الحالات الفيزيائية في معادلات المختبر، ونركّز على تحديد النواتج.</p>
+</section>
+
+<section class="sec" id="ws3">
+  <h2><span class="num">7</span>ورقة العمل (3): خلايا التحليل الكهربائي <span class="book">دليل المعلم · ملحق A10</span></h2>
+  <h3>السؤال الأول: أكمل الجدول الآتي:</h3>
+  <div id="w3t"></div>
+  <div class="btnrow"><button class="btn sm" id="w3Go" type="button">تحقّق من الجدول</button><button class="btn sm ghost" id="w3Show" type="button">أظهر الإجابة النموذجية</button></div>
+  <div class="fb" id="w3Fb"></div>
+  <h3>السؤال الثاني: يمثّل الشكل المجاور خلية تحليل كهربائي. أحدّد على الشكل: المصعد، المهبط، المحلول الكهرلي.</h3>
+  <p class="mini">انقر اسمًا من الأسماء، ثمّ انقر الدائرة المرقّمة التي يشير إليها.</p>
+  <div class="chips" id="w3Lbl"></div>
+  <svg id="w3Svg" viewBox="0 0 300 250" class="svgbox" style="max-width:420px;margin:auto;display:block"></svg>
+  <div class="fb" id="w3Fb2"></div>
+</section>
+
+<section class="sec" id="a7">
+  <h2><span class="num">8</span>خلاصة الجزء 1</h2>
+  <div class="terms">
+    <div class="term"><b>المادّة الكهرلية</b> <span class="en">Electrolyte</span>: مادّة تتفكّك إلى أيونات موجبة وسالبة حرّة الحركة عند صهرها أو إذابتها في الماء.</div>
+    <div class="term"><b>المادّة غير الكهرلية</b> <span class="en">Non–Electrolyte</span>: مادّة لا تتفكّك إلى أيونات حرّة الحركة عند صهرها أو ذوبانها في الماء، مثل السكّر والشمع.</div>
+    <div class="term"><b>التحليل الكهربائي</b> <span class="en">Electrolysis</span>: مرور تيار كهربائي في مصهور أو محلول مادّة كهرلية يؤدّي إلى إحداث تفاعل التأكسد والاختزال.</div>
+    <div class="term"><b>المصهور:</b> الأيون الموجب يُختزَل عند المهبط (−)، والأيون السالب يتأكسد عند المصعد (+).</div>
+    <div class="term"><b>المحلول:</b> عند المهبط: فلزّ (Zn وما تحته في السلسلة) أو <span class="chem">H<sub>2</sub></span> (Al وما فوقه). عند المصعد: <span class="chem">Cl<sub>2</sub>، Br<sub>2</sub>، I<sub>2</sub></span>.</div>
+  </div>
+  <div id="p1Q"></div>
+  <div class="btnrow"><button class="btn" type="button" onclick="showPart('p2')">انتقل إلى الجزء 2: التطبيقات ←</button></div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc">
+  <a href="#b1">التطبيقات وخلية داون</a><a href="#b2">الطلاء الكهربائي</a><a href="#b3">شحن البطارية</a><a href="#b4">مراجعة الدرس</a><a href="#b5">النظّارات ذاتية التلوّن</a><a href="#b6">مراجعة الوحدة</a><a href="#b7">أسئلة TIMSS</a><a href="#b8">خلاصة الدرس</a>
+</nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>تطبيقات خلايا التحليل الكهربائي <span class="en">Electrolysis Cells Applications</span> <span class="book">ص 66 – 67 · الشكل 15</span></h2>
+  <p>تُحوّل خلايا التحليل الكهربائي الطاقة الكهربائية إلى طاقة كيميائية باستخدام تيار كهربائي يؤدّي إلى إحداث تفاعل التأكسد والاختزال، ولهذه الخلايا تطبيقات مهمّة، فمثلًا، تُحضَّر الفلزات النشطة كالصوديوم والمغنيسيوم بالتحليل الكهربائي لمصاهير الكلوريدات الخاصّة بها، وكذلك الطلاء الكهربائي للحُليّ أو الأدوات المنزلية، سواء لإكسابها مظهرًا جميلًا أو لحمايتها من التآكل.</p>
+  <h3>استخلاص الصوديوم <span class="en">Extracting Sodium</span></h3>
+  <p>تُستخدَم عملية التحليل الكهربائي لمصهور كلوريد الصوديوم <span class="chem">NaCl</span> في استخلاص الصوديوم صناعيًّا باستخدام <b>خلية داون Down’s Cell</b> الموضّحة في الشكل (15). انقر أجزاء الخلية لتتعرّفها:</p>
+  <div class="lab2">
+    <svg id="down" viewBox="0 0 400 330" class="svgbox"></svg>
+    <div class="term hotinfo" id="downOut">انقر أيّ جزء من خلية داون.</div>
+  </div>
+  <div class="eqs">
+    <div class="eq"><span class="mini tag-an">نصف تفاعل التأكسد/مصعد:</span> <span class="f">2Cl<sup>−</sup><sub>(l)</sub> → Cl<sub>2(g)</sub> + 2e<sup>−</sup></span></div>
+    <div class="eq"><span class="mini tag-ca">نصف تفاعل الاختزال/مهبط:</span> <span class="f">Na<sup>+</sup><sub>(l)</sub> + e<sup>−</sup> → Na<sub>(l)</sub></span></div>
+    <div class="eq"><span class="mini">التفاعل الكلّي:</span> <span class="f">2Na<sup>+</sup><sub>(l)</sub> + 2Cl<sup>−</sup><sub>(l)</sub> → 2Na<sub>(l)</sub> + Cl<sub>2(g)</sub></span></div>
+  </div>
+  <p>ألاحظ أنّ المصعد في الخلية محاط بشاشة فولاذية تعزل غاز الكلور الناتج، وتمنع تفاعله مع الصوديوم الناتج، ويخرج غاز الكلور من مخرج خاصّ به. أي أنّ نواتج عملية التحليل الكهربائي هي الصوديوم عند المهبط وغاز الكلور عند المصعد.</p>
+  <div id="downQ"></div>
+  <div class="note">🎬 <b>أستخدم برنامج صانع الأفلام</b> <span class="book">ص 66</span>: أصمّم فيلمًا قصيرًا عن التحليل الكهربائي لمصاهير الأملاح ومحاليلها، وتطبيقات خلايا التحليل الكهربائي، ثمّ أعرضه على زملائي/زميلاتي في الصفّ، وأناقشهم فيه.</div>
+  <div class="elite"><b>⭐ لماذا يُضاف كلوريد الكالسيوم في خلية داون؟</b> ينصهر <span class="chem">NaCl</span> النقي عند نحو <bdi>801 °C</bdi>، وإضافة <span class="chem">CaCl<sub>2</sub></span> تخفض درجة انصهار الخليط إلى نحو <bdi>600 °C</bdi>؛ فتوفّر طاقة كبيرة وتقلّل تبخّر الصوديوم. والصوديوم الناتج سائل (ينصهر عند <bdi>98 °C</bdi>) وأقلّ كثافة من المصهور، فيطفو ويُجمع من الأعلى بعيدًا عن الهواء لأنّه نشط جدًّا. ⭐ وأمّا الألمنيوم فلا يُستخلص من مصهور كلوريده، بل من أكسيده <span class="chem">Al<sub>2</sub>O<sub>3</sub></span> المذاب في مصهور الكريوليت.</div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>الطلاء الكهربائي <span class="en">Electroplating</span> <span class="book">ص 67 · الشكل 16</span></h2>
+  <p>درست سابقًا أنّه يمكن حماية العديد من الفلزات من التآكل بطلائها بفلزّ آخر، فمثلًا، من طرائق حماية الحديد طلاؤه بطبقة من الخارصين، وهو ما يُسمّى جلفنة الحديد، في حين تُغطّى بعض الفلزات بطبقة من فلزات أخرى لإكسابها مظهرًا جميلًا.</p>
+  <p>تتضمّن عملية <b class="kw">الطلاء الكهربائي Electroplating</b> ترسيب طبقة رقيقة من مادّة الطلاء على سطح المادّة المراد طلاؤها. فإذا أُريد طلاء ملعقة بالفضّة، توصل الملعقة بالقطب السالب للبطارية، حيث تمثّل المهبط في خلية التحليل الكهربائي، ويوصل قطب من الفضّة وهي مادّة الطلاء بالقطب الموجب للبطارية، حيث يمثّل المصعد، وكلاهما موضوع في محلول كهرلي لأحد أملاح الفضّة مثل محلول نترات الفضّة.</p>
+  <h3>🥄 مختبر الطلاء: ركّب الخلية الصحيحة لطلاء ملعقة بالفضّة</h3>
+  <div class="chips" id="plSpoon"><span class="lbl">الملعقة تتّصل بـ:</span><button class="chip" data-v="-" type="button">القطب السالب (−)</button><button class="chip" data-v="+" type="button">القطب الموجب (+)</button></div>
+  <div class="chips" id="plRod"><span class="lbl">القطب الآخر:</span><button class="chip" data-v="Ag" type="button">قضيب فضّة Ag</button><button class="chip" data-v="C" type="button">قضيب جرافيت C</button></div>
+  <div class="chips" id="plSol"><span class="lbl">المحلول:</span><button class="chip" data-v="AgNO3" type="button">نترات الفضّة AgNO₃</button><button class="chip" data-v="CuSO4" type="button">كبريتات النحاس CuSO₄</button><button class="chip" data-v="sugar" type="button">محلول سكّر</button></div>
+  <div class="lab2 lab">
+    <svg id="plSvg" viewBox="0 0 360 300" class="svgbox"></svg>
+    <div>
+      <label class="mini">⏱ زمن التشغيل: <b id="plT">0</b> دقيقة</label>
+      <input type="range" id="plTime" min="0" max="30" value="0">
+      <div class="readout"><div class="m">كتلة القطب الآخر: <b id="plM1">20.00 g</b></div><div class="m">كتلة الملعقة: <b id="plM2">35.00 g</b></div></div>
+      <div class="term" id="plOut" style="min-height:90px">ركّب الخلية: اختر من القوائم الثلاث.</div>
+    </div>
+  </div>
+  <div class="eqs" id="plEq"></div>
+  <div class="chk"><div class="h">🖼 سؤال الشكل (16) <span class="book">ص 67</span>: ما التغيّر الذي يطرأ على كتلة قطب الفضّة؟</div><div id="figQ16"></div></div>
+  <div class="chk"><div class="h">✅ أتحقّق <span class="book">ص 67</span>: يُطلى كثير من الأدوات الفولاذية كهربائيًّا بطبقة من الكروم Cr لحمايتها من الصدأ. أكتب نصفَي تفاعل التأكسد والاختزال اللذين يحدثان فيها. (شحنة أيون الكروم <bdi>+3</bdi>)</div><div id="chkCr"></div></div>
+  <div class="term" style="background:#f3fbf6;border-color:#a8dbbb"><b>🏅 الربط بالرياضة</b> <span class="book">ص 67</span>: إنّ الميدالية الذهبية التي يُكرَّم بها الفائزون في الألعاب الأولمبية لا تحتوي إلا جزءًا بسيطًا من الذهب، واللجنة الأولمبية العالمية هي مَن يضع مواصفات الميداليات الأولمبية، وتوافق على التصميم المقدَّم من الدولة المستضيفة. إذ يبلغ قطر الميدالية الذهبية <bdi>85 mm</bdi>، وتبلغ كتلتها <bdi>556 g</bdi>، <bdi>550 g</bdi> منها من الفضّة الخالصة، وتُطلى بطبقة من الذهب كتلتها <bdi>6 g</bdi>، وعلى الرغم من ذلك، فإنّ فرحة الفوز بالميدالية الذهبية كبيرة.<div id="medalQ"></div></div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>الربط بالحياة: شحن البطارية <span class="book">ص 65</span></h2>
+  <p><b>شحن البطارية:</b> البطارية خلية جلفانية يحدث فيها تفاعل تأكسد واختزال يُنتج تيارًا كهربائيًّا، وعندما يعاد شحن البطارية، فإنّها تعمل بوصفها خلية تحليل كهربائي؛ إذ يمرّ فيها تيار كهربائي يتسبّب في حدوث تفاعل التأكسد والاختزال، وهو عكس التفاعل الذي يحدث في أثناء استخدام البطارية، فمثلًا، في بطارية السيارة فإنّ التفاعل الذي يحدث في أثناء الشحن هو:</p>
+  <div class="eq"><span class="f">2PbSO<sub>4</sub> + 2H<sub>2</sub>O → Pb + PbO<sub>2</sub> + 4H<sup>+</sup> + 2SO<sub>4</sub><sup>2−</sup></span></div>
+  <p>وهو عكس التفاعل المُنتِج للطاقة فيها، وتحدث عملية الشحن آليًّا عَبْر محرّك السيارة. أمّا في الهواتف والحواسيب المحمولة والسيارات الكهربائية وغيرها، فإنّ الشحن يتمّ باستخدام مصدر خارجي للتيار الكهربائي.</p>
+  <div class="chips" id="batMode"><span class="lbl">وضع البطارية:</span><button class="chip on" data-v="d" type="button">🔋→💡 تفريغ (استخدام)</button><button class="chip" data-v="c" type="button">🔌→🔋 شحن</button></div>
+  <div class="lab2">
+    <svg id="batSvg" viewBox="0 0 360 220" class="svgbox"></svg>
+    <div class="term" id="batOut"></div>
+  </div>
+  <div id="batQ"></div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>مراجعة الدرس <span class="book">ص 68</span></h2>
+  <div id="r1"></div>
+  <div id="r2"></div>
+  <div id="r3"></div>
+  <h3>4. <b>أستنتج:</b> أُكمل الجدول الآتي:</h3>
+  <div id="r4"></div>
+  <div class="btnrow"><button class="btn sm" id="r4Go" type="button">تحقّق من الجدول</button></div>
+  <div class="fb" id="r4Fb"></div>
+  <h3>5. يُراد استخدام الطلاء الكهربائي في طلاء خاتم نحاسي بالفضّة.</h3>
+  <div id="r5"></div>
+  <h3>6. عند التحليل الكهربائي لمحلول كلوريد الصوديوم ينتج غاز الكلور. بناءً على ذلك، أجيب عن السؤالين الآتيين:</h3>
+  <div id="r6"></div>
+  <h3>7. أكتب معادلات تمثّل أنصاف التفاعلات الآتية:</h3>
+  <div id="r7"></div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">5</span>الإثراء والتوسّع: النظّارات ذاتية التلوّن <span class="en">Photochromic Glass</span> <span class="book">ص 69</span></h2>
+  <p>يفضّل بعض الأشخاص الذين يرتدون النظّارات الطبّية ذات العدسات ذاتية التلوّن عند التعرّض للضوء <span class="en">Photochromic Lenses</span>، حيث تصبح داكنة عند تعرّضها للضوء الساطع، ما يغنيهم عن النظّارات الشمسية. يمكن تفسير هذا التغيّر في اللون استجابة للضوء اعتمادًا على تفاعلات التأكسد والاختزال. فمن المألوف أنّ العدسات في النظّارات العادية مصنوعة من الزجاج الشفّاف للضوء المرئي، أمّا في العدسات ذاتية التلوّن، فيُعالَج الزجاج فيها بإضافة بلّورات كلوريد الفضّة <span class="chem">AgCl</span> وبلّورات كلوريد النحاس <span class="chem">CuCl (I)</span> في أثناء تصنيع زجاج العدسة.</p>
+  <div class="chips" id="lensMode"><span class="lbl">أين أنت؟</span><button class="chip on" data-v="in" type="button">🏠 في الظلّ</button><button class="chip" data-v="sun" type="button">☀ تحت الشمس</button></div>
+  <div class="lab2 lab">
+    <svg id="lensSvg" viewBox="0 0 360 200" class="svgbox"></svg>
+    <div class="lens-steps" id="lensSteps">
+      <div class="st" data-k="sun">☀ <b>1. في الضوء:</b> تُختزَل أيونات الفضّة <span class="chem">Ag<sup>+</sup></span> مكوّنة ذرّات الفضّة: <span class="chem">Ag<sup>+</sup> + e<sup>−</sup> → Ag</span></div>
+      <div class="st" data-k="sun">☀ <b>2.</b> وتتأكسد أيونات الكلوريد <span class="chem">Cl<sup>−</sup></span> مكوّنة ذرّات الكلور: <span class="chem">Cl<sup>−</sup> → Cl + e<sup>−</sup></span>. تتجمّع ذرّات الفضّة فتمنع انتقال الضوء → تعتيم العدسة.</div>
+      <div class="st" data-k="in">🏠 <b>3. في الظلّ:</b> <span class="chem">Cl + Cu<sup>+</sup> → Cl<sup>−</sup> + Cu<sup>2+</sup></span>: تختزل أيونات <span class="chem">Cu<sup>+</sup></span> ذرّات الكلور وتتحوّل إلى <span class="chem">Cu<sup>2+</sup></span>.</div>
+      <div class="st" data-k="in">🏠 <b>4.</b> <span class="chem">Cu<sup>2+</sup> + Ag → Cu<sup>+</sup> + Ag<sup>+</sup></span>: تؤكسد أيونات <span class="chem">Cu<sup>2+</sup></span> ذرّات الفضّة؛ فتعود العدسة شفّافة.</div>
+    </div>
+  </div>
+  <p>تتجمّع ذرّات الفضّة معًا وتمنع انتقال الضوء، ما يؤدّي إلى تغميق لون زجاج العدسة، ويحدث ذلك فور التعرّض للضوء. وحتّى تكون هذه النظّارات عملية، يجب أن يحدث العكس عند الابتعاد عن الضوء (في الظلّ أو الليل) وهو ما يقوم به كلوريد النحاس <span class="chem">CuCl (I)</span>. وبذلك تصبح العدسات شفّافة مرّة أخرى.</p>
+  <div id="lensQ"></div>
+  <div class="chk"><div class="h">🔎 أبحث <span class="book">ص 69</span>: أبحث عن فوائد أخرى للعدسات ذاتية التلوّن، مستعينًا بالإنترنت والمصادر العلمية المتاحة، ثمّ أصمّم عرضًا تقديميًّا، ثمّ أعرضه على زملائي/زميلاتي.</div><div id="lensRes"></div></div>
+  <div class="chk"><div class="h">🎫 بطاقة الخروج <span class="book">دليل المعلم ص 69</span>: ما الرابط بين تفاعلات التأكسد والاختزال والعدسات؟ أجب في جملتين فقط.</div><div id="lensExit"></div></div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">6</span>مراجعة الوحدة 4 <span class="book">ص 70 – 73</span></h2>
+  <h3>1. <b>أقارن</b> بين الخلية الجلفانية وخلية التحليل الكهربائي بحَسَب الجدول الآتي:</h3>
+  <div id="u1"></div>
+  <div class="btnrow"><button class="btn sm" id="u1Go" type="button">تحقّق من الجدول</button></div>
+  <div class="fb" id="u1Fb"></div>
+  <div id="u2"></div>
+  <p class="mini">ملاحظة: في كتاب الطالب ينتقل ترقيم أسئلة مراجعة الوحدة من السؤال 2 إلى السؤال 4 مباشرة؛ أبقينا ترقيم الكتاب كما هو.</p>
+  <div id="u4"></div>
+  <div id="u5"></div>
+  <h3>6. <b>أتأمّل</b> الشكل المجاور الذي يمثّل خلية كهركيميائية، قطباها الفلزّان <bdi>X, Y</bdi> في محلول كهرلي <span class="chem">YNO<sub>3</sub></span>، ثمّ أجيب عن الأسئلة الآتية:</h3>
+  <svg id="u6Svg" viewBox="0 0 300 200" class="svgbox" style="max-width:380px;margin:auto;display:block"></svg>
+  <div id="u6"></div>
+  <h3>7. <b>أختار</b> رمز الإجابة الصحيحة لكلّ فقرة من الفقرات الآتية:</h3>
+  <div id="u7"></div>
+</section>
+
+<section class="sec" id="b7">
+  <h2><span class="num">7</span>🌍 محاكاة لأسئلة الاختبارات الدولية (TIMSS) <span class="book">كتاب الأنشطة ص 27 – 28</span></h2>
+  <h3>السؤال الأوّل: الجدول الآتي يتضمّن 3 خلايا جلفانية بسيطة ومعلومات عنها. أتأمّله جيّدًا، ثمّ أجيب عن الأسئلة التي تليه:</h3>
+  <table class="data"><tr><th>رقم الخلية</th><th>قطبا الخلية</th><th>المصعد في الخلية</th><th>فرق الجهد الكهربائي (V)</th></tr>
+    <tr><td>1</td><td><bdi>Zn–Cr</bdi></td><td>Zn</td><td><bdi>0.02</bdi></td></tr>
+    <tr><td>2</td><td><bdi>Cr–Sn</bdi></td><td>Cr</td><td><bdi>0.60</bdi></td></tr>
+    <tr><td>3</td><td><bdi>Fe–Sn</bdi></td><td>Fe</td><td><bdi>0.30</bdi></td></tr></table>
+  <div id="t1a"></div>
+  <p class="mini">ب) <b>أرتّب</b> الفلزات الأربعة بحَسَب نشاطها الكيميائي من الأقلّ نشاطًا إلى الأكثر نشاطًا (الأقلّ في الأعلى):</p>
+  <div id="t1b"></div>
+  <div id="t1c"></div>
+  <h3>السؤال الثاني: يمثّل الشكل المجاور تركيب خلية كهركيميائية. أتأمّله جيّدًا، ثمّ أجيب عن الأسئلة الآتية:</h3>
+  <svg id="t2Svg" viewBox="0 0 300 200" class="svgbox" style="max-width:380px;margin:auto;display:block"></svg>
+  <div id="t2"></div>
+</section>
+
+<section class="sec" id="b8">
+  <h2><span class="num">8</span>خلاصة الدرس والوحدة</h2>
+  <table class="data cmpT"><tr><th>وجه المقارنة</th><th>الخلية الجلفانية</th><th>خلية التحليل الكهربائي</th></tr>
+    <tr><td>تحوّل الطاقة</td><td>كيميائية ← كهربائية</td><td>كهربائية ← كيميائية</td></tr>
+    <tr><td>التفاعل</td><td>تلقائي</td><td>غير تلقائي (تُجبره البطارية)</td></tr>
+    <tr><td>المصعد</td><td>تأكسد · سالب (−)</td><td>تأكسد · موجب (+)</td></tr>
+    <tr><td>المهبط</td><td>اختزال · موجب (+)</td><td>اختزال · سالب (−)</td></tr>
+    <tr><td>أمثلة</td><td>البطارية الجافّة، بطارية السيارة عند الاستخدام، خلية الوقود</td><td>خلية داون، الطلاء الكهربائي، شحن البطارية</td></tr></table>
+  <div class="terms">
+    <div class="term"><b>الطلاء الكهربائي</b> <span class="en">Electroplating</span>: ترسيب طبقة رقيقة من مادّة الطلاء على سطح المادّة المراد طلاؤها؛ الجسم المراد طلاؤه مهبط (−)، وفلزّ الطلاء مصعد (+)، والمحلول يحتوي أيونات فلزّ الطلاء.</div>
+    <div class="term"><b>استخلاص الفلزات النشطة</b> (Na، Mg، Ca...): بالتحليل الكهربائي <b>لمصاهير</b> كلوريداتها، لا لمحاليلها؛ لأنّ الماء يُختزَل في المحلول بدلًا من أيوناتها.</div>
+  </div>
+  <div class="term"><b>🧪 تجارب هذا الدرس (كتاب الأنشطة)</b><br>
+    • <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A5%D8%AB%D8%B1%D8%A7%D8%A6%D9%8A%D8%A9%20-%20%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%20%D9%84%D9%85%D8%AD%D9%84%D9%88%D9%84%20%D9%8A%D9%88%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D9%88%D8%AA%D8%A7%D8%B3%D9%8A%D9%88%D9%85.html"><b>تجربة إثرائية 1: التحليل الكهربائي لمحلول يوديد البوتاسيوم</b></a> <span class="book">ص 22 – 23</span><br>
+    • <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A5%D8%AB%D8%B1%D8%A7%D8%A6%D9%8A%D8%A9%20-%20%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%20%D9%84%D9%84%D9%85%D8%A7%D8%A1.html"><b>تجربة إثرائية 2: التحليل الكهربائي للماء</b></a> <span class="book">ص 24 – 26</span><br>
+    • <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9%20%D9%81%D8%B1%D9%82%20%D8%A7%D9%84%D8%AC%D9%87%D8%AF%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AE%D9%84%D8%A7%D9%8A%D8%A7%20%D8%A7%D9%84%D8%AC%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D9%81%D8%A9.html">التجربة 2: مقارنة فرق الجهد الكهربائي في الخلايا الجلفانية المختلفة</a> <span class="book">ص 20 – 21</span> <span class="mini">(منشورة مع الدرس 3 لأنّها تتبع موضوع الخلايا الجلفانية)</span></div>
+  <div class="nextnav">
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%A7%D9%84%D8%AA%D8%A3%D9%83%D8%B3%D8%AF%20%D9%88%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%B2%D8%A7%D9%84%20%D9%88%D8%A7%D9%84%D8%AE%D9%84%D8%A7%D9%8A%D8%A7%20%D8%A7%D9%84%D8%AC%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A9.html"><small>الدرس السابق</small><b>الدرس 3: التأكسد والاختزال والخلايا الجلفانية</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A5%D8%AB%D8%B1%D8%A7%D8%A6%D9%8A%D8%A9%20-%20%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%20%D9%84%D9%85%D8%AD%D9%84%D9%88%D9%84%20%D9%8A%D9%88%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D9%88%D8%AA%D8%A7%D8%B3%D9%8A%D9%88%D9%85.html"><small>تجربة إثرائية 1</small><b>التحليل الكهربائي لمحلول KI</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A5%D8%AB%D8%B1%D8%A7%D8%A6%D9%8A%D8%A9%20-%20%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%20%D9%84%D9%84%D9%85%D8%A7%D8%A1.html"><small>تجربة إثرائية 2</small><b>التحليل الكهربائي للماء</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر العلوم</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='/interactive-lessons/'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+/* مهام إضافية (موازن معادلات، سلّم ترتيب...) تُحسب بالعدّاد */
+LX.addTask=function(){total++;upd();}; LX.scored=function(){got++;upd();};
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2'||/^#b\d/.test(location.hash)) showPart('p2');
+function chips(sel,cb){ $$(sel+' .chip').forEach(c=>c.onclick=()=>{ if(c.disabled) return; $$(sel+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v,c); }); }
+/* كتابة الصيغ: H2O → H₂O ، Cu^2+ ، e- ، _(aq) */
+const F=s=>s.replace(/([A-Za-z\)\]])(\d+)/g,'$1<sub>$2</sub>').replace(/_\((\w+)\)/g,'<sub>($1)</sub>').replace(/\^(\d*)([+-])/g,(m,n,g)=>'<sup>'+n+(g==='-'?'−':'+')+'</sup>').replace(/(\d*)e-(?![a-zA-Z])/g,'$1e<sup>−</sup>').replace(/->/g,'→');
+const C=s=>'<span class="chem">'+F(s)+'</span>';
+const EQ=(lab,s,cls)=>'<div class="eq">'+(lab?'<span class="mini '+(cls||'')+'">'+lab+'</span> ':'')+'<span class="f">'+F(s)+'</span></div>';
+/* جدول باختيارات: cells = نص ثابت أو {a:'الإجابة', o:[الخيارات]} */
+function selTable(host,cfg){ host=$(host); LX.addTask(); let first=true, done=false;
+  host.innerHTML='<table class="data cmpT"><tr>'+cfg.head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+cfg.rows.map(r=>'<tr>'+r.map(c=>'<td>'+(typeof c==='string'?c:'<select class="pick" data-a="'+c.a+'"><option value="">اختر…</option>'+LX.shuffle(c.o).map(o=>'<option>'+o+'</option>').join('')+'</select>')+'</td>').join('')+'</tr>').join('')+'</table>';
+  return function(fb){ fb=$(fb); const s=$$('select',host); if(s.some(x=>!x.value)){ LX.toast('أكمل خانات الجدول كلّها أوّلًا'); return; }
+    let bad=0; s.forEach(x=>{ const ok=x.value===x.dataset.a; x.classList.toggle('ok',ok); x.classList.toggle('no',!ok); if(!ok) bad++; });
+    if(!bad){ if(first&&!done) LX.scored(); done=true; fb.className='fb show ok'; fb.innerHTML='<b>الجدول صحيح كلّه!</b> '+(cfg.why||''); }
+    else { first=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' خانات غير صحيحة</b> (بالأحمر). '+(cfg.hint||'راجع وأعد المحاولة.'); } };
+}
+const NM={K:'بوتاسيوم',Na:'صوديوم',Li:'ليثيوم',Ca:'كالسيوم',Mg:'مغنيسيوم',Al:'ألمنيوم',Zn:'خارصين',Cr:'كروم',Fe:'حديد',Ni:'نيكل',Sn:'قصدير',Pb:'رصاص',H:'هيدروجين',Cu:'نحاس',Ag:'فضّة',Au:'ذهب'};
+function ladder(host,order,o={}){
+  host=typeof host==='string'?$(host):host; const slots=order.map(()=>null); let sel=null, first=true, done=false; LX.addTask();
+  const pool=LX.shuffle(order); const top=o.top||'الأكثر نشاطًا ⬆', bot=o.bot||'الأقلّ نشاطًا ⬇';
+  const lab=k=>'<span class="k">'+k+'</span>'+(NM[k]&&!o.plain?' <span class="mini">'+NM[k]+'</span>':'');
+  function d(){ host.innerHTML='<div class="chips">'+pool.filter(x=>!slots.includes(x)).map(x=>'<button type="button" class="chip'+(sel===x?' on':'')+'" data-k="'+x+'">'+lab(x)+'</button>').join('')+'</div><div class="ladder">'+slots.map((x,i)=>'<div class="rung" data-i="'+i+'"><span class="p">'+(i===0?top:i===slots.length-1?bot:(i+1))+'</span>'+(x?lab(x):'<span class="mini">…</span>')+'</div>').join('')+'</div><div class="btnrow"><button class="btn sm lc" type="button">تحقّق</button><button class="btn sm ghost lr" type="button">↺</button></div><div class="fb"></div>';
+    $$('.chip',host).forEach(b=>b.onclick=()=>{ if(done) return; sel=sel===b.dataset.k?null:b.dataset.k; d(); });
+    $$('.rung',host).forEach(r=>r.onclick=()=>{ if(done) return; const i=+r.dataset.i; if(sel){ const j=slots.indexOf(sel); if(j>=0) slots[j]=null; slots[i]=sel; sel=null; } else slots[i]=null; d(); });
+    $('.lr',host).onclick=()=>{ if(done) return; slots.fill(null); sel=null; d(); };
+    $('.lc',host).onclick=()=>{ const f=$('.fb',host); if(slots.includes(null)){ LX.toast('ضع كلّ العناصر في السلّم أوّلًا'); return; }
+      let bad=0; $$('.rung',host).forEach((r,i)=>{ const ok=slots[i]===order[i]; r.classList.toggle('ok',ok); r.classList.toggle('no',!ok); if(!ok) bad++; });
+      if(!bad){ done=true; if(first) LX.scored(); f.className='fb show ok'; f.innerHTML='<b>ترتيب صحيح!</b> '+(o.why||''); }
+      else { first=false; f.className='fb show no'; f.innerHTML='<b>'+bad+' مواقع غير صحيحة</b> (بالأحمر). '+(o.hint||'أعد المحاولة.'); } };
+  }
+  d();
+}
+
+/* ============ الجزء 1 ============ */
+LX.quiz('#prevQ',[{q:'ما المقصود بالتأكسد؟',o:['فقد الإلكترونات (أو زيادة الأكسجين في المركّب)','كسب الإلكترونات','نقصان الأكسجين في المركّب','كسب البروتونات'],a:0,lvl:1},
+ {q:'ما المقصود بالاختزال؟',o:['كسب الإلكترونات (أو نقصان الأكسجين في المركّب)','فقد الإلكترونات','زيادة الأكسجين','فقد النيوترونات'],a:0,lvl:1}]);
+LX.quiz('#introQ',[{q:'ماذا ينتج من تفكّك المركّبات الأيونية في الماء؟',o:['أيونات موجبة وأيونات سالبة','ذرّات متعادلة','جزيئات ماء جديدة','إلكترونات حرّة'],a:0,lvl:1},
+ {q:'أذكر تطبيقين لخلايا التحليل الكهربائي:',o:['الطلاء الكهربائي، واستخلاص بعض الفلزات من خاماتها','البطارية الجافّة وخلية الوقود','الصدأ واحتراق الفحم','التقطير والترشيح'],a:0,lvl:1,why:'البطارية الجافّة وخلية الوقود خلايا جلفانية تُنتج الكهرباء ولا تستهلكها.'}]);
+
+/* جهاز فحص التوصيل */
+const TST=[
+ {n:'ملح NaCl صُلب',y:0,c:'#ffffff',k:'s',t:'<b>المصباح لا يضيء.</b> الأيونات <span class="chem">Na<sup>+</sup></span> و<span class="chem">Cl<sup>−</sup></span> موجودة، لكنّها مثبّتة في مواقعها داخل البلّورة فلا تتحرّك.'},
+ {n:'محلول NaCl',y:1,c:'#cfe8ff',t:'<b>المصباح يضيء.</b> يتفكّك الملح في الماء إلى أيونات حرّة الحركة: '+C('NaCl_(s) -> Na^+_(aq) + Cl^-_(aq)')},
+ {n:'مصهور NaCl',y:1,c:'#ffd9a8',k:'m',t:'<b>المصباح يضيء.</b> الصهر بالحرارة يحرّر الأيونات من مواقعها: '+C('NaCl_(s) -> Na^+_(l) + Cl^-_(l)')},
+ {n:'محلول السكّر',y:0,c:'#eef6ff',t:'<b>المصباح لا يضيء.</b> السكّر مادّة غير كهرلية؛ جزيئاته تذوب لكنّها لا تتفكّك إلى أيونات.'},
+ {n:'محلول HCl',y:1,c:'#e3f1ff',t:'<b>المصباح يضيء.</b> رغم أنّ HCl جزيئات متعادلة، فإنّها تتأيّن في الماء: '+C('HCl_(g) -> H^+_(aq) + Cl^-_(aq)')},
+ {n:'مصهور الشمع',y:0,c:'#fff3c4',k:'m',t:'<b>المصباح لا يضيء.</b> الشمع لا يتفكّك إلى أيونات عند صهره؛ فهو مادّة غير كهرلية.'},
+ {n:'ماء مقطّر',y:0,c:'#f2f9ff',t:'<b>المصباح لا يضيء (تقريبًا).</b> ⭐ الماء النقي يتأيّن بنسبة ضئيلة جدًّا، فلا تكفي أيوناته لإضاءة المصباح.'},
+ {n:'محلول KOH',y:1,c:'#e6f0ff',t:'<b>المصباح يضيء.</b> '+C('KOH -> K^+_(aq) + OH^-_(aq)')+'؛ القواعد موادّ كهرلية.'},
+ {n:'ZnBr₂ صُلب',y:0,c:'#ffffff',k:'s',t:'<b>المصباح لا يضيء.</b> مركّب أيوني، لكنّ أيوناته غير حرّة الحركة في الحالة الصلبة (مراجعة الدرس، سؤال 3أ).'},
+ {n:'⭐ كحول الإيثانول',y:0,c:'#f5fbff',t:'<b>المصباح لا يضيء.</b> الإيثانول مركّب جزيئي لا يتأيّن في الماء.'}];
+let tSel=-1, tSeen=new Set(), tPh=0, tRaf=0; LX.addTask();
+$('#tst').innerHTML=TST.map((x,i)=>'<button type="button" data-i="'+i+'">'+x.n+'</button>').join('');
+function tDraw(){ const x=TST[tSel]||null, on=x&&x.y; let s='<rect width="300" height="220" fill="#f7f9fc"/>';
+  s+='<rect x="20" y="20" width="60" height="30" rx="4" fill="#555"/><rect x="80" y="28" width="6" height="14" fill="#555"/><text x="50" y="40" font-size="11" fill="#fff" text-anchor="middle">بطارية</text>';
+  s+='<path d="M86 35 H180 M20 35 H10 V110 H95 M180 35 V55 M205 55 V35 H260 V110 H185" fill="none" stroke="#333" stroke-width="2.5"/>';
+  s+='<circle cx="192" cy="68" r="16" fill="'+(on?'#ffe066':'#f4f4f4')+'" stroke="#888" stroke-width="2"/>'+(on?'<circle cx="192" cy="68" r="28" fill="#ffe066" opacity=".35"/>':'')+'<path d="M186 82h12v8h-12z" fill="#999"/>';
+  s+='<path d="M80 100 V200 H210 V100" fill="none" stroke="#1f6fb2" stroke-width="3"/>';
+  if(x){ if(x.k==='s') s+='<rect x="110" y="170" width="70" height="28" fill="#fff" stroke="#bbb"/>'+Array.from({length:12},(_,k)=>'<circle cx="'+(116+(k%6)*12)+'" cy="'+(178+Math.floor(k/6)*12)+'" r="4" fill="'+((k+Math.floor(k/6))%2?'#7cc47c':'#9b59b6')+'"/>').join('');
+    else s+='<rect x="82" y="130" width="126" height="68" fill="'+x.c+'" opacity=".95"/>';
+    if(x.k==='m') s+='<path d="M120 212 q8 -14 0 -10 q10 -8 6 4 M160 212 q8 -14 0 -10 q10 -8 6 4" stroke="#e67e22" stroke-width="3" fill="none"/>';
+    if(on){ for(let k=0;k<8;k++){ const q=(tPh+k/8)%1, yy=145+(k%4)*14; s+='<g><circle cx="'+(110+q*70)+'" cy="'+yy+'" r="6" fill="#e74c3c"/><text x="'+(110+q*70)+'" y="'+(yy+4)+'" font-size="9" fill="#fff" text-anchor="middle">+</text></g><g><circle cx="'+(180-q*70)+'" cy="'+(yy+7)+'" r="6" fill="#27ae60"/><text x="'+(180-q*70)+'" y="'+(yy+10)+'" font-size="10" fill="#fff" text-anchor="middle">−</text></g>'; } } }
+  s+='<rect x="92" y="104" width="6" height="90" fill="#444"/><rect x="182" y="104" width="6" height="90" fill="#444"/>';
+  $('#tSvg').innerHTML=s; }
+function tLoop(){ tPh=(tPh+0.006)%1; tDraw(); tRaf=requestAnimationFrame(tLoop); }
+$$('#tst button').forEach(b=>b.onclick=()=>{ tSel=+b.dataset.i; $$('#tst button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); b.classList.add(TST[tSel].y?'y':'n'); tSeen.add(tSel); cancelAnimationFrame(tRaf); if(TST[tSel].y) tLoop(); else tDraw();
+  $('#tOut').innerHTML=TST[tSel].t+'<div class="mini" style="margin-top:6px">فحصت '+tSeen.size+' من '+TST.length+'.</div>';
+  if(tSeen.size===TST.length && !tDraw.done){ tDraw.done=1; LX.scored(); LX.toast('أحسنت! فحصت المواد كلّها'); } });
+tDraw();
+LX.quiz('#ionizeQ',[{q:'لماذا تُعدّ الحموض <span class="chem">HCl، HNO<sub>3</sub>، H<sub>2</sub>SO<sub>4</sub></span> موادّ كهرلية على الرغم من أنّها جزيئات متعادلة وليست أيونية؟ (دليل المعلم ص 60)',o:['لأنّها تتأيّن في الماء مُنتِجة أيونات حرّة الحركة','لأنّها تحتوي إلكترونات حرّة','لأنّها سوائل','لأنّها تتفاعل مع الأقطاب'],a:0,lvl:2}]);
+LX.sorter('#sortEl',{title:'صنّف الموادّ الآتية:',bins:[{id:'e',label:'مادّة كهرلية',color:'#1f6fb2'},{id:'n',label:'مادّة غير كهرلية',color:'#8a6100'}],items:[{t:'NaCl',bin:'e'},{t:'KBr',bin:'e'},{t:'AgNO₃',bin:'e'},{t:'KOH',bin:'e'},{t:'HCl',bin:'e'},{t:'H₂SO₄',bin:'e'},{t:'السكّر',bin:'n'},{t:'الشمع',bin:'n'},{t:'الإيثانول',bin:'n'}],why:'المركّبات الأيونية والحموض والقواعد تُعطي أيونات حرّة الحركة، أمّا السكّر والشمع والإيثانول فمركّبات جزيئية لا تتأيّن.'});
+LX.open('#thinkWax',[{q:'أجيب وأبرّر.',lvl:2,a:'لا، لأنّه لا يتفكّك إلى أيونات حرّة الحركة عند صهره، بدليل أنّ مصهوره لا يوصل التيار الكهربائي (دليل المعلم ص 60). جرّبه في جهاز فحص التوصيل أعلاه.'}]);
+LX.open('#chkEl',[{q:'أكتب إجابتي.',lvl:1,a:'يوصل محلولها أو مصهورها التيار الكهربائي لوجود أيونات موجبة وسالبة حرّة الحركة (دليل المعلم ص 60).'}]);
+
+/* الشكل 14 */
+let fOn=0, fLbl=1, fPh=0, fRaf=0;
+function fDraw(){ let s='<rect width="300" height="260" fill="#f7f9fc"/>';
+  s+='<rect x="120" y="8" width="60" height="22" rx="3" fill="#444"/><text x="150" y="23" font-size="10" fill="#fff" text-anchor="middle">بطارية</text><text x="112" y="24" font-size="14" fill="#c0392b" font-weight="700">+</text><text x="184" y="24" font-size="14" fill="#1f6fb2" font-weight="700">−</text>';
+  s+='<path d="M120 19 H95 V70 M180 19 H205 V70" fill="none" stroke="#333" stroke-width="2.5"/>';
+  s+='<path d="M50 90 V240 H250 V90" fill="none" stroke="#1f6fb2" stroke-width="3"/><rect x="52" y="120" width="196" height="118" fill="#cfe8ff" opacity=".9"/>';
+  s+='<rect x="88" y="70" width="14" height="150" fill="#555"/><rect x="198" y="70" width="14" height="150" fill="#555"/><text x="95" y="84" font-size="12" fill="#fff" text-anchor="middle">+</text><text x="205" y="84" font-size="13" fill="#fff" text-anchor="middle">−</text>';
+  for(let k=0;k<7;k++){ const q=fOn?(fPh+k/7)%1:k/7, yy=140+(k%4)*22;
+    const ax=fOn?LX.lerp(195,110,q):120+k*16, cx=fOn?LX.lerp(105,190,q):110+k*15;
+    s+='<circle cx="'+cx+'" cy="'+(yy+10)+'" r="7" fill="#e74c3c"/><text x="'+cx+'" y="'+(yy+14)+'" font-size="10" fill="#fff" text-anchor="middle">+</text>';
+    s+='<circle cx="'+ax+'" cy="'+yy+'" r="7" fill="#27ae60"/><text x="'+ax+'" y="'+(yy+4)+'" font-size="11" fill="#fff" text-anchor="middle">−</text>'; }
+  if(fOn){ const q=fPh; s+='<circle cx="'+(q<.5?95:205)+'" cy="'+(q<.5?LX.lerp(70,19,q*2):LX.lerp(19,70,(q-.5)*2))+'" r="4" fill="#f4d03f" stroke="#b7950b"/><text x="150" y="48" font-size="10" text-anchor="middle" fill="#8a6100">e⁻ : من المصعد ← إلى المهبط عبر البطارية</text>'; }
+  if(fLbl) s+='<text x="40" y="70" font-size="12" font-weight="700" fill="#c0392b">مصعد</text><text x="222" y="70" font-size="12" font-weight="700" fill="#1f6fb2">مهبط</text><text x="150" y="255" font-size="11" text-anchor="middle">محلول كهرلي</text>';
+  $('#f14').innerHTML=s; }
+function fLoop(){ fPh=(fPh+0.005)%1; fDraw(); fRaf=requestAnimationFrame(fLoop); }
+$('#f14Go').onclick=()=>{ fOn=!fOn; $('#f14Go').textContent=fOn?'⏹ افتح الدارة':'⚡ أغلق الدارة'; cancelAnimationFrame(fRaf); if(fOn) fLoop(); else fDraw(); };
+$('#f14Lbl').onclick=()=>{ fLbl=!fLbl; fDraw(); }; fDraw();
+LX.quiz('#cellQ',[{q:'ما تحوّل الطاقة في خلية التحليل الكهربائي؟',o:['من طاقة كهربائية إلى طاقة كيميائية','من طاقة كيميائية إلى طاقة كهربائية','من طاقة ضوئية إلى كهربائية','لا يحدث تحوّل للطاقة'],a:0,lvl:1},
+ {q:'عند مرور التيار الكهربائي في خلية التحليل، تتحرّك الأيونات السالبة باتّجاه:',o:['القطب الموجب (المصعد)','القطب السالب (المهبط)','قاع الوعاء','البطارية مباشرة'],a:0,lvl:1},
+ {q:'لماذا يُستخدم الجرافيت قطبًا في كثير من خلايا التحليل؟',o:['لأنّه موصل وخامل لا يشترك في التفاعل','لأنّه يتأكسد بسهولة','لأنّه عازل للكهرباء','لأنّه يذوب في المحلول'],a:0,lvl:2}]);
+const chkTcheck=selTable('#chkT',{head:['','الخلية الجلفانية','خلية التحليل الكهربائي'],rows:[
+ ['1. تحوّل الطاقة',{a:'من كيميائية إلى كهربائية',o:['من كيميائية إلى كهربائية','من كهربائية إلى كيميائية']},{a:'من كهربائية إلى كيميائية',o:['من كيميائية إلى كهربائية','من كهربائية إلى كيميائية']}],
+ ['','<b>مصهور كهرلي</b>','<b>محلول كهرلي</b>'],
+ ['2. عند المصعد',{a:'تأكسد الأيون السالب',o:['تأكسد الأيون السالب','تأكسد الأيون السالب أو الماء','اختزال الأيون الموجب']},{a:'تأكسد الأيون السالب أو الماء',o:['تأكسد الأيون السالب','تأكسد الأيون السالب أو الماء','اختزال الأيون الموجب أو الماء']}],
+ ['2. عند المهبط',{a:'اختزال الأيون الموجب',o:['اختزال الأيون الموجب','اختزال الأيون الموجب أو الماء','تأكسد الأيون السالب']},{a:'اختزال الأيون الموجب أو الماء',o:['اختزال الأيون الموجب','اختزال الأيون الموجب أو الماء','تأكسد الأيون السالب أو الماء']}]],why:'دليل المعلم ص 61.'});
+$('#chkTGo').onclick=()=>chkTcheck('#chkTFb');
+
+/* المثال 7 خطوة خطوة */
+const EX7=[EQ('1) التفكّك بالحرارة:','PbI2_(s) -Δ-> Pb^2+_(l) + 2I^-_(l)').replace('-Δ→','—Δ→'),
+ EQ('2) نصف تفاعل الاختزال/مهبط: تتحرّك أيونات Pb²⁺ باتّجاه المهبط وتُختزل','Pb^2+_(l) + 2e- -> Pb_(l)','tag-ca'),
+ EQ('3) نصف تفاعل التأكسد/مصعد: تتحرّك أيونات I⁻ باتّجاه المصعد وتتأكسد','2I^-_(l) -> I2_(l) + 2e-','tag-an'),
+ EQ('4) التفاعل الكلّي = مجموع نصفي التفاعل (الإلكترونات متساوية فتُحذف):','Pb^2+_(l) + 2I^-_(l) -> Pb_(l) + I2_(l)'),
+ '<div class="term" style="background:var(--ok-soft)"><b>النواتج:</b> عند التحليل الكهربائي لمصهور يوديد الرصاص يتكوّن الرصاص <span class="chem">Pb</span> (عند المهبط) واليود <span class="chem">I<sub>2</sub></span> (عند المصعد).</div>'];
+let e7=0; LX.addTask();
+function d7(){ $('#ex7').innerHTML=EX7.slice(0,e7).join(''); $('#ex7Go').disabled=e7>=EX7.length; }
+$('#ex7Go').onclick=()=>{ e7++; d7(); if(e7===EX7.length&&!d7.ok){ d7.ok=1; LX.scored(); } }; $('#ex7R').onclick=()=>{ e7=0; d7(); }; d7();
+LX.open('#exNaCl',[{q:'1. أكتب معادلة تفكّك NaCl عند صهره. 2. ما معادلة نصف تفاعل التأكسد؟ 3. ما معادلة نصف تفاعل الاختزال؟ 4. ما معادلة التفاعل الكلّي؟',lvl:2,a:EQ('1.','NaCl_(s) -> Na^+_(l) + Cl^-_(l)')+EQ('2. تتأكسد أيونات الكلوريد عند المصعد:','2Cl^-_(l) -> Cl2_(g) + 2e-')+EQ('3. تُختزل أيونات الصوديوم عند المهبط:','Na^+_(l) + e- -> Na_(l)')+EQ('4. بعد ضرب نصف الاختزال في 2:','2Na^+_(l) + 2Cl^-_(l) -> 2Na_(l) + Cl2_(g)')}]);
+LX.quiz('#exNaCl',[{q:'5. ما نواتج التحليل الكهربائي لمصهور كلوريد الصوديوم؟',o:['الصوديوم والكلور','الهيدروجين والكلور','الصوديوم والأكسجين','هيدروكسيد الصوديوم'],a:0,lvl:1}]);
+LX.quiz('#ex8',[{q:'قبل جمع نصفي التفاعل في المثال 8:',o:['أضرب نصف تفاعل الاختزال في 2؛ حتّى يتساوى عدد الإلكترونات المفقودة والمكتسبة','أضرب نصف تفاعل التأكسد في 2','أجمعهما مباشرة كما هما','أحذف الإلكترونات من المعادلة الأولى فقط'],a:0,lvl:2,why:C('(K^+_(l) + e- -> K_(l)) × 2')+' ⟸ '+C('2K^+_(l) + 2e- -> 2K_(l)')}]);
+LX.open('#ex8',[{q:'أكتب المعادلة الكلّية، ثمّ أحدّد النواتج.',lvl:2,a:EQ('التفاعل الكلّي:','2K^+_(l) + 2Br^-_(l) -> 2K_(l) + Br2_(g)')+'ونواتج التحليل الكهربائي لمصهور بروميد البوتاسيوم KBr هي: البوتاسيوم K والبروم Br₂ (ص 63). ⭐ يُكتب البروم هنا غازًا لأنّ درجة حرارة المصهور (KBr ينصهر عند <bdi>734 °C</bdi>) أعلى بكثير من درجة غليان البروم (<bdi>59 °C</bdi>).'}]);
+LX.open('#chkCa',[{q:'أكتب إجابتي.',lvl:2,a:EQ('نصف تفاعل التأكسد/مصعد:','2Cl^-_(l) -> Cl2_(g) + 2e-','tag-an')+EQ('نصف تفاعل الاختزال/مهبط:','Ca^2+_(l) + 2e- -> Ca_(l)','tag-ca')+EQ('التفاعل الكلّي:','Ca^2+_(l) + 2Cl^-_(l) -> Ca_(l) + Cl2_(g)')+'2. النواتج: الكالسيوم والكلور. <span class="mini">(في دليل المعلم كُتب الكلور <bdi>Cl₂(l)</bdi>، والصحيح غاز.)</span>'}]);
+LX.open('#exLiF',[{q:'1. معادلة التفكّك. 2. نصف تفاعل التأكسد. 3. نصف تفاعل الاختزال. 4. التفاعل الكلّي. 5. النواتج.',lvl:2,a:EQ('1.','LiF -> Li^+ + F^-')+EQ('2.','2F^- -> F2 + 2e-')+EQ('3.','Li^+ + e- -> Li')+EQ('4.','2Li^+ + 2F^- -> 2Li + F2')+'5. الليثيوم والفلور (دليل المعلم ص 63).'}]);
+LX.quiz('#eCount',[{q:'⭐ في خلية مصهور <span class="chem">PbI<sub>2</sub></span>، مرّ عدد من الإلكترونات كوّن 3 ذرّات رصاص عند المهبط. كم جزيء يود يتكوّن عند المصعد؟',o:['3 جزيئات','6 جزيئات','جزيء ونصف','2 جزيئات'],a:0,lvl:3,why:'كلّ ذرّة Pb تحتاج 2e⁻ ← 6 إلكترونات. وكلّ جزيء I₂ يُطلق 2e⁻ ← 6 ÷ 2 = 3 جزيئات.'},
+ {q:'⭐ في خلية مصهور <span class="chem">NaCl</span>، تكوّنت 10 ذرّات صوديوم. كم جزيء كلور تكوّن؟',o:['5','10','20','2'],a:0,lvl:3,why:'10 ذرّات Na ← 10 إلكترونات ← 10 ÷ 2 = 5 جزيئات Cl₂.'},
+ {q:'⭐⭐ يُستخلص الألمنيوم صناعيًّا من مصهور <span class="chem">Al<sub>2</sub>O<sub>3</sub></span>. إذا تكوّنت 4 ذرّات Al، فكم جزيء <span class="chem">O<sub>2</sub></span> يتكوّن؟ (المصعد: <span class="chem">2O<sup>2−</sup> → O<sub>2</sub> + 4e<sup>−</sup></span>)',o:['3','2','4','6'],a:0,lvl:3,why:'4 ذرّات Al × 3e⁻ = 12 إلكترونًا. كلّ جزيء O₂ يُطلق 4e⁻ ← 12 ÷ 4 = 3 جزيئات.'}]);
+
+/* سلسلة النشاط والمهبط */
+const SER=['K','Na','Li','Ca','Mg','Al','Zn','Fe','Sn','Pb','H','Cu','Ag','Au'], CH={K:1,Na:1,Li:1,Ca:2,Mg:2,Al:3,Zn:2,Fe:2,Sn:2,Pb:2,Cu:2,Ag:1,Au:3};
+$('#ser').innerHTML='<div class="top">الأكثر نشاطًا</div>'+SER.map((m,i)=>'<div class="s '+(m==='H'?'h':i<6?'w':'d')+'" data-m="'+m+'" style="cursor:pointer"><span>'+NM[m]+'</span><span class="sym">'+m+'</span></div>').join('')+'<div class="bot">الأقلّ نشاطًا</div>';
+$$('#ser .s').forEach(d=>d.onclick=()=>{ const m=d.dataset.m, i=SER.indexOf(m); let t;
+  if(m==='H') t='الهيدروجين مرجع للمقارنة في السلسلة وليس فلزًّا.';
+  else if(i<6) t='<b>'+NM[m]+' '+m+':</b> أنشط من أن تُختزل أيوناته في الماء؛ <b>يُختزل الماء</b> ويتصاعد غاز الهيدروجين:'+EQ('','2H2O_(l) + 2e- -> H2_(g) + 2OH^-_(aq)','tag-ca')+'<span class="mini">لذلك يُحضَّر '+NM[m]+' بالتحليل الكهربائي <b>لمصهور</b> أحد أملاحه.</span>';
+  else { const n=CH[m]; t='<b>'+NM[m]+' '+m+':</b> <b>تُختزل أيوناته</b> ويترسّب الفلزّ على المهبط:'+EQ('',m+'^'+(n>1?n:'')+'+_(aq) + '+(n>1?n:'')+'e- -> '+m+'_(s)','tag-ca')+(m==='Fe'||m==='Sn'?'<span class="mini">⭐ Fe وSn لم يردا في أمثلة الكتاب، لكنّهما ضمن القائمة (Au، Ag، Cu، Pb، Sn، Fe، Zn).</span>':''); }
+  $$('#ser .s').forEach(x=>x.style.outline=''); d.style.outline='3px solid #1f6fb2'; $('#serOut').innerHTML=t; });
+LX.quiz('#ex9',[{q:'عند المهبط في محلول <span class="chem">CuBr<sub>2</sub></span>:',o:['تُختزل أيونات Cu²⁺ ويترسّب النحاس؛ لأنّ النحاس أقلّ نشاطًا (أسفل السلسلة)','يُختزل الماء ويتصاعد الهيدروجين','يتأكسد النحاس','تتأكسد أيونات البروميد'],a:0,lvl:2}]);
+LX.open('#ex9',[{q:'أكتب نصفي التفاعل، ثمّ أحدّد نواتج التحليل.',lvl:2,a:EQ('نصف تفاعل الاختزال/مهبط:','Cu^2+_(aq) + 2e- -> Cu_(s)','tag-ca')+EQ('نصف تفاعل التأكسد/مصعد:','2Br^-_(aq) -> Br2_(l) + 2e-','tag-an')+'أي أنّ نواتج التحليل الكهربائي هي: تكوّن النحاس Cu عند المهبط، وتكوّن البروم Br₂ عند المصعد (ص 64).'}]);
+LX.quiz('#ex10',[{q:'عند المهبط في محلول <span class="chem">KCl</span>:',o:['يُختزل الماء ويتكوّن غاز الهيدروجين؛ لأنّ البوتاسيوم أنشط من أن تُختزل أيوناته في الماء','تُختزل أيونات K⁺ ويتكوّن البوتاسيوم','يتأكسد الماء ويتكوّن الأكسجين','يترسّب KCl'],a:0,lvl:2}]);
+LX.open('#ex10',[{q:'أكتب نصفي التفاعل، ثمّ أحدّد النواتج.',lvl:2,a:EQ('نصف تفاعل الاختزال/مهبط:','2H2O_(l) + 2e- -> H2_(g) + 2OH^-_(aq)','tag-ca')+EQ('نصف تفاعل التأكسد/مصعد:','2Cl^-_(aq) -> Cl2_(g) + 2e-','tag-an')+'أي أنّ نواتج التحليل الكهربائي هي: غاز الهيدروجين H₂ عند المهبط، وغاز الكلور Cl₂ عند المصعد (ص 65). <span class="mini">⭐ يبقى في المحلول K⁺ وOH⁻ أي محلول KOH: هكذا تُصنَّع القواعد القويّة صناعيًّا (صناعة الكلور والقلويات).</span>'}]);
+LX.open('#chkNaI',[{q:'أكتب نصفي التفاعل والنواتج.',lvl:2,a:EQ('المصعد:','2I^-_(aq) -> I2 + 2e-','tag-an')+EQ('المهبط:','2H2O_(l) + 2e- -> H2_(g) + 2OH^-_(aq)','tag-ca')+'نواتج التحليل الكهربائي: تكوّن اليود عند المصعد، وغاز الهيدروجين عند المهبط (دليل المعلم ص 65).'}]);
+LX.quiz('#chkNaI',[{q:'⭐ لو أضفنا قطرات فينولفثالين إلى محلول NaI قبل التحليل، فأين يظهر اللون الزهري؟',o:['حول المهبط؛ لتكوّن أيونات OH⁻ هناك','حول المصعد','في المحلول كلّه فورًا','لا يظهر أبدًا'],a:0,lvl:3,why:'هذا بالضبط ما تلاحظه في <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A5%D8%AB%D8%B1%D8%A7%D8%A6%D9%8A%D8%A9%20-%20%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%20%D9%84%D9%85%D8%AD%D9%84%D9%88%D9%84%20%D9%8A%D9%88%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D9%88%D8%AA%D8%A7%D8%B3%D9%8A%D9%88%D9%85.html">التجربة الإثرائية 1</a> (يوديد البوتاسيوم).'}]);
+LX.quiz('#exNaBr',[{q:'نواتج التحليل الكهربائي لمحلول NaBr:',o:['غاز الهيدروجين عند المهبط، والبروم عند المصعد','الصوديوم عند المهبط، والبروم عند المصعد','الهيدروجين عند المصعد، والبروم عند المهبط','الصوديوم والأكسجين'],a:0,lvl:2,why:EQ('المصعد:','2Br^-_(aq) -> Br2_(l) + 2e-')+EQ('المهبط:','2H2O_(l) + 2e- -> H2_(g) + 2OH^-_(aq)')}]);
+LX.quiz('#exCuCl2',[{q:'نواتج التحليل الكهربائي لمحلول CuCl₂:',o:['النحاس عند المهبط، والكلور عند المصعد','الهيدروجين عند المهبط، والكلور عند المصعد','النحاس عند المصعد، والكلور عند المهبط','الهيدروجين والأكسجين'],a:0,lvl:2,why:EQ('','Cu^2+_(aq) + 2e- -> Cu_(s)')+EQ('','2Cl^-_(aq) -> Cl2_(g) + 2e-')}]);
+LX.sorter('#sortWall',{title:'أين يتكوّن كلّ ناتج؟',bins:[{id:'c',label:'عند المهبط (−)',color:'#1f6fb2'},{id:'a',label:'عند المصعد (+)',color:'#c0392b'}],items:[{t:'H₂ · محلول KBr',bin:'c'},{t:'Br₂ · محلول KBr',bin:'a'},{t:'H₂ · محلول MgCl₂',bin:'c'},{t:'Cl₂ · محلول MgCl₂',bin:'a'},{t:'Ag · AgBr',bin:'c'},{t:'Br₂ · AgBr',bin:'a'},{t:'Cu · محلول CuCl₂',bin:'c'},{t:'Cl₂ · محلول CuCl₂',bin:'a'}],why:'⭐ ملاحظة: AgBr شحيح الذوبان جدًّا في الماء؛ فعمليًّا يُحلَّل مصهوره، ونواتجه Ag وBr₂ في الحالتين.'});
+
+/* ===== مختبر التحليل الكهربائي ===== */
+const CAT={K:[1,0],Na:[1,0],Li:[1,0],Ca:[2,0],Mg:[2,0],Zn:[2,1],Pb:[2,1],Cu:[2,1],Ag:[1,1]};
+const AN={Cl:['Cl2','الكلور','#c8e66b'],Br:['Br2','البروم','#c0571b'],I:['I2','اليود','#6b3a12'],F:['F2','الفلور','#f3eb9c'],SO4:[null,'كبريتات'],NO3:[null,'نترات']};
+const CMP=[{f:'PbI2',c:'Pb',a:'I',m:1,s:0,w:'يوديد الرصاص لا يذوب في الماء.'},{f:'KBr',c:'K',a:'Br',m:1,s:1},{f:'NaCl',c:'Na',a:'Cl',m:1,s:1},{f:'CaCl2',c:'Ca',a:'Cl',m:1,s:1},{f:'LiF',c:'Li',a:'F',m:1,s:0,w:'LiF قليل الذوبان جدًّا، ويُدرس مصهوره في دليل المعلم.'},{f:'MgI2',c:'Mg',a:'I',m:1,s:1},{f:'AgBr',c:'Ag',a:'Br',m:1,s:0,w:'بروميد الفضّة لا يذوب في الماء.'},{f:'PbCl2',c:'Pb',a:'Cl',m:1,s:0,w:'كلوريد الرصاص قليل الذوبان جدًّا في الماء البارد.'},{f:'CuBr2',c:'Cu',a:'Br',m:1,s:1},{f:'KCl',c:'K',a:'Cl',m:1,s:1},{f:'NaI',c:'Na',a:'I',m:1,s:1},{f:'NaBr',c:'Na',a:'Br',m:1,s:1},{f:'CuCl2',c:'Cu',a:'Cl',m:1,s:1},{f:'MgCl2',c:'Mg',a:'Cl',m:1,s:1},{f:'ZnBr2',c:'Zn',a:'Br',m:1,s:1},{f:'CuSO4',c:'Cu',a:'SO4',m:0,s:1,st:1,w:'كبريتات النحاس تتفكّك بالتسخين قبل أن تنصهر.'},{f:'Na2SO4',c:'Na',a:'SO4',m:0,s:1,st:1,w:'نكتفي هنا بمحلوله.'},{f:'AgNO3',c:'Ag',a:'NO3',m:0,s:1,st:1,w:'نترات الفضّة تتفكّك بالتسخين.'}];
+let E={i:-1,st:'m',pc:null,pa:null,run:0,ph:0,t:0,ind:0}, eRaf=0, eGood=0, eCases=new Set(), eDone=0; LX.addTask();
+$('#eC').innerHTML=CMP.map((c,i)=>'<button type="button" data-i="'+i+'" class="'+(c.st?'star':'')+'">'+F(c.f)+'<small>'+(c.st?'⭐ ':'')+(c.m&&c.s?'مصهور/محلول':c.m?'مصهور فقط':'محلول فقط')+'</small></button>').join('');
+function prod(){ const c=CMP[E.i], k=CAT[c.c], an=AN[c.a];
+  const cat = (E.st==='m'||k[1])?{t:'m',s:c.c,n:NM[c.c]+' '+c.c}:{t:'h',s:'H2',n:'غاز الهيدروجين H₂'};
+  const ano = an[0]?{t:'x',s:an[0],n:an[1]+' '+an[0].replace('2','₂'),col:an[2]}:{t:'o',s:'O2',n:'غاز الأكسجين O₂',col:'#fff'};
+  return {cat,ano}; }
+function eOpts(){ if(E.i<0) return; const c=CMP[E.i], an=AN[c.a];
+  const co=[{v:'m',n:NM[c.c]+' '+c.c},{v:'h',n:'غاز الهيدروجين H₂'}], ao=an[0]?[{v:'x',n:an[1]+' '+an[0].replace('2','₂')},{v:'o',n:'غاز الأكسجين O₂'}]:[{v:'o',n:'غاز الأكسجين O₂'},{v:'x',n:'أيونات '+an[1]+' نفسها تتأكسد'}];
+  $('#pCa').innerHTML='<span class="lbl tag-ca">توقّعي عند المهبط (−):</span>'+co.map(o=>'<button type="button" class="chip'+(E.pc===o.v?' on':'')+'" data-v="'+o.v+'">'+o.n+'</button>').join('');
+  $('#pAn').innerHTML='<span class="lbl tag-an">توقّعي عند المصعد (+):</span>'+ao.map(o=>'<button type="button" class="chip'+(E.pa===o.v?' on':'')+'" data-v="'+o.v+'">'+o.n+'</button>').join('');
+  chips('#pCa',v=>{E.pc=v;}); chips('#pAn',v=>{E.pa=v;}); }
+function eStates(){ const c=CMP[E.i]; $$('#eS .chip').forEach(b=>{ const ok=b.dataset.v==='m'?c.m:c.s; b.disabled=!ok; b.title=ok?'':c.w||''; }); if((E.st==='m'&&!c.m)||(E.st==='s'&&!c.s)){ E.st=c.m?'m':'s'; } $$('#eS .chip').forEach(b=>b.classList.toggle('on',b.dataset.v===E.st)); $('#eInd').style.display=E.st==='s'?'':'none'; }
+$$('#eC button').forEach(b=>b.onclick=()=>{ E.i=+b.dataset.i; E.pc=E.pa=null; E.run=0; E.t=0; cancelAnimationFrame(eRaf); $$('#eC button').forEach(x=>x.classList.toggle('on',x===b)); eStates(); eOpts(); eDraw(); $('#eEq').innerHTML=''; $('#eOut').innerHTML='المركّب: <b>'+C(CMP[E.i].f)+'</b>'+(CMP[E.i].w?' <span class="mini">('+CMP[E.i].w+')</span>':'')+'. اختر الحالة، ثمّ سجّل توقّعك وشغّل الخلية.'; });
+$$('#eS .chip').forEach(b=>b.onclick=()=>{ if(E.i<0){ LX.toast('اختر مركّبًا أوّلًا'); return; } if(b.disabled){ LX.toast(CMP[E.i].w||'غير متاح'); return; } E.st=b.dataset.v; E.pc=E.pa=null; E.run=0; E.t=0; cancelAnimationFrame(eRaf); eStates(); eOpts(); eDraw(); $('#eEq').innerHTML=''; });
+chips('#eInd',v=>{}); $$('#eInd .chip').forEach(b=>b.onclick=()=>{ E.ind=!E.ind; b.classList.toggle('on',E.ind); eDraw(); });
+function eqs(){ const c=CMP[E.i], {cat,ano}=prod(), n=CAT[c.c][0], X=c.a; let cH,cE,aH,aE;
+  if(cat.t==='m'){ cH=c.c+'^'+(n>1?n:'')+'+ + '+(n>1?n:'')+'e- -> '+c.c; cE=n; } else { cH='2H2O + 2e- -> H2 + 2OH^-'; cE=2; }
+  if(ano.t==='x'){ aH='2'+X+'^- -> '+X+'2 + 2e-'; aE=2; } else { aH='2H2O -> O2 + 4H^+ + 4e-'; aE=4; }
+  const L=cE*aE/gcd(cE,aE), kc=L/cE, ka=L/aE; let tot='';
+  const k=v=>v>1?v:'';
+  if(cat.t==='m'&&ano.t==='x') tot=k(kc*1)+c.c+'^'+(n>1?n:'')+'+ + '+(2*ka)+X+'^- -> '+k(kc)+c.c+' + '+k(ka)+X+'2';
+  else if(cat.t==='h'&&ano.t==='x') tot='2'+X+'^- + 2H2O -> '+X+'2 + H2 + 2OH^-';
+  else if(cat.t==='m'&&ano.t==='o') tot=k(kc)+c.c+'^'+(n>1?n:'')+'+ + 2H2O -> '+k(kc)+c.c+' + O2 + 4H^+';
+  else tot='2H2O -> 2H2 + O2';
+  return EQ('المهبط (اختزال):',(kc>1?'':'')+cH,'tag-ca')+EQ('المصعد (تأكسد):',aH,'tag-an')+EQ('التفاعل الكلّي (بعد مساواة الإلكترونات'+(L>Math.max(cE,aE)||kc>1||ka>1?' بالضرب':'')+'):',tot); }
+function gcd(a,b){ while(b){[a,b]=[b,a%b];} return a; }
+function eDraw(){ let s='<defs><linearGradient id="pk" x1="0" x2="1"><stop offset="0" stop-color="#ff7ac8" stop-opacity="0"/><stop offset="1" stop-color="#ff4fb3" stop-opacity=".75"/></linearGradient></defs><rect width="420" height="320" fill="#f7f9fc"/>';
+  s+='<rect x="170" y="8" width="80" height="26" rx="4" fill="#444"/><text x="210" y="26" font-size="11" fill="#fff" text-anchor="middle">بطارية</text><text x="160" y="27" font-size="16" fill="#c0392b" font-weight="700">+</text><text x="254" y="27" font-size="16" fill="#1f6fb2" font-weight="700">−</text>';
+  s+='<path d="M170 21 H120 V80 M250 21 H300 V80" fill="none" stroke="#333" stroke-width="2.5"/>';
+  if(E.i<0){ s+='<text x="210" y="170" font-size="15" text-anchor="middle" fill="#888">اختر مركّبًا</text>'; $('#eSvg').innerHTML=s; return; }
+  const c=CMP[E.i], m=E.st==='m', P=prod(), on=E.run, t=Math.min(1,E.t/400);
+  s+='<path d="M60 100 V290 H360 V100" fill="none" stroke="#1f6fb2" stroke-width="3"/>';
+  s+='<rect x="62" y="130" width="296" height="158" fill="'+(m?'#ffcf8a':'#d6ecff')+'" opacity=".95"/>';
+  if(m) s+='<path d="M140 312 q10 -18 0 -12 q12 -10 8 6 M210 312 q10 -18 0 -12 q12 -10 8 6 M280 312 q10 -18 0 -12 q12 -10 8 6" stroke="#e67e22" stroke-width="3" fill="none"/><text x="368" y="300" font-size="12" fill="#e67e22">Δ</text>';
+  /* لون الهالوجين حول المصعد */
+  if(on&&P.ano.t==='x'&&(c.a==='Br'||c.a==='I')) s+='<ellipse cx="127" cy="230" rx="'+(20+50*t)+'" ry="'+(30+45*t)+'" fill="'+P.ano.col+'" opacity="'+(0.25+0.45*t)+'"/>';
+  if(on&&E.ind&&!m&&P.cat.t==='h') s+='<ellipse cx="293" cy="225" rx="'+(18+55*t)+'" ry="'+(30+45*t)+'" fill="#ff4fb3" opacity="'+(0.2+0.45*t)+'"/>';
+  /* الأقطاب */
+  s+='<rect x="120" y="80" width="14" height="180" fill="#555"/><rect x="286" y="80" width="14" height="180" fill="#555"/>';
+  if(on&&P.cat.t==='m'){ const col={Cu:'#c46a32',Ag:'#e8e8ef',Zn:'#a9b1b8',Pb:'#7b838c'}[c.c]||'#cfd5da'; const w=2+7*t; s+='<rect x="'+(286-w)+'" y="140" width="'+(14+2*w)+'" height="'+(120)+'" fill="'+col+'" stroke="#666" stroke-width=".5" opacity=".95"/>'; }
+  s+='<text x="127" y="74" font-size="12" font-weight="700" text-anchor="middle" fill="#c0392b">مصعد (+)</text><text x="293" y="74" font-size="12" font-weight="700" text-anchor="middle" fill="#1f6fb2">مهبط (−)</text>';
+  /* الأيونات */
+  const cs=c.c+'⁺'.repeat(1), an=c.a==='SO4'?'SO₄²⁻':c.a==='NO3'?'NO₃⁻':c.a+'⁻';
+  for(let k=0;k<6;k++){ const q=on?(E.ph+k/6)%1:((k*0.37)%1), y=150+k*22;
+    const cx=on?LX.lerp(150,272,q):150+q*120, ax=on?LX.lerp(270,148,q):270-q*120;
+    s+='<g><circle cx="'+cx+'" cy="'+y+'" r="11" fill="#e74c3c"/><text x="'+cx+'" y="'+(y+4)+'" font-size="9" fill="#fff" text-anchor="middle">'+c.c+'+</text></g>';
+    s+='<g><circle cx="'+ax+'" cy="'+(y+10)+'" r="11" fill="#27ae60"/><text x="'+ax+'" y="'+(y+14)+'" font-size="8" fill="#fff" text-anchor="middle">'+(c.a==='SO4'?'SO4':c.a==='NO3'?'NO3':c.a)+'−</text></g>'; }
+  if(!m) for(let k=0;k<4;k++){ s+='<text x="'+(180+k*20)+'" y="'+(140+((k*37+Math.round(E.ph*60))%140))+'" font-size="9" fill="#5b7fa6">H₂O</text>'; }
+  /* فقاعات */
+  function bub(x,col){ let r=''; for(let k=0;k<7;k++){ const q=(E.ph*2+k/7)%1; r+='<circle cx="'+(x+((k%3)-1)*7)+'" cy="'+(255-q*125)+'" r="'+(3+(k%3))+'" fill="'+col+'" stroke="#7a8a99" stroke-width=".8" opacity=".9"/>'; } return r; }
+  if(on){ if(P.cat.t==='h') s+=bub(293,'#ffffff'); if(P.ano.t==='o') s+=bub(127,'#ffffff'); if(P.ano.t==='x'&&(c.a==='Cl'||c.a==='F'||(m&&c.a==='Br'))) s+=bub(127,P.ano.col);
+    s+='<circle cx="'+(E.ph<.5?120:300)+'" cy="'+(E.ph<.5?LX.lerp(80,21,E.ph*2):LX.lerp(21,80,(E.ph-.5)*2))+'" r="4" fill="#f4d03f" stroke="#b7950b"/>'; }
+  s+='<text x="210" y="312" font-size="11" text-anchor="middle" fill="#333">'+(m?'مصهور ':'محلول ')+c.f+'</text>';
+  $('#eSvg').innerHTML=s; }
+function eLoop(){ E.ph=(E.ph+0.006)%1; E.t++; eDraw(); eRaf=requestAnimationFrame(eLoop); }
+$('#eGo').onclick=()=>{ if(E.i<0){ LX.toast('اختر مركّبًا أوّلًا'); return; } if(!E.pc||!E.pa){ LX.toast('سجّل توقّعك للمهبط والمصعد أوّلًا'); return; }
+  const P=prod(), okc=E.pc===P.cat.t, oka=E.pa===P.ano.t, c=CMP[E.i];
+  E.run=1; E.t=0; cancelAnimationFrame(eRaf); eLoop();
+  const key=c.f+E.st; if(okc&&oka&&!eCases.has(key)){ eCases.add(key); eGood++; }
+  const sol=[...eCases].filter(k=>k.endsWith('s')).length;
+  $('#eScore').textContent=eGood; $('#eCases').textContent=Math.min(eCases.size,6)+' / 6'+(sol<3&&eCases.size>=6?' (تحتاج محاليل أكثر)':'');
+  if(!eDone&&eCases.size>=6&&sol>=3){ eDone=1; LX.scored(); LX.toast('🎯 أنجزت تحدّي المختبر!'); }
+  let why='';
+  if(E.st==='s'&&P.cat.t==='h') why='الفلزّ '+NM[c.c]+' فوق الألمنيوم... أنشط من أن تُختزل أيوناته في الماء، فيُختزل الماء.';
+  else if(E.st==='s') why='الفلزّ '+NM[c.c]+' من الفلزات التي تُختزل أيوناتها في المحلول (Zn وما تحته).';
+  else why='في المصهور لا يوجد ماء: الأيون الموجب يُختزل والسالب يتأكسد.';
+  if(P.ano.t==='o') why+=' ⭐ أيون '+AN[c.a][1]+' متعدّد الذرّات لا يتأكسد، فيتأكسد الماء بدلًا منه.';
+  $('#eOut').innerHTML=(okc?'✅':'❌')+' المهبط: <b>'+P.cat.n+'</b> · '+(oka?'✅':'❌')+' المصعد: <b>'+P.ano.n+'</b><br><span class="mini">'+why+(E.st==='s'&&P.cat.t==='h'?' تتكوّن أيونات OH⁻ حول المهبط (جرّب إضافة الفينولفثالين).':'')+'</span>';
+  $('#eEq').innerHTML=eqs(); };
+$('#eStop').onclick=()=>{ E.run=0; cancelAnimationFrame(eRaf); eDraw(); };
+eDraw();
+
+/* ورقة العمل 3 */
+const W3A=['2Br⁻ → Br₂ + 2e⁻','2Cl⁻ → Cl₂ + 2e⁻','2H₂O → O₂ + 4H⁺ + 4e⁻'], W3C=['Na⁺ + e⁻ → Na','2H₂O + 2e⁻ → H₂ + 2OH⁻','Ca²⁺ + 2e⁻ → Ca','Cu²⁺ + 2e⁻ → Cu'], W3P=['Na , Br₂','H₂ , Br₂','Ca , Cl₂','H₂ , Cl₂','Cu , Cl₂','H₂ , O₂'];
+const w3rows=[['مصهور NaBr',0,0,0],['محلول NaBr',0,1,1],['مصهور CaCl₂',1,2,2],['محلول CaCl₂',1,1,3],['مصهور CuCl₂',1,3,4],['محلول CuCl₂',1,3,4]];
+const w3chk=selTable('#w3t',{head:['المحلول','التفاعل على المصعد','التفاعل على المهبط','نواتج التحليل الكهربائي'],rows:w3rows.map(r=>[r[0],{a:W3A[r[1]],o:W3A},{a:W3C[r[2]],o:W3C},{a:W3P[r[3]],o:W3P}]),why:'لاحظ أنّ مصهور CuCl₂ ومحلوله يعطيان النواتج نفسها؛ لأنّ أيونات النحاس تُختزل في الحالتين (ملحق A11).',hint:'في المحلول: Na وCa أنشط من أن تُختزل أيوناتهما ← H₂.'});
+$('#w3Go').onclick=()=>w3chk('#w3Fb');
+$('#w3Show').onclick=()=>{ $('#w3Fb').className='fb show ok'; $('#w3Fb').innerHTML='<b>الإجابة النموذجية (دليل المعلم A11):</b><br>'+w3rows.map(r=>'<bdi>'+r[0]+'</bdi>: المصعد <bdi>'+W3A[r[1]]+'</bdi> · المهبط <bdi>'+W3C[r[2]]+'</bdi> · النواتج <bdi>'+W3P[r[3]]+'</bdi>').join('<br>'); };
+const W3L=[{k:'a',n:'المصعد'},{k:'c',n:'المهبط'},{k:'e',n:'المحلول الكهرلي'}], W3pos={1:'a',2:'c',3:'e'}; let w3sel=null, w3as={}, w3first=true, w3done=false; LX.addTask();
+function w3d(){ $('#w3Lbl').innerHTML=W3L.map(l=>'<button type="button" class="chip'+(w3sel===l.k?' on':'')+'" data-k="'+l.k+'">'+l.n+'</button>').join('');
+  $$('#w3Lbl .chip').forEach(b=>b.onclick=()=>{ w3sel=b.dataset.k; w3d(); });
+  let s='<rect width="300" height="250" fill="#f7f9fc"/><rect x="110" y="6" width="80" height="22" rx="3" fill="#444"/><text x="102" y="22" font-size="14" fill="#c0392b" font-weight="700">+</text><text x="194" y="22" font-size="14" fill="#1f6fb2" font-weight="700">−</text><path d="M110 17 H90 V60 M190 17 H210 V60" fill="none" stroke="#333" stroke-width="2.5"/><path d="M45 80 V235 H255 V80" fill="none" stroke="#1f6fb2" stroke-width="3"/><rect x="47" y="110" width="206" height="123" fill="#cfe8ff"/><rect x="83" y="60" width="14" height="150" fill="#555"/><rect x="203" y="60" width="14" height="150" fill="#555"/><text x="90" y="74" font-size="12" fill="#fff" text-anchor="middle">+</text><text x="210" y="74" font-size="13" fill="#fff" text-anchor="middle">−</text>';
+  const pts={1:[40,140,83,140],2:[260,140,217,140],3:[150,245,150,200]};
+  Object.entries(pts).forEach(([i,p])=>{ const v=w3as[i], lab=v?W3L.find(l=>l.k===v).n:i; s+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+p[2]+'" y2="'+p[3]+'" stroke="#333" stroke-width="1.5"/><g class="hot" data-i="'+i+'"><rect x="'+(p[0]-(v?36:12))+'" y="'+(p[1]-12)+'" width="'+(v?72:24)+'" height="24" rx="12" fill="'+(v?'#fff7d6':'#1f6fb2')+'" stroke="#1f6fb2"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" font-size="'+(v?11:13)+'" text-anchor="middle" fill="'+(v?'#333':'#fff')+'" font-weight="700">'+lab+'</text></g>'; });
+  $('#w3Svg').innerHTML=s;
+  $$('#w3Svg .hot').forEach(g=>g.onclick=()=>{ if(w3done) return; if(!w3sel){ LX.toast('اختر اسمًا أوّلًا'); return; } Object.keys(w3as).forEach(k=>{ if(w3as[k]===w3sel) delete w3as[k]; }); w3as[g.dataset.i]=w3sel; w3sel=null; w3d(); w3c(); }); }
+function w3c(){ if(Object.keys(w3as).length<3) return; const f=$('#w3Fb2'); const ok=Object.entries(W3pos).every(([i,k])=>w3as[i]===k);
+  if(ok){ if(w3first) LX.scored(); w3done=true; f.className='fb show ok'; f.innerHTML='<b>صحيح!</b> المصعد يتّصل بالقطب الموجب للبطارية، والمهبط بالقطب السالب (ملحق A11).'; }
+  else { w3first=false; f.className='fb show no'; f.innerHTML='ليس صحيحًا كلّه. تتبّع السلك: أيّ قطب يتّصل بالطرف (+) للبطارية؟ انقر الأسماء من جديد.'; } }
+w3d();
+LX.quiz('#p1Q',[{q:'عند التحليل الكهربائي لمحلول MgCl₂ يتكوّن عند المهبط:',o:['غاز الهيدروجين','المغنيسيوم','الكلور','الأكسجين'],a:0,lvl:2},
+ {q:'أيّ المحاليل الآتية يترسّب فلزّ على مهبطه عند تحليله كهربائيًّا؟',o:['ZnBr₂','KI','CaCl₂','NaBr'],a:0,lvl:2,why:'الخارصين من الفلزات التي تُختزل أيوناتها في المحلول.'},
+ {q:'⭐ لماذا لا يمكن الحصول على البوتاسيوم من التحليل الكهربائي لمحلول KCl؟',o:['لأنّ الماء يُختزل عند المهبط بدلًا من أيونات K⁺ الأنشط','لأنّ KCl لا يذوب','لأنّ البوتاسيوم يتأكسد عند المهبط','لأنّ الكلور يمنع ذلك'],a:0,lvl:3,why:'وحتّى لو تكوّن البوتاسيوم لتفاعل فورًا مع الماء. لذلك يُحلَّل مصهوره.'}]);
+
+/* ============ الجزء 2 ============ */
+/* خلية داون */
+const DOWN={an:['المصعد (قطب جرافيت)','قطب جرافيت في المركز يتّصل بالقطب الموجب. تتحرّك إليه أيونات الكلوريد وتتأكسد: '+C('2Cl^-_(l) -> Cl2_(g) + 2e-')],
+ ca:['المهبط (حلقة فولاذية)','حلقة من الفولاذ تحيط بالمصعد وتتّصل بالقطب السالب. تتحرّك إليها أيونات الصوديوم وتُختزل: '+C('Na^+_(l) + e- -> Na_(l)')],
+ sc:['الشاشة الفولاذية','شبكة تحيط بالمصعد وتعزل غاز الكلور الناتج، وتمنع تفاعله مع الصوديوم الناتج (وإلّا لتكوّن NaCl من جديد).'],
+ cl:['مخرج غاز الكلور','يتجمّع الكلور الناتج تحت الغطاء المخروطي ويخرج من مخرج خاصّ به من أعلى الخلية. يُستفاد منه في الصناعة (تعقيم المياه، صناعة البلاستيك PVC).'],
+ na:['مخرج مصهور الصوديوم','الصوديوم السائل أقلّ كثافة من المصهور، فيطفو ويتجمّع في حلقة علوية ثمّ يُسحب بعيدًا عن الهواء لأنّه نشط جدًّا.'],
+ ml:['مصهور NaCl وCaCl₂','المادّة الكهرلية: مصهور كلوريد الصوديوم مع كلوريد الكالسيوم ⭐ الذي يخفض درجة الانصهار من نحو 801 °C إلى نحو 600 °C.'],
+ in:['مدخل NaCl','يُضاف ملح كلوريد الصوديوم باستمرار لتعويض ما يُحلَّل.']};
+(function(){ let s='<rect width="400" height="330" fill="#f7f9fc"/>';
+  s+='<rect x="60" y="80" width="280" height="200" rx="6" fill="#8a9aa8"/><rect x="72" y="92" width="256" height="176" fill="#ffcf8a" class="hot" data-k="ml"/>';
+  s+='<g class="hot" data-k="an"><rect x="185" y="170" width="30" height="140" fill="#444"/><text x="200" y="322" font-size="10" text-anchor="middle">+</text></g>';
+  s+='<g class="hot" data-k="ca"><rect x="110" y="150" width="22" height="110" fill="#9aa4ad" stroke="#555"/><rect x="268" y="150" width="22" height="110" fill="#9aa4ad" stroke="#555"/></g>';
+  s+='<g class="hot" data-k="sc"><path d="M160 140 V262 M240 140 V262" stroke="#555" stroke-width="3" stroke-dasharray="4 3"/></g>';
+  s+='<g class="hot" data-k="cl"><path d="M160 140 L190 100 H210 L240 140 Z" fill="#cfd6dc" stroke="#555"/><rect x="192" y="20" width="16" height="82" fill="#cfd6dc" stroke="#555"/><text x="214" y="30" font-size="12" fill="#5c7d1a" font-weight="700">Cl₂</text></g>';
+  s+='<g class="hot" data-k="na"><rect x="100" y="110" width="50" height="16" fill="#e0e0e0" stroke="#555"/><rect x="20" y="104" width="82" height="12" fill="#e0e0e0" stroke="#555"/><text x="24" y="98" font-size="11" font-weight="700">مصهور Na</text></g>';
+  s+='<g class="hot" data-k="in"><rect x="262" y="60" width="26" height="22" fill="#fff" stroke="#555"/><text x="300" y="58" font-size="11" font-weight="700">NaCl</text></g>';
+  for(let k=0;k<6;k++) s+='<circle cx="'+(194+(k%3)*6)+'" cy="'+(160-k*8)+'" r="3" fill="#c8e66b" stroke="#6b8a1a"/>';
+  s+='<text x="200" y="296" font-size="11" text-anchor="middle" fill="#fff">مصعد جرافيت</text><text x="121" y="275" font-size="10" text-anchor="middle">مهبط</text><text x="279" y="275" font-size="10" text-anchor="middle">مهبط</text>';
+  $('#down').innerHTML=s; let seen=new Set(); LX.addTask();
+  $$('#down .hot').forEach(g=>g.onclick=e=>{ e.stopPropagation(); const k=g.dataset.k; seen.add(k); $('#downOut').innerHTML='<b>'+DOWN[k][0]+'</b><br>'+DOWN[k][1]+'<div class="mini" style="margin-top:6px">تعرّفت '+seen.size+' من '+Object.keys(DOWN).length+' أجزاء.</div>'; if(seen.size===Object.keys(DOWN).length&&!seen.done){ seen.done=1; LX.scored(); } }); })();
+LX.quiz('#downQ',[{q:'عند المصعد في خلية داون يحدث:',o:['تأكسد أيونات الكلوريد وتكوّن غاز الكلور','اختزال أيونات الصوديوم','تأكسد الصوديوم','تكوّن غاز الهيدروجين'],a:0,lvl:1},
+ {q:'لماذا يُحلَّل <b>مصهور</b> NaCl في خلية داون وليس محلوله؟',o:['لأنّ الماء في المحلول يُختزل عند المهبط فيتكوّن H₂ بدل الصوديوم','لأنّ المحلول لا يوصل الكهرباء','لأنّ المصهور أرخص','لأنّ الكلور لا يتكوّن من المحلول'],a:0,lvl:2},
+ {q:'ما وظيفة الشاشة الفولاذية حول المصعد؟',o:['عزل غاز الكلور الناتج ومنع تفاعله مع الصوديوم','زيادة التيار','تبريد المصهور','تجميع الصوديوم عند المصعد'],a:0,lvl:2,why:'دليل المعلم ص 68 (مراجعة الدرس 3ب).'}]);
+
+/* مختبر الطلاء */
+let PL={sp:null,rod:null,sol:null,t:0};
+chips('#plSpoon',v=>{PL.sp=v;plU();}); chips('#plRod',v=>{PL.rod=v;plU();}); chips('#plSol',v=>{PL.sol=v;plU();});
+$('#plTime').oninput=e=>{ PL.t=+e.target.value; plU(); };
+let plFirst=true, plDone=false; LX.addTask();
+function plCase(){ const {sp,rod,sol}=PL; if(!sp||!rod||!sol) return null;
+  if(sol==='sugar') return {k:'none',m:'⚠ لا يمرّ تيار: السكّر مادّة غير كهرلية، فلا يحدث تحليل ولا طلاء.',d1:0,d2:0};
+  const ion=sol==='AgNO3'?'Ag':'Cu', r=0.06;
+  if(sp==='+') return {k:'bad',m:'⚠ الملعقة صارت <b>مصعدًا</b> فتتأكسد وتتآكل (تقلّ كتلتها)، و'+(ion==='Ag'?'تترسّب الفضّة':'يترسّب النحاس')+' على القضيب الآخر! الجسم المراد طلاؤه يجب أن يكون <b>المهبط</b>.',d1:+r,d2:-r,eq:EQ('المصعد (الملعقة الفولاذية):','Fe -> Fe^2+ + 2e-','tag-an')+EQ('المهبط (القضيب):',ion==='Ag'?'Ag^+ + e- -> Ag':'Cu^2+ + 2e- -> Cu','tag-ca'),col:ion};
+  if(rod==='Ag'&&ion==='Ag') return {k:'ok',m:'✅ <b>هذه هي خلية الطلاء الصحيحة!</b> تتأكسد ذرّات الفضّة المكوّنة للمصعد، وتُختزل أيونات الفضّة وتترسّب على الملعقة. ⭐ لاحظ: الكتلة التي يفقدها المصعد = الكتلة التي تكتسبها الملعقة، ويبقى تركيز أيونات Ag⁺ في المحلول ثابتًا.',d1:-r,d2:+r,eq:EQ('المصعد (قضيب الفضّة):','Ag_(s) -> Ag^+_(aq) + e-','tag-an')+EQ('المهبط (الملعقة):','Ag^+_(aq) + e- -> Ag_(s)','tag-ca'),col:'Ag'};
+  if(rod==='C'&&ion==='Ag') return {k:'half',m:'⚠ تُطلى الملعقة بالفضّة فعلًا، لكنّ قطب الجرافيت خامل فيتأكسد الماء عنده (فقاعات O₂)، وتنفد أيونات الفضّة من المحلول تدريجيًّا فيتوقّف الطلاء. لذلك نستخدم <b>قضيبًا من فلزّ الطلاء</b> مصعدًا ليعوّض الأيونات.',d1:0,d2:+r*0.8,eq:EQ('المصعد (جرافيت):','2H2O -> O2 + 4H^+ + 4e-','tag-an')+EQ('المهبط (الملعقة):','Ag^+ + e- -> Ag','tag-ca'),col:'Ag',o2:1};
+  if(rod==='Ag'&&ion==='Cu') return {k:'mix',m:'⚠ النتيجة طلاء <b>نحاسي</b> لا فضّي! أيونات Cu²⁺ في المحلول هي التي تُختزل على الملعقة، بينما يذوب قضيب الفضّة في المحلول. القاعدة: المحلول يجب أن يحتوي <b>أيونات فلزّ الطلاء نفسه</b>.',d1:-r,d2:+r*0.6,eq:EQ('المصعد:','Ag -> Ag^+ + e-','tag-an')+EQ('المهبط:','Cu^2+ + 2e- -> Cu','tag-ca'),col:'Cu'};
+  return {k:'cu',m:'تُطلى الملعقة بالنحاس (لا بالفضّة)، ويتأكسد الماء عند الجرافيت الخامل. هذه خلية طلاء بالنحاس.',d1:0,d2:+r*0.6,eq:EQ('المصعد (جرافيت):','2H2O -> O2 + 4H^+ + 4e-','tag-an')+EQ('المهبط:','Cu^2+ + 2e- -> Cu','tag-ca'),col:'Cu',o2:1}; }
+function plU(){ const c=plCase(), t=PL.t; $('#plT').textContent=t;
+  let s='<rect width="360" height="300" fill="#f7f9fc"/><rect x="140" y="8" width="80" height="24" rx="3" fill="#444"/><text x="180" y="25" font-size="10" fill="#fff" text-anchor="middle">بطارية</text><text x="130" y="26" font-size="15" fill="#c0392b" font-weight="700">+</text><text x="224" y="26" font-size="15" fill="#1f6fb2" font-weight="700">−</text>';
+  const solC=PL.sol==='CuSO4'?'#7fb6e8':PL.sol?'#e8f2fb':'#f0f0f0';
+  s+='<path d="M40 100 V285 H320 V100" fill="none" stroke="#1f6fb2" stroke-width="3"/><rect x="42" y="125" width="276" height="158" fill="'+solC+'"/>';
+  const rodX=100, spX=250; const spPos=PL.sp==='+'; // wires
+  s+='<path d="M140 20 H'+(spPos?spX:rodX)+' V70 M220 20 H'+(spPos?rodX:spX)+' V70" fill="none" stroke="#333" stroke-width="2.5"/>';
+  const rodCol=PL.rod==='Ag'?'#e3e5ea':'#444', dRod=c?c.d1*t:0, dSp=c?c.d2*t:0;
+  const rw=Math.max(4,16+(PL.rod==='Ag'&&c&&c.d1<0?c.d1*t*4:0)+(c&&c.k==='bad'?c.d1*t*4:0));
+  s+='<rect x="'+(rodX-rw/2)+'" y="70" width="'+rw+'" height="190" fill="'+rodCol+'" stroke="#555"/>';
+  if(c&&c.k==='bad'&&t>0) s+='<rect x="'+(rodX-rw/2-3)+'" y="130" width="'+(rw+6)+'" height="130" fill="'+(c.col==='Ag'?'#f4f4f8':'#c46a32')+'" opacity=".9"/>';
+  const coat=c&&c.k!=='bad'&&c.k!=='none'&&t>0?(c.col==='Ag'?'#cfd6e4':'#c46a32'):null, cw=coat?Math.min(4,t/6):0;
+  s+='<path d="M'+(spX-5)+' 70 V200" stroke="'+(coat||'#8d969e')+'" stroke-width="'+(10+cw)+'"/><ellipse cx="'+spX+'" cy="228" rx="'+(18+cw)+'" ry="'+(30+cw)+'" fill="'+(coat||'#8d969e')+'" stroke="#555"/>';
+  if(c&&c.k==='bad'&&t>0) s+='<ellipse cx="'+spX+'" cy="228" rx="18" ry="30" fill="#8d969e" stroke="#555" opacity="'+Math.max(.3,1-t/40)+'"/><text x="'+spX+'" y="232" font-size="10" text-anchor="middle" fill="#a33">تآكل</text>';
+  if(c&&c.o2&&t>0) for(let k=0;k<6;k++) s+='<circle cx="'+(rodX+((k%3)-1)*6)+'" cy="'+(250-k*18)+'" r="3.5" fill="#fff" stroke="#888"/>';
+  s+='<text x="'+rodX+'" y="64" font-size="11" text-anchor="middle" font-weight="700" fill="'+(spPos?'#1f6fb2':'#c0392b')+'">'+(PL.rod?(PL.rod==='Ag'?'فضّة':'جرافيت'):'?')+' '+(PL.sp?(spPos?'(مهبط −)':'(مصعد +)'):'')+'</text><text x="'+spX+'" y="64" font-size="11" text-anchor="middle" font-weight="700" fill="'+(spPos?'#c0392b':'#1f6fb2')+'">الملعقة '+(PL.sp?(spPos?'(مصعد +)':'(مهبط −)'):'')+'</text>';
+  s+='<text x="180" y="296" font-size="11" text-anchor="middle">'+(PL.sol==='AgNO3'?'AgNO₃(aq)':PL.sol==='CuSO4'?'CuSO₄(aq)':PL.sol==='sugar'?'محلول سكّر':'المحلول؟')+'</text>';
+  $('#plSvg').innerHTML=s;
+  $('#plM1').textContent=(20+dRod).toFixed(2)+' g'; $('#plM2').textContent=(35+dSp).toFixed(2)+' g';
+  if(!c){ $('#plOut').innerHTML='ركّب الخلية: اختر من القوائم الثلاث.'; $('#plEq').innerHTML=''; return; }
+  $('#plOut').innerHTML=c.m+(t===0?'<div class="mini">حرّك شريط الزمن لترى التغيّر.</div>':''); $('#plEq').innerHTML=c.eq||'';
+  if(c.k==='ok'&&t>=10&&!plDone){ plDone=true; LX.scored(); LX.toast('🥄 أتقنت خلية الطلاء بالفضّة!'); } }
+plU();
+LX.quiz('#figQ16',[{q:'بعد تشغيل خلية طلاء الملعقة مدّة من الزمن:',o:['تقلّ كتلة المصعد (الفضّة) وتزداد كتلة المهبط (الملعقة)','تزداد كتلة قطب الفضّة','لا تتغيّر كتلة قطب الفضّة','تقلّ كتلة الملعقة'],a:0,lvl:2,why:'دليل المعلم ص 67. تحقّق بنفسك في مختبر الطلاء أعلاه.'}]);
+LX.open('#chkCr',[{q:'أكتب نصفي التفاعل.',lvl:2,a:EQ('نصف تفاعل التأكسد (مصعد الكروم):','Cr_(s) -> Cr^3+_(aq) + 3e-','tag-an')+EQ('نصف تفاعل الاختزال (الأداة الفولاذية):','Cr^3+_(aq) + 3e- -> Cr_(s)','tag-ca')+'<span class="mini">⭐ صناعيًّا يُطلى الكروم غالبًا من محلول حمض الكروميك (كروم سداسي التكافؤ) مع مصاعد خاملة من سبائك الرصاص؛ لأنّ مصاعد الكروم لا تذوب بانتظام. الكتاب يبسّط الفكرة بمصعد من فلزّ الطلاء.</span>'}]);
+LX.quiz('#medalQ',[{q:'ما النسبة المئوية لكتلة الذهب في الميدالية الذهبية تقريبًا؟',o:['<bdi>1.1 %</bdi>','<bdi>10 %</bdi>','<bdi>50 %</bdi>','<bdi>99 %</bdi>'],a:0,lvl:2,why:'<bdi>6 ÷ 556 × 100 ≈ 1.08 %</bdi> فقط!'},
+ {q:'في خلية طلاء الميدالية بالذهب، الميدالية الفضّية تُوصل بـ:',o:['القطب السالب للبطارية (المهبط)','القطب الموجب (المصعد)','لا تُوصل بأيّ قطب'],a:0,lvl:2},
+ {q:'⭐⭐ تقدير سُمك طبقة الذهب: مساحة وجهَي الميدالية (قطرها <bdi>8.5 cm</bdi>) نحو <bdi>113 cm²</bdi>، وكثافة الذهب <bdi>19.3 g/cm³</bdi>. سُمك الطبقة تقريبًا:',o:['<bdi>0.03 mm</bdi> (نحو 27 ميكرومترًا)','<bdi>3 mm</bdi>','<bdi>0.3 cm</bdi>','<bdi>1 mm</bdi>'],a:0,lvl:3,why:'حجم الذهب = <bdi>6 ÷ 19.3 ≈ 0.31 cm³</bdi>. السُّمك = الحجم ÷ المساحة = <bdi>0.31 ÷ 113 ≈ 0.0027 cm ≈ 0.027 mm</bdi>، أرقّ من نصف سُمك شعرة الإنسان! (وبحساب حافّة الميدالية تقلّ القيمة قليلًا.)'}]);
+
+/* شحن البطارية */
+function batD(mode){ const ch=mode==='c'; let s='<rect width="360" height="220" fill="#f7f9fc"/><rect x="110" y="90" width="140" height="100" rx="8" fill="#2c3e50"/><rect x="130" y="80" width="20" height="12" fill="#c0392b"/><rect x="210" y="80" width="20" height="12" fill="#1f6fb2"/><text x="140" y="76" font-size="14" fill="#c0392b" text-anchor="middle" font-weight="700">+</text><text x="220" y="76" font-size="14" fill="#1f6fb2" text-anchor="middle" font-weight="700">−</text><text x="180" y="130" font-size="12" fill="#fff" text-anchor="middle">بطارية السيارة</text><text x="180" y="150" font-size="10" fill="#cfe" text-anchor="middle">PbO₂ (+) · Pb (−)</text>';
+  s+='<path d="M140 80 V40 H60 V60 M220 80 V40 H300 V60" fill="none" stroke="#333" stroke-width="2.5"/>';
+  if(ch) s+='<rect x="30" y="60" width="300" height="0" /><rect x="40" y="58" width="60" height="30" rx="4" fill="#27ae60"/><text x="70" y="78" font-size="10" fill="#fff" text-anchor="middle">مولّد/شاحن</text><rect x="260" y="58" width="60" height="30" rx="4" fill="#27ae60" opacity=".3"/>';
+  else s+='<circle cx="60" cy="72" r="14" fill="#ffe066" stroke="#999"/><circle cx="60" cy="72" r="24" fill="#ffe066" opacity=".3"/><text x="300" y="78" font-size="10" text-anchor="middle">محرّك/أجهزة</text>';
+  s+='<text x="180" y="30" font-size="11" text-anchor="middle" fill="#8a6100">e⁻ '+(ch?'تُدفع إلى القطب السالب (Pb)':'تخرج من القطب السالب (Pb)')+'</text><text x="180" y="210" font-size="12" text-anchor="middle" font-weight="700" fill="'+(ch?'#c0392b':'#1b5e20')+'">'+(ch?'تعمل خليةَ تحليل كهربائي':'تعمل خليةً جلفانية')+'</text>';
+  $('#batSvg').innerHTML=s;
+  $('#batOut').innerHTML=ch?'<b>الشحن (خلية تحليل كهربائي):</b> كهربائية ← كيميائية.'+EQ('','2PbSO4 + 2H2O -> Pb + PbO2 + 4H^+ + 2SO4^2-')+'<span class="mini">⭐ تنقلب الأدوار: الصفيحة الموجبة يحدث عندها تأكسد (PbSO₄ ← PbO₂) فتصبح <b>المصعد</b>، والسالبة يحدث عندها اختزال (PbSO₄ ← Pb) فتصبح <b>المهبط</b>.</span>':'<b>التفريغ (خلية جلفانية):</b> كيميائية ← كهربائية.'+EQ('','Pb + PbO2 + 4H^+ + 2SO4^2- -> 2PbSO4 + 2H2O')+'<span class="mini">المصعد: Pb (السالب) يتأكسد. المهبط: PbO₂ (الموجب) يُختزل.</span>'; }
+chips('#batMode',batD); batD('d');
+LX.quiz('#batQ',[{q:'عند شحن بطارية السيارة فإنّها تعمل بوصفها:',o:['خلية تحليل كهربائي؛ يمرّ فيها تيار يُحدث تفاعلًا معاكسًا للتفاعل المنتج للطاقة','خلية جلفانية','خلية وقود','بطارية أوّلية'],a:0,lvl:2},
+ {q:'⭐ في أثناء الشحن، أيّ الصفيحتين تمثّل المصعد؟',o:['الصفيحة الموجبة (يتكوّن عندها PbO₂ بالتأكسد)','الصفيحة السالبة (Pb)','لا يوجد مصعد في أثناء الشحن','كلتاهما'],a:0,lvl:3,why:'المصعد هو مكان التأكسد دائمًا: في الشحن يتأكسد الرصاص في PbSO₄ (+2) إلى PbO₂ (+4) عند الصفيحة الموجبة. لذلك في خلية التحليل يكون المصعد موجبًا.'}]);
+
+/* مراجعة الدرس */
+LX.open('#r1',[{q:'1. <b>الفكرة الرئيسة:</b> كيف تسهم حركة الأيونات في إيصال التيار الكهربائي في المحاليل المائية؟',lvl:2,a:'تتحرّك الأيونات الموجبة نحو القطب السالب، وتتحرّك الأيونات السالبة نحو القطب الموجب، وهذه الحركة تؤدّي إلى مرور التيار الكهربائي عبر المحلول (دليل المعلم ص 68).'}]);
+LX.open('#r2',[{q:'2. أوضّح المقصود بكلّ ممّا يأتي: أ. المادّة غير الكهرلية. ب. التحليل الكهربائي.',lvl:1,a:'أ. <b>المادّة غير الكهرلية:</b> مادّة لا تتفكّك إلى أيونات حرّة الحركة عند صهرها أو ذوبانها في الماء، ولذلك محاليلها غير موصلة للتيار الكهربائي.<br>ب. <b>التحليل الكهربائي:</b> مرور تيار كهربائي في مصهور أو محلول مادّة كهرلية يؤدّي إلى حدوث تفاعل تأكسد واختزال.'}]);
+LX.open('#r3',[{q:'3. <b>أفسّر:</b> أ. بروميد الخارصين مركّب أيوني صيغته ZnBr₂، غير موصل للتيار الكهربائي في حالة الصلابة. ب. عند التحليل الكهربائي لمصهور NaCl في خلية داون، يُحاط المصعد بشاشة فولاذية.',lvl:2,a:'أ. لعدم وجود أيونات حرّة الحركة في المركّب الصلب.<br>ب. لعزل غاز الكلور الناتج ومنع تفاعله مع الصوديوم المصهور، فيخرج غاز الكلور من مخرج خاصّ به (دليل المعلم ص 68).'}]);
+const PR=['Br₂','Ag','Cl₂','Pb','I₂','Mg','H₂','O₂'];
+const r4chk=selTable('#r4',{head:['المصهور','نواتج التحليل عند المصعد','نواتج التحليل عند المهبط'],rows:[['بروميد الفضّة AgBr',{a:'Br₂',o:PR},{a:'Ag',o:PR}],['كلوريد الرصاص (II) PbCl₂',{a:'Cl₂',o:PR},{a:'Pb',o:PR}],[{a:'MgI₂',o:['MgI₂','MgCl₂','KI','PbI₂']},'اليود I₂','المغنيسيوم Mg']],why:'دليل المعلم ص 68: المصهور الثالث يوديد المغنيسيوم MgI₂.'});
+$('#r4Go').onclick=()=>r4chk('#r4Fb');
+LX.open('#r5',[{q:'أ. أحدّد مكوّنات خلية الطلاء الكهربائي المستخدمة في ذلك.',lvl:2,a:'المصعد: قطب الفضّة، والمهبط: الخاتم النحاسي، ومحلول من أحد أملاح الفضّة (مثل AgNO₃)، وبطارية.'},{q:'ب. أكتب أنصاف التفاعلات التي تحدث عند كلّ من المصعد والمهبط.',lvl:2,a:EQ('نصف التفاعل/المصعد:','Ag_(s) -> Ag^+_(aq) + e-','tag-an')+EQ('نصف التفاعل/المهبط:','Ag^+_(aq) + e- -> Ag_(s)','tag-ca')}]);
+LX.quiz('#r6',[{q:'أ. أحدّد القطب الذي يتكوّن عنده غاز الكلور.',o:['المصعد','المهبط'],a:0,noShuffle:1,lvl:1}]);
+LX.open('#r6',[{q:'ب. أكتب نصف التفاعل الذي يؤدّي إلى تكوين غاز الكلور Cl₂.',lvl:2,a:EQ('','2Cl^-_(aq) -> Cl2_(g) + 2e-')}]);
+LX.quiz('#r6',[{q:'جـ. أحدّد القطب الذي يتكوّن عنده غاز الهيدروجين.',o:['المهبط','المصعد'],a:0,noShuffle:1,lvl:1}]);
+LX.open('#r7',[{q:'أ. تكوين الألمنيوم Al من أيونات الألمنيوم Al³⁺. ب. تكوين البروم Br₂ من أيونات البروميد Br⁻.',lvl:2,a:EQ('أ.','Al^3+_(aq) + 3e- -> Al_(s)')+EQ('ب.','2Br^-_(aq) -> Br2_(l) + 2e-')}]);
+
+/* النظّارات ذاتية التلوّن */
+let LN={m:'in',d:0}, lRaf=0, lSeen=new Set(); LX.addTask();
+function lensD(){ const d=LN.d; let s='<rect width="360" height="200" fill="'+(LN.m==='sun'?'#fff6cc':'#e9eef5')+'"/>';
+  if(LN.m==='sun') s+='<circle cx="320" cy="36" r="22" fill="#ffd23f"/>'+Array.from({length:8},(_,k)=>{ const a=k*Math.PI/4; return '<line x1="'+(320+28*Math.cos(a))+'" y1="'+(36+28*Math.sin(a))+'" x2="'+(320+38*Math.cos(a))+'" y2="'+(36+38*Math.sin(a))+'" stroke="#ffb703" stroke-width="3"/>'; }).join('');
+  else s+='<path d="M0 30 H360" stroke="#b9c3cf" stroke-width="40" opacity=".5"/><text x="20" y="36" font-size="12" fill="#556">ظلّ / داخل المبنى</text>';
+  [[105,115],[255,115]].forEach(([x,y])=>{ s+='<ellipse cx="'+x+'" cy="'+y+'" rx="62" ry="44" fill="#3b2f2f" opacity="'+(0.05+0.8*d)+'" stroke="#333" stroke-width="5"/>';
+    for(let k=0;k<Math.round(d*14);k++) s+='<circle cx="'+(x-40+((k*37)%80))+'" cy="'+(y-25+((k*23)%50))+'" r="2.2" fill="#c0c0c8"/>'; });
+  s+='<path d="M167 108 q13 -12 26 0" stroke="#333" stroke-width="5" fill="none"/><path d="M43 105 L8 90 M317 105 L352 90" stroke="#333" stroke-width="5"/>';
+  s+='<text x="180" y="190" font-size="12" text-anchor="middle">عتامة العدسة: '+Math.round(d*100)+'٪</text>'; $('#lensSvg').innerHTML=s;
+  $$('#lensSteps .st').forEach(x=>x.classList.toggle('on',x.dataset.k===LN.m)); }
+function lensLoop(){ const tgt=LN.m==='sun'?1:0; LN.d+= (tgt-LN.d)*(LN.m==='sun'?0.03:0.012); lensD(); if(Math.abs(tgt-LN.d)>0.005) lRaf=requestAnimationFrame(lensLoop); }
+chips('#lensMode',v=>{ LN.m=v; lSeen.add(v); cancelAnimationFrame(lRaf); lensLoop(); if(lSeen.size===2&&!lSeen.done){ lSeen.done=1; LX.scored(); } }); lensD();
+LX.quiz('#lensQ',[{q:'ما الموادّ المضافة إلى الزجاج المصنّع للعدسات ذاتية التلوّن؟',o:['بلّورات كلوريد الفضّة AgCl وبلّورات كلوريد النحاس CuCl (I)','بلّورات كلوريد الصوديوم','أكسيد الحديد','الكروم'],a:0,lvl:1},
+ {q:'ما دور كلوريد النحاس CuCl في العدسة؟',o:['إزالة إعتام العدسة بعيدًا عن الضوء (في الظلّ) بإعادة تكوين AgCl','تغميق العدسة في الضوء','حماية العدسة من الخدش','امتصاص الحرارة'],a:0,lvl:2,why:'أمّا AgCl فهي المادّة التي تتأثّر بالضوء ولها دور في تغميق لون العدسة (دليل المعلم ص 69).'},
+ {q:'في التفاعل <span class="chem">Cu<sup>2+</sup> + Ag → Cu<sup>+</sup> + Ag<sup>+</sup></span>، العامل المؤكسد هو:',o:['Cu²⁺','Ag','Cu⁺','Ag⁺'],a:0,lvl:2,why:'Cu²⁺ اكتسب إلكترونًا فاختُزل؛ أي أنّه أكسد ذرّة الفضّة.'},
+ {q:'في التفاعل <span class="chem">Cl + Cu<sup>+</sup> → Cl<sup>−</sup> + Cu<sup>2+</sup></span>، العامل المختزل هو:',o:['Cu⁺','Cl','Cl⁻','Cu²⁺'],a:0,lvl:2},
+ {q:'⭐ يلاحظ أصحاب هذه النظّارات أنّها لا تعتم جيّدًا داخل السيارة رغم سطوع الشمس. ما التفسير الأرجح؟',o:['زجاج السيارة الأمامي يحجب معظم الأشعّة فوق البنفسجية التي تسبّب اختزال أيونات الفضّة','حرارة السيارة تمنع التفاعل','لا يوجد أكسجين داخل السيارة','لأنّ السيارة تتحرّك'],a:0,lvl:3,why:'الطاقة اللازمة لنزع الإلكترون من Cl⁻ تأتي أساسًا من الأشعّة فوق البنفسجية ذات الطاقة الأعلى (تذكّر الوحدة 7 في السابع: طاقة الموجة تزداد بقصر طولها).'},
+ {q:'⭐ هل تحتاج هذه العدسات إلى بطارية كخلية التحليل الكهربائي؟',o:['لا؛ مصدر الطاقة هنا هو الضوء نفسه، فهي تفاعلات تأكسد واختزال «ضوئية»','نعم، بطارية صغيرة داخل الإطار','نعم، تُشحن كلّ ليلة','لا؛ لأنّه لا يحدث أيّ تفاعل'],a:0,lvl:3}]);
+LX.open('#lensRes',[{q:'ما الفوائد التي وجدتها؟',lvl:3,a:'من الفوائد: حماية العينين من الأشعّة فوق البنفسجية، والراحة عند الانتقال بين الداخل والخارج، والاستغناء عن حمل نظّارتين (طبّية وشمسية)، وتقليل الوهج وإجهاد العين. ⭐ ومن عيوبها: بطء العودة إلى الشفافية في البرد، وضعف التعتيم داخل السيارة.'}]);
+LX.open('#lensExit',[{q:'جملتان فقط:',lvl:3,a:'في الضوء تُختزل أيونات الفضّة إلى ذرّات فضّة تُعتم العدسة، ويتأكسد الكلوريد إلى كلور. وفي الظلّ تُعيد أيونات النحاس الأمور كما كانت بتفاعلات تأكسد واختزال عكسية، فتعود العدسة شفّافة.'}]);
+
+/* مراجعة الوحدة */
+const u1chk=selTable('#u1',{head:['وجه المقارنة','الخلية الجلفانية','خلية التحليل الكهربائي'],rows:[
+ ['تحوّلات الطاقة في الخلية',{a:'من كيميائية إلى كهربائية',o:['من كيميائية إلى كهربائية','من كهربائية إلى كيميائية']},{a:'من كهربائية إلى كيميائية',o:['من كيميائية إلى كهربائية','من كهربائية إلى كيميائية']}],
+ ['التفاعل الذي يحدث عند المصعد',{a:'تأكسد',o:['تأكسد','اختزال']},{a:'تأكسد',o:['تأكسد','اختزال']}],
+ ['التفاعل الذي يحدث عند المهبط',{a:'اختزال',o:['تأكسد','اختزال']},{a:'اختزال',o:['تأكسد','اختزال']}],
+ ['شحنة المصعد',{a:'سالبة',o:['سالبة','موجبة']},{a:'موجبة',o:['سالبة','موجبة']}],
+ ['شحنة المهبط',{a:'موجبة',o:['سالبة','موجبة']},{a:'سالبة',o:['سالبة','موجبة']}]],why:'دليل المعلم ص 70.'});
+$('#u1Go').onclick=()=>u1chk('#u1Fb');
+LX.open('#u2',[{q:'2. أوضّح المقصود بكلّ من: أ. الاختزال. ب. القطب. جـ. الطلاء الكهربائي.',lvl:1,a:'أ. <b>الاختزال:</b> نزع الأكسجين من المركّب أو كسب إلكترونات.<br>ب. <b>القطب:</b> مادّة صلبة موصلة في دارة كهربائية، تنقل الإلكترونات من المحلول أو المصهور وإليه.<br>جـ. <b>الطلاء الكهربائي:</b> ترسيب طبقة رقيقة من مادّة الطلاء على سطح المادّة المراد طلاؤها.'}]);
+LX.open('#u4',[{q:'4. <b>أفسّر</b> ما يأتي، مستعينًا بسلسلة النشاط الكيميائي: أ. فرق الجهد الكهربائي الناتج من خلية جلفانية قطباها (خارصين – فضّة) أكبر من فرق الجهد الناتج من خلية جلفانية قطباها (حديد – نحاس).',lvl:3,a:'لأنّ الخارصين أكثر نشاطًا من الحديد، في حين أنّ الفضّة أقلّ نشاطًا من النحاس، فيكون الفرق في النشاط بين الخارصين والفضّة أكبر من الفرق في النشاط بين الحديد والنحاس، وكلّما زاد الفرق في النشاط بين الفلزّين زاد فرق الجهد الكهربائي الناتج من الخلية (دليل المعلم ص 70). ⭐ بالأرقام: <bdi>Zn–Ag ≈ 1.56 V</bdi> و<bdi>Fe–Cu ≈ 0.78 V</bdi>.'},
+ {q:'ب. يُستخلص المغنيسيوم من مصهور كلوريد المغنيسيوم بالتحليل الكهربائي للمصهور.',lvl:3,a:'لأنّ المغنيسيوم فوق الهيدروجين في سلسلة النشاط الكيميائي؛ لذلك عند التحليل الكهربائي لمحلول كلوريد المغنيسيوم يُختزل الماء ولا تُختزل أيونات المغنيسيوم Mg²⁺.'}]);
+LX.open('#u5',[{q:'5. تُنتج بطارية السيارة فرق جهد كهربائي يساوي <bdi>(12 V)</bdi>. هل يمكن استخدام (8) بطاريات جافّة عوضًا عنها لقيادة السيارة؟ أبرّر إجابتي.',lvl:3,a:'<b>إجابة دليل المعلم:</b> لا يمكن؛ لأنّ البطاريات الجافّة بطاريات أوّلية لا يمكن إعادة شحنها، أمّا بطارية السيارة، فهي ثانوية يعاد شحنها آليًّا عبر محرّك السيارة خلال استخدامها.<div class="elite" style="margin-top:8px"><b>⭐ تحليل أعمق:</b> من حيث الجهد فقط: <bdi>8 × 1.5 V = 12 V</bdi>، أي أنّ الجهد متساوٍ فعلًا! لكنّ المشكلة الثانية أنّ تشغيل محرّك السيارة (المارش) يحتاج تيارًا ضخمًا يصل إلى مئات الأمبيرات لثوانٍ، والبطاريات الجافّة الصغيرة لها مقاومة داخلية كبيرة ولا تستطيع إعطاء هذا التيار؛ فيهبط جهدها فورًا. إذن: الجهد وحده لا يكفي، بل يلزم أيضًا القدرة على إعطاء التيار، وإمكانية إعادة الشحن.</div>'}]);
+(function(){ let s='<rect width="300" height="200" fill="#f7f9fc"/><circle cx="150" cy="30" r="18" fill="#fff" stroke="#333" stroke-width="2"/><path d="M140 38 L158 22" stroke="#c0392b" stroke-width="2"/><path d="M132 30 H95 V70 M168 30 H205 V70" fill="none" stroke="#333" stroke-width="2"/>';
+  s+='<text x="86" y="52" font-size="12">e⁻</text><path d="M95 60 V45" stroke="#1f6fb2" stroke-width="2" marker-end="url(#ar)"/><text x="210" y="52" font-size="12">e⁻</text><path d="M205 45 V60" stroke="#1f6fb2" stroke-width="2"/><defs><marker id="ar" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6z" fill="#1f6fb2"/></marker></defs>';
+  s+='<path d="M60 90 V180 H240 V90" fill="none" stroke="#1f6fb2" stroke-width="3"/><rect x="62" y="110" width="176" height="68" fill="#cfe8ff"/><rect x="88" y="70" width="12" height="95" fill="#777"/><rect x="200" y="70" width="12" height="95" fill="#999"/><text x="94" y="84" font-size="12" fill="#fff" text-anchor="middle">⊖</text><text x="206" y="84" font-size="12" fill="#fff" text-anchor="middle">⊕</text><text x="70" y="140" font-size="14" font-weight="700">X</text><text x="222" y="140" font-size="14" font-weight="700">Y</text><text x="150" y="196" font-size="12" text-anchor="middle">YNO₃</text>';
+  $('#u6Svg').innerHTML=s; })();
+LX.quiz('#u6',[{q:'أ. ما نوع الخلية الكهركيميائية؟',o:['خلية جلفانية (فيها فولتميتر ولا توجد بطارية)','خلية تحليل كهربائي','خلية داون','خلية وقود'],a:0,lvl:1},
+ {q:'ب. المصعد والمهبط في الخلية:',o:['المصعد X والمهبط Y','المصعد Y والمهبط X'],a:0,noShuffle:1,lvl:2,why:'الإلكترونات تخرج من X (السالب) وتتّجه إلى Y.'},
+ {q:'جـ. أيّ الفلزّين أكثر نشاطًا؟',o:['X','Y'],a:0,noShuffle:1,lvl:2},
+ {q:'د. الفلزّ الذي تحدث له عملية تأكسد:',o:['X','Y'],a:0,noShuffle:1,lvl:2},
+ {q:'هـ. ماذا تُسمّى المادّة التي تحدث لها عملية اختزال؟',o:['عامل مؤكسد','عامل مختزل','مصعد','محلول كهرلي'],a:0,lvl:1},
+ {q:'و. ما التغيّر الذي يطرأ على كتلة القطب Y؟',o:['تزداد','تقلّ','لا تتغيّر'],a:0,noShuffle:1,lvl:2,why:'تُختزل أيونات Y⁺ من المحلول وتترسّب على القطب Y.'}]);
+const U7=[
+ ['نصف التفاعل الذي يمثّل الاختزال في ما يأتي هو:',['H₂ → 2H⁺ + 2e⁻','Fe²⁺ → Fe³⁺','Pb → PbO₂','Cr₂O₃ → 2Cr'],3,'نُزع الأكسجين من Cr₂O₃.'],
+ ['العامل المختزل في التفاعل Al₂O₃ + 6Na → 2Al + 3Na₂O هو:',['Al₂O₃','Al','Na₂O','Na'],3],
+ ['العامل المؤكسد في التفاعل Ni²⁺ + Fe → Ni + Fe²⁺ هو:',['Ni²⁺','Fe','Ni','Fe²⁺'],0],
+ ['واحدة من العمليات الآتية <b>لا</b> تُعدّ تأكسدًا:',['تفاعل العنصر مع الأكسجين','فقد الإلكترونات','كسب الإلكترونات','Al → Al³⁺ + 3e⁻'],2],
+ ['الوصف الصحيح لنصف التفاعل Mg²⁺ + 2e⁻ → Mg هو:',['أيونات المغنيسيوم تتأكسد','أيونات المغنيسيوم تفقد الإلكترونات','نصف تفاعل تأكسد','نصف تفاعل اختزال'],3],
+ ['العامل المؤكسد هو المادّة التي:',['يحدث لها تأكسد','ترتبط بالأكسجين في أثناء التفاعل','تؤكسد مادّة أخرى','تفقد الإلكترونات في أثناء التفاعل'],2],
+ ['في التفاعل Fe₂O₃ + 3CO → 2Fe + 3CO₂ يكون العامل المختزل:',['Fe₂O₃','CO','Fe','CO₂'],1],
+ ['واحد من أنصاف التفاعلات غير الموزونة الآتية يمثّل تفاعل تأكسد:',['NO₂⁻ → NO₃⁻','Cr₂O₇²⁻ → 2Cr³⁺','SO₄²⁻ → SO₂','MnO₂ → MnCl₂'],0,'زاد عدد ذرّات الأكسجين المرتبطة بالنيتروجين (⭐ عدد تأكسد N من +3 إلى +5).'],
+ ['المادّة التي تتأكسد هي المادّة التي:',['تفقد الإلكترونات في أثناء التفاعل','تكسب الإلكترونات في أثناء التفاعل','ينتزع الأكسجين منها','تسبّب تأكسد مادّة أخرى'],0],
+ ['الوصف الصحيح للمادّة التي تحدث لها عملية اختزال في تفاعل ما هو:',['يحدث فيها فقد في الإلكترونات','تمثّل العامل المؤكسد','تمثّل العامل المختزل','يتحوّل فلزّ الفضّة إلى أكسيد الفضّة'],1],
+ ['التفاعل الذي يحدث عند المهبط في خلية التحليل الكهربائي لمحلول بروميد النحاس CuBr₂ باستخدام أقطاب جرافيت هو:',['تأكسد النحاس','اختزال أيونات النحاس','تأكسد الماء','اختزال الماء'],1],
+ ['ينتج من عملية التحليل الكهربائي لمصهور يوديد البوتاسيوم KI:',['اليود والبوتاسيوم','الكلور والبوتاسيوم','الكلور والصوديوم','اليود والصوديوم'],0],
+ ['يحدث التفاعل الآتي في خلية جلفانية: Cd + Ni²⁺ → Cd²⁺ + Ni، وعليه، فإنّ العبارة <b>غير الصحيحة</b> في ما يأتي هي:',['Cd عامل مختزل','Ni²⁺ عامل مؤكسد','Ni يمثّل المصعد','Cd يمثّل المصعد'],2,'Cd يتأكسد فهو المصعد، وNi هو المهبط.'],
+ ['عند التحليل الكهربائي لمصهور فلوريد البوتاسيوم KF فإنّ التفاعل الحاصل عند المهبط هو:',['تأكسد F⁻','اختزال F⁻','تأكسد K⁺','اختزال K⁺'],3],
+ ['يتكوّن عند المصعد في خلية التحليل الكهربائي لمصهور كلوريد الليثيوم LiCl:',['Li','O₂','Cl₂','H₂'],2],
+ ['يتكوّن عند المهبط في خلية التحليل الكهربائي لمحلول بروميد البوتاسيوم KBr:',['H₂','Br','K','O₂'],0],
+ ['في الخلية الجلفانية التي تفاعلها Zn + Ni²⁺ → Zn²⁺ + Ni:',['يكون القطب Zn هو القطب الموجب','تزداد كتلة القطب Ni','تسير الإلكترونات من القطب Ni إلى القطب Zn','يكون القطب Ni هو القطب السالب'],1],
+ ['الفلزّ الذي يمكن تحضيره بالتحليل الكهربائي لمحلوله، هو:',['Na','Ag','Mg','Al'],1],
+ ['أيّ الجمل الآتية <b>غير صحيحة</b> في ما يتعلّق بالخلية الجلفانية:',['المصعد سالب الشحنة','المهبط موجب الشحنة','التأكسد يحدث عند المهبط','تتحرّك الإلكترونات من المصعد إلى المهبط'],2],
+ ['إذا كان اتّجاه حركة الإلكترونات السالبة نحو القطب Z في الخلية الجلفانية التي قطباها Q وZ فإنّ:',['شحنة القطب Z موجبة','شحنة القطب Q موجبة','كتلة Z تقلّ بمرور الزمن','كتلة Q تزداد بمرور الزمن'],0,'الإلكترونات تتّجه إلى المهبط، وهو الموجب في الخلية الجلفانية.']];
+const LT=['أ. ','ب. ','جـ. ','د. '];
+LX.quiz('#u7',U7.map((q,i)=>({q:(i+1)+'. '+q[0],o:q[1].map((o,j)=>LT[j]+o),a:q[2],noShuffle:1,lvl:i>9?2:1,why:(q[3]||'')+' (دليل المعلم ص 71 – 73)'})));
+
+/* TIMSS */
+LX.quiz('#t1a',[{q:'أ) <b>أتوقّع</b> العنصر الأكثر نشاطًا من العناصر الآتية: Zn, Cr, Sn, Fe.',o:['Zn','Cr','Fe','Sn'],a:0,noShuffle:1,lvl:2,why:'Zn هو المصعد في الخلية 1 مع Cr، وCr أنشط من Sn (الخلية 2)، وFe أنشط من Sn (الخلية 3).'}]);
+ladder('#t1b',['Sn','Fe','Cr','Zn'],{top:'الأقلّ نشاطًا ⬆',bot:'الأكثر نشاطًا ⬇',why:'Sn &lt; Fe &lt; Cr &lt; Zn (ملحق A21). Cr أنشط من Fe لأنّ فرق جهد (Cr–Sn) = 0.60 V أكبر من (Fe–Sn) = 0.30 V.',hint:'Sn هو المهبط في خليّتين، فهو الأقلّ نشاطًا. ثمّ قارن فرقَي الجهد مع Sn.'});
+LX.quiz('#t1c',[{q:'جـ) <b>أستنتج</b> العامل المختزل في الخلية (Fe–Sn).',o:['Fe','Sn','Sn²⁺','Fe²⁺'],a:0,lvl:2,why:'Fe هو المصعد فيتأكسد؛ أي أنّه العامل المختزل.'},
+ {q:'⭐ تحدّي: باستخدام الجدول فقط، ما فرق الجهد المتوقّع لخلية (Zn–Sn)؟',o:['<bdi>0.62 V</bdi>','<bdi>0.58 V</bdi>','<bdi>0.30 V</bdi>','<bdi>0.90 V</bdi>'],a:0,lvl:3,why:'Zn أعلى من Cr بـ 0.02، وCr أعلى من Sn بـ 0.60 ← <bdi>0.02 + 0.60 = 0.62 V</bdi> (يتّفق مع الجهود المعيارية: <bdi>−0.14 − (−0.76) = 0.62 V</bdi>).'},
+ {q:'⭐ وما فرق الجهد المتوقّع لخلية (Cr–Fe)؟',o:['<bdi>0.30 V</bdi>','<bdi>0.90 V</bdi>','<bdi>0.60 V</bdi>','<bdi>0.02 V</bdi>'],a:0,lvl:3,why:'<bdi>0.60 − 0.30 = 0.30 V</bdi>، والمصعد Cr لأنّه الأنشط.'}]);
+(function(){ let s='<rect width="300" height="200" fill="#f7f9fc"/><rect x="125" y="8" width="50" height="20" rx="3" fill="#444"/><text x="117" y="23" font-size="14" fill="#c0392b" font-weight="700">+</text><text x="179" y="23" font-size="14" fill="#1f6fb2" font-weight="700">−</text><text x="150" y="22" font-size="9" fill="#fff" text-anchor="middle">بطارية</text><path d="M125 18 H95 V60 M175 18 H205 V60" fill="none" stroke="#333" stroke-width="2"/>';
+  s+='<path d="M50 80 V180 H250 V80" fill="none" stroke="#333" stroke-width="2"/><rect x="52" y="100" width="196" height="78" fill="#c9c9c9"/><rect x="87" y="60" width="16" height="100" fill="#fff" stroke="#333"/><rect x="197" y="60" width="16" height="100" fill="#fff" stroke="#333"/><text x="70" y="130" font-size="14" font-weight="700">Z</text><text x="222" y="130" font-size="14" font-weight="700">X</text><text x="150" y="196" font-size="12" text-anchor="middle">YBr₂</text>';
+  $('#t2Svg').innerHTML=s; })();
+LX.quiz('#t2',[{q:'أ) ما نوع الخلية الكهركيميائية؟',o:['خلية تحليل كهربائي','خلية جلفانية','خلية وقود'],a:0,lvl:1,why:'توجد بطارية تُجبر التفاعل.'},
+ {q:'ب) أيّ القطبين (Z ، X) يمثّل المصعد، وأيّهما يمثّل المهبط؟',o:['X يمثّل المهبط، وZ يمثّل المصعد','X يمثّل المصعد، وZ يمثّل المهبط'],a:0,noShuffle:1,lvl:2,why:'Z متّصل بالقطب الموجب للبطارية، وX بالسالب.'},
+ {q:'جـ) ما شحنة كلّ من القطبين (Z ، X)؟',o:['شحنة X سالبة، وشحنة Z موجبة','شحنة X موجبة، وشحنة Z سالبة'],a:0,noShuffle:1,lvl:2}]);
+$('#t2').insertAdjacentHTML('beforeend','<p class="mini">د) إذا كان المحلول الكهرلي في الخلية هو بروميد الفلزّ Y (YBr₂)، وعند تشغيل الخلية مدّة من الزمن، لوحظ تصاعد غاز الهيدروجين عند القطب X، وتغيّر اللون إلى بنّي برتقالي حول القطب Z.</p><div id="t2d"></div>');
+LX.open('#t2d',[{q:'1 – أكتب نصف التفاعل الذي حدث عند القطب Z.',lvl:2,a:EQ('','2Br^- -> Br2 + 2e-')+'<span class="mini">اللون البنّي البرتقالي هو لون البروم.</span>'}]);
+LX.quiz('#t2d',[{q:'2 – هل يتفاعل الفلزّ Y مع حمض الهيدروكلوريك HCl ويتصاعد غاز الهيدروجين؟',o:['نعم؛ لأنّ تصاعد H₂ عند المهبط يعني اختزال الماء لا أيونات Y²⁺، فـ Y فوق الهيدروجين في سلسلة النشاط','لا؛ لأنّ Y أقلّ نشاطًا من الهيدروجين','لا يمكن الحكم','نعم؛ لأنّ البروم تكوّن عند Z'],a:0,lvl:3,why:'ملحق A22: موضع العنصر Y سيكون فوق الهيدروجين في سلسلة النشاط الكيميائي؛ أي أنّه أكثر نشاطًا منه، وعليه، يتفاعل مع حمض HCl المخفّف ويتصاعد غاز الهيدروجين.'},
+ {q:'⭐ اعتمادًا على قاعدة الكتاب للمحاليل، أيّ الفلزات الآتية يمكن أن يكون Y؟',o:['Mg','Zn','Cu','Ag'],a:0,lvl:3,why:'Y يكوّن أيونات Y²⁺، ولم تُختزل أيوناته في المحلول ← من الفلزات (K، Na، Li، Ca، Mg، Al) وثنائيّ الشحنة: Mg أو Ca. أمّا Zn فتترسّب أيوناته حسب الكتاب.'}]);
+
+LX.init();
+</script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تجربة إثرائية 2: التحليل الكهربائي للماء | كيمياء التاسع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
+
+.labgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+svg{direction:ltr}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+sub,sup{font-size:.72em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.chips .lbl{font-size:13px;color:var(--muted);align-self:center;margin-inline-end:4px}
+.mini{font-size:13px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tools button{flex:1 1 120px}
+.tag-an{color:#c0392b;font-weight:800}.tag-ca{color:#1f6fb2;font-weight:800}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 8px;align-items:center;font-size:14px}
+.bars i{display:block;height:14px;border-radius:99px;transition:width .4s}
+.bars .bg{background:#eef2f8;border-radius:99px;overflow:hidden}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">كيمياء التاسع · الوحدة 4 · الدرس 4 · تجربة إثرائية 2</div><div class="ttl">التحليل الكهربائي للماء</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+<div class="hero"><div class="wrap">
+  <div class="kicker">تجربة إثرائية 2 · المختبر الافتراضي</div>
+  <h1>التحليل الكهربائي للماء</h1>
+  <p><b>الهدف:</b> أستقصي نواتج التحليل الكهربائي للماء بعد إضافة قطرات من حمض الكبريتيك إليه.</p><p style="opacity:.85;font-size:14px">كتاب الأنشطة والتجارب العملية ص 24 – 26 · دليل المعلم ملحق A20</p>
+  <div class="tags"><span class="tag">⏱ 25 دقيقة</span><span class="tag">🧪 جهاز هوفمان لتحليل الماء</span><span class="tag">📏 قياس حجوم الغازات</span><span class="tag">⚡ مفاجأة الفولتميتر</span><span class="tag">🖨 تقرير قابل للطباعة</span></div>
+</div></div>
+<div class="wrap">
+<nav class="toc"><a href="#s1">التحضير</a><a href="#s2">المختبر</a><a href="#s3">البيانات</a><a href="#s4">التحليل</a><a href="#s5">التوسّع ⭐</a><a href="#s6">التقرير</a></nav>
+
+<section class="sec" id="s1">
+  <h2><span class="num">1</span>التحضير</h2>
+  <p><b>الخلفية العلمية:</b> يتحلّل الماء <span class="chem">H<sub>2</sub>O</span> إلى مكوّنيه الهيدروجين <span class="chem">H<sub>2</sub></span> والأكسجين <span class="chem">O<sub>2</sub></span> عند مرور تيار كهربائي فيه وَفقًا للمعادلة الآتية:</p>
+  <div class="eq"><span class="f">2H<sub>2</sub>O<sub>(l)</sub> —تحليل كهربائي→ 2H<sub>2(g)</sub> + O<sub>2(g)</sub></span></div>
+  <p>وتُجرى التجربة بغمس قطبين من الجرافيت في الماء بعد إضافة قطرات من محلول الحمض إليه، فتحدث التفاعلات الآتية:</p>
+  <div class="eq"><span class="mini tag-an">القطب الموجب (المصعد):</span> <span class="f">2H<sub>2</sub>O<sub>(l)</sub> → 4H<sup>+</sup><sub>(aq)</sub> + O<sub>2(g)</sub> + 4e<sup>−</sup></span></div>
+  <div class="eq"><span class="mini tag-ca">القطب السالب (المهبط):</span> <span class="f">2H<sub>2</sub>O<sub>(l)</sub> + 2e<sup>−</sup> → H<sub>2(g)</sub> + 2OH<sup>−</sup><sub>(aq)</sub></span></div>
+  <p>وتكون المعادلة النهائية هي تحليل الماء إلى عناصره.</p>
+  <div class="grid2">
+    <div class="term"><b>المواد والأدوات:</b> جهاز تحليل الماء، بطارية <bdi>6 V</bdi>، ماء، حمض الكبريتيك <bdi>H₂SO₄</bdi>، فولتميتر، قطّارة زجاجية.</div>
+    <div class="term" style="background:#fff8f7;border-color:#f3c2bd"><b style="color:var(--acid)">⚠ إرشادات السلامة:</b><br>• أتّبع إرشادات السلامة العامّة في المختبر.<br>• أرتدي معطف المختبر والنظّارات الواقية والقفّازات.<br>• أتعامل مع حمض الكبريتيك بحذر.<br>• ⭐ لا أُبقي الهيدروجين قريبًا من اللهب إلّا بكمّية صغيرة عند الاختبار.</div>
+  </div>
+  <div class="elite"><b>⭐ ملاحظة على الأقطاب:</b> يذكر كتاب الأنشطة قطبَي جرافيت، بينما يُظهر شكل الجهاز (جهاز هوفمان) قطبين من البلاتين <bdi>Pt</bdi>. كلاهما خامل، لكنّ البلاتين أفضل؛ فهو لا يتآكل بالأكسجين المتكوّن (الجرافيت يتأكسد ببطء إلى CO₂)، ويُظهر «مفاجأة الفولتميتر» في الخطوة 6 بوضوح.</div>
+</section>
+
+<section class="sec" id="s2">
+  <h2><span class="num">2</span>المختبر</h2>
+  <ol class="steps" id="stp">
+    <li><b>أجرّب:</b> أثبّت جهاز تحليل الماء كما في الشكل.</li>
+    <li><b>أجرّب:</b> أملأ الجهاز كلّه بالماء، ثمّ أضيف إليه بالقطّارة قطرات عدّة من حمض الكبريتيك <bdi>H₂SO₄</bdi>.</li>
+    <li><b>ألاحظ:</b> أصل جهاز تحليل الماء بالبطارية، وأراقبه مدّة كافية، ثمّ أدوّن ملاحظاتي.</li>
+    <li><b>ألاحظ:</b> أشعل عود ثقاب وأقرّبه بحذر من طرف الأنبوب المتّصل بالقطب السالب للبطارية، ثمّ أسمح بمرور كمّية قليلة من الغاز. هل اشتعل الغاز؟</li>
+    <li><b>ألاحظ:</b> أكرّر الخطوة السابقة وأكشف عن الغاز المتصاعد في الأنبوب المتّصل بالقطب الموجب من البطارية.</li>
+    <li><b>ألاحظ:</b> أفصل البطارية عن جهاز تحليل الماء، ثمّ أضع بدلًا منها جهاز فولتميتر، ثمّ أدوّن ملاحظاتي.</li>
+  </ol>
+  <div class="tools">
+    <button class="btn sm ghost" id="bSet" type="button">🔩 ثبّت الجهاز</button>
+    <button class="btn sm ghost" id="bWat" type="button">💧 املأه بالماء</button>
+    <button class="btn sm ghost" id="bAcid" type="button">🧪 أضف قطرات H₂SO₄</button>
+  </div>
+  <div class="labgrid lab">
+    <svg id="bench" viewBox="0 0 360 320" class="svgbox"></svg>
+    <div>
+      <div class="chips" id="src"><span class="lbl">صِل الجهاز بـ:</span><button class="chip" data-v="bat" type="button">🔋 البطارية</button><button class="chip" data-v="volt" type="button">📟 الفولتميتر</button><button class="chip" data-v="none" type="button">✂ لا شيء</button></div>
+      <label class="mini">⏱ زمن مرور التيار: <b id="tT">0</b> دقيقة</label>
+      <input type="range" id="tR" min="0" max="20" value="0">
+      <div class="chips" id="test"><span class="lbl">اختبار الغاز:</span><button class="chip" data-v="cF" type="button">🔥 عود مشتعل ← أنبوب (−)</button><button class="chip" data-v="aF" type="button">🔥 عود مشتعل ← أنبوب (+)</button><button class="chip" data-v="aG" type="button">✨ شظية متوهّجة ← أنبوب (+)</button></div>
+      <div class="term" id="obs" style="min-height:100px">ابدأ بالخطوة 1.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <h2><span class="num">3</span>البيانات: حجم الغاز في كلّ أنبوب</h2>
+  <p class="mini">سجّل قراءة الحجمين عند ثلاثة أزمنة مختلفة على الأقلّ (حرّك شريط الزمن ثمّ اضغط «سجّل»).</p>
+  <div class="btnrow"><button class="btn sm" id="rec" type="button">📝 سجّل الحجمين الآن</button></div>
+  <div id="tbl"></div>
+  <div class="bars" id="bars"></div>
+  <div id="ratioQ"></div>
+</section>
+
+<section class="sec" id="s4">
+  <h2><span class="num">4</span>التحليل والاستنتاج <span class="book">كتاب الأنشطة ص 25 – 26</span></h2>
+  <div id="an"></div>
+  <div id="an6"></div>
+</section>
+
+<section class="sec" id="s5">
+  <h2><span class="num">5</span>⭐ التوسّع</h2>
+  <div class="elite"><b>⭐ لماذا لا يتأكسد أيون الكبريتات؟</b> أيون <span class="chem">SO<sub>4</sub><sup>2−</sup></span> متعدّد الذرّات، والكبريت فيه في أعلى حالة تأكسد ممكنة (<bdi>+6</bdi>)؛ فلا يستطيع فقد مزيد من الإلكترونات بسهولة، فيتأكسد الماء بدلًا منه. ولا يُختزل H⁺ إلى شيء غير H₂؛ لذلك يبقى الحمض في النهاية كما هو، ويُستهلك الماء فقط: <b>الحمض «مساعد» على التوصيل لا متفاعل</b>.</div>
+  <div id="xQ"></div>
+</section>
+
+<section class="sec" id="s6">
+  <h2><span class="num">6</span>تقريري</h2>
+  <div class="term" id="report">أكمل التجربة لتظهر هنا خلاصة تقريرك.</div>
+  <div class="btnrow"><button class="btn" id="printBtn" type="button">🖨 اطبع التقرير أو احفظه PDF</button></div>
+  <div class="nextnav">
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AE%D9%84%D8%A7%D9%8A%D8%A7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A.html"><small>الدرس</small><b>الدرس 4: خلايا التحليل الكهربائي</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A5%D8%AB%D8%B1%D8%A7%D8%A6%D9%8A%D8%A9%20-%20%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%20%D9%84%D9%85%D8%AD%D9%84%D9%88%D9%84%20%D9%8A%D9%88%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D9%88%D8%AA%D8%A7%D8%B3%D9%8A%D9%88%D9%85.html"><small>تجربة إثرائية 1</small><b>التحليل الكهربائي لمحلول يوديد البوتاسيوم</b></a>
+  </div>
+</section>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر العلوم</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='/interactive-lessons/'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+/* مهام إضافية (موازن معادلات، سلّم ترتيب...) تُحسب بالعدّاد */
+LX.addTask=function(){total++;upd();}; LX.scored=function(){got++;upd();};
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+let S={set:0,wat:0,acid:0,src:'none',t:0,ph:0,cF:0,aF:0,aG:0,volt:0,rec:[]}, raf=0;
+const rate=()=>S.acid?1.5:0.04; // mL من الهيدروجين لكل دقيقة
+function vH(){ return +(S.t*rate()).toFixed(1); } function vO(){ return +(vH()/2).toFixed(1); }
+function draw(){ let s='<rect width="360" height="320" fill="#f7f9fc"/>';
+  if(!S.set){ s+='<text x="180" y="160" font-size="14" text-anchor="middle" fill="#888">ثبّت الجهاز أوّلًا</text>'; $('#bench').innerHTML=s; return; }
+  const H=vH(), O=vO(), mx=30, tubeH=180;
+  /* الأنبوبان والخزّان */
+  s+='<rect x="168" y="20" width="24" height="200" fill="'+(S.wat?'#d9ecff':'#fff')+'" stroke="#1f6fb2" stroke-width="2"/><circle cx="180" cy="20" r="18" fill="'+(S.wat?'#d9ecff':'#fff')+'" stroke="#1f6fb2" stroke-width="2"/>';
+  [[90,'a'],[270,'c']].forEach(([x,k])=>{ const v=k==='c'?H:O, gas=Math.min(tubeH-10,v/mx*tubeH);
+    s+='<rect x="'+(x-14)+'" y="40" width="28" height="'+tubeH+'" fill="'+(S.wat?'#d9ecff':'#fff')+'" stroke="#1f6fb2" stroke-width="2"/>';
+    if(S.wat&&gas>0) s+='<rect x="'+(x-12)+'" y="42" width="24" height="'+gas+'" fill="#ffffff"/><line x1="'+(x-14)+'" y1="'+(42+gas)+'" x2="'+(x+14)+'" y2="'+(42+gas)+'" stroke="#1f6fb2" stroke-width="1.5"/>';
+    for(let m=0;m<=30;m+=5){ const y=42+m/mx*tubeH; s+='<line x1="'+(x+14)+'" y1="'+y+'" x2="'+(x+20)+'" y2="'+y+'" stroke="#555"/><text x="'+(x+22)+'" y="'+(y+3)+'" font-size="7">'+m+'</text>'; }
+    s+='<rect x="'+(x-8)+'" y="20" width="16" height="20" fill="#bbb" stroke="#555"/>';
+    s+='<rect x="'+(x-3)+'" y="200" width="6" height="22" fill="#c9c9cf" stroke="#777"/>';
+    if(S.src==='bat'&&S.wat) for(let j=0;j<5;j++){ const q=(S.ph*2+j/5)%1; s+='<circle cx="'+(x+((j%3)-1)*4)+'" cy="'+(205-q*(150-gas))+'" r="2.5" fill="#fff" stroke="#888"/>'; }
+    s+='<text x="'+x+'" y="14" font-size="11" text-anchor="middle" font-weight="700" fill="'+(k==='a'?'#c0392b':'#1f6fb2')+'">'+(k==='a'?'(+) مصعد':'(−) مهبط')+'</text>'; });
+  s+='<path d="M76 220 H284 V240 H76 Z" fill="'+(S.wat?'#d9ecff':'#fff')+'" stroke="#1f6fb2" stroke-width="2"/>';
+  s+='<path d="M90 240 V270 H150 M270 240 V270 H210" fill="none" stroke="#333" stroke-width="2"/>';
+  if(S.src==='bat') s+='<rect x="150" y="258" width="60" height="26" rx="3" fill="#444"/><text x="180" y="275" font-size="10" fill="#fff" text-anchor="middle">بطارية 6 V</text><text x="142" y="276" font-size="13" fill="#c0392b" font-weight="700">+</text><text x="214" y="276" font-size="13" fill="#1f6fb2" font-weight="700">−</text>';
+  else if(S.src==='volt'){ const v=S.volt; s+='<rect x="150" y="250" width="60" height="40" rx="5" fill="#fff" stroke="#333" stroke-width="2"/><line x1="180" y1="284" x2="'+(180-v*22)+'" y2="'+(262)+'" stroke="#d6453d" stroke-width="2"/><text x="180" y="304" font-size="11" text-anchor="middle" font-weight="700">'+v.toFixed(2)+' V</text>'; }
+  else s+='<text x="180" y="276" font-size="11" text-anchor="middle" fill="#888">غير موصول</text>';
+  s+='<text x="20" y="300" font-size="10">'+(S.wat?(S.acid?'ماء + H₂SO₄':'ماء فقط'):'')+'</text>';
+  $('#bench').innerHTML=s; }
+function loop(){ S.ph=(S.ph+0.008)%1; draw(); raf=requestAnimationFrame(loop); }
+function steps(){ const st=[S.set,S.wat&&S.acid,S.t>=5&&S.acid,S.cF,S.aG,S.volt>0]; $$('#stp li').forEach((li,i)=>{ li.classList.toggle('done',!!st[i]); li.classList.toggle('cur',!st[i]&&st.slice(0,i).every(Boolean)); }); }
+function obs(m){ let t=m;
+  if(!t){ if(!S.set) t='الخطوة 1: ثبّت الجهاز.'; else if(!S.wat) t='املأ الجهاز بالماء.'; else if(S.src==='bat') t=S.acid?'<b>ملاحظاتي:</b> تتصاعد فقاعات غاز عند القطبين، ويتجمّع الغاز في أعلى الأنبوبين فينخفض مستوى الماء فيهما.<br>حجم الغاز: عند المهبط <b><bdi>'+vH()+' mL</bdi></b> · عند المصعد <b><bdi>'+vO()+' mL</bdi></b>':'<b>بالكاد تظهر فقاعات!</b> الماء النقي ضعيف التوصيل جدًّا. ⭐ ماذا ينقصه؟ (الخطوة 2)';
+    else if(S.src==='volt') t=S.volt>0?'📟 <b>تحرّك مؤشّر الفولتميتر!</b> القراءة نحو <bdi>'+S.volt.toFixed(2)+' V</bdi> رغم فصل البطارية. ما مصدر هذا الجهد؟ (انظر سؤال التحليل 6)':'الفولتميتر يقرأ صفرًا: لا يوجد غاز متجمّع على الأقطاب بعد.';
+    else t='صِل الجهاز بالبطارية.'; }
+  $('#obs').innerHTML=t; steps(); report(); }
+$('#bSet').onclick=()=>{ S.set=1; draw(); obs(); };
+$('#bWat').onclick=()=>{ if(!S.set){ LX.toast('ثبّت الجهاز أوّلًا'); return; } S.wat=1; draw(); obs(); };
+$('#bAcid').onclick=()=>{ if(!S.wat){ LX.toast('املأ الجهاز بالماء أوّلًا'); return; } S.acid=1; draw(); obs(); };
+$$('#src .chip').forEach(c=>c.onclick=()=>{ if(!S.wat){ LX.toast('املأ الجهاز أوّلًا'); return; } $$('#src .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); S.src=c.dataset.v; S.volt=S.src==='volt'&&vH()>1?1.18+Math.random()*0.06:0; cancelAnimationFrame(raf); if(S.src==='bat') loop(); else draw(); obs(); });
+$('#tR').oninput=e=>{ if(S.src!=='bat'){ e.target.value=S.t; LX.toast('صِل البطارية ليمرّ التيار'); return; } if(+e.target.value<S.t){ e.target.value=S.t; LX.toast('الزمن لا يعود إلى الوراء 🙂'); return; } S.t=+e.target.value; $('#tT').textContent=S.t; obs(); };
+$$('#test .chip').forEach(c=>c.onclick=()=>{ if(vH()<3){ LX.toast('اجمع كمّية كافية من الغاز أوّلًا (مرّر التيار مدّة أطول)'); return; } const v=c.dataset.v; S[v]=1;
+  obs(v==='cF'?'🔥 <b>فرقعة!</b> الغاز في أنبوب القطب السالب يشتعل بفرقعة: إنّه <b>الهيدروجين H₂</b>.':v==='aF'?'🔥 يزداد توهّج اللهب قليلًا، ولا تحدث فرقعة. <span class="mini">الأدقّ: اختبر الغاز بشظية متوهّجة.</span>':'✨ <b>توهّجت الشظية واشتعلت من جديد!</b> الغاز في أنبوب القطب الموجب هو <b>الأكسجين O₂</b>.'); });
+draw(); obs();
+/* البيانات */
+LX.addTask(); let rDone=false;
+function tbl(){ $('#tbl').innerHTML=S.rec.length?'<table class="data"><tr><th>الزمن (min)</th><th>حجم H₂ عند المهبط (mL)</th><th>حجم O₂ عند المصعد (mL)</th><th>النسبة H₂ : O₂</th></tr>'+S.rec.map(r=>'<tr><td>'+r[0]+'</td><td><bdi>'+r[1]+'</bdi></td><td><bdi>'+r[2]+'</bdi></td><td><bdi>'+(r[2]?(r[1]/r[2]).toFixed(2):'—')+' : 1</bdi></td></tr>').join('')+'</table>':'';
+  const l=S.rec[S.rec.length-1]; $('#bars').innerHTML=l?'<b>H₂</b><div class="bg"><i style="width:'+(l[1]/30*100)+'%;background:#7fb6e8"></i></div><bdi>'+l[1]+' mL</bdi><b>O₂</b><div class="bg"><i style="width:'+(l[2]/30*100)+'%;background:#f3a6a0"></i></div><bdi>'+l[2]+' mL</bdi>':''; }
+$('#rec').onclick=()=>{ if(!S.acid||S.t===0){ LX.toast('أضف الحمض ومرّر التيار أوّلًا'); return; } if(S.rec.some(r=>r[0]===S.t)){ LX.toast('سجّلت هذا الزمن من قبل؛ حرّك الشريط'); return; } const j=()=>+((Math.random()-.5)*0.4).toFixed(1); const h=+(vH()+j()).toFixed(1), o=+(vO()+j()/2).toFixed(1); S.rec.push([S.t,h,o]); tbl(); if(S.rec.length>=3&&!rDone){ rDone=true; LX.scored(); LX.toast('سجّلت 3 قراءات؛ قارن النسبة'); } report(); };
+LX.quiz('#ratioQ',[{q:'من جدولك: حجم غاز الهيدروجين مقارنة بحجم غاز الأكسجين في أيّ لحظة:',o:['مثلاه تقريبًا (2 : 1)','يساويه','نصفه','أربعة أمثاله'],a:0,lvl:2}]);
+LX.open('#an',[{q:'1. <b>أتوقّع</b> نوع الأقطاب المستخدمة في الجهاز.',lvl:2,a:'أقطاب خاملة (جرافيت أو بلاتين) (ملحق A20).'},
+ {q:'2. <b>أفسّر</b> توصيل محلول حمض الكبريتيك التيار الكهربائي.',lvl:2,a:'توفير أيونات موجبة وأيونات سالبة (ملحق A20): يتأيّن الحمض في الماء إلى <span class="chem">H<sup>+</sup></span> و<span class="chem">SO<sub>4</sub><sup>2−</sup></span> حرّة الحركة.'},
+ {q:'3. <b>أصف</b> التغيّرات التي حدثت نتيجة لمرور التيار الكهربائي في المحلول.',lvl:2,a:'تأكسد الماء عند المصعد واختزاله عند المهبط؛ فتصاعدت فقاعات الغاز عند القطبين وانخفض مستوى الماء في الأنبوبين.'},
+ {q:'4. أُسمّي الغاز المتصاعد عند كلّ من المصعد والمهبط.',lvl:1,a:'الأكسجين عند المصعد، والهيدروجين عند المهبط.'},
+ {q:'5. <b>أقارن</b> بين حجمَي غازَي الأكسجين والهيدروجين الناتجين من تحليل الماء كهربائيًّا، مفسّرًا إجابتي.',lvl:3,a:'النسبة 2 : 1 (حجم الهيدروجين مثلا حجم الأكسجين). التفسير: من المعادلة <span class="chem">2H<sub>2</sub>O → 2H<sub>2</sub> + O<sub>2</sub></span> يتكوّن جزيئا هيدروجين مقابل جزيء أكسجين واحد. ⭐ ومن عدّ الإلكترونات: كلّ 4 إلكترونات تُنتج جزيء O₂ واحدًا عند المصعد، وتُنتج عند المهبط جزيئي H₂ (كلّ جزيء يحتاج 2e⁻).'}]);
+LX.open('#an6',[{q:'6. <b>أستنتج:</b> علامَ يدلّ تحرّك مؤشّر الفولتميتر عند وصله بالجهاز؟ وماذا أُسمّي الخلية في هذه الحالة؟',lvl:3,a:'<b>إجابة دليل المعلم (ملحق A20):</b> خلية تحليل كهربائي.<div class="elite" style="margin-top:8px"><b>⭐ تدقيق علمي:</b> تحرّك المؤشّر بعد <b>فصل البطارية</b> يدلّ على أنّ الجهاز نفسه أصبح <b>يُنتج</b> فرق جهد: غاز الهيدروجين المتجمّع على أحد القطبين وغاز الأكسجين على الآخر يتفاعلان عبر المحلول تفاعل تأكسد واختزال تلقائيًّا (<span class="chem">2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O</span>). الخلية التي تحوّل الطاقة الكيميائية إلى كهربائية هي <b>خلية جلفانية</b>، وتحديدًا تعمل عمل <b>خلية وقود</b> صغيرة (الدرس 3). فالجهاز كان خلية تحليل كهربائي في أثناء وصل البطارية، وأصبح خلية جلفانية بعد وصل الفولتميتر. وتنعكس الإشارات: القطب الذي كان مهبطًا (الهيدروجين) يصبح المصعد.</div>'}]);
+LX.quiz('#xQ',[{q:'⭐ لماذا كانت الفقاعات شبه معدومة قبل إضافة الحمض؟',o:['لأنّ الماء النقي يحتوي أيونات قليلة جدًّا فلا يمرّ تيار يُذكر','لأنّ البطارية ضعيفة','لأنّ الأقطاب من الجرافيت','لأنّ الماء بارد'],a:0,lvl:2},
+ {q:'⭐ هل يمكن استخدام محلول كلوريد الصوديوم بدل حمض الكبريتيك للحصول على H₂ وO₂ فقط؟',o:['لا؛ فأيونات Cl⁻ تتأكسد عند المصعد ويتكوّن الكلور بدل الأكسجين','نعم تمامًا','نعم، ويتكوّن الصوديوم عند المهبط','لا؛ لأنّه لا يوصل الكهرباء'],a:0,lvl:3,why:'لذلك يُختار حمض الكبريتيك أو كبريتات الصوديوم: الكبريتات لا تتأكسد فيتأكسد الماء.'},
+ {q:'⭐ لو تكوّن في الأنبوب السالب <bdi>24 mL</bdi> من الغاز، فكم يتكوّن في الأنبوب الموجب؟',o:['<bdi>12 mL</bdi>','<bdi>24 mL</bdi>','<bdi>48 mL</bdi>','<bdi>8 mL</bdi>'],a:0,lvl:2}]);
+function report(){ if(!S.wat) return; const l=S.rec[S.rec.length-1]; $('#report').innerHTML='<b>تجربة إثرائية 2: التحليل الكهربائي للماء</b><br>الهدف: أستقصي نواتج التحليل الكهربائي للماء بعد إضافة قطرات من حمض الكبريتيك إليه.<br><b>الملاحظات:</b> تصاعد غاز عند القطبين'+(l?'؛ آخر قراءة عند <bdi>'+l[0]+' min</bdi>: <bdi>H₂ = '+l[1]+' mL</bdi>، <bdi>O₂ = '+l[2]+' mL</bdi>':'')+'. '+(S.cF?'غاز المهبط يشتعل بفرقعة (H₂). ':'')+(S.aG?'غاز المصعد يُعيد اشتعال الشظية المتوهّجة (O₂). ':'')+(S.volt?'بعد فصل البطارية قرأ الفولتميتر نحو <bdi>'+S.volt.toFixed(2)+' V</bdi>. ':'')+'<br><b>المعادلات:</b> المصعد: <bdi>2H₂O → 4H⁺ + O₂ + 4e⁻</bdi> · المهبط: <bdi>2H₂O + 2e⁻ → H₂ + 2OH⁻</bdi> · الكلّية: <bdi>2H₂O → 2H₂ + O₂</bdi><br><b>الاستنتاج:</b> يتحلّل الماء كهربائيًّا إلى هيدروجين عند المهبط وأكسجين عند المصعد بنسبة حجمية 2 : 1، ويساعد الحمض على التوصيل دون أن يُستهلك.'; }
+$('#printBtn').onclick=()=>window.print();
+LX.init();
+</script>
+</body>
+</html>
