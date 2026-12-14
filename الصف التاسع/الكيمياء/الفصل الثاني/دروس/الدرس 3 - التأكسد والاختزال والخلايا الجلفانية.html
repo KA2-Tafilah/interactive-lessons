@@ -542,6 +542,8 @@ table.data select.pick{font-size:14px}
     <div id="e0Q"></div>
     <p class="mini">القيم بالفولت عند <bdi>25 °C</bdi> وتركيز <bdi>1 M</bdi>. هذا المحتوى يُدرَس بالتفصيل في الصفّ الثاني عشر، وهو هنا للتوسّع.</p>
   </div>
+  <div class="elite"><b>⭐ تحدّي التميّز: الخلايا بالأرقام</b> (لا تحتاج إلى جدول الجهود)</div>
+  <div id="chL3"></div>
 </section>
 
 <section class="sec" id="b6">
@@ -644,6 +646,7 @@ table.data select.pick{font-size:14px}
     <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D8%B3%D8%AA%D9%87%D9%84%D8%A7%D9%84%D9%8A%D8%A9%20-%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D9%84%D9%8A%D9%85%D9%88%D9%86.html"><small>تجربة استهلالية</small><b>بطارية الليمون</b></a>
     <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A8%D9%86%D8%A7%D8%A1%20%D8%AE%D9%84%D9%8A%D8%A9%20%D8%AC%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A9.html"><small>التجربة 1</small><b>بناء خلية جلفانية</b></a>
     <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9%20%D9%81%D8%B1%D9%82%20%D8%A7%D9%84%D8%AC%D9%87%D8%AF%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AE%D9%84%D8%A7%D9%8A%D8%A7%20%D8%A7%D9%84%D8%AC%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D9%81%D8%A9.html"><small>التجربة 2</small><b>مقارنة فرق الجهد</b></a>
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AE%D9%84%D8%A7%D9%8A%D8%A7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A.html"><small>الدرس التالي ←</small><b>الدرس 4: خلايا التحليل الكهربائي</b></a>
   </div>
 </section>
 </div>
@@ -970,7 +973,7 @@ function gDraw(){ const R=gRoles(); const two=G.mode===2; let s='<rect width="42
     if(R&&G.on){ const an=k===R.an; s+='<text x="'+(x+(x<210?-14:14))+'" y="128" font-size="12" text-anchor="'+(x<210?'end':'start')+'" fill="'+(an?'#c0392b':'#1f6fb2')+'" font-weight="700">'+(an?'مصعد (−)':'مهبط (+)')+'</text>'; } });
   // wires + voltmeter
   if(L&&Rt){ s+='<path d="M'+xL+' 80 V40 H185"  fill="none" stroke="#333" stroke-width="2.5"/><path d="M'+xR+' 80 V40 H235" fill="none" stroke="#333" stroke-width="2.5"/>';
-    s+='<circle cx="210" cy="40" r="25" fill="#fff" stroke="#333" stroke-width="2"/><text x="210" y="60" font-size="10" text-anchor="middle">V</text>';
+    s+='<circle cx="210" cy="40" r="25" fill="#fff" stroke="#333" stroke-width="2"/><text x="210" y="61" font-size="12" font-weight="700" text-anchor="middle">V</text>';
     const ang=Math.max(-70,Math.min(70,V/3.2*70)); s+='<line x1="210" y1="44" x2="'+(210+20*Math.sin(ang*Math.PI/180))+'" y2="'+(44-20*Math.cos(ang*Math.PI/180))+'" stroke="#d6453d" stroke-width="2.5"/>';
     s+='<text x="210" y="12" font-size="13" text-anchor="middle" font-weight="700" fill="'+(V<0?'#c0392b':'#1b5e20')+'">'+(G.on?V.toFixed(2)+' V':'— V')+'</text>';
     if(R&&G.on&&!G.rev){ const fromL=R.an===L; for(let k=0;k<5;k++){ let q=((G.ph+k/5)%1); const path=[[xL,80],[xL,40],[185,40],[235,40],[xR,40],[xR,80]]; if(!fromL) path.reverse(); const segs=[]; let tot=0; for(let i=1;i<path.length;i++){ const d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]); segs.push(d); tot+=d; } let dist=q*tot, i=0; while(i<segs.length-1&&dist>segs[i]){ dist-=segs[i]; i++; } const f=segs[i]?dist/segs[i]:0; const x=LX.lerp(path[i][0],path[i+1][0],f), y=LX.lerp(path[i][1],path[i+1][1],f); s+='<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#f4d03f" stroke="#b7950b"/>'; }
@@ -1108,6 +1111,7 @@ LX.open('#r9',[{q:'جـ. أرسم خلية جلفانية بسيطة تمثّل 
 LX.quiz('#r9',[{q:'د. <b>أستنتج</b> رمزي المصعد والمهبط في الخلية <bdi>B–C</bdi>:',o:['المصعد C والمهبط B','المصعد B والمهبط C'],a:0,noShuffle:1,lvl:2},
  {q:'⭐ تحدّي التميّز: لو كانت الفروق «تُجمع» تمامًا، فما فرق الجهد المتوقّع للخلية <bdi>B–C</bdi> من الخليّتين 1 و2؟ ولماذا قد يختلف عن <bdi>1.9 V</bdi> المقيسة؟',o:['<bdi>2.2 − 0.1 = 2.1 V</bdi>؛ والقيم المقيسة عمليًّا تتأثّر بتركيز المحاليل وحالة سطوح الأقطاب ومقاومة الدارة','<bdi>2.3 V</bdi>؛ لأنّنا نجمع القيمتين','<bdi>1.9 V</bdi> تمامًا دائمًا','صفر'],a:0,lvl:3,why:'جهد الخلية النظري = الفرق بين «موقعَي» الفلزّين على سلّم الجهد؛ فإذا كان A–B = 0.1 وA–C = 2.2 فإنّ B–C نظريًّا ≈ 2.1. القيمة 1.9 تقع قريبًا منها، والفرق يعود إلى ظروف القياس.'}]);
 
+LX.quiz('#chL3',[{"q": "⭐ في خلية جلفانية قطباها <span class=\"chem\">Al</span> و<span class=\"chem\">Ag</span> (التفاعل <span class=\"chem\">Al + 3Ag<sup>+</sup> → Al<sup>3+</sup> + 3Ag</span>)، نقصت كتلة قطب الألمنيوم <bdi>0.27 g</bdi>. كم تزداد كتلة قطب الفضّة تقريبًا؟ (كتلة ذرّة <span class=\"chem\">Al</span> ≈ <bdi>27</bdi>، وذرّة <span class=\"chem\">Ag</span> ≈ <bdi>108</bdi> وحدة)", "o": ["<bdi>3.24 g</bdi>", "<bdi>1.08 g</bdi>", "<bdi>0.27 g</bdi>", "<bdi>0.81 g</bdi>"], "a": 0, "lvl": 3, "why": "كلّ ذرّة <span class=\"chem\">Al</span> تفقد <b>3</b> إلكترونات تكفي لاختزال <b>3</b> أيونات فضّة. فكلّ <bdi>27 g</bdi> ألمنيوم تقابلها <bdi>3 × 108 = 324 g</bdi> فضّة. و<bdi>0.27 g</bdi> جزء من مئة من <bdi>27 g</bdi>، إذن الفضّة = <bdi>3.24 g</bdi>."}, {"q": "⭐ قيست خليّتان: (P–Q) فرق جهدها <bdi>0.5 V</bdi> والإلكترونات تتحرّك من P إلى Q، و(R–Q) فرق جهدها <bdi>1.2 V</bdi> والإلكترونات تتحرّك من R إلى Q. ماذا تتوقّع للخلية (R–P)؟", "o": ["فرق الجهد نحو <bdi>0.7 V</bdi>، والإلكترونات تتحرّك من R إلى P", "فرق الجهد نحو <bdi>1.7 V</bdi>، والإلكترونات من R إلى P", "فرق الجهد نحو <bdi>0.7 V</bdi>، والإلكترونات من P إلى R", "فرق الجهد صفر"], "a": 0, "lvl": 3, "why": "الإلكترونات تخرج من الفلزّ الأنشط (المصعد). إذن P أنشط من Q بفرق <bdi>0.5</bdi>، وR أنشط من Q بفرق <bdi>1.2</bdi>؛ فالترتيب R > P > Q، والفرق بين R وP = <bdi>1.2 − 0.5 = 0.7 V</bdi>، وR هو المصعد."}]);
 LX.init();
 </script>
 </body>
