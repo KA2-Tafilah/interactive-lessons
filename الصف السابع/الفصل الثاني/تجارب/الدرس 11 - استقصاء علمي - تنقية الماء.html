@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استقصاء علمي: تنقية الماء | علوم السابع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+
+.labgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.stepbox{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.55}
+.stepbox h4{margin:0 0 4px;font-size:16px}
+.stepbox.cur{opacity:1;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.15)}
+.stepbox.done{opacity:1;border-color:var(--ok);background:var(--ok-soft)}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+svg{direction:ltr}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.obsrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+[hidden]{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+textarea.hyp{width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit}
+.mini{font-size:13px;color:var(--muted)}
+.layers{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.layers .ly{display:flex;gap:8px;align-items:center}
+.layers select{flex:1;font:inherit;padding:5px;border-radius:8px;border:1.5px solid var(--line)}
+.gauge{height:14px;border-radius:99px;background:#eef2f8;overflow:hidden;margin:3px 0 6px}
+.gauge i{display:block;height:100%;border-radius:99px;transition:width .4s}
+@media print{.topbar,.toc,.btnrow,#s6,.parttabs{display:none!important}}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم السابع · الوحدة 10 · الدرس 11 · استقصاء علمي</div><div class="ttl">تنقية الماء</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+<div class="hero"><div class="wrap">
+  <div class="kicker">استقصاء علمي · نهاية الوحدة 10 · كتاب الطالب ص 133 – 134 · كتاب الأنشطة ص 56 – 58</div>
+  <h1>تنقية الماء</h1>
+  <p><b>سؤال الاستقصاء:</b> تُعدّ مشكلة تلوّث المياه من أهمّ المشكلات التي تُعاني منها معظم الأنظمة البيئية، وتبرز أهمّيتها من أهمّية دور المياه في هذه الأنظمة، ويسعى الإنسان لتنقية المياه من ملوّثاتها قدر الإمكان؛ باستخدام تقنيات وأدوات وموادّ مختلفة تنسجم مع نوع التلوّث، ضمن عمليات فيزيائية وكيميائية وحيوية معقّدة. فهل يمكنني تنفيذ بعض الطرائق البسيطة على المستوى الفردي بوصفها مراحل لتنقية مياه ملوّثة ناتجة عن استخدامات مختلفة، لإعادة استخدامها لخدمة البيئة من دون استخدامها في الشرب؟ وما الطريقة الأفضل من هذه الطرائق؟</p>
+  <div class="tags"><span class="tag">🧪 وعاء ترسيب و3 مرشّحات</span><span class="tag">🔦 مقياس عكارة افتراضي</span><span class="tag">📊 جدول نتائج تلقائي</span><span class="tag">⭐ مختبر حرّ: صمّم مرشّحك</span><span class="tag">🖨 تقرير قابل للطباعة</span></div>
+</div></div>
+<div class="wrap">
+<nav class="toc"><a href="#s1">التحضير</a><a href="#s2">أصوغ فرضيتي</a><a href="#s3">أختبر فرضيتي</a><a href="#s4">النتائج</a><a href="#s5">التحليل</a><a href="#s6">المختبر الحرّ ⭐</a><a href="#s7">التواصل: تقريري</a></nav>
+
+<section class="sec" id="s1">
+  <h2><span class="num">1</span>التحضير</h2>
+  <div class="grid2">
+    <div class="term"><b>المواد والأدوات:</b> رمل، حصى، ماء، تراب، دبّوس، مسطرة، (6) أكواب ورقية، ملعقة، قلم تخطيط، وعاء بلاستيكي ذو غطاء، مسحوق فحم خشب، قفّازات، فضلات متنوّعة ورقية وبلاستيكية.</div>
+    <div class="term" style="background:#fff8f7;border-color:#f3c2bd"><b style="color:var(--acid)">⚠ إرشادات السلامة:</b> أتعامل بحذر مع الطرف الحادّ للدبّوس، ولا أشرب من المياه بعد التجربة.</div>
+  </div>
+  <div class="note"><b>📌 ملحوظة:</b> المياه التي تمّت تنقيتها في التجربة غير صالحة للشرب أو الاستخدام البشري.</div>
+  <h3>الأهداف</h3>
+  <ul><li>أجرّب تنقية مياه ملوّثة.</li><li>أستنتج أفضل طريقة في تنقية المياه الملوّثة.</li><li>أفسّر نتائج الاستقصاء.</li></ul>
+  <p class="mini">النتائج المتوقّعة (دليل المعلم): استخدام عدّة طرائق لتنقية المياه الملوّثة، وتحديد أيّها الأفضل مع التفسير.</p>
+</section>
+
+<section class="sec" id="s2">
+  <h2><span class="num">2</span>أصوغ فرضيتي</h2>
+  <p>أصوغ فرضيّتي حول توقّعاتي لنجاح طرائق بسيطة في تنقية المياه الملوّثة، وحول الطريقة الأكثر كفاية بينها.</p>
+  <textarea class="hyp" id="hyp" placeholder="أفضل طرائق تنقية المياه الملوّثة هي ..."></textarea>
+  <div class="btnrow"><button class="btn sm ghost" id="hypB" type="button">اعرض المثال</button></div>
+  <div class="reveal-a" id="hypA"><b>مثال (كتاب الطالب):</b> أفضل طرائق تنقية المياه الملوّثة، هي ترسيب الموادّ الموجودة فيها.<br>تذكّر (دليل المعلم): الفرضية تخمين وتوقّع غير مؤكّد لمعلومة ما، بحيث يمكن صياغة سؤال ضمني يبدأ بـ«هل» وتكون الإجابة عنه بـ«نعم» أو «لا». وسواء أكانت الفرضية صحيحة أم غير صحيحة، فإنّ النتيجة تعبّر عن معلومة علمية لها قيمتها.</div>
+  <h3>أتوقّع قبل أن أبدأ</h3>
+  <div id="predQ"></div>
+</section>
+
+<section class="sec" id="s3">
+  <h2><span class="num">3</span>أختبر فرضيتي: خطوات العمل</h2>
+  <p class="mini">1. أخطّط لاختبار الفرضية التي صغتها، وأحدّد النتائج التي أتوقّعها، وذلك بالاستعانة بمعلّمي/ معلّمتي. (أنجزتها في الأعلى.)</p>
+  <div class="labgrid lab">
+    <div><svg id="bench" viewBox="0 0 460 320" class="svgbox"></svg>
+      <div class="readout"><div class="m">الزمن: <b id="clk">—</b></div><div class="m">الخطوة: <b id="stN">2</b></div></div></div>
+    <div id="steps"></div>
+  </div>
+</section>
+
+<section class="sec" id="s4">
+  <h2><span class="num">4</span>أنظّم ملاحظاتي</h2>
+  <p class="mini">تُملأ القياسات تلقائيًّا عندما تقيس العكارة في الخطوة 11. العكارة: كلّما كبر الرقم كان الماء أكثر عكارة (الماء الصافي قريب من <bdi>0</bdi>).</p>
+  <table class="data"><thead><tr><th>العيّنة</th><th>اللون</th><th>العكارة (وحدة)</th><th>الرواسب</th><th>الرائحة</th><th>زمن نزول الماء</th></tr></thead><tbody id="dT"><tr><td colspan="6">—</td></tr></tbody></table>
+  <svg id="chart" viewBox="0 0 460 220" class="svgbox"></svg>
+  <p class="mini">القيم من نموذج محاكاة تعليمي مبنيّ على سلوك هذه الموادّ، ونتائجك الحقيقية ستختلف قليلًا.</p>
+</section>
+
+<section class="sec" id="s5">
+  <h2><span class="num">5</span>التحليل والاستنتاج</h2>
+  <h3>1. <b>أضبط المتغيّرات:</b> أحدّد المتغيّر المستقلّ، والمتغيّر التابع، ومتغيّرًا تمّ ضبطه في التجربة</h3>
+  <div id="vars"></div>
+  <div class="note"><b>📘 إجابة دليل المعلم:</b> المتغيّر المستقلّ: ملوّثات الماء (رمل، حصى، حجارة)، المتغيّر التابع: تنقية الماء.<br>⭐ <b>للدقّة العلمية:</b> الرمل والحصى والفحم هنا ليست ملوّثات، بل <b>موادّ التنقية</b> التي نغيّرها عمدًا من كوب إلى آخر؛ لذلك الأدقّ أن نقول: المتغيّر المستقلّ <b>نوع مادّة التنقية</b>، والتابع <b>درجة نقاء الماء</b> (لونه وعكارته ورواسبه)، والمضبوطة: كمّية الماء الملوّث وسُمك الطبقة <bdi>(3 cm)</bdi> وحجم الأكواب وزمن الترشيح.</div>
+  <h3>2. <b>أقارن</b> بين الطرائق المستخدمة في التنقية من حيث الأفضلية، وأقترح مفهومًا يصف كلًّا منها</h3>
+  <div id="rank"></div>
+  <div id="concepts"></div>
+  <div id="an"></div>
+</section>
+
+<section class="sec" id="s6">
+  <h2><span class="num">6</span>⭐ المختبر الحرّ: صمّم مرشّحك متعدّد الطبقات</h2>
+  <p id="freeLock" class="note">أكمل خطوات الاستقصاء أوّلًا ليُفتح المختبر الحرّ.</p>
+  <div id="free" hidden>
+    <p class="mini">محطّات تنقية المياه لا تستخدم مادّة واحدة، بل طبقات مرتّبة. رتّب حتى أربع طبقات (من الأعلى إلى الأسفل) في عمود الترشيح، ثم صبّ الماء الملوّث.</p>
+    <div class="labgrid lab">
+      <div><svg id="col" viewBox="0 0 460 300" class="svgbox"></svg></div>
+      <div>
+        <div class="layers" id="lys"></div>
+        <div class="btnrow"><button class="btn sm" id="pour" type="button">💧 صبّ الماء</button></div>
+        <div class="m">العكارة</div><div class="gauge"><i id="gT" style="background:#a0742a"></i></div>
+        <div class="m">اللون والرائحة</div><div class="gauge"><i id="gC" style="background:#6b5a2a"></i></div>
+        <div class="m">سرعة النزول</div><div class="gauge"><i id="gF" style="background:#2f6fd6"></i></div>
+        <div class="note" id="colN">رتّب الطبقات ثم اضغط «صبّ الماء».</div>
+      </div>
+    </div>
+    <h3>بعد الترشيح: هل أصبح الماء صالحًا للشرب؟</h3>
+    <div class="chips" id="post"><button class="chip" data-v="boil" type="button">🔥 الغليان</button><button class="chip" data-v="cl" type="button">🧴 الكلور</button><button class="chip" data-v="salt" type="button">🧂 هل أزال الترشيح الأملاح الذائبة؟</button><button class="chip" data-v="lab" type="button">🔬 الفحص المخبري</button></div>
+    <div class="term" id="postN">اختر لتعرف.</div>
+    <div class="term" id="mis"></div>
+    <div class="elite"><b>⭐ كيف تعمل الطبقات؟</b><ul style="margin:6px 0 0">
+      <li><b>الترسيب</b> (Sedimentation): الجسيمات الثقيلة تهبط بفعل الجاذبية حين يسكن الماء؛ رخيص لكنّه بطيء ولا يزيل الدقيق جدًّا.</li>
+      <li><b>الترشيح</b> (Filtration): يمرّ الماء بين الحبيبات وتُحجز الجسيمات الأكبر من الفراغات بينها. الحصى فراغاته كبيرة (سريع، يحجز الكبير فقط)، والرمل فراغاته صغيرة (أبطأ، يحجز الدقيق). لذلك نضع <b>الحصى فوق الرمل</b>: لو وُضع الرمل أوّلًا لانسدّ بسرعة.</li>
+      <li><b>الامتزاز</b> (Adsorption): سطح حبيبات الفحم مليء بمسامات دقيقة جدًّا؛ غرام واحد من الفحم المنشّط قد تزيد مساحة سطحه الداخلي على <bdi>500 m²</bdi>! تلتصق عليه جزيئات الألوان والروائح.</li>
+      <li><b>التعقيم</b>: الترشيح البسيط لا يقتل البكتيريا والفيروسات ولا يزيل الأملاح الذائبة؛ لذلك تُضاف خطوة الكلور أو الغليان، وتُستخدم التحلية (كالتناضح العكسي) لإزالة الأملاح، كما في محطّات التحلية في العقبة.</li></ul></div>
+    <div id="qx"></div>
+  </div>
+</section>
+
+<section class="sec" id="s7">
+  <h2><span class="num">7</span>التواصل: تقريري</h2>
+  <p><b>أقارن</b> توقّعاتي ونتائجي بتوقّعات زملائي/ زميلاتي ونتائجهم.</p>
+  <div class="term" id="report">أكمل الاستقصاء لتظهر هنا خلاصة تقريرك.</div>
+  <div class="btnrow"><button class="btn" id="printBtn" type="button">🖨 اطبع التقرير أو احفظه PDF</button></div>
+  <h3>تقويم الاستقصاء: قائمة رصد <span class="book">دليل المعلم ص 134</span></h3>
+  <div id="rub"></div>
+  <div class="nextnav">
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%2011%20-%20%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84%20%D8%A7%D9%84%D8%B7%D8%A7%D9%82%D8%A9%20%D9%88%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A6%D9%8A%D8%A9.html"><small>الدرس</small><b>الدرس 11: انتقال الطاقة ودورات الموادّ</b></a>
+  </div>
+</section>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='../../../'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+$('#hypB').onclick=()=>$('#hypA').classList.toggle('show');
+/* ===== نموذج الموادّ ===== */
+const MAT={sand:{n:'الرمل',e:'🏖',c:'#e3c58c',T:22,C:0.75,deb:true,flow:'بطيء (نحو <bdi>40 min</bdi>)',fl:0.35,sed:'قليلة جدًّا',col:'أصفر فاتح، شبه شفّاف'},
+ grav:{n:'الحصى',e:'🪨',c:'#9a9a94',T:68,C:0.95,deb:true,flow:'سريع (نحو <bdi>2 min</bdi>)',fl:0.95,sed:'كثيرة',col:'بنّي عكر'},
+ char:{n:'الفحم',e:'⬛',c:'#333',T:30,C:0.3,deb:true,flow:'متوسّط (نحو <bdi>15 min</bdi>)',fl:0.6,sed:'قليلة (حبيبات فحم دقيقة أحيانًا)',col:'شبه عديم اللون، بلا رائحة تقريبًا'}};
+const CUPS=['sand','grav','char'];
+const G={soil:0,scraps:false,water:false,cover:false,shaken:false,settled:false,holes:0,filled:{},nested:false,poured:false,t:'',sep:false,meas:{},step:0};
+const r1=v=>Math.round(v*10)/10;
+const jit=k=>((Math.sin((k+1)*12.9898)*43758.5453)%1)*4;
+function T(k){ return Math.round(MAT[k].T+jit(k.length)); }
+const BASE={T:100,settle:58};
+/* ===== الرسم ===== */
+function cupSVG(x,y,k,lbl,opt){ opt=opt||{}; let s=''; const w=60,h=70;
+ s+='<path d="M'+(x-w/2)+' '+y+' L'+(x+w/2)+' '+y+' L'+(x+w/2-8)+' '+(y+h)+' L'+(x-w/2+8)+' '+(y+h)+'Z" fill="#fff" stroke="#999" stroke-width="1.5"/>';
+ if(opt.mat){ const m=MAT[opt.mat]; s+='<path d="M'+(x-w/2+7)+' '+(y+h-22)+' L'+(x+w/2-7)+' '+(y+h-22)+' L'+(x+w/2-8)+' '+(y+h-2)+' L'+(x-w/2+8)+' '+(y+h-2)+'Z" fill="'+m.c+'"/>'; if(opt.mat==='grav') for(let i=0;i<6;i++) s+='<circle cx="'+(x-18+i*7)+'" cy="'+(y+h-12+(i%2)*5)+'" r="3.5" fill="#7d7d77"/>'; }
+ if(opt.holes) for(let i=0;i<3;i++) s+='<circle cx="'+(x-8+i*8)+'" cy="'+(y+h+2)+'" r="1.6" fill="#333"/>';
+ if(opt.water!=null){ const c=opt.water; s+='<path d="M'+(x-w/2+4)+' '+(y+14)+' L'+(x+w/2-4)+' '+(y+14)+' L'+(x+w/2-8)+' '+(y+h-2)+' L'+(x-w/2+8)+' '+(y+h-2)+'Z" fill="'+c+'" opacity=".9"/>'; }
+ if(lbl) s+='<text x="'+x+'" y="'+(y+h+18)+'" font-size="11" text-anchor="middle">'+lbl+'</text>';
+ return s; }
+function waterColor(Tv,Cv){ return LX.mix(LX.mix('#cfe8ff','#8a5a2b',Math.min(1,Tv/100)),'#7a6a2a',Math.max(0,Math.min(1,Cv-0.3))*0.4); }
+function bench(){ let s='<rect width="460" height="320" fill="#f6f1e7"/><rect y="285" width="460" height="35" fill="#cdb48a"/>';
+ // container
+ const cx=95, cy=120; s+='<rect x="'+(cx-60)+'" y="'+cy+'" width="120" height="150" rx="10" fill="#f2f7fb" stroke="#888" stroke-width="2"/>';
+ if(G.cover) s+='<rect x="'+(cx-66)+'" y="'+(cy-10)+'" width="132" height="12" rx="4" fill="#4a7bd0"/>';
+ if(G.water){ const Tv=G.settled?BASE.settle:(G.shaken?BASE.T:40); s+='<rect x="'+(cx-56)+'" y="'+(cy+18)+'" width="112" height="128" fill="'+waterColor(Tv,1)+'" opacity=".92"/>'; }
+ if(G.soil){ const hh=Math.min(40,G.soil*8)*(G.shaken&&!G.settled?0.4:1); s+='<rect x="'+(cx-56)+'" y="'+(cy+146-hh)+'" width="112" height="'+hh+'" fill="#7a5230"/>'; }
+ if(G.scraps){ const yy=G.water?cy+22:cy+120; s+='<rect x="'+(cx-40)+'" y="'+yy+'" width="16" height="6" fill="#e74c3c" transform="rotate(12 '+(cx-32)+' '+yy+')"/><rect x="'+(cx+5)+'" y="'+(yy+2)+'" width="20" height="5" fill="#fff" stroke="#999"/><rect x="'+(cx+28)+'" y="'+yy+'" width="12" height="7" fill="#3498db"/>'; }
+ s+='<text x="'+cx+'" y="'+(cy+170)+'" font-size="12" text-anchor="middle">الوعاء</text>';
+ if(G.shaken&&!G.settled) s+='<text x="'+cx+'" y="'+(cy-18)+'" font-size="16" text-anchor="middle">↔ رجّ</text>';
+ // cups
+ const xs=[230,320,410];
+ CUPS.forEach((k,i)=>{ const m=MAT[k]; const filled=G.filled[k]; const top=G.nested?150:190;
+  if(G.nested){ s+=cupSVG(xs[i],top+30,k,null,{water:G.sep?waterColor(T(k),m.C):(G.poured?'#d9cdb8':null)}); }
+  if(!G.sep||!G.nested) s+=cupSVG(xs[i],G.nested?top:top,k,(filled?m.e+' '+m.n:'كوب '+(i+1)),{mat:filled?k:null,holes:G.holes>i,water:G.poured&&!G.sep?waterColor(70,1):null});
+  else { s+=cupSVG(xs[i],70,k,m.e+' '+m.n+' (الداخلي)',{mat:k,holes:true}); s+='<text x="'+xs[i]+'" y="'+(top+118)+'" font-size="11" text-anchor="middle">الخارجي: '+m.n+'</text>'; }
+  if(G.poured&&!G.sep&&G.nested){ s+='<text x="'+xs[i]+'" y="'+(top+92)+'" font-size="12" text-anchor="middle">💧</text>'; }
+  if(G.meas[k]!=null&&G.sep) s+='<text x="'+xs[i]+'" y="'+(top+132)+'" font-size="11" text-anchor="middle" fill="#a0522d">عكارة '+G.meas[k]+'</text>'; });
+ if(G.holes&&G.holes<3) s+='<text x="320" y="290" font-size="13" text-anchor="middle">📍 دبّوس</text>';
+ $('#bench').innerHTML=s; $('#clk').innerHTML=G.t||'—'; }
+/* ===== الخطوات ===== */
+const obsLog=[]; function logObs(n,o){ obsLog.push([n,o]); report(); }
+function Stepper(host,steps,onEnter){ host=$(host); let cur=0;
+  host.innerHTML=steps.map((s,i)=>'<div class="stepbox'+(i===0?' cur':'')+'" id="st_'+i+'"><h4>'+s.t+'</h4><div class="btnrow">'+(s.acts||[]).map((a,j)=>'<button class="btn sm" type="button" data-j="'+j+'" disabled>'+a.l+'</button>').join('')+'</div><div class="obsrow"></div></div>').join('')+'<div class="note" id="stmsg">ابدأ بالخطوة 2.</div>';
+  const box=i=>$('#st_'+i);
+  function enter(i){ cur=i; $('#stN').textContent=i<steps.length?(i+2):'تمّت'; steps.forEach((s,k)=>{ const b=box(k); b.classList.toggle('cur',k===i); b.classList.toggle('done',k<i); $$('button.btn',b).forEach(x=>{ if(k!==i) x.disabled=true; else if(!x.dataset.used) x.disabled=false; }); }); if(onEnter) onEnter(i); }
+  function askObs(i){ const s=steps[i], o=$('.obsrow',box(i)); const order=LX.shuffle(s.obs.o.map((t,k)=>({t,k}))); o.innerHTML='<b>أدوّن ملاحظتي:</b> '+order.map(x=>'<button class="chip" type="button" data-k="'+x.k+'">'+x.t+'</button>').join('');
+    $$('.chip',o).forEach(c=>c.onclick=()=>{ if(+c.dataset.k===s.obs.a){ c.classList.add('on'); $$('.chip',o).forEach(x=>x.disabled=true); logObs(i+2,s.obs.o[s.obs.a]); msg(s.obs.why); enter(i+1); } else { c.classList.add('no'); msg('<b>انظر إلى الرسم والجدول مرة أخرى.</b>'); } }); }
+  steps.forEach((s,i)=>$$('button.btn',box(i)).forEach(btn=>btn.onclick=()=>{ const a=s.acts[+btn.dataset.j]; if(a.f(btn)===false) return; btn.disabled=true; btn.dataset.used=1; if(!s.manual && $$('button.btn',box(i)).every(x=>x.disabled)){ if(s.obs) askObs(i); else enter(i+1); } }));
+  function msg(h){ $('#stmsg').innerHTML=h; } enter(0);
+  return {msg,next:()=>{ const s=steps[cur]; if(s.obs) askObs(cur); else enter(cur+1); },box}; }
+function measure(k,host,done){ const v=T(k); G.meas[k]=v; table(); bench(); done&&done(); }
+const ST=Stepper('#steps',[
+ {t:'2. <b>أطبّق:</b> أضع عدّة ملاعق من التراب في الوعاء البلاستيكي، وأضع الفضلات البلاستيكية والورقية المختلفة، وأملؤه بالماء وأغطّيه.',acts:[{l:'🥄 ملاعق تراب',f:()=>{G.soil=5; bench();}},{l:'🗑 فضلات ورقية وبلاستيكية',f:()=>{G.scraps=true; bench();}},{l:'💧 املأ بالماء',f:()=>{G.water=true; bench();}},{l:'🧢 أغطّيه',f:()=>{G.cover=true; bench(); ST.msg('جهّزت «ماءً ملوّثًا» يشبه مياه الصرف السطحي بعد المطر: تراب، وفضلات طافية.');}}]},
+ {t:'3. <b>أجرّب:</b> أرجّ الوعاء قليلًا، وألاحظ التغيّر في الماء وأدوّن ملاحظاتي.',acts:[{l:'↔ رجّ الوعاء',f:()=>{G.shaken=true; G.t='<bdi>0 min</bdi>'; bench();}}],obs:{o:['أصبح الماء عكرًا بنّي اللون، وطفت الفضلات الخفيفة على سطحه','بقي الماء صافيًا تمامًا','اختفى التراب نهائيًّا','غاصت الفضلات البلاستيكية إلى القاع'],a:0,why:'انتشرت حبيبات التراب في الماء فصار <b>معلّقًا</b> عكرًا. ⭐ الماء العكر يحتوي جسيمات صلبة معلّقة تشتّت الضوء.'}},
+ {t:'4. <b>ألاحظ:</b> أترك الوعاء مدّة <bdi>(5 min)</bdi>، وألاحظ التغيّر في محتويات الوعاء وأدوّن ملاحظاتي.',acts:[{l:'⏱ انتظر 5 دقائق',f:()=>{G.settled=true; G.t='<bdi>5 min</bdi>'; bench(); measure('settle');}}],obs:{o:['ترسّبت الحبيبات الكبيرة في القاع، لكنّ الماء بقي عكرًا قليلًا والفضلات طافية','أصبح الماء صافيًا كماء الشرب','لم يتغيّر شيء أبدًا','تبخّر الماء'],a:0,why:'هذه طريقة <b>الترسيب</b>: الجاذبية تُنزل الحبيبات الثقيلة، لكنّ الدقيقة جدًّا تبقى معلّقة وقتًا طويلًا. (عكارة الوعاء الآن نحو <bdi>'+BASE.settle+'</bdi>).'}},
+ {t:'5. أثقب قاعدة <b>(3)</b> من الأكواب الورقية باستخدام الدبّوس.',manual:true,acts:[{l:'📍 اثقب الكوب التالي',f:(b)=>{ G.holes++; bench(); LX.toast('⚠ بحذر: الطرف الحادّ للدبّوس'); if(G.holes>=3){ b.disabled=true; b.dataset.used=1; ST.msg('ثُقبت قواعد الأكواب الثلاثة: الثقوب صغيرة لتسمح بمرور الماء ببطء.'); ST.next(); } return false; }}]},
+ {t:'6. <b>أطبّق:</b> أضع في الكوب الأوّل رملًا، وفي الثاني حصى، وفي الثالث فحمًا بسُمك <bdi>(3 cm)</bdi> لكلّ منها، وأكتب على كلّ كوب ما يحتويه.',acts:CUPS.map(k=>({l:MAT[k].e+' '+MAT[k].n+' <bdi>3 cm</bdi>',f:()=>{G.filled[k]=true; bench();}}))},
+ {t:'7. <b>أطبّق:</b> أضع كلّ كوب من الأكواب المثقوبة في آخر غير مثقوب، وأسمّي الأكواب بما يطابق اسم الكوب الداخلي فيها.',acts:[{l:'🥤 ضع كلّ كوب مثقوب في كوب آخر',f:()=>{G.nested=true; bench();}}]},
+ {t:'8. <b>أجرّب:</b> أضع في الأكواب الداخلية كمّيات متساوية من الماء الملوّث، وأحرص على عدم رجّ الوعاء.',acts:[{l:'🫗 اسكب <bdi>100 mL</bdi> في كلّ كوب (دون رجّ)',f:()=>{G.poured=true; bench(); ST.msg('لماذا كمّيات متساوية ودون رجّ؟ لأنّ كمّية الماء ودرجة تلوّثه <b>متغيّرات مضبوطة</b>: نثبّتها حتى تكون مادّة التنقية وحدها هي الفرق.');}}]},
+ {t:'9. أترك الأكواب لمدّة <bdi>(5 h)</bdi>، ثم أفصل الأكواب الداخلية عن الخارجية.',acts:[{l:'⏩ مرّت 5 ساعات',f:()=>{G.t='<bdi>5 h</bdi>'; bench();}},{l:'✋ افصل الأكواب',f:()=>{G.sep=true; bench();}}]},
+ {t:'10. <b>ألاحظ</b> الماء في الأكواب الخارجية، وأدوّن ملاحظاتي.',acts:[{l:'👀 لاحظ',f:()=>{}}],obs:{o:['الماء تحت الرمل والفحم أصفى بكثير من الماء تحت الحصى','الماء في الأكواب الثلاثة متشابه تمامًا','الماء تحت الحصى هو الأصفى','لم ينزل أيّ ماء من الأكواب'],a:0,why:'الحصى فراغاته كبيرة فيمرّ معه كثير من التراب الناعم.'}},
+ {t:'11. <b>أقارن</b> بين الماء في كلّ كوب من حيث اللون ووجود رواسب، وأدوّن ملاحظاتي. <span class="mini">(أقيس العكارة بالمصباح: كلّما قلّ الضوء النافذ زادت العكارة)</span>',acts:CUPS.map(k=>({l:'🔦 عكارة ماء '+MAT[k].n,f:()=>{measure(k);}})),obs:{o:['الرمل أقلّ عكارة، يليه الفحم ثم الحصى؛ والفحم الأفضل في إزالة اللون والرائحة','الحصى الأقلّ عكارة','جميعها بالعكارة نفسها','الفحم زاد الماء عكارة ولونًا'],a:0,why:'انظر الجدول والرسم البياني في قسم «أنظّم ملاحظاتي».'}},
+ {t:'12. <b>أستنتج:</b> ما الموادّ التي كانت أفضل في التنقية؟',acts:[{l:'💡 استنتج',f:()=>{}}],obs:{o:['الرمل للتخلّص من العكارة والرواسب، والفحم للتخلّص من اللون والرائحة؛ والأفضل الجمع بينها','الحصى وحده كافٍ','لا توجد مادّة تنقّي الماء','الترسيب وحده يعطي ماءً صالحًا للشرب'],a:0,why:'لكلّ مادّة دور: كلّ طريقة تتخلّص من نوع معيّن من الملوّثات.'}},
+ {t:'13. <b>أقارن</b> ملاحظاتي عن الأكواب الثلاثة بملاحظاتي عن الماء في الوعاء، بعد تركه <bdi>(5 min)</bdi> من دون تحريك.',acts:[{l:'⚖ قارن مع الترسيب',f:()=>{}}],obs:{o:['الترسيب وحده أقلّ فاعلية من الرمل والفحم، وأفضل قليلًا من الحصى','الترسيب أفضل من جميع الأكواب','الترسيب لم يغيّر شيئًا','الترسيب أزال اللون والرائحة تمامًا'],a:0,why:'إذن مثال الكتاب «أفضل الطرائق هي الترسيب» <b>لم تدعمه النتائج</b> في هذه المحاكاة: وهذه نتيجة علمية لها قيمتها أيضًا!'}}
+],i=>{ if(i===12){ ST.msg('🎉 أكملت الاستقصاء. انتقل إلى التحليل، ثم المختبر الحرّ ⭐.'); $('#free').hidden=false; $('#freeLock').hidden=true; buildLayers(); col(); report(); } });
+bench();
+/* ===== الجدول والرسم ===== */
+function table(){ const rows=[]; if(G.meas.settle!=null) rows.push(['🫙 الوعاء (ترسيب <bdi>5 min</bdi>)','بنّي فاتح عكر',BASE.settle,'كثيرة في القاع، والفضلات طافية','ترابية','—']);
+ CUPS.forEach(k=>{ if(G.meas[k]!=null){ const m=MAT[k]; rows.push([m.e+' '+m.n,m.col,G.meas[k],m.sed,k==='char'?'لا رائحة تقريبًا':(k==='sand'?'خفيفة':'ترابية'),m.flow]); } });
+ if(!rows.length) return; $('#dT').innerHTML=rows.map(r=>'<tr>'+r.map((v,i)=>'<td>'+(i===2?'<bdi>'+v+'</bdi>':v)+'</td>').join('')+'</tr>').join(''); chart(); report(); }
+G.meas.settle=null;
+const _m=measure; measure=function(k,h,d){ if(k==='settle'){ G.meas.settle=BASE.settle; table(); return; } _m(k,h,d); };
+function chart(){ const items=[['الماء قبل الترسيب',BASE.T,'#8a5a2b']]; if(G.meas.settle!=null) items.push(['ترسيب 5 min',BASE.settle,'#a0742a']); CUPS.forEach(k=>{ if(G.meas[k]!=null) items.push([MAT[k].n,G.meas[k],MAT[k].c==='#333'?'#444':MAT[k].c]); });
+ let s='<rect width="460" height="220" fill="#fff"/><line x1="40" y1="180" x2="450" y2="180" stroke="#888"/>'; const bw=360/items.length;
+ [0,25,50,75,100].forEach(v=>{ const y=180-v*1.5; s+='<line x1="40" x2="450" y1="'+y+'" y2="'+y+'" stroke="#eef0f4"/><text x="34" y="'+(y+4)+'" font-size="10" text-anchor="end">'+v+'</text>'; });
+ items.forEach((it,i)=>{ const x=60+i*bw, h=it[1]*1.5; s+='<rect x="'+x+'" y="'+(180-h)+'" width="'+(bw-24)+'" height="'+h+'" fill="'+it[2]+'" stroke="#555"/><text x="'+(x+(bw-24)/2)+'" y="'+(175-h)+'" font-size="11" text-anchor="middle">'+it[1]+'</text><text x="'+(x+(bw-24)/2)+'" y="198" font-size="11" text-anchor="middle">'+it[0]+'</text>'; });
+ s+='<text x="8" y="14" font-size="11" fill="#445">العكارة (وحدة)</text>'; $('#chart').innerHTML=s; }
+LX.quiz('#predQ',[{q:'أيّ مادّة تتوقّع أن تُعطي أصفى ماء (أقلّ عكارة)؟',o:['الرمل','الحصى','الفحم','الترسيب وحده'],a:0,lvl:2,noShuffle:true,hint:'فكّر في حجم الفراغات بين الحبيبات: كلّما صغرت الفراغات حُجزت جسيمات أدقّ.',why:'توقّعك جيّد. سنختبره الآن (حبيبات الرمل الصغيرة تترك فراغات ضيّقة تحجز التراب الناعم).'}]);
+/* ===== التحليل ===== */
+LX.sorter('#vars',{title:'صنّف المتغيّرات:',bins:[{id:'i',label:'المتغيّر المستقلّ',color:'#d9822b'},{id:'d',label:'المتغيّر التابع',color:'#2f6fd6'},{id:'c',label:'متغيّرات مضبوطة',color:'#0e9f8e'}],
+ items:[{t:'نوع مادّة التنقية (رمل، حصى، فحم)',bin:'i'},{t:'درجة نقاء الماء (اللون والعكارة والرواسب)',bin:'d'},{t:'كمّية الماء الملوّث في كلّ كوب',bin:'c'},{t:'سُمك الطبقة <bdi>3 cm</bdi>',bin:'c'},{t:'حجم الأكواب وعدد الثقوب',bin:'c'},{t:'زمن الترشيح <bdi>5 h</bdi>',bin:'c'}],
+ why:'المستقلّ: ما غيّرناه عمدًا. التابع: ما لاحظناه وقسناه. المضبوطة: ما ثبّتناه في جميع الأكواب.'});
+LX.quiz('#rank',[{q:'رتّب طرائق التنقية من الأفضل إلى الأقلّ في إزالة <b>العكارة</b> بحسب نتائجك:',o:['الرمل ← الفحم ← الترسيب ← الحصى','الحصى ← الترسيب ← الفحم ← الرمل','الترسيب ← الرمل ← الحصى ← الفحم','الفحم ← الحصى ← الرمل ← الترسيب'],a:0,lvl:2,why:'عكارة الرمل نحو <bdi>22</bdi>، والفحم نحو <bdi>30</bdi>، والترسيب نحو <bdi>58</bdi>، والحصى نحو <bdi>68</bdi>.'}]);
+LX.quiz('#concepts',[{q:'أيّ مفهوم يصف ما فعله <b>الوعاء الساكن</b>؟',o:['الترسيب','الترشيح','الامتزاز','التبخّر'],a:0,lvl:2,why:'هبوط الجسيمات الثقيلة بفعل الجاذبية = <b>الترسيب</b>.'},
+ {q:'أيّ مفهوم يصف ما فعله <b>الرمل والحصى</b>؟',o:['الترشيح','الترسيب','الامتزاز','التقطير'],a:0,lvl:2,why:'مرور الماء بين الحبيبات وحجز الجسيمات الأكبر من الفراغات = <b>الترشيح</b>.'},
+ {q:'⭐ أيّ مفهوم يصف ما فعله <b>الفحم</b> بالألوان والروائح؟',o:['الامتزاز: التصاق الجزيئات على سطح مسامات الفحم','الترسيب','الغليان','الذوبان'],a:0,lvl:3,why:'<b>الامتزاز</b> (Adsorption): التصاق الجزيئات على السطح، لا دخولها في المادّة.'}]);
+LX.open('#an',[
+ {q:'3. <b>أستنتج:</b> هل أشكال التلوّث جميعها يمكن التخلّص منها بهذه الطرائق؟ أفسّر استنتاجي.',lvl:3,a:'لا. يوجد أشكال متعدّدة ومعقّدة من التلوّث بالكائنات الحيّة الممرضة والموادّ الكيميائية السامّة وغيرها، وتحتاج هذه الأشكال من التلوّث إلى طرائق كيميائية وتقنية على درجة عالية من التعقيد والتخصّص للتخلّص من الملوّثات بأنواعها (دليل المعلم).<br>⭐ مثلًا: الأملاح الذائبة والسكّر لا تُحجز بالرمل لأنّها ذائبة على صورة جسيمات أصغر بكثير من الفراغات، والبكتيريا تمرّ من الرمل العادي؛ ولهذا كُتب في الملحوظة: الماء غير صالح للشرب.'},
+ {q:'4. <b>أصدر حكمًا</b> عمّا إذا توافقت نتائجي مع فرضيّتي أم لا.',lvl:3,a:'ستختلف الإجابات بحسب الفرضية (دليل المعلم). إن كانت فرضيّتك مثال الكتاب «أفضل طرائق تنقية المياه الملوّثة هي الترسيب» فالنتائج <b>لم تدعمها</b>: الترسيب أزال الحبيبات الكبيرة فقط، وكان الرمل والفحم أفضل منه.'},
+ {q:'5. <b>أفسّر</b> التوافق والاختلاف بين توقّعاتي ونتائجي.',lvl:3,a:'يضع الطلبة تفسيرات علمية للتوافق والاختلاف (دليل المعلم).<br>⭐ مثلًا: الترسيب يحتاج وقتًا أطول بكثير من <bdi>5 min</bdi> للجسيمات الدقيقة، والحصى فراغاته واسعة؛ أمّا الرمل فحبيباته صغيرة متقاربة. وقد تختلف نتائجك الحقيقية بسبب: حجم حبيبات الرمل، أو عدد الثقوب وحجمها، أو نزول حبيبات فحم سوداء في البداية (لذلك يُغسل الفحم قبل استخدامه).'}]);
+/* ===== المختبر الحرّ ===== */
+const LOPT={none:'— لا شيء —',grav:'🪨 حصى',sand:'🏖 رمل',char:'⬛ فحم',cot:'🧶 قطن/ قماش'};
+const LC={grav:'#9a9a94',sand:'#e3c58c',char:'#333',cot:'#f4f4f4'};
+let LY=['grav','sand','char','cot'], pouredF=false; const FS={};
+function buildLayers(){ $('#lys').innerHTML=[0,1,2,3].map(i=>'<div class="ly"><b>'+(i+1)+'</b><select data-i="'+i+'">'+Object.entries(LOPT).map(([k,v])=>'<option value="'+k+'"'+(LY[i]===k?' selected':'')+'>'+v+'</option>').join('')+'</select></div>').join('')+'<div class="mini">الطبقة 1 في الأعلى، والطبقة 4 في الأسفل.</div>'; $$('#lys select').forEach(s=>s.onchange=()=>{ LY[+s.dataset.i]=s.value; pouredF=false; col(); }); }
+function simF(){ const L=LY.filter(x=>x!=='none'); let Tv=100, Cv=1, F=1, clog=false, fines=false;
+ const firstSand=L.indexOf('sand'), firstGrav=L.indexOf('grav');
+ L.forEach((x,i)=>{ if(x==='grav'){ Tv*=0.7; F*=0.98; } if(x==='sand'){ Tv*=0.28; F*=0.45; } if(x==='char'){ Tv*=0.8; Cv*=0.25; F*=0.8; if(i===L.length-1) fines=true; } if(x==='cot'){ Tv*=0.85; F*=0.9; } });
+ if(firstSand>=0&&(firstGrav<0||firstSand<firstGrav)){ clog=true; F*=0.35; }
+ if(fines) Tv+=6;
+ if(!L.length){ Tv=100; Cv=1; F=1; }
+ return {Tv:Math.round(Tv),Cv,F,clog,fines,L}; }
+function col(){ const r=simF(); let s='<rect width="460" height="300" fill="#f7fafd"/><rect x="150" y="20" width="160" height="250" rx="10" fill="#fff" stroke="#888" stroke-width="2"/>';
+ const lys=LY.map((x,i)=>[x,i]).filter(a=>a[0]!=='none'); const H=180/Math.max(1,lys.length);
+ lys.forEach(([x],j)=>{ const y=70+j*H; s+='<rect x="154" y="'+y+'" width="152" height="'+(H-2)+'" fill="'+LC[x]+'"/>'; if(x==='grav') for(let q=0;q<10;q++) s+='<circle cx="'+(162+q*15)+'" cy="'+(y+H/2+(q%2)*6-3)+'" r="5" fill="#7d7d77"/>'; s+='<text x="320" y="'+(y+H/2+4)+'" font-size="12">'+LOPT[x]+'</text>'; });
+ s+='<path d="M215 270 L230 290 L245 270" fill="#bbb"/>';
+ if(pouredF){ s+='<rect x="154" y="24" width="152" height="44" fill="'+waterColor(100,1)+'" opacity=".85"/>'; s+='<rect x="190" y="292" width="80" height="8" fill="'+waterColor(r.Tv,r.Cv+0.3)+'"/><text x="80" y="290" font-size="12" text-anchor="middle">الماء الناتج</text><circle cx="80" cy="260" r="18" fill="'+waterColor(r.Tv,r.Cv+0.3)+'" stroke="#888"/>'; if(r.clog) s+='<text x="230" y="60" font-size="12" text-anchor="middle" fill="#c0392b">⚠ انسداد!</text>'; }
+ $('#col').innerHTML=s;
+ $('#gT').style.width=(pouredF?r.Tv:100)+'%'; $('#gC').style.width=(pouredF?Math.round(r.Cv*100):100)+'%'; $('#gF').style.width=(pouredF?Math.round(r.F*100):0)+'%';
+ if(!pouredF){ $('#colN').textContent='رتّب الطبقات ثم اضغط «صبّ الماء».'; return r; }
+ let n='عكارة الماء الناتج نحو <bdi>'+r.Tv+'</bdi> (كانت <bdi>100</bdi>). ';
+ if(!r.L.length) n='لا توجد طبقات! الماء نزل كما هو.';
+ else { if(r.clog) n+='<b>⚠ الرمل فوق الحصى (أو بلا حصى فوقه):</b> تتراكم الحبيبات الكبيرة على سطح الرمل فتسدّ فراغاته، فيبطؤ الماء جدًّا. ضع الحصى أوّلًا ليحجز الكبير. '; if(r.Cv>0.5) n+='اللون والرائحة ما زالا واضحين: تحتاج إلى <b>الفحم</b>. '; if(r.fines) n+='الفحم في الأسفل بلا طبقة تحته قد يُنزل حبيبات سوداء دقيقة: ضع تحته قطنًا أو رملًا. '; if(r.Tv<=20&&r.Cv<=0.3&&!r.clog&&!r.fines) n+='<b>🏆 تصميم ممتاز!</b> هذا قريب من ترتيب المرشّحات الحقيقية: حصى ← رمل ← فحم ← قطن.'; }
+ $('#colN').innerHTML=n;
+ if(r.Tv<=20&&r.Cv<=0.3&&!r.clog&&!r.fines) FS.best=1; if(r.clog) FS.clog=1; if(r.L.length===1&&r.L[0]==='char') FS.one=1;
+ const M=[['صمّم مرشّحًا عكارته <bdi>20</bdi> أو أقلّ، بلون ورائحة قليلين، ودون انسداد.',FS.best],['اكتشف ماذا يحدث إذا وضعت الرمل فوق الحصى.',FS.clog],['جرّب الفحم وحده: هل يكفي؟',FS.one],['اعرف هل يصبح الماء صالحًا للشرب بعد الترشيح.',FS.post]];
+ $('#mis').innerHTML='<b>🎯 المهمّات:</b><br>'+M.map((x,i)=>(x[1]?'✅ ':'⬜ ')+(i+1)+'. '+x[0]).join('<br>'); return r; }
+$('#pour').onclick=()=>{ pouredF=true; col(); };
+const POST={boil:'🔥 <b>الغليان</b> مدّة دقيقة على الأقلّ يقتل معظم البكتيريا والفيروسات، لكنّه لا يزيل الأملاح ولا الموادّ الكيميائية السامّة (بل يزيد تركيزها قليلًا بتبخّر جزء من الماء).',
+ cl:'🧴 <b>الكلور</b> بكمّيات محسوبة يقتل الكائنات الممرضة، وتستخدمه محطّات تنقية المياه وشبكات التوزيع. لكنّه لا يزيل العكارة؛ لذلك يُرشَّح الماء أوّلًا.',
+ salt:'🧂 <b>لا.</b> الأملاح ذائبة في الماء: جسيماتها أصغر بكثير من الفراغات بين حبيبات الرمل، فتمرّ معه. إزالتها تحتاج إلى <b>التقطير</b> أو <b>التحلية</b> (التناضح العكسي) كما في محطّات التحلية.',
+ lab:'🔬 لا يُحكم على صلاحية الماء للشرب بالعين! يُفحص في مختبرات متخصّصة (البكتيريا، والأملاح، والمعادن الثقيلة، والنترات…) وفق مواصفات قياسية. لذلك: <b>الماء الناتج من تجربتك غير صالح للشرب</b>، لكن يمكن استخدامه لريّ نباتات الزينة.'};
+$$('#post .chip').forEach(c=>c.onclick=()=>{ $$('#post .chip').forEach(x=>x.classList.toggle('on',x===c)); $('#postN').innerHTML=POST[c.dataset.v]; FS.post=1; col(); });
+LX.quiz('#qx',[{q:'⭐ لماذا يوضع الحصى فوق الرمل في المرشّحات، لا العكس؟',o:['ليحجز الحصى الجسيمات الكبيرة أوّلًا فلا ينسدّ الرمل الذي يحجز الدقيقة','لأنّ الحصى أخفّ من الرمل','لأنّ الرمل يذوب في الماء','لا فرق في الترتيب'],a:0,lvl:3,why:'الترتيب من الأخشن إلى الأنعم يمنع الانسداد ويطيل عمر المرشّح.'},
+ {q:'⭐ ماء فيه ملح ذائب وتراب. رشّحته بالرمل والفحم فأصبح صافيًا. ماذا بقي فيه على الأرجح؟',o:['الملح الذائب','التراب','لا شيء على الإطلاق','الفحم كلّه'],a:0,lvl:3,why:'الترشيح يفصل الموادّ الصلبة غير الذائبة فقط؛ أمّا الملح الذائب فيحتاج إلى التقطير أو التحلية.'}]);
+/* ===== التقرير ===== */
+LX.open('#rub',[{q:'قيّم عملك: هل حقّقت معايير الأداء الآتية؟ (اكتب «نعم» أو «لا» لكلّ معيار)',lvl:1,a:'1. صياغة الفرضية صياغة صحيحة.<br>2. تدوين الملاحظات بوضوح لاختبار الفرضية.<br>3. توزيع الأدوار بين أفراد المجموعة بصورة منتظمة.<br>4. مراعاة إجراءات السلامة والأمن في أثناء تنفيذ الاستقصاء.<br>5. تدوين النتائج بصورة واضحة ودقيقة.<br>6. التواصل مع المجموعات الأخرى بإيجابية.<br>7. تحقيق أهداف الاستقصاء.<br>(قائمة رصد من دليل المعلم)'}]);
+function report(){ if(!obsLog.length&&G.meas.settle==null) return; const m=CUPS.filter(k=>G.meas[k]!=null).map(k=>MAT[k].n+' <bdi>'+G.meas[k]+'</bdi>').join(' · ');
+ $('#report').innerHTML='<b>استقصاء علمي: تنقية الماء</b><br><b>الفرضية:</b> '+(($('#hyp').value.trim())||'أفضل طرائق تنقية المياه الملوّثة هي ترسيب الموادّ الموجودة فيها.')+'<br><b>المتغيّر المستقلّ:</b> نوع مادّة التنقية · <b>التابع:</b> درجة نقاء الماء · <b>المضبوطة:</b> كمّية الماء، سُمك الطبقة <bdi>3 cm</bdi>، الأكواب، زمن الترشيح.<br><b>العكارة:</b> قبل <bdi>100</bdi>'+(G.meas.settle!=null?' · ترسيب <bdi>'+G.meas.settle+'</bdi>':'')+(m?' · '+m:'')+(obsLog.length?'<br>'+obsLog.map(r=>'الخطوة '+r[0]+': '+r[1]).join('<br>'):'')+'<br><span class="mini">⚠ الماء الناتج غير صالح للشرب.</span>'; }
+$('#hyp').oninput=report;
+$('#printBtn').onclick=()=>window.print();
+LX.init();
+</script>
+</body>
+</html>
