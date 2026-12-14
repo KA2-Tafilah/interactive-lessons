@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 3: التأكسد والاختزال والخلايا الجلفانية | كيمياء التاسع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
+
+.lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+sub,sup{font-size:.72em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.chips .lbl{font-size:13px;color:var(--muted);align-self:center;margin-inline-end:4px}
+.mini{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:700}
+.pill.g{background:var(--ok-soft);color:var(--ok)}.pill.b{background:#e8f0ff;color:var(--base)}.pill.r{background:var(--bad-soft);color:var(--bad)}.pill.y{background:#fff4d6;color:#8a6100}
+input[type=range]{width:100%;accent-color:var(--teal)}
+/* خطوات المعادلة الأيونية */
+.ion-steps{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.ion-steps .row{direction:ltr;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:20px;line-height:2;min-height:44px}
+.ion-steps .row s{color:var(--bad);text-decoration-thickness:2px}
+.ion-steps .row .ox{color:#c0392b;font-weight:700}.ion-steps .row .rd{color:#1f6fb2;font-weight:700}
+.ion-steps .cap{text-align:center;font-size:14px;color:var(--muted);min-height:42px}
+/* باني أنصاف التفاعلات */
+.hrb{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;margin:10px 0}
+.hrb .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;direction:ltr;font-family:"Cambria Math","Times New Roman",serif;font-size:20px}
+.hrb .eb{display:inline-flex;align-items:center;gap:3px;border:1.5px dashed #c0392b;border-radius:10px;padding:2px 6px;background:#fff6f5;color:#c0392b}
+.hrb .eb.off{opacity:.35}
+.hrb .eb button,.hrb .mul button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;line-height:1;padding:0}
+.hrb .q{margin-top:6px}
+.hrb .ch{display:flex;justify-content:space-around;font-size:14px;direction:rtl;margin-top:6px}
+.hrb .ch b{font-family:"Segoe UI",Arial,sans-serif}
+.hrb .ch .ok{color:var(--ok)}.hrb .ch .no{color:var(--bad)}
+.mul{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:10px;padding:2px 6px;background:#f7f9fd;font-family:"Segoe UI",Arial,sans-serif;font-size:15px}
+/* سلسلة النشاط */
+.series{display:flex;flex-direction:column;align-items:stretch;gap:3px;max-width:280px;margin:8px auto}
+.series .s{display:flex;justify-content:space-between;align-items:center;padding:5px 12px;border-radius:8px;color:#123;font-weight:700;background:#e9f3ff;border:1px solid #c9dcf3;cursor:pointer;transition:.25s;touch-action:manipulation}
+.series .s .sym{font-family:"Segoe UI",Arial,sans-serif;direction:ltr}
+.series .s.an{background:#ffe1dc;border-color:#e59b8f}.series .s.ca{background:#dcf0ff;border-color:#86b9e0}
+.series .s.off{opacity:.45;cursor:default}
+.series .top,.series .bot{text-align:center;font-size:13px;font-weight:800;border-radius:8px;padding:3px}
+.series .top{background:#ffd6e7;color:#9b1d55}.series .bot{background:#d6f1ff;color:#0a5b85}
+.vbar{height:16px;border-radius:99px;background:#eef2f8;overflow:hidden;margin:6px 0}
+.vbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7ed3a3,#2e9a6a,#1d6b8f);transition:width .5s}
+/* المحاكي */
+.metals{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:6px 0}
+.metals button{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:6px 2px;cursor:pointer;font-weight:700;font-family:"Segoe UI",Arial,sans-serif;line-height:1.2;touch-action:manipulation}
+.metals button small{display:block;font-weight:500;font-size:11px;color:var(--muted);font-family:inherit}
+.metals button.a{border-color:#d35400;background:#fff1e8}.metals button.c{border-color:#1f6fb2;background:#e8f3ff}
+.hot{cursor:pointer}
+.hot:hover{opacity:.85}
+.eqs .eq{margin:6px 0}
+.tag-an{color:#c0392b;font-weight:800}.tag-ca{color:#1f6fb2;font-weight:800}
+table.data select.pick{font-size:14px}
+.ladder{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.rung{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff;cursor:pointer;min-height:38px}
+.rung.ok{border-color:var(--ok);background:var(--ok-soft)}.rung.no{border-color:var(--bad);background:var(--bad-soft)}
+.rung .k{font-weight:800;font-family:"Segoe UI",Arial,sans-serif;direction:ltr}
+.rung .p{font-size:12px;color:var(--muted);min-width:70px}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">كيمياء التاسع · الفصل الثاني · الوحدة 4: الكيمياء الكهربائية</div><div class="ttl">الدرس 3: التأكسد والاختزال والخلايا الجلفانية</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 4 · الدرس الأول · كتاب الطالب ص 37 إلى 58</div>
+  <h1>التأكسد والاختزال والخلايا الجلفانية <span class="en" style="color:#cfe3ff">Oxidation-Reduction and Galvanic Cells</span></h1>
+  <p><b>الفكرة الرئيسة:</b> توصَف المادّة بأنّها مُتأكسدة أو مُختزَلة بالاعتماد على إضافة الأكسجين إليها أو نزعه منها، أو فَقْد الإلكترونات أو اكتسابها، ويُسمّى التفاعل الحاصل تفاعل التأكسد والاختزال. يحدث هذا التفاعل في الخلية الجلفانية أيضًا؛ حيث تتحوّل فيها الطاقة الكيميائية إلى طاقة كهربائية.</p>
+  <div class="tags"><span class="tag">🔁 الجزء 1: التأكسد والاختزال</span><span class="tag">🔋 الجزء 2: الخلايا الجلفانية وتطبيقاتها</span><span class="tag">⚡ مختبر الخلية الجلفانية</span><span class="tag">📝 ورقتا عمل ومراجعة الدرس</span><span class="tag">⭐ إثراء لطلبة التميّز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-width="4"><rect x="22" y="20" width="56" height="70" rx="8"/><path d="M40 12h20M52 32 40 56h14l-6 22 14-28H48z"/></g></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: التأكسد والاختزال<small>الأكسجين، الإلكترونات، أنصاف التفاعلات، العاملان المؤكسد والمختزل</small></button><button type="button" data-p="p2">الجزء 2: الخلايا الجلفانية وتطبيقاتها<small>الخلية البسيطة، القنطرة الملحية، فرق الجهد، البطاريات، خلية الوقود، المراجعة</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc">
+  <a href="#a0">مدخل الوحدة</a><a href="#a1">مدخل الدرس</a><a href="#a2">بالاعتماد على الأكسجين</a><a href="#a3">بالاعتماد على الإلكترونات</a><a href="#a4">أنصاف التفاعلات</a><a href="#a5">المؤكسد والمختزل</a><a href="#ws1">ورقة العمل 1</a><a href="#a6">خلاصة الجزء 1</a>
+</nav>
+
+<section class="sec" id="a0">
+  <h2><span class="num">1</span>الوحدة 4: الكيمياء الكهربائية <span class="en">Electrochemistry</span> <span class="book">ص 37 – 38</span></h2>
+  <div class="note">🖼 <b>أتأمّل الصورة</b> <span class="book">ص 37</span>: ازداد استخدام السيارات الكهربائية ازديادًا ملحوظًا عالميًّا، وقد نتج ذلك من تطوّر صناعة البطاريات اللازمة لتشغيلها كبطارية أيون الليثيوم كما في صورة الوحدة. فما نوع التفاعلات التي تحدث فيها وتؤدّي إلى إنتاج تيار كهربائي؟ وهل يمكن استخدام البطارية في إحداث تفاعلات يمكن توظيفها والاستفادة منها؟</div>
+  <div id="picQ"></div>
+  <div class="grid2">
+    <div class="term"><b>💡 الفكرة العامّة</b> <span class="book">ص 38</span><br>تُعدّ تفاعلات التأكسد والاختزال شائعة في الطبيعة وضرورية في الصناعة، وتتضمّن انتقال الإلكترونات من المادّة التي تتأكسد إلى المادّة التي تُختزَل، ويصاحب ذلك إنتاج طاقة كهربائية أو استهلاكها.</div>
+    <div class="term"><b>🗺 مخطّط الوحدة</b> <span class="book">دليل المعلم ص 38</span><br><b>التأكسد والاختزال والخلايا الكهركيميائية</b>:<br>• <b>التأكسد والاختزال:</b> المفهوم، العامل المؤكسد والعامل المختزل، كتابة المعادلة.<br>• <b>الخلايا الجلفانية:</b> مكوّناتها ومبدأ عملها، تطبيقات عملية لها. <span class="pill y">هذا الدرس</span><br>• <b>خلايا التحليل الكهربائي:</b> مكوّناتها ومبدأ عملها، تطبيقات عملية لها. <span class="pill b">الدرس القادم</span></div>
+  </div>
+  <div class="terms">
+    <div class="term"><b>📘 الدرس الأول:</b> التأكسد والاختزال والخلايا الجلفانية.</div>
+    <div class="term"><b>📗 الدرس الثاني:</b> خلايا التحليل الكهربائي: تُستخدَم الطاقة الكهربائية في إحداث تفاعل التأكسد والاختزال، ويمكن توظيفها في مجالات عدّة، منها الطلاء الكهربائي واستخلاص بعض الفلزات من خاماتها.</div>
+  </div>
+  <h3>🧪 قبل أن تبدأ: التجربة الاستهلالية</h3>
+  <p>هل تستطيع ليمونة أن تُضيء مصباحًا؟ نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D8%B3%D8%AA%D9%87%D9%84%D8%A7%D9%84%D9%8A%D8%A9%20-%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D9%84%D9%8A%D9%85%D9%88%D9%86.html"><b>التجربة الاستهلالية: بطارية الليمون</b></a> <span class="book">ص 39</span> في المختبر الافتراضي، ثم عُد إلى الدرس؛ فأسئلتها تمهّد لكلّ ما سيأتي.</p>
+  <div class="note">🧠 <b>القضايا المشتركة: التفكير (التأمّل والتساؤل)</b> <span class="book">دليل المعلم ص 37</span>: التأمّل والتساؤل من عمليات التفكير المهمّة؛ فملاحظة العالم جلفاني أنّ ساق الضفدع تنتفض عندما وضع فيها قطبين فلزّيين مختلفين متّصلين بسلك دفعته إلى مزيد من التجارب، التي كانت الخطوات الأولى لاختراع البطاريات.</div>
+  <h3>🎯 مشروع الوحدة <span class="book">دليل المعلم ص 38</span></h3>
+  <div class="grid2">
+    <div class="term"><b>المهمّة 1:</b> إعداد عرض تقديمي يتضمّن مخطّطًا زمنيًّا لتطوّر البطاريات مدعّمًا بالصور عبر البحث في مصادر المعرفة المتوافرة، ثم أعرضه على معلّمي/معلّمتي وزملائي/زميلاتي.</div>
+    <div class="term"><b>المهمّة 2:</b> تصميم لوحة جدارية تتضمّن المفاهيم المرتبطة بتفاعلات التأكسد والاختزال والخلايا الكهركيميائية، مستعينًا بمخطّط الوحدة، ثم أعرضها على معلّمي/معلّمتي وزملائي/زميلاتي.</div>
+  </div>
+  <p class="mini">يعتمد تقييم العمل على دقّته العلمية وجمالية تنسيقه وعرضه.</p>
+</section>
+
+<section class="sec" id="a1">
+  <h2><span class="num">2</span>مدخل الدرس <span class="book">ص 40</span></h2>
+  <h3>نتاجات التعلّم</h3>
+  <ul>
+    <li>أوضّح مفهوم كلّ من: التأكسد، الاختزال، العامل المختزل، العامل المؤكسد، المصعد، المهبط.</li>
+    <li>أميّز من المعادلة الكيميائية المادّة التي تأكسدت والتي اختُزلت.</li>
+    <li>أتعرّف أنواع الخلايا الكهركيميائية وتحوّلات الطاقة فيها.</li>
+    <li>أصمّم خلية جلفانية، ثمّ أحدّد أجزاءها ومبدأ عملها.</li>
+    <li>أكتب معادلات كيميائية تمثّل التفاعلات نصف الخلوية والتفاعل الكلّي الذي يحدث في الخلية.</li>
+    <li>أستقصي أثر تفاوت الفلزات في نشاطها على فرق الجهد الكهربائي المتولّد في الخلية.</li>
+    <li>أتعرّف بعض تطبيقات الخلايا الجلفانية في الحياة اليومية.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> التأكسد <span class="en">Oxidation</span> · الاختزال <span class="en">Reduction</span> · تفاعلات التأكسد والاختزال <span class="en">Oxidation–Reduction Reactions</span> · نصف تفاعل التأكسد <span class="en">Half Oxidation Reaction</span> · نصف تفاعل الاختزال <span class="en">Half Reduction Reaction</span> · العامل المؤكسد <span class="en">Oxidizing Agent</span> · العامل المختزل <span class="en">Reducing Agent</span> · الخلايا الكهركيميائية <span class="en">Electrochemical Cells</span> · الخلايا الجلفانية <span class="en">Galvanic Cells</span> · القطب <span class="en">Electrode</span> · المصعد <span class="en">Anode</span> · المهبط <span class="en">Cathode</span> · خلية الوقود <span class="en">Fuel Cell</span></p>
+  <div class="grid2">
+    <div class="term"><b>🔁 الربط بالمعرفة السابقة</b> <span class="book">دليل المعلم ص 40</span><div id="prevQ"></div></div>
+    <div class="term"><b>🔥 مفهوم التأكسد والاختزال</b> <span class="book">ص 40 · الشكل 1</span><br>تُعدّ تفاعلات التأكسد والاختزال من التفاعلات المألوفة في حياتنا اليومية؛ فصدأ الحديد، واحتراق الفحم كما في الشكل (1)، وتحوّل لون قطعة تفّاح إلى اللون البنّي، ما هي إلا أمثلة على تفاعلات التأكسد والاختزال. <b>فما التأكسد؟ وما الاختزال؟ وما تفاعل التأكسد والاختزال؟</b><div id="introQ"></div></div>
+  </div>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">3</span>مفهوم التأكسد والاختزال بالاعتماد على الأكسجين <span class="en">Oxidation-Reduction Concept depending on Oxygen</span> <span class="book">ص 40 – 41</span></h2>
+  <p>اعتمد الكيميائيون قديمًا مفهوم التأكسد إشارةً إلى تفاعل العنصر مع الأكسجين، مُنتِجًا أكسيد العنصر؛ فمثلًا، يتفاعل فلزّ النحاس <span class="chem">Cu</span> مع غاز الأكسجين <span class="chem">O<sub>2</sub></span> فيُنتِج أكسيد النحاس <span class="chem">CuO (II)</span>:</p>
+  <div class="eq"><span class="f">2Cu<sub>(s)</sub> + O<sub>2(g)</sub> → 2CuO<sub>(s)</sub></span></div>
+  <p>وبهذا، فإنّ فلزّ النحاس <span class="chem">Cu</span> قد تحوّل بعد التفاعل إلى أكسيد النحاس <span class="chem">CuO (II)</span>؛ أي أنّ <span class="chem">Cu</span> قد تأكسد.</p>
+  <p>تُعدّ تفاعلات التنافس على الأكسجين أيضًا من تفاعلات التأكسد والاختزال، كما في تفاعل فلزّ الخارصين <span class="chem">Zn</span> مع أكسيد النحاس <span class="chem">CuO (II)</span>:</p>
+  <div class="eq"><span class="f">CuO<sub>(s)</sub> + Zn<sub>(s)</sub> <span style="font-size:.8em">—Δ→</span> ZnO<sub>(s)</sub> + Cu<sub>(s)</sub></span></div>
+  <p>يتّضح أنّ فلزّ الخارصين <span class="chem">Zn</span> اتّحد مع الأكسجين، فنتج منه أكسيد الخارصين <span class="chem">ZnO</span>؛ لذلك توصف عملية اتّحاد العنصر (أو المركّب) بالأكسجين أنّها <span class="kw">تأكسُد</span> <span class="en">Oxidation</span>. في حين تُبيّن المعادلة أنّ أكسيد النحاس <span class="chem">CuO (II)</span> تحوّل إلى <span class="chem">Cu</span> وذلك بنزع الأكسجين منه، وهذا يعني اختزال الأيون <span class="chem">Cu<sup>2+</sup></span>؛ لذلك توصف عملية نزع الأكسجين من المركّب أنّها <span class="kw">اختزال</span> <span class="en">Reduction</span>.</p>
+  <p>ألاحظ من التفاعل السابق وجود مادّتين: إحداهما تتأكسد والأخرى تُختزَل بالتفاعل نفسه، ويُطلَق على هذا النوع من التفاعلات <span class="kw">تفاعلات التأكسد والاختزال</span> <span class="en">Oxidation–Reduction Reactions</span>.</p>
+
+  <h3>🧲 متتبّع الأكسجين: من كسب الأكسجين؟ ومن فقده؟</h3>
+  <p class="mini">اختر تفاعلًا، ثم انقر المادّة المتفاعلة التي <b>تأكسدت</b> (اتّحدت بالأكسجين)، ثم المادّة التي <b>اختُزلت</b> (نُزع منها الأكسجين). الأكسجين المنتقل يظهر باللون الأحمر.</p>
+  <div class="chips" id="oxC"></div>
+  <div class="lab2 lab">
+    <div><div class="eq" id="oxEq" style="font-size:19px;min-height:52px"></div><div class="chips" id="oxPick"></div></div>
+    <div class="term" id="oxOut" style="min-height:110px">اختر تفاعلًا.</div>
+  </div>
+
+  <div class="term" style="background:#fffaf0;border-color:#f0d49a"><b>📌 المثال 1</b> <span class="book">ص 41</span>: يُستخدم تفاعل الثيرمايت في لحام السكك الحديدية؛ إذ ينتج من هذا التفاعل كمّية كبيرة من الطاقة الحرارية الكافية لصهر الحديد، ما يتيح صبّ الحديد المصهور مباشرة في الشقوق في مسار سكّة الحديد. والثيرمايت هو تفاعل أكسيد الحديد <span class="chem">Fe<sub>2</sub>O<sub>3</sub> (III)</span> مع فلزّ الألمنيوم <span class="chem">Al</span> مُنتجًا أكسيد الألمنيوم <span class="chem">Al<sub>2</sub>O<sub>3</sub></span> وفلزّ الحديد <span class="chem">Fe</span>. أحدّد المادّة التي تأكسدت والمادّة التي اختُزلت في المعادلة:
+    <div class="eq"><span class="f">Fe<sub>2</sub>O<sub>3(s)</sub> + 2Al<sub>(s)</sub> → 2Fe<sub>(l)</sub> + Al<sub>2</sub>O<sub>3(s)</sub></span></div>
+    <div id="ex1"></div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 41</span>: أحدّد المادّة التي تأكسدت وتلك التي اختُزلت في معادلة تفاعل أكسيد الحديد <span class="chem">Fe<sub>2</sub>O<sub>3</sub> (III)</span> مع الكربون <span class="chem">C</span>: <span class="chem">2Fe<sub>2</sub>O<sub>3(s)</sub> + 3C<sub>(s)</sub> → 4Fe<sub>(l)</sub> + 3CO<sub>2(g)</sub></span></div><div id="chk1"></div></div>
+  <div class="note">📜 <b>معلومة إضافية</b> <span class="book">دليل المعلم ص 41</span>: استُخدم مصطلح التأكسد في وقت مبكّر من تاريخ الكيمياء عندما لاحظ العلماء أنّ تفاعلات الاحتراق جميعها يتّحد فيها العنصر مع الأكسجين، فيقال إنّه تأكسد. أمّا عندما يُنزَع الأكسجين من مركّب لتكوين العنصر كما في استخلاص الفلزات من خاماتها، مثل استخلاص الحديد من أكسيد الحديد (III)، فاستُخدم مصطلح الاختزال (التقليل)؛ لأنّ كمّية كبيرة من خام الفلزّ تؤدّي عادة إلى الحصول على كمّية أقلّ بكثير من الفلزّ.</div>
+  <div class="elite"><b>⭐ أين يقصر تعريف الأكسجين؟</b> يحترق المغنيسيوم في غاز الكلور فيتكوّن كلوريد المغنيسيوم <span class="chem">Mg + Cl<sub>2</sub> → MgCl<sub>2</sub></span>. لا أكسجين هنا إطلاقًا، ومع ذلك يحدث للمغنيسيوم <b>الشيء نفسه تمامًا</b> الذي يحدث له عند احتراقه في الأكسجين: يتحوّل من ذرّة متعادلة <span class="chem">Mg</span> إلى أيون <span class="chem">Mg<sup>2+</sup></span>. هذا ما دفع العلماء إلى تعريف أعمّ يعتمد على <b>الإلكترونات</b> لا على الأكسجين. تابع القسم التالي.</div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">4</span>مفهوم التأكسد والاختزال بالاعتماد على انتقال الإلكترونات <span class="en">Oxidation-Reduction Concept Depending on Electrons Transfer</span> <span class="book">ص 42 – 43</span></h2>
+  <p>تصف التفاعلات السابقة التأكسد على أنّه اتّحاد العنصر أو المركّب مع الأكسجين، في حين يصف الاختزال نزع الأكسجين من المركّب. ولكن، <b>هل تفاعلات التأكسد والاختزال كلّها تتضمّن التفاعل مع الأكسجين؟</b> للإجابة عن هذا السؤال، أنظر إلى معادلة تفاعل فلزّ الخارصين مع أكسيد النحاس <span class="chem">CuO (II)</span> خطوة خطوة:</p>
+  <div class="ion-steps">
+    <div class="row" id="isRow"></div>
+    <div class="cap" id="isCap"></div>
+    <div class="btnrow" style="justify-content:center"><button class="btn sm ghost" id="isPrev" type="button">→ السابق</button><button class="btn sm" id="isNext" type="button">الخطوة التالية ←</button></div>
+  </div>
+  <p>وبهذا، فإنّ أيون النحاس <span class="chem">Cu<sup>2+</sup></span> قد اكتسب إلكترونين لتكوين ذرّة نحاس <span class="chem">Cu</span> ويوصف أيون النحاس <span class="chem">Cu<sup>2+</sup></span> أنّه اختُزل، في حين فقدت ذرّة الخارصين <span class="chem">Zn</span> إلكترونين وتكوّن أيون الخارصين <span class="chem">Zn<sup>2+</sup></span>، فتوصف ذرّة الخارصين <span class="chem">Zn</span> أنّها تأكسدت. وبات يُنظَر إلى <span class="kw">التأكسد</span> على أنّه <b>فَقْد الإلكترونات في أثناء التفاعل</b>، أمّا <span class="kw">الاختزال</span> فهو <b>اكتساب الإلكترونات في أثناء التفاعل</b>. والتأكسد والاختزال عمليّتان متلازمتان، لا يمكن حدوث إحداهما دون الأخرى.</p>
+
+  <h3>🎬 شاهد الإلكترونات وهي تنتقل</h3>
+  <div class="lab2 lab">
+    <svg id="etSvg" viewBox="0 0 360 200" class="svgbox"></svg>
+    <div>
+      <div class="btnrow"><button class="btn sm" id="etGo" type="button">▶ شغّل التفاعل</button><button class="btn sm ghost" id="etRst" type="button">↺ من جديد</button></div>
+      <div class="term" id="etOut" style="min-height:120px">ذرّة خارصين متعادلة <span class="chem">Zn</span> تقترب من أيون نحاس <span class="chem">Cu<sup>2+</sup></span> في المحلول. ماذا سيحدث؟</div>
+    </div>
+  </div>
+  <div class="note">🧠 <b>للحفظ:</b> «<b>فَقْدٌ = تأكسد، كَسْبٌ = اختزال</b>». المادّة التي <b>تفقد</b> الإلكترونات تزداد شحنتها نحو الموجب (<span class="chem">Zn → Zn<sup>2+</sup></span>)، والتي <b>تكتسبها</b> تقلّ شحنتها (<span class="chem">Cu<sup>2+</sup> → Cu</span>).</div>
+  <div class="warn">⚠ <b>أخطاء شائعة</b> <span class="book">دليل المعلم ص 43 – 44</span>:<br>• يعتقد بعض الطلبة أنّ هناك تفاعلات، مثل تفاعل الاحتراق، تتأكسد فيه المادّة المحترقة دون حدوث اختزال. والصحيح أنّ الاحتراق تفاعل مع الأكسجين تتأكسد فيه المادّة المحترقة ويُختزَل الأكسجين؛ فعند حرق شريط المغنيسيوم تفقد ذرّة المغنيسيوم إلكترونين تكتسبهما ذرّة أكسجين.<br>• يعتقد بعض الطلبة أنّه خلال تفاعل التأكسد والاختزال تنتقل الشحنات الموجبة أو السالبة من مادّة متفاعلة إلى أخرى. والصحيح أنّ <b>الإلكترونات</b> هي التي تنتقل من المادّة التي تتأكسد إلى المادّة التي تُختزَل، أمّا شحنة الأيون البسيط فتحدّدها العلاقة بين عدد البروتونات وعدد الإلكترونات فيه.</div>
+  <div id="defQ"></div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">5</span>نصف تفاعل التأكسد ونصف تفاعل الاختزال <span class="en">Half Reactions</span> <span class="book">ص 43 – 44</span></h2>
+  <p>تُسمّى المعادلة التي تظهر فيها الإلكترونات جهة الموادّ المتفاعلة <span class="kw">نصف تفاعل الاختزال</span> <span class="en">Half Reduction Reaction</span>، أمّا المعادلة التي تظهر فيها الإلكترونات جهة الموادّ الناتجة، فتُسمّى <span class="kw">نصف تفاعل التأكسد</span> <span class="en">Half Oxidation Reaction</span>.</p>
+  <p>يتّضح ممّا سبق أنّ ذرّة الخارصين <span class="chem">Zn</span> فقدت إلكترونين واكتُسبا من أيون النحاس <span class="chem">Cu<sup>2+</sup></span>، وهذا يعني أنّ <b>عدد الإلكترونات المفقودة في نصف تفاعل التأكسد يساوي عدد الإلكترونات المكتسبة في نصف تفاعل الاختزال</b>؛ لذلك لا تُكتَب الإلكترونات في معادلة تفاعل التأكسد والاختزال.</p>
+
+  <div class="term" style="background:#fffaf0;border-color:#f0d49a"><b>📌 المثال 2</b> <span class="book">ص 43</span>: أحدّد المادّة التي تتأكسد وتلك التي تُختزَل في معادلة التفاعل: <span class="chem">Zn<sub>(s)</sub> + Ni<sup>2+</sup><sub>(aq)</sub> → Zn<sup>2+</sup><sub>(aq)</sub> + Ni<sub>(s)</sub></span><br><span class="mini">ابنِ نصفَي التفاعل بنفسك: أضف عدد الإلكترونات المناسب إلى الجهة الصحيحة حتى تتساوى الشحنة في الطرفين، ثم حدّد نوع كلّ نصف.</span>
+    <div id="hb2a"></div><div id="hb2b"></div>
+  </div>
+
+  <div class="term" style="background:#fffaf0;border-color:#f0d49a"><b>📌 المثال 3</b> <span class="book">ص 44</span>: يتفاعل فلزّ الألمنيوم <span class="chem">Al</span> مع أيونات الفضّة <span class="chem">Ag<sup>+</sup></span> وَفقًا للمعادلة: <span class="chem">Al<sub>(s)</sub> + 3Ag<sup>+</sup><sub>(aq)</sub> → Al<sup>3+</sup><sub>(aq)</sub> + 3Ag<sub>(s)</sub></span>. أكتب نصف تفاعل التأكسد ونصف تفاعل الاختزال.
+    <div id="hb3a"></div><div id="hb3b"></div>
+    <p class="mini" style="margin-top:8px"><b>والآن الخطوة الذكيّة:</b> ذرّة <span class="chem">Al</span> واحدة تفقد ثلاثة إلكترونات، وكلّ أيون <span class="chem">Ag<sup>+</sup></span> يكتسب إلكترونًا واحدًا. اضرب كلّ نصف في العدد المناسب حتى تتساوى الإلكترونات المفقودة والمكتسبة، فتحصل على المعادلة الكلّية.</p>
+    <div id="cmb3"></div>
+  </div>
+  <div class="term"><b>📌 مثال إضافي</b> <span class="book">دليل المعلم ص 44</span>: يتفاعل فلزّ الألمنيوم <span class="chem">Al</span> مع أيونات النحاس <span class="chem">Cu<sup>2+</sup></span> وَفقًا للمعادلة <span class="chem">2Al<sub>(s)</sub> + 3Cu<sup>2+</sup><sub>(aq)</sub> → 2Al<sup>3+</sup><sub>(aq)</sub> + 3Cu<sub>(s)</sub></span>. لماذا ظهر المعاملان 2 و3؟ وازن الإلكترونات بنفسك:<div id="cmbX"></div></div>
+
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 44</span>: هل أيون النحاس <span class="chem">Cu<sup>2+</sup></span> يتأكسد أم يُختزَل وَفقًا لنصف التفاعل الآتي؟ أفسّر إجابتي. <span class="chem">Cu<sup>2+</sup><sub>(aq)</sub> + e<sup>−</sup> → Cu<sup>1+</sup><sub>(aq)</sub></span></div><div id="chk2"></div></div>
+
+  <h3>🗂 صنّف أنصاف التفاعلات</h3>
+  <div id="sortHalf"></div>
+
+  <div class="note">🔎 <b>أبحث</b> <span class="book">ص 44</span>: في مصادر المعرفة المناسبة عن مفهومَي التأكسد والاختزال وَفقًا لإضافة الهيدروجين إلى العنصر أو نزعه، وكذلك وَفقًا للتغيّر في عدد التأكسد، ثم أكتب تقريرًا أناقش فيه زملائي/زميلاتي في الصفّ.<br><span class="mini"><b>للمقارنة بعد بحثك (دليل المعلم):</b> يصاحب التأكسد نقص في عدد ذرّات الهيدروجين، ويصاحب الاختزال زيادة في عدد ذرّات الهيدروجين.</span></div>
+  <div class="note">🎬 <b>أستخدم برنامج صانع الأفلام</b> <span class="en">Movie Maker</span> <span class="book">ص 43</span>: وأصمّم فيلمًا أخصّ فيه تعريف التأكسد والاختزال وَفقًا لتغيّر الأكسجين والإلكترونات وكسبها وفقدها، ثمّ أناقش فيها زملائي/زميلاتي.</div>
+  <div class="elite"><b>⭐ أعداد التأكسد: التعريف الأشمل</b> <span class="book">دليل المعلم ص 46 · إضاءة</span><br>لا تقتصر تفاعلات التأكسد والاختزال على تكوين مركّبات أيونية؛ ففي تفاعل <span class="chem">H<sub>2</sub> + Cl<sub>2</sub> → 2HCl</span> لا تنتقل الإلكترونات انتقالًا كاملًا، بل تُزاح الإلكترونات المشتركة نحو الكلور (الأعلى سالبية كهربائية). لذلك ابتكر العلماء <b>عدد التأكسد</b>: شحنة افتراضية نعطيها للذرّة كأنّ الروابط كلّها أيونية. قواعده الأساسية:<br>① العنصر الحرّ عدد تأكسده صفر (<span class="chem">Zn, O<sub>2</sub>, Cl<sub>2</sub></span>). ② الأيون البسيط عدد تأكسده = شحنته (<span class="chem">Cu<sup>2+</sup></span> → <bdi>+2</bdi>). ③ الأكسجين غالبًا <bdi>−2</bdi>، والهيدروجين غالبًا <bdi>+1</bdi>. ④ مجموع أعداد التأكسد في المركّب المتعادل = صفر.<br><b>التأكسد = زيادة في عدد التأكسد، والاختزال = نقصان فيه.</b> في <span class="chem">HCl</span>: الهيدروجين يتغيّر من 0 إلى <bdi>+1</bdi> (تأكسد)، والكلور من 0 إلى <bdi>−1</bdi> (اختزال).
+    <div id="onQ"></div>
+  </div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">6</span>العامل المختزل والعامل المؤكسد <span class="en">Reducing and Oxidising Agents</span> <span class="book">ص 45</span></h2>
+  <p>تكون عمليّتا التأكسد والاختزال مترافقتين؛ فتأكسُد مادّة في التفاعل الكيميائي يقابله اختزال مادّة أخرى في التفاعل نفسه. ويُطلَق على المادّة التي تتأكسد في أثناء التفاعل وتسبّب اختزال غيرها <span class="kw">العامل المختزل</span> <span class="en">Reducing Agent</span>. أمّا المادّة التي تُختزَل وتسبّب تأكسُد غيرها، فيُطلَق عليها <span class="kw">العامل المؤكسد</span> <span class="en">Oxidising Agent</span>. فمثلًا، في تفاعل فلزّ الخارصين مع أكسيد النحاس <span class="chem">CuO (II)</span>:</p>
+  <div class="eq"><span class="f">CuO<sub>(s)</sub> + Zn<sub>(s)</sub> <span style="font-size:.8em">—Δ→</span> ZnO<sub>(s)</sub> + Cu<sub>(s)</sub></span></div>
+  <p>فإنّ الخارصين <span class="chem">Zn</span> هو العامل المختزل لأنّه تأكسد، وتسبّب في اختزال أكسيد النحاس <span class="chem">CuO (II)</span>، أمّا أكسيد النحاس <span class="chem">CuO (II)</span> فهو العامل المؤكسد لأنّه اختُزل، وتسبّب في تأكسُد الخارصين. وعلى الرغم من أنّ التأكسد أو الاختزال يحدث لذرّة واحدة في المركّب أو الأيون متعدّد الذرّات، إلّا أنّ كامل المركّب أو الأيون يُسمّى العامل المختزل أو العامل المؤكسد وليس الذرّة وحدها؛ فمثلًا، يحدث الاختزال لأيون النحاس في أكسيد النحاس <span class="chem">CuO (II)</span> إلّا أنّ أكسيد النحاس يُسمّى عاملًا مؤكسدًا وليس أيون النحاس وحده.</p>
+  <div class="grid2">
+    <div class="term"><b>🔻 العامل المختزل</b><br>• يتأكسد (يفقد الإلكترونات).<br>• «يعطي» الإلكترونات لغيره فيختزله.<br>• أمثلة: الفلزات النشطة مثل <span class="chem">Na, Mg, Zn, Al</span>، والكربون <span class="chem">C</span>.</div>
+    <div class="term"><b>🔺 العامل المؤكسد</b><br>• يُختزَل (يكتسب الإلكترونات).<br>• «يأخذ» الإلكترونات من غيره فيؤكسده.<br>• أمثلة: <span class="chem">O<sub>2</sub></span>، والأيونات الموجبة للفلزّات الأقلّ نشاطًا مثل <span class="chem">Cu<sup>2+</sup>, Ag<sup>+</sup></span>.</div>
+  </div>
+  <div class="term" style="background:#fffaf0;border-color:#f0d49a"><b>📌 المثال 4</b> <span class="book">ص 45</span>: أحدّد العامل المختزل في نصف التفاعل الآتي: <span class="chem">Na<sub>(s)</sub> → Na<sup>+</sup><sub>(aq)</sub> + e<sup>−</sup></span><div id="ex4"></div></div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 45</span>: أحدّد العامل المؤكسد في نصف التفاعل الآتي: <span class="chem">Sn<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup> → Sn<sub>(s)</sub></span></div><div id="chk3"></div></div>
+
+  <h3>🧩 حلّل التفاعل: أربعة أدوار في كلّ تفاعل</h3>
+  <p class="mini">لكلّ تفاعل، اختر من القوائم: المادّة التي تأكسدت، والتي اختُزلت، والعامل المؤكسد، والعامل المختزل. (التفاعل الأول من المثال الإضافي في دليل المعلم ص 45.)</p>
+  <div id="roles"></div>
+  <div class="btnrow"><button class="btn sm" id="rolesChk" type="button">تحقّق من الجدول</button></div>
+  <div class="fb" id="rolesFb"></div>
+
+  <div class="note">🎆 <b>الربط بالحياة</b> <span class="book">ص 45</span>: تُعدّ الألعاب النارية مثالًا على تفاعلات التأكسد والاختزال، وتتضمّن الألعاب النارية وجود العوامل المؤكسدة والعوامل المختزلة والموادّ الملوّنة؛ فالعوامل المؤكسدة مثل النترات والكلورات تُنتج الأكسجين اللازم للاحتراق، أمّا العوامل المختزلة مثل الكبريت والكربون، فإنّها تتفاعل مع الأكسجين لإنتاج طاقة حرارية كافية لحدوث الانفجار. والألوان الناتجة تعود إلى وجود أيونات الفلزات؛ فأيونات الليثيوم والسترونشيوم مسؤولة عن اللون الأحمر، أمّا أيونات المغنيسيوم والكالسيوم، فتنتج اللون الأبيض، وأمّا أيونات النحاس، فتنتج اللون الأزرق. ويجب توخّي الحذر عند استخدام الألعاب النارية لما قد تسبّبه من أضرار.</div>
+  <div class="elite"><b>⭐ تدقيق علمي للمتميّزين:</b> في الواقع، أملاح <b>الكالسيوم</b> تُعطي لهبًا <b>برتقاليًّا مائلًا إلى الأحمر</b>، أمّا اللون <b>الأبيض اللامع</b> في الألعاب النارية فيأتي في الغالب من احتراق مسحوق فلزّ المغنيسيوم أو الألمنيوم نفسه (توهّج حراري شديد)، لا من لون أيون معيّن. ولون النحاس الأزرق يظهر في الغالب بوجود الكلوريد.</div>
+</section>
+
+<section class="sec" id="ws1">
+  <h2><span class="num">7</span>ورقة العمل (1): التأكسد والاختزال <span class="book">دليل المعلم · ملحق A6</span></h2>
+  <h3>السؤال الأول: أتأمّل الشكل، ثم أحدّد نوع التفاعل الذي حدث لكلّ من ذرّتَي <span class="chem">K</span> و<span class="chem">Cl</span>.</h3>
+  <svg id="wsKCl" viewBox="0 0 360 120" class="svgbox" style="max-width:480px;margin:auto;display:block"></svg>
+  <div id="w1q1"></div>
+  <h3>السؤال الثاني: أصنّف أنصاف التفاعلات غير الموزونة الآتية إلى (تأكسد أو اختزال)، ثم أبرّر إجابتي.</h3>
+  <div id="w1q2"></div>
+  <h3>السؤال الثالث: أكمل المخطّط</h3>
+  <div class="lab2 lab">
+    <svg id="wsXY" viewBox="0 0 320 170" class="svgbox"></svg>
+    <div id="w1q3"></div>
+  </div>
+  <h3>السؤال الرابع: أستنتج العاملين المؤكسد والمختزل في كلّ من التفاعلين الآتيين:</h3>
+  <div id="w1q4"></div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">8</span>خلاصة الجزء 1</h2>
+  <div class="terms">
+    <div class="term"><b>التأكسد:</b> اتّحاد المادّة بالأكسجين، أو <b>فقد الإلكترونات</b> في أثناء التفاعل.</div>
+    <div class="term"><b>الاختزال:</b> نزع الأكسجين من المادّة، أو <b>اكتساب الإلكترونات</b> في أثناء التفاعل.</div>
+    <div class="term"><b>نصفا التفاعل:</b> الإلكترونات جهة النواتج ← نصف تأكسد. الإلكترونات جهة المتفاعلات ← نصف اختزال.</div>
+    <div class="term"><b>قانون الحفظ:</b> عدد الإلكترونات المفقودة = عدد الإلكترونات المكتسبة؛ لذا لا تظهر الإلكترونات في المعادلة الكلّية.</div>
+    <div class="term"><b>العامل المختزل:</b> المادّة التي تتأكسد وتختزل غيرها. <b>العامل المؤكسد:</b> المادّة التي تُختزَل وتؤكسد غيرها.</div>
+  </div>
+  <div id="p1Q"></div>
+  <div class="btnrow"><button class="btn" type="button" onclick="showPart('p2')">انتقل إلى الجزء 2 ←</button></div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc">
+  <a href="#b1">إنتاج الكهرباء</a><a href="#b2">الخلايا الكهركيميائية</a><a href="#b3">مختبر الخلية</a><a href="#b4">القنطرة الملحية</a><a href="#b5">فرق الجهد</a><a href="#b6">البطاريات</a><a href="#b7">خلية الوقود</a><a href="#ws2">ورقة العمل 2</a><a href="#b8">مراجعة الدرس</a><a href="#b9">الخلاصة</a>
+</nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>التأكسد والاختزال وعلاقته بإنتاج الكهرباء <span class="en">Oxidation-Reduction Produce Electricity</span> <span class="book">ص 46 · الشكلان 2 و3</span></h2>
+  <p>عند رؤيتنا قنديل البحر مضيئًا، أنظر إلى الشكل (2)، فهذا يدلّ على حدوث تفاعل تأكسد واختزال مُنتِج للطاقة الضوئية. كذلك عند حدوث عملية البناء الضوئي في النباتات، يحدث تفاعل تأكسد واختزال يمتصّ الضوء. <b>فهل يمكن لتفاعل التأكسد والاختزال أن يُنتِج أو يمتصّ طاقة كهربائية؟</b></p>
+  <div id="jellyQ"></div>
+  <p>درستُ سابقًا أنّ الفلزات تتفاوت في نشاطها، وأنّ الفلزّ الأنشط يحلّ محلّ الفلزّ الأقلّ نشاطًا، ويتمّ ذلك عن طريق تفاعل التأكسد والاختزال؛ إذ يتأكسد الفلزّ الأنشط ويختزل أيونات الفلزّ الأقلّ نشاطًا الموجودة معه في وعاء التفاعل. فمثلًا، عند وضع مسمار من الحديد <span class="chem">Fe</span> في محلول كبريتات النحاس <span class="chem">CuSO<sub>4</sub></span> فإنّ الحديد يتأكسد بفقد إلكترونين، ويتحوّل إلى أيون الحديد <span class="chem">Fe<sup>2+</sup></span> بحَسَب نصف تفاعل التأكسد، وتنتقل الإلكترونات مباشرة إلى أيونات النحاس <span class="chem">Cu<sup>2+</sup></span> الموجودة في المحلول، حيث تكتسبها وتتحوّل إلى ذرّات النحاس <span class="chem">Cu</span>، ويترسّب النحاس على مسمار الحديد كما يوضّح الشكل (3).</p>
+  <div class="lab2 lab">
+    <svg id="nailSvg" viewBox="0 0 300 260" class="svgbox"></svg>
+    <div>
+      <label class="mini">⏱ الزمن منذ وضع المسمار: <b id="nailT">0</b> دقيقة</label>
+      <input type="range" id="nailR" min="0" max="60" value="0">
+      <div class="eqs"><div class="eq"><span class="f">Fe<sub>(s)</sub> → Fe<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup></span> <span class="pill r">تأكسد</span></div><div class="eq"><span class="f">Cu<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup> → Cu<sub>(s)</sub></span> <span class="pill b">اختزال</span></div><div class="eq"><span class="f">Fe + CuSO<sub>4</sub> → Cu + FeSO<sub>4</sub></span></div></div>
+      <div class="term" id="nailOut" style="min-height:70px"></div>
+    </div>
+  </div>
+  <div id="nailQ"></div>
+  <p>توصّل العلماء إلى أنّه يمكن الاستفادة من تفاعلَي التأكسد والاختزال اللذين يحدثان حدثًا واحدًا بوصفهما مصدرًا للطاقة الكهربائية. <b>فالفكرة كلّها: بدل أن تقفز الإلكترونات من الحديد إلى أيونات النحاس مباشرة فتضيع طاقتها حرارةً، نُجبرها على السير في سلك خارجي فنستفيد منها تيارًا كهربائيًّا.</b> فكيف يتمّ ذلك؟ وماذا تُسمّى الأدوات التي تحدث بها هذه التفاعلات؟</p>
+  <div class="note">💡 <b>إضاءة للمعلّم/للمعلّمة</b> <span class="book">دليل المعلم ص 46</span>: لا تقتصر تفاعلات التأكسد والاختزال على فقد الإلكترونات واكتسابها وتكوين مركّبات أيونية، إنّما تشمل أيضًا تكوين مركّبات ذات روابط تساهمية قطبية، حيث تُزاح الإلكترونات المشتركة فيها باتّجاه الذرّة الأكثر سالبية كهربائية، كما في تكوين جزيء <span class="chem">HCl</span>.</div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>الخلايا الكهركيميائية <span class="en">Electrochemical Cells</span> <span class="book">ص 47 – 48 · الشكلان 4 و5</span></h2>
+  <p>تُسمّى الأدوات التي تحدث فيها تفاعلات تأكسد واختزال مُنتِجة للطاقة الكهربائية أو مستهلكة لها <span class="kw">الخلايا الكهركيميائية</span> <span class="en">Electrochemical Cells</span>، وتُقسَم نوعين: الخلايا الجلفانية، وخلايا التحليل الكهربائي.</p>
+  <p>البطاريات أكثر الأمثلة شيوعًا على الخلايا الجلفانية؛ فجميع البطاريات مثل بطاريات الساعة، والهاتف المحمول، والسيارة الكهربائية، فضلًا عن البطاريات المستخدمة في كثير من الأجهزة والألعاب، أنظر إلى الشكل (4)، تُعدّ <span class="kw">خلايا جلفانية</span> <span class="en">Galvanic Cells</span>، وتُعرَف بأنّها الأدوات التي يحدث فيها تفاعلا تأكسُد واختزال يؤدّيان إلى إنتاج تيار كهربائي؛ أي تتحوّل الطاقة الكيميائية فيها إلى طاقة كهربائية.</p>
+  <div class="grid2">
+    <div class="term"><b>🔋 الخلية الجلفانية</b><br>تفاعل تأكسد واختزال <b>تلقائي</b> ← يُنتج طاقة كهربائية.<br>طاقة كيميائية ← طاقة كهربائية.<br><span class="pill g">هذا الدرس</span></div>
+    <div class="term"><b>⚡ خلية التحليل الكهربائي</b><br>طاقة كهربائية من مصدر خارجي ← تُحدث تفاعل تأكسد واختزال.<br>طاقة كهربائية ← طاقة كيميائية.<br><span class="pill b">الدرس القادم</span></div>
+  </div>
+  <div id="batQ"></div>
+  <h3>الخلايا الجلفانية البسيطة <span class="en">Simple Galvanic Cells</span></h3>
+  <p>تتكوّن الخلية الجلفانية البسيطة من وعاء يحتوي صفيحتين فلزّيتين مغموستين في محلول كهرلي لأحد أملاح الفلزّ الأقلّ نشاطًا، وتشكّل الصفيحتان قطبَي الخلية، ويُعرَف <span class="kw">القطب</span> <span class="en">Electrode</span> بأنّه مادّة صُلبة موصلة في دارة كهربائية ينقل الإلكترونات من المحلول أو المصهور وإليه، أمّا المحلول الكهرلي، فهو محلول يحتوي أيونات موجبة وسالبة حرّة الحركة تسمح بمرور التيار الكهربائي.</p>
+  <p>تتكوّن الخلية الجلفانية من صفيحتَي خارصين ونحاس، تشكّلان قطبَي الخلية، وهما مغموستان في محلول كبريتات النحاس <span class="chem">CuSO<sub>4</sub></span> حيث يتفكّك ملح كبريتات النحاس في الماء إلى أيونات حرّة الحركة. وتتّصل كلّ صفيحة بسلك يتّصل بالفولتميتر، وتشير حركة مؤشّر الفولتميتر إلى مرور تيار كهربائي، وتنتقل الإلكترونات في الخلية السابقة من قطب الخارصين <span class="chem">Zn</span> عبر الأسلاك إلى قطب النحاس <span class="chem">Cu</span>، أمّا قراءة الفولتميتر، فتمثّل فرق الجهد الكهربائي المتولّد في الخلية. ولتفسير ذلك؛ فإنّه عند المقارنة بين الخارصين والنحاس، أجد أنّ الخارصين أكثر نشاطًا من النحاس، أي أنّه أكثر ميلًا إلى التأكسد من النحاس، وهو ما يولّد فرق جهد كهربائي بين قطبَي الخلية يدفع الإلكترونات الناتجة من تأكسد ذرّات الخارصين <span class="chem">Zn</span> إلى الحركة من قطب الخارصين عبر الأسلاك باتّجاه قطب النحاس <span class="chem">Cu</span>، حيث تكتسبها أيونات النحاس <span class="chem">Cu<sup>2+</sup></span> الموجودة في المحلول وتُختزَل مكوّنة ذرّات النحاس التي تترسّب على صفيحة النحاس.</p>
+  <div class="grid2">
+    <div class="term"><b class="tag-an">المصعد</b> <span class="en">Anode</span>: القطب الذي يحدث عنده نصف تفاعل التأكسد، ويمثّل القطب <b>السالب</b> في الخلية؛ لأنّه مصدر الإلكترونات فيها، وهو قطب الخارصين، حيث تتأكسد ذرّاته:<div class="eq"><span class="f">Zn<sub>(s)</sub> → Zn<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup></span></div></div>
+    <div class="term"><b class="tag-ca">المهبط</b> <span class="en">Cathode</span>: القطب الذي يحدث عنده نصف تفاعل الاختزال، ويمثّل القطب <b>الموجب</b> في الخلية، حيث تتحرّك الإلكترونات نحوه، وهو قطب النحاس:<div class="eq"><span class="f">Cu<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup> → Cu<sub>(s)</sub></span></div></div>
+  </div>
+  <p>أمّا التفاعل الكلّي الذي يحدث في الخلية الجلفانية، فهو مجموع نصفَي تفاعل التأكسد والاختزال، بحيث أجمع الموادّ يسار السهم معًا والموادّ يمين السهم معًا، أمّا الإلكترونات، فيجب أن يكون عدد الإلكترونات المفقودة مساويًا لعدد الإلكترونات المكتسبة:</p>
+  <div class="eq"><span class="f">Zn<sub>(s)</sub> + Cu<sup>2+</sup><sub>(aq)</sub> → Zn<sup>2+</sup><sub>(aq)</sub> + Cu<sub>(s)</sub></span></div>
+  <div class="note">🧠 <b>للحفظ:</b> <b>م</b>صعد = <b>أ</b>كسدة (تأكسد) · <b>م</b>هبط = <b>ا</b>ختزال. والإلكترونات تسير في السلك دائمًا <b>من المصعد إلى المهبط</b>، أي من الفلزّ الأنشط إلى الأقلّ نشاطًا.</div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>⚡ مختبر الخلية الجلفانية</h2>
+  <p class="mini">① اختر فلزّين للقطبين من الأزرار. ② قبل التوصيل، <b>توقّع</b> أيّهما المصعد. ③ صِل الدارة وراقب الإلكترونات والأيونات، وحرّك شريط الزمن لترى تغيّر كتلة القطبين.</p>
+  <div class="metals" id="gM"></div>
+  <div class="chips" id="gMode"><span class="lbl">نوع الخلية:</span><button class="chip on" data-v="1" type="button">وعاء واحد (خلية بسيطة)</button><button class="chip" data-v="2" type="button">وعاءان وقنطرة ملحية</button></div>
+  <div class="lab2 lab">
+    <svg id="gSvg" viewBox="0 0 420 300" class="svgbox"></svg>
+    <div>
+      <div class="chips" id="gPred"><span class="lbl">توقّعي للمصعد:</span></div>
+      <div class="btnrow"><button class="btn sm" id="gGo" type="button">🔌 صِل الدارة</button><button class="btn sm ghost" id="gSwap" type="button">⇄ اعكس أسلاك الفولتميتر</button></div>
+      <label class="mini">⏱ زمن تشغيل الخلية: <b id="gT">0</b> دقيقة</label>
+      <input type="range" id="gTime" min="0" max="60" value="0">
+      <div class="readout"><div class="m">التوقّعات الصحيحة: <b id="gScore">0 / 0</b></div></div>
+    </div>
+  </div>
+  <div class="term" id="gOut" style="min-height:90px">اختر فلزّين مختلفين.</div>
+  <div class="eqs" id="gEq"></div>
+  <div class="chk"><div class="h">💭 أفكّر <span class="book">ص 48</span>: أتوقّع التغيّر الذي يحدث لكتلة قطب الخارصين <span class="chem">Zn</span> في الخلية.</div><div id="think1"></div></div>
+
+  <div class="term" style="background:#fffaf0;border-color:#f0d49a"><b>📌 المثال 5</b> <span class="book">ص 49</span>: خلية جلفانية بسيطة قطباها هما فلزّ المغنيسيوم <span class="chem">Mg</span> وفلزّ النحاس <span class="chem">Cu</span> في محلول كبريتات النحاس <span class="chem">CuSO<sub>4</sub></span>. أستعين بسلسلة النشاط الكيميائي على الإجابة عن الأسئلة الآتية. <span class="mini">(يمكنك بناؤها في المختبر أعلاه: Mg و Cu.)</span>
+    <div id="ex5"></div>
+  </div>
+  <div class="term"><b>📌 مثال إضافي</b> <span class="book">دليل المعلم ص 49</span>: خلية جلفانية بسيطة قطباها فلزّ الخارصين <span class="chem">Zn</span> وفلزّ الرصاص <span class="chem">Pb</span> في محلول نترات الرصاص <span class="chem">Pb(NO<sub>3</sub>)<sub>2</sub></span>. أحدّد المصعد، وأكتب نصفَي التفاعل والتفاعل الكلّي، وأتوقّع التغيّر في كتلة صفيحة الرصاص.<div id="exZnPb"></div></div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>الخلية الجلفانية ذات الوعاءين والقنطرة الملحية <span class="book">ص 49 – 50</span></h2>
+  <p>ويوجد نوع آخر من الخلايا الجلفانية يتكوّن من وعاءين؛ إذ يحتوي كلّ وعاء صفيحة فلزّية تمثّل القطب، مغموسة في محلول لأحد أملاح الفلزّ المكوّن للصفيحة، ويتّصل القطبان بأسلاك توصيل وبفولتميتر، أمّا الوعاءان، فيوصلان بما يُسمّى القنطرة الملحية، وهي أنبوب على شكل حرف <bdi>U</bdi> يحتوي محلولًا مُشبَعًا لأحد الأملاح مثل <span class="chem">KCl</span>؛ وظيفتها المحافظة على التعادل الكهربائي في الخلية. <span class="mini">(جرّبها في المختبر أعلاه: اختر «وعاءان وقنطرة ملحية».)</span></p>
+  <div class="note">💡 <b>إضاءة</b> <span class="book">دليل المعلم ص 50</span>: تحتوي القنطرة الملحية محلولًا ملحيًّا مشبعًا مثل <span class="chem">NaCl</span>، تحافظ عبر حركة الأيونات الموجبة والسالبة على التعادل الكهربائي للمحاليل في الخلية الجلفانية؛ إذ تتحرّك <b>الأيونات السالبة</b> من القنطرة الملحية إلى نصف خلية <b>التأكسد</b>؛ لمعادلة الزيادة في تركيز الأيونات الموجبة فيها، وتتحرّك <b>الأيونات الموجبة</b> من القنطرة الملحية باتّجاه نصف خلية <b>الاختزال</b>؛ لمعادلة النقص في تركيز الأيونات الموجبة الناتج من اختزالها من المحلول.</div>
+  <div id="bridgeQ"></div>
+  <div class="term"><b>🔀 أوجه الشبه والاختلاف</b> <span class="book">دليل المعلم ص 49 · أثني وأمرّر</span><br><b>التشابه:</b> كلتا الخليتين تنتجان تيارًا كهربائيًّا بالمبدأ نفسه (تأكسد عند المصعد واختزال عند المهبط).<br><b>الاختلاف:</b> الخلية ذات الوعاءين: كلّ وعاء فيها يحتوي قطبًا فلزّيًّا في محلول أحد أملاحه، ويتّصل الوعاءان بأنبوب <bdi>U</bdi> فيه محلول ملحي، يحافظ على التعادل الكهربائي في المحلول ويسمح بمرور التيار الكهربائي.</div>
+
+  <div class="term" style="background:#fffaf0;border-color:#f0d49a"><b>📌 المثال 6</b> <span class="book">ص 50</span>: خليّة جلفانية قطباها من الألمنيوم <span class="chem">Al</span> في محلول نترات الألمنيوم <span class="chem">Al(NO<sub>3</sub>)<sub>3</sub></span> والفضّة <span class="chem">Ag</span> في محلول نترات الفضّة <span class="chem">AgNO<sub>3</sub></span>، مستعينًا بالشكل المجاور:
+    <svg id="ex6Svg" viewBox="0 0 360 210" class="svgbox" style="max-width:460px;display:block;margin:8px auto"></svg>
+    <div id="ex6"></div>
+  </div>
+  <div class="term"><b>📌 مثال إضافي</b> <span class="book">دليل المعلم ص 50</span>: يحدث في خلية جلفانية التفاعل الآتي: <span class="chem">Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag</span>. 1. أرسم الخلية، ثم أحدّد عليها المصعد والمهبط. 2. أكتب نصفَي التفاعل. 3. أقترح محلولًا ملحيًّا يُستخدم في القنطرة الملحية.<div id="exCuAg"></div></div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 50</span>: خلية جلفانية بسيطة قطباها الحديد <span class="chem">Fe</span> وفلزّ الرصاص <span class="chem">Pb</span> في محلول نترات الرصاص <span class="chem">Pb(NO<sub>3</sub>)<sub>2</sub></span>، مستعينًا بسلسلة النشاط الكيميائي أجيب عن الأسئلة الآتية:</div><div id="chk4"></div></div>
+  <div class="elite"><b>⭐ لماذا يتوقّف التيار من دون القنطرة؟</b> مع تأكسد المصعد يتراكم في وعائه فائض من الأيونات الموجبة (<span class="chem">Zn<sup>2+</sup></span> مثلًا)، ومع اختزال أيونات المهبط يبقى في وعائه فائض من الأيونات السالبة (<span class="chem">SO<sub>4</sub><sup>2−</sup></span>). خلال لحظات تتكوّن شحنة موجبة حول المصعد «تشدّ» الإلكترونات إليها، وشحنة سالبة حول المهبط «تصدّها»، فيتوقّف سريان الإلكترونات. القنطرة تُرسل أيونات تُعادِل هذه الشحنات فيستمرّ التيار. <b>إذن الدارة لا تكتمل إلّا بحلقتين: إلكترونات في السلك، وأيونات في المحلول والقنطرة.</b></div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">5</span>فرق الجهد الكهربائي في الخلايا الجلفانية المختلفة <span class="en">Electric Potential Difference in different Galvanic Cells</span> <span class="book">ص 51 – 52 · الشكلان 6 و7</span></h2>
+  <p>في البطولات الرياضية الدولية، تُجرى قرعة لتوزيع الفِرَق على مجموعات لتنظيم المباريات بينها، أنظر إلى الشكل (6)، ويكون الفريق محظوظًا عندما توقعه القرعة مع فِرَق أقلّ قوّة وأقلّ استعدادًا منه، إذ يُتوقّع أن تكون نتائج المباريات لصالحه وبفارق كبير، يحدث ما يشبه ذلك عند استخدام أزواج مختلفة من الفلزات لتشكيل خلايا جلفانية، فإنّ فرق الجهد الكهربائي الناتج يعتمد على موقع كلا الفلزّين في سلسلة النشاط الكيميائي، فكلّما زاد الفرق بين الفلزّين في النشاط، زاد فرق الجهد الكهربائي الناتج من الخلية الجلفانية المكوّنة منهما.</p>
+  <p>فمثلًا، عند تشكيل خلية جلفانية قطباها الخارصين <span class="chem">Zn</span> والحديد <span class="chem">Fe</span> فإنّه ينتج فرق جهد كهربائي أقلّ من فرق الجهد الكهربائي الناتج من خلية جلفانية قطباها الخارصين <span class="chem">Zn</span> والنحاس <span class="chem">Cu</span>، وبالرجوع إلى سلسلة النشاط الكيميائي في الشكل (7)، ألاحظ أنّ الخارصين والحديد متتاليان في السلسلة، وهذا يعني أنّ فرقًا قليلًا في النشاط الكيميائي بينهما، أمّا الخارصين والنحاس، فهما أكثر تباعدًا، وهذا يدلّ على وجود فرق كبير في النشاط الكيميائي بينهما وهو ما يولّد فرق جهد كهربائي كبيرًا في خلية خارصين – نحاس <bdi>(Zn–Cu)</bdi> مقارنةً بفرق الجهد الكهربائي المتولّد في خلية خارصين – حديد <bdi>(Zn–Fe)</bdi>.</p>
+  <h3>🏆 قرعة الفلزات: اختر فلزّين من السلسلة</h3>
+  <p class="mini">انقر فلزّين من سلسلة النشاط (الشكل 7). سيُلوَّن المصعد بالأحمر والمهبط بالأزرق، ويظهر «تباعد» الفلزّين وفرق الجهد المتوقّع.</p>
+  <div class="lab2 lab">
+    <div class="series" id="ser"></div>
+    <div>
+      <div class="term" id="serOut" style="min-height:120px">اختر فلزّين.</div>
+      <div class="vbar"><i id="serBar" style="width:0"></i></div>
+      <div class="mini" id="serV"></div>
+    </div>
+  </div>
+  <h3>🎯 تحدٍّ: رتّب الخلايا من الأعلى إلى الأقلّ فرق جهد</h3>
+  <div id="rankCells"></div>
+  <div class="chk"><div class="h">💭 أفكّر <span class="book">ص 52</span>: هل يمكن تحديد فلزّين يشكّلان خلية جلفانية لها أقلّ فرق جهد كهربائي اعتمادًا على سلسلة النشاط الكيميائي؟ أفسّر إجابتي.</div><div id="think2"></div></div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 52</span>: أتوقّع التغيّر في فرق الجهد الكهربائي الناتج إذا استُخدم قطب من الألمنيوم بدلًا من قطب الخارصين في خلية (خارصين–حديد). هل سيزداد أم سيقلّ أم أنّه لن يتغيّر؟ أبرّر إجابتي.</div><div id="chk5"></div></div>
+  <h3>🔬 التجربتان في المختبر الافتراضي</h3>
+  <div class="grid2">
+    <div class="term"><b>التجربة 1: بناء خلية جلفانية</b> <span class="book">ص 51 · كتاب الأنشطة ص 18 – 19</span><br>أبني خلية (خارصين–نحاس) في محلول كبريتات النحاس، وأحدّد المصعد والمهبط وأقيس فرق الجهد.<br><a class="btn sm" href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A8%D9%86%D8%A7%D8%A1%20%D8%AE%D9%84%D9%8A%D8%A9%20%D8%AC%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A9.html" style="margin-top:6px;display:inline-block">افتح التجربة 1 ←</a></div>
+    <div class="term"><b>التجربة 2: مقارنة فرق الجهد الكهربائي في الخلايا الجلفانية المختلفة</b> <span class="book">ص 53 · كتاب الأنشطة ص 20 – 21</span><br>أقيس فرق الجهد لثلاث خلايا <bdi>(Mg–Cu)</bdi> و<bdi>(Al–Cu)</bdi> و<bdi>(Pb–Cu)</bdi> وأرتّب الفلزات.<br><a class="btn sm" href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9%20%D9%81%D8%B1%D9%82%20%D8%A7%D9%84%D8%AC%D9%87%D8%AF%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AE%D9%84%D8%A7%D9%8A%D8%A7%20%D8%A7%D9%84%D8%AC%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D9%81%D8%A9.html" style="margin-top:6px;display:inline-block">افتح التجربة 2 ←</a></div>
+  </div>
+  <div class="note">📜 <b>الربط بتاريخ العلم</b> <span class="book">ص 52</span>: أسهمت أعمال العالمين لويجي جالفاني <span class="en">Luigi Galvani</span> وأليساندرو فولتا <span class="en">Alessandro Volta</span> في التوصّل إلى بناء أوّل بطارية؛ فقد لاحظ جالفاني أنّه عند وصل قطبين فلزّيين مثل الخارصين والنحاس بسلك ووضعهما معًا في عضلة ساق ضفدع، فإنّ ساق الضفدع تنتفض، وهذا يشير إلى تولّد تيار كهربائي. ثمّ، توصّل فولتا إلى أنّه يمكن الحصول على النتيجة نفسها باستخدام عمود من أقراص الخارصين والنحاس بالتناوب مفصولة بلبّاد مقوًّى منقوع في محلول ملحي، وعندما وصّل سلكًا بطرفي العمود، تدفّق تيار كهربائي، فبات هذا الجهاز هو أوّل بطارية. وقد سُمّيت وحدة فرق الجهد الكهربائي «فولت» تكريمًا للعالم فولتا.</div>
+  <div class="note">🧠 <b>القضايا المشتركة: مهارات التفكير (التنبّؤ)</b> <span class="book">دليل المعلم ص 52</span>: التنبّؤ مهارة مهمّة في التخطيط للمستقبل، وتتضمّن استخدام المعارف والمعلومات الجديدة أو نتائج التجارب وربطها بالخبرات السابقة؛ مثل توقّع الخلية التي تنتج أعلى فرق جهد بناءً على الأقطاب الفلزّية المكوّنة لها.</div>
+  <div class="elite"><b>⭐ إثراء: من «التباعد في السلسلة» إلى الأرقام (جهود الاختزال المعيارية)</b><br>سلسلة النشاط تعطينا ترتيبًا فقط. يقيس الكيميائيون لكلّ فلزّ رقمًا يُسمّى <b>جهد الاختزال المعياري</b> <span class="en">E°</span> (بالفولت) مقارنةً بقطب الهيدروجين المعياري (صفر). كلّما كان <span class="en">E°</span> أكثر سالبية، كان الفلزّ أنشط (أكثر ميلًا إلى التأكسد). ويُحسب فرق جهد الخلية النظري بالعلاقة:<div class="eq"><span class="f">E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub></span></div>
+    <div id="e0Tbl"></div>
+    <div class="chips" id="e0A"><span class="lbl">المصعد:</span></div><div class="chips" id="e0C"><span class="lbl">المهبط:</span></div>
+    <div class="term" id="e0Out">اختر المصعد والمهبط.</div>
+    <div id="e0Q"></div>
+    <p class="mini">القيم بالفولت عند <bdi>25 °C</bdi> وتركيز <bdi>1 M</bdi>. هذا المحتوى يُدرَس بالتفصيل في الصفّ الثاني عشر، وهو هنا للتوسّع.</p>
+  </div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">6</span>تطبيقات الخلايا الجلفانية: البطاريات <span class="en">Galvanic Cells Applications · Batteries</span> <span class="book">ص 54 – 55 · الشكلان 8 و9</span></h2>
+  <p>تُعدّ البطاريات مثالًا على الخلايا الجلفانية التي يحدث فيها تفاعل التأكسد والاختزال، حيث تتحوّل الطاقة الكيميائية فيها إلى طاقة كهربائية. وهناك أنواع مختلفة من البطاريات، منها <b>البطاريات الأوّلية</b>، وهي البطاريات التي لا يمكن إعادة شحنها عندما تنفد، مثل البطارية الجافّة، وهناك <b>البطاريات الثانوية</b>، وهي البطاريات القابلة لإعادة الشحن، مثل بطارية السيارة.</p>
+  <h3>البطاريات الجافّة <span class="en">Dry Cells</span></h3>
+  <p>تُعدّ البطارية الجافّة <span class="en">Dry Cells</span> من أقدم أنواع البطاريات وأكثرها استخدامًا، ومن أشهر الأمثلة عليها بطارية (خارصين–جرافيت) التي تتكوّن من الأجزاء الآتية. <span class="mini">انقر كلّ جزء في الشكل (8).</span></p>
+  <div class="lab2 lab">
+    <svg id="drySvg" viewBox="0 0 300 300" class="svgbox"></svg>
+    <div class="term" id="dryOut" style="min-height:150px">انقر جزءًا من البطارية.</div>
+  </div>
+  <p>وتبلغ قيمة فرق الجهد الناتج من هذه الخلية <bdi>1.5 V</bdi>. والتأكسد يحدث للخارصين <span class="chem">Zn</span>، وقطب الجرافيت لا يتفاعل، لكنّه ينقل الإلكترونات إلى أكسيد المنغنيز <span class="chem">MnO<sub>2</sub> (IV)</span> الذي يُختزَل في البطارية الجافّة <span class="book">دليل المعلم ص 54</span>.</p>
+  <div id="dryQ"></div>
+  <div class="note">🔎 <b>أبحث</b> <span class="book">ص 54</span>: في مصادر المعرفة المناسبة عن البطاريات الجافّة القلوية، ومكوّناتها، ومزاياها، وفرق الجهد الناتج منها، ثمّ أكتب تقريرًا عن ذلك، ثمّ أشارك فيه زملائي/زميلاتي في الصفّ.<br><span class="mini"><b>للمقارنة بعد بحثك (دليل المعلم ص 54):</b> الخلايا الجافّة القلوية تشبه في تركيبها الخلايا الجافّة مع استبدال قطب الجرافيت بقطب من النحاس يعمل ناقلًا للإلكترونات، وهذا يجعلها أصغر حجمًا، وقد استُبدل بكلوريد الأمونيوم هيدروكسيد البوتاسيوم، لذلك تُعدّ قلوية، وهي أطول عمرًا؛ لأنّ تآكل الخارصين في الوسط القاعدي أبطأ منه في الوسط الحمضي.</span></div>
+  <h3>بطارية السيارة (بطارية الرصاص الحمضية) <span class="en">Lead-Acid Battery</span></h3>
+  <p>تُعدّ بطارية الرصاص الحمضية مثالًا على البطاريات الثانوية التي يعاد شحنها، وتحتوي <b>6 خلايا</b> جلفانية، وتتكوّن كلّ خلية من المصعد الذي يتكوّن من ألواح من الرصاص <span class="chem">Pb</span>، ويتكوّن المهبط من ألواح من الرصاص مغطّاة بأكسيد الرصاص <span class="chem">PbO<sub>2</sub> (IV)</span>، وتُغمَر الألواح في محلول حمض الكبريتيك <span class="chem">H<sub>2</sub>SO<sub>4</sub></span>، الذي يمثّل المحلول الكهرلي كما في الشكل (9)، وتُنتِج بطارية السيارة فرق جهد يساوي <bdi>12 V</bdi> أمّا التفاعل الكلّي الذي يحدث فيها، فهو:</p>
+  <div class="eq"><span class="f">Pb<sub>(s)</sub> + PbO<sub>2(s)</sub> + 2H<sub>2</sub>SO<sub>4(aq)</sub> → 2PbSO<sub>4(s)</sub> + 2H<sub>2</sub>O<sub>(l)</sub></span></div>
+  <div class="lab2 lab">
+    <svg id="carSvg" viewBox="0 0 320 170" class="svgbox"></svg>
+    <div>
+      <label class="mini">عدد الخلايا الموصولة على التوالي: <b id="carN">6</b></label>
+      <input type="range" id="carR" min="1" max="6" value="6">
+      <div class="term" id="carOut"></div>
+    </div>
+  </div>
+  <div id="carQ"></div>
+  <div class="note">🔎 <b>أبحث</b> <span class="book">ص 55</span>: في الإنترنت عن طرائق التخلّص من بطاريات أيون الليثيوم التالفة في الأردن، ثمّ أكتب تقريرًا عن ذلك، ثمّ أشارك فيه زملائي/زميلاتي في الصفّ. <span class="mini">(نتائج متوقّعة، دليل المعلم: تعيد بعض الشركات التي تستورد السيارات الكهربائية تصدير التالف من بطاريات أيون الليثيوم للمصدر مرّة أخرى.)</span></div>
+  <div class="note">📱 <b>الربط بالتكنولوجيا</b> <span class="book">ص 55</span>: رافق التطوّر الكبير في الأجهزة الإلكترونية تطوّر بطارياتها، فظهرت بطارية أيون الليثيوم، التي تمتاز بوزنها الخفيف، وتُنتج كمّيات كبيرة من الطاقة بالنسبة إلى حجمها، نظرًا إلى النشاط الكبير لفلزّ الليثيوم، ويمكن للبطارية أن تكون أوّلية أو ثانوية. وباتت شائعة الاستخدام في: الهواتف، والحواسيب المحمولة، والسيارات الكهربائية، وغيرها، ويُنصح بعدم التخلّص من هذه البطاريات عند تلفها مع النفايات المنزلية؛ لأنّها تشكّل خطرًا، فضلًا عن احتوائها عناصر مهمّة يمكن إعادة تدويرها والاستفادة منها من قِبَل الجهات المختصّة.</div>
+</section>
+
+<section class="sec" id="b7">
+  <h2><span class="num">7</span>خلية الوقود <span class="en">Fuel Cell</span> <span class="book">ص 56 · الشكل 10</span></h2>
+  <p>تُعدّ <span class="kw">خلية الوقود</span> <span class="en">Fuel Cell</span> خلية جلفانية، لكنّها تختلف عن غيرها بتزوّدها بالموادّ المتفاعلة أو الوقود باستمرار، وهو غالبًا غاز الهيدروجين. يوضّح الشكل (10) خلية وقود تَستخدِم غازَي الهيدروجين والأكسجين، وتتكوّن من قطبين من البلاتين يمثّلان المصعد والمهبط ومحلول كهرلي مكوّن من هيدروكسيد البوتاسيوم <span class="chem">KOH</span>، يُضَخّ غاز الهيدروجين إلى المصعد وغاز الأكسجين إلى المهبط في الخلية، وعليه، تحدث التفاعلات الآتية:</p>
+  <div class="lab2 lab">
+    <svg id="fuelSvg" viewBox="0 0 340 230" class="svgbox"></svg>
+    <div class="eqs">
+      <div class="eq"><span class="tag-an">المصعد (تأكسد):</span> <span class="f">2H<sub>2(g)</sub> + 4OH<sup>−</sup><sub>(aq)</sub> → 4H<sub>2</sub>O<sub>(l)</sub> + 4e<sup>−</sup></span></div>
+      <div class="eq"><span class="tag-ca">المهبط (اختزال):</span> <span class="f">O<sub>2(g)</sub> + 2H<sub>2</sub>O<sub>(l)</sub> + 4e<sup>−</sup> → 4OH<sup>−</sup><sub>(aq)</sub></span></div>
+      <div class="eq"><b>التفاعل الكلّي:</b> <span class="f" id="fuelTot">؟</span></div>
+      <div class="btnrow"><button class="btn sm" id="fuelGo" type="button">▶ ضخّ الوقود</button><button class="btn sm ghost" id="fuelSum" type="button">∑ اجمع نصفَي التفاعل</button></div>
+    </div>
+  </div>
+  <p>تُستخدَم خلايا الوقود في المركبات الفضائية للحصول على الطاقة، كما يستفيد روّاد الفضاء من الماء الناتج منها للشرب، وفي بعض الدول تُستخدم في وسائل النقل، مثل السيارات والباصات، وتُستخدم أيضًا مصدرًا احتياطيًّا للتشغيل عند الضرورة. وتتميّز خلية الوقود بأنّها غير ملوّثة للبيئة، وتُنتج كمّية كبيرة من الطاقة.</p>
+  <div class="note">📜 <b>معلومة إضافية</b> <span class="book">دليل المعلم ص 56</span>: الفرق بين خلية الوقود والبطاريات: البطارية تختزن كمّية محدّدة من الطاقة الكيميائية تتحوّل تدريجيًّا إلى طاقة كهربائية عبر تفاعل تأكسد واختزال، أمّا خلية الوقود، فتُزوَّد بالوقود (الهيدروجين) والأكسجين باستمرار ويحدث لهما تفاعل تأكسد واختزال منتج للطاقة الكهربائية.</div>
+  <div class="note">❤ <b>الربط بالطبّ: منظّم ضربات القلب</b> <span class="book">ص 56</span>: هو جهاز صغير الحجم يُزرَع في الصدر للتحكّم في نبضات القلب. يتكوّن من جزأين: مولّد النبضات، وموصلات (أقطاب). أمّا مولّد النبضات، فيتكوّن من حافظة معدنية صغيرة تضمّ بطارية ودارات كهربائية تتحكّم في معدل النبضات الكهربائية المُرسَلة إلى القلب. وأمّا الموصلات (الأقطاب)، فيوضع سلك أو أكثر من سلك في حجرة واحدة أو أكثر من حجرات القلب، وترسل النبضات الكهربائية لضبط معدل نبضات القلب. أمّا الأجهزة الحديثة، فلا تتطلّب موصلات، إنّما تُزرَع مباشرة في عضلة القلب.</div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 56</span>: 1- أقارن بين الخلية الجافّة وبطارية السيارة من حيث نوع البطارية، وفرق الجهد الكهربائي الناتج منها. 2- أكتب المعادلة الكلّية للتفاعل في خلية الوقود.</div><div id="chk6"></div></div>
+  <h3>🗂 صنّف الخلايا</h3>
+  <div id="sortCells"></div>
+  <div class="elite"><b>⭐ لماذا تحتاج بطارية السيارة إلى «إعادة شحن»؟</b> عند التفريغ يتحوّل <span class="chem">Pb</span> و<span class="chem">PbO<sub>2</sub></span> كلاهما إلى <span class="chem">PbSO<sub>4</sub></span> الذي يلتصق بالألواح ويستهلك حمض الكبريتيك فتقلّ كثافة المحلول (لهذا يقيس الفنّيون كثافة الحمض لمعرفة حالة البطارية). عند الشحن، يدفع مولّد السيارة تيارًا بعكس الاتّجاه فيعيد التفاعل إلى الوراء، وهنا تعمل البطارية مؤقّتًا <b>خليّة تحليل كهربائي</b>، وهو موضوع الدرس القادم.</div>
+</section>
+
+<section class="sec" id="ws2">
+  <h2><span class="num">8</span>ورقة العمل (2): الخلايا الجلفانية <span class="book">دليل المعلم · ملحق A8</span></h2>
+  <h3>السؤال الأول: خلية جلفانية بسيطة قطباها فلزّ المغنيسيوم <span class="chem">Mg</span> وفلزّ الرصاص <span class="chem">Pb</span>. أستعين بسلسلة النشاط للإجابة عن الأسئلة الآتية:</h3>
+  <div id="w2q1"></div>
+  <h3>السؤال الثاني: بالرجوع إلى الفلزات ذات الرموز الافتراضية الآتية مرتّبة وَفقًا لنشاطها الكيميائي على النحو <bdi>Z, X, W, Y</bdi> (من الأكثر نشاطًا)، علمًا أنّ جميعها تكوّن أيونات ثنائية موجبة، أكمل العبارات الآتية:</h3>
+  <div class="series" style="max-width:200px"><div class="top">الأكثر نشاطًا</div><div class="s"><span class="sym">Z</span></div><div class="s"><span class="sym">X</span></div><div class="s"><span class="sym">W</span></div><div class="s"><span class="sym">Y</span></div><div class="bot">الأقلّ نشاطًا</div></div>
+  <div id="w2q2"></div>
+  <h3>السؤال الثالث:</h3>
+  <div id="w2q3"></div>
+</section>
+
+<section class="sec" id="b8">
+  <h2><span class="num">9</span>مراجعة الدرس <span class="book">ص 57 – 58</span></h2>
+  <div id="r1"></div>
+  <h3>3. <b>أقارن:</b> أملأ الجدول الآتي الذي يتضمّن المقارنة بين التأكسد والاختزال:</h3>
+  <div id="r3"></div>
+  <div class="btnrow"><button class="btn sm" id="r3Chk" type="button">تحقّق من الجدول</button></div>
+  <div class="fb" id="r3Fb"></div>
+  <div id="r4"></div>
+  <h3>7. وُزّعت صفائح فلزّية للعناصر (نحاس <span class="chem">Cu</span>، رصاص <span class="chem">Pb</span>، ألمنيوم <span class="chem">Al</span>، خارصين <span class="chem">Zn</span>) على مجموعات الطلبة في الصفّ، وطُلب إلى كلّ مجموعة تشكيل خلايا جلفانية بسيطة مختلفة باستخدام زوج من الفلزات ومحلول كهرلي مناسب (يمكن استخدام أملاح نترات الفلزات، إذ إنّ جميع النترات تذوب في الماء)، ثمّ تنظيم المعلومات الخاصّة بالخلية في جدول، والاستعانة بسلسلة النشاط الكيميائي وبالجدول للإجابة عن الأسئلة.</h3>
+  <div id="r7a"></div>
+  <p class="mini"><b>ب. أستنتج:</b> أملأ الجدول بحيث يتضمّن المعلومات الخاصّة بكلّ خلية (اختر من القوائم):</p>
+  <div id="r7b"></div>
+  <div class="btnrow"><button class="btn sm" id="r7Chk" type="button">تحقّق من الجدول</button></div>
+  <div class="fb" id="r7Fb"></div>
+  <div id="r7c"></div>
+  <h3>8. خلية جلفانية بسيطة قطباها القصدير <span class="chem">Sn</span> والنحاس <span class="chem">Cu</span> مغموسان في محلول كهرلي، عند تشغيل الخلية لوحظ أنّ اتّجاه حركة مؤشّر الفولتميتر من قطب القصدير إلى قطب النحاس، علمًا أنّ القصدير يكون أيون <span class="chem">Sn<sup>2+</sup></span>. بناءً على ذلك، أجيب عن الأسئلة الآتية:</h3>
+  <div id="r8"></div>
+  <h3>9. يوضّح الجدول فرق الجهد الكهربائي الناتج من أربع خلايا جلفانية بسيطة مكوّنة من أزواج من الفلزات <bdi>A, B, C, D</bdi> علمًا أنّ A أقلّ هذه الفلزات نشاطًا، وأنّ جميع هذه الفلزات تكوّن أيونات شحنتها <bdi>+2</bdi>. أتأمّله جيّدًا، ثمّ أجيب عن الأسئلة الآتية:</h3>
+  <table class="data"><tr><th>رقم الخلية</th><th>فلزّ 1</th><th>فلزّ 2</th><th>فرق الجهد الكهربائي الناتج من الخلية (V)</th></tr>
+    <tr><td>1</td><td>A</td><td>B</td><td><bdi>0.1</bdi></td></tr><tr><td>2</td><td>A</td><td>C</td><td><bdi>2.2</bdi></td></tr><tr><td>3</td><td>A</td><td>D</td><td><bdi>1.6</bdi></td></tr><tr><td>4</td><td>B</td><td>C</td><td><bdi>1.9</bdi></td></tr></table>
+  <div id="r9"></div>
+  <div class="note">🧠 <b>القضايا المشتركة: التفكير (الاستنتاج)</b>: في أسئلة الخلايا، ابدأ دائمًا بالسؤال: «أيّ الفلزّين أنشط؟». الأنشط هو المصعد (السالب) ويتأكسد وتقلّ كتلته، والأقلّ نشاطًا هو المهبط (الموجب) وتترسّب عليه ذرّات فلزّ المحلول فتزداد كتلته، والإلكترونات تسير في السلك من المصعد إلى المهبط.</div>
+</section>
+
+<section class="sec" id="b9">
+  <h2><span class="num">10</span>خلاصة الدرس</h2>
+  <div class="terms">
+    <div class="term"><b>الخلايا الكهركيميائية</b> <span class="en">Electrochemical Cells</span>: الأدوات التي تحدث فيها تفاعلات تأكسد واختزال مُنتِجة للطاقة الكهربائية أو مستهلكة لها.</div>
+    <div class="term"><b>الخلايا الجلفانية</b> <span class="en">Galvanic Cells</span>: أدوات يحدث فيها تفاعلا تأكسد واختزال يؤدّيان إلى إنتاج تيار كهربائي؛ تتحوّل فيها الطاقة الكيميائية إلى طاقة كهربائية.</div>
+    <div class="term"><b>القطب</b> <span class="en">Electrode</span>: مادّة صُلبة موصلة في دارة كهربائية ينقل الإلكترونات من المحلول أو المصهور وإليه.</div>
+    <div class="term"><b>المصعد</b> <span class="en">Anode</span>: القطب الذي يحدث عنده نصف تفاعل التأكسد (السالب في الخلية الجلفانية).</div>
+    <div class="term"><b>المهبط</b> <span class="en">Cathode</span>: القطب الذي يحدث عنده نصف تفاعل الاختزال (الموجب في الخلية الجلفانية).</div>
+    <div class="term"><b>خلية الوقود</b> <span class="en">Fuel Cell</span>: خلية جلفانية تُزوَّد بالموادّ المتفاعلة (الوقود) باستمرار.</div>
+    <div class="term"><b>فرق الجهد:</b> كلّما زاد التباعد بين الفلزّين في سلسلة النشاط، زاد فرق الجهد الكهربائي الناتج.</div>
+  </div>
+  <div class="nextnav">
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%B3%D9%84%D8%B3%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A6%D9%8A%20%D9%88%D8%AA%D8%A2%D9%83%D9%84%20%D8%A7%D9%84%D9%81%D9%84%D8%B2%D8%A7%D8%AA.html"><small>الدرس السابق</small><b>الدرس 2: سلسلة النشاط الكيميائي وتآكل الفلزات</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D8%B3%D8%AA%D9%87%D9%84%D8%A7%D9%84%D9%8A%D8%A9%20-%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D9%84%D9%8A%D9%85%D9%88%D9%86.html"><small>تجربة استهلالية</small><b>بطارية الليمون</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A8%D9%86%D8%A7%D8%A1%20%D8%AE%D9%84%D9%8A%D8%A9%20%D8%AC%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A9.html"><small>التجربة 1</small><b>بناء خلية جلفانية</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9%20%D9%81%D8%B1%D9%82%20%D8%A7%D9%84%D8%AC%D9%87%D8%AF%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AE%D9%84%D8%A7%D9%8A%D8%A7%20%D8%A7%D9%84%D8%AC%D9%84%D9%81%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D9%81%D8%A9.html"><small>التجربة 2</small><b>مقارنة فرق الجهد</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر العلوم</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='/interactive-lessons/'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+/* مهام إضافية (موازن معادلات، سلّم ترتيب...) تُحسب بالعدّاد */
+LX.addTask=function(){total++;upd();}; LX.scored=function(){got++;upd();};
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2'||/^#(b\d|ws2)/.test(location.hash)) showPart('p2');
+function chips(sel,cb){ $$(sel+' .chip').forEach(c=>c.onclick=()=>{ $$(sel+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v); }); }
+const C=s=>'<span class="chem">'+s+'</span>';
+const ion=(s,n)=>s+'<sup>'+(n>1?n:'')+'+</sup>';
+const gcd=(a,b)=>{while(b){[a,b]=[b,a%b];}return a;};
+const co=n=>n>1?n:'';
+const NM={K:'بوتاسيوم',Na:'صوديوم',Li:'ليثيوم',Ca:'كالسيوم',Mg:'مغنيسيوم',Al:'ألمنيوم',Zn:'خارصين',Fe:'حديد',Ni:'نيكل',Sn:'قصدير',Pb:'رصاص',H:'هيدروجين',Cu:'نحاس',Ag:'فضّة',Au:'ذهب'};
+function ladder(host,order,o={}){
+  host=typeof host==='string'?$(host):host; const slots=order.map(()=>null); let sel=null, first=true, done=false; LX.addTask();
+  const pool=LX.shuffle(order); const top=o.top||'الأكثر نشاطًا ⬆', bot=o.bot||'الأقلّ نشاطًا ⬇';
+  const lab=k=>'<span class="k">'+k+'</span>'+(NM[k]&&!o.plain?' <span class="mini">'+NM[k]+'</span>':'');
+  function d(){ host.innerHTML='<div class="chips">'+pool.filter(x=>!slots.includes(x)).map(x=>'<button type="button" class="chip'+(sel===x?' on':'')+'" data-k="'+x+'">'+lab(x)+'</button>').join('')+'</div><div class="ladder">'+slots.map((x,i)=>'<div class="rung" data-i="'+i+'"><span class="p">'+(i===0?top:i===slots.length-1?bot:(i+1))+'</span>'+(x?lab(x):'<span class="mini">…</span>')+'</div>').join('')+'</div><div class="btnrow"><button class="btn sm lc" type="button">تحقّق</button><button class="btn sm ghost lr" type="button">↺</button></div><div class="fb"></div>';
+    $$('.chip',host).forEach(b=>b.onclick=()=>{ if(done) return; sel=sel===b.dataset.k?null:b.dataset.k; d(); });
+    $$('.rung',host).forEach(r=>r.onclick=()=>{ if(done) return; const i=+r.dataset.i; if(sel){ const j=slots.indexOf(sel); if(j>=0) slots[j]=null; slots[i]=sel; sel=null; } else slots[i]=null; d(); });
+    $('.lr',host).onclick=()=>{ if(done) return; slots.fill(null); sel=null; d(); };
+    $('.lc',host).onclick=()=>{ const f=$('.fb',host); if(slots.includes(null)){ LX.toast('ضع كلّ العناصر في السلّم أوّلًا'); return; }
+      let bad=0; $$('.rung',host).forEach((r,i)=>{ const ok=slots[i]===order[i]; r.classList.toggle('ok',ok); r.classList.toggle('no',!ok); if(!ok) bad++; });
+      if(!bad){ done=true; if(first) LX.scored(); f.className='fb show ok'; f.innerHTML='<b>ترتيب صحيح!</b> '+(o.why||''); }
+      else { first=false; f.className='fb show no'; f.innerHTML='<b>'+bad+' مواقع غير صحيحة</b> (بالأحمر). '+(o.hint||'أعد المحاولة.'); } };
+  }
+  d();
+}
+/* جدول اختيار يُصحَّح: rows=[{c:[cells html or {o:[...],a:'..'}]}] */
+function pickTable(host,head,rows,btn,fbSel,okMsg){
+  host=$(host); LX.addTask(); let first=true, done=false;
+  host.innerHTML='<table class="data"><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+(typeof c==='string'?c:'<select class="pick" data-a="'+c.a+'"><option value="">اختر…</option>'+LX.shuffle(c.o).map(o=>'<option>'+o+'</option>').join('')+'</select>')+'</td>').join('')+'</tr>').join('')+'</table>';
+  const B=$(btn); if(B) B.onclick=()=>{ const s=$$('select',host); if(s.some(x=>!x.value)){ LX.toast('أكمل كلّ الخانات أوّلًا'); return; } let bad=0; s.forEach(x=>{ const ok=x.value===x.dataset.a; x.classList.toggle('ok',ok); x.classList.toggle('no',!ok); if(!ok) bad++; });
+    const f=$(fbSel); if(!bad){ if(first&&!done) LX.scored(); done=true; f.className='fb show ok'; f.innerHTML='<b>ممتاز! الجدول صحيح.</b> '+(okMsg||''); } else { first=false; f.className='fb show no'; f.innerHTML='<b>'+bad+' خانات غير صحيحة</b> (بالأحمر). راجعها وأعد التحقّق.'; } };
+}
+
+/* ===================== الجزء 1 ===================== */
+LX.open('#picQ',[{q:'ما الذي يجعل البطارية مصدرًا للطاقة؟',lvl:2,a:'يحدث فيها تفاعلات كيميائية تُنتج تيارًا كهربائيًّا (دليل المعلم). أي أنّ هناك تفاعلات كيميائية يصاحبها انتقال إلكترونات من مادّة إلى أخرى، وإذا حدثت في أوعية خاصّة مثل البطارية فإنّها تُنتج تيارًا كهربائيًّا يمكن استخدامه في تشغيل أجهزة متنوّعة.'}]);
+LX.quiz('#picQ',[{q:'ما مصدر الطاقة في السيارة الكهربائية؟',o:['البطارية','احتراق البنزين','الهواء المضغوط','الألواح الشمسية دائمًا'],a:0,lvl:1,why:'السيارة الكهربائية لا تحتاج إلى وقود، ومصدر الطاقة فيها البطارية (دليل المعلم).'}]);
+LX.quiz('#prevQ',[{q:'ماذا ينتج من تفاعل العنصر مع الأكسجين؟',o:['أكسيد العنصر','هيدروكسيد العنصر','ملح العنصر','غاز الهيدروجين'],a:0,lvl:1},
+ {q:'كيف يتكوّن الأيون الموجب؟',o:['بفقد الذرّة الإلكترونات','باكتساب الذرّة الإلكترونات','بفقد الذرّة البروتونات','باكتساب الذرّة البروتونات'],a:0,lvl:1,why:'مثل <span class="chem">Mg → Mg<sup>2+</sup> + 2e<sup>−</sup></span>. أمّا الأيون السالب فيتكوّن باكتساب الذرّة الإلكترونات.'},
+ {q:'نوع الرابطة بين المغنيسيوم والأكسجين في <span class="chem">MgO</span>:',o:['أيونية بين <span class="chem">Mg<sup>2+</sup></span> و<span class="chem">O<sup>2−</sup></span>','تساهمية','فلزّية','هيدروجينية'],a:0,lvl:2}]);
+LX.quiz('#introQ',[{q:'ما الأساس المعتمد في وصف ما يحدث للمادّة بالتأكسد أو الاختزال؟ (دليل المعلم)',o:['إضافة الأكسجين إليها أو نزعه منها، أو فقدها الإلكترونات أو اكتسابها','تغيّر لونها فقط','تغيّر حالتها الفيزيائية','ذوبانها في الماء'],a:0,lvl:1}]);
+
+/* متتبّع الأكسجين */
+const OXR=[
+ {t:'النحاس + الأكسجين',eq:'2Cu<sub>(s)</sub> + <b style="color:#d6453d">O</b><sub>2(g)</sub> → 2Cu<b style="color:#d6453d">O</b><sub>(s)</sub>',sp:['Cu','O<sub>2</sub>'],ox:0,rd:1,why:'النحاس اتّحد بالأكسجين فتأكسد. ⭐ وبمفهوم الإلكترونات: الأكسجين نفسه اختُزل (اكتسب إلكترونات وأصبح <span class="chem">O<sup>2−</sup></span>).'},
+ {t:'الخارصين + أكسيد النحاس',eq:'Cu<b style="color:#d6453d">O</b><sub>(s)</sub> + Zn<sub>(s)</sub> → Zn<b style="color:#d6453d">O</b><sub>(s)</sub> + Cu<sub>(s)</sub>',sp:['CuO','Zn'],ox:1,rd:0,why:'الأكسجين انتقل من النحاس إلى الخارصين: Zn تأكسد، وCuO اختُزل.'},
+ {t:'المغنيسيوم + أكسيد الرصاص',eq:'Mg<sub>(s)</sub> + Pb<b style="color:#d6453d">O</b><sub>(s)</sub> → Mg<b style="color:#d6453d">O</b><sub>(s)</sub> + Pb<sub>(s)</sub>',sp:['Mg','PbO'],ox:0,rd:1,why:'مثال إضافي (دليل المعلم ص 41): المغنيسيوم أُضيف إليه الأكسجين فتأكسد، وأكسيد الرصاص نُزع منه الأكسجين فاختُزل (تحوّل أيون <span class="chem">Pb<sup>2+</sup></span> إلى ذرّة <span class="chem">Pb</span>).'},
+ {t:'الكربون + أكسيد الحديد',eq:'2Fe<sub>2</sub><b style="color:#d6453d">O</b><sub>3(s)</sub> + 3C<sub>(s)</sub> → 4Fe<sub>(l)</sub> + 3C<b style="color:#d6453d">O</b><sub>2(g)</sub>',sp:['Fe<sub>2</sub>O<sub>3</sub>','C'],ox:1,rd:0,why:'الكربون اتّحد بالأكسجين فتأكسد، وأكسيد الحديد نُزع منه الأكسجين فاختُزل (أيونات <span class="chem">Fe<sup>3+</sup></span> فيه).'}];
+(function(){ let cur=null, stage=0, first={}; const host=$('#oxC'); OXR.forEach((r,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=r.t; b.onclick=()=>{ $$('#oxC .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); cur=i; stage=0; draw(); }; host.appendChild(b); });
+  LX.addTask(); let solved=new Set(), errs=0;
+  function draw(){ const r=OXR[cur]; $('#oxEq').innerHTML='<span class="f">'+r.eq+'</span>';
+    $('#oxPick').innerHTML='<span class="lbl">'+(stage===0?'انقر المادّة التي تأكسدت:':stage===1?'انقر المادّة التي اختُزلت:':'✔ تمّ')+'</span>'+r.sp.map((s,j)=>'<button type="button" class="chip" data-j="'+j+'">'+s+'</button>').join('');
+    $('#oxOut').innerHTML=stage===2?'<b>صحيح!</b> '+r.why:'لاحظ الأكسجين الأحمر: من أين بدأ؟ وإلى أين انتقل؟';
+    $$('#oxPick .chip').forEach(b=>b.onclick=()=>{ if(stage===2) return; const j=+b.dataset.j; const want=stage===0?r.ox:r.rd;
+      if(j===want){ stage++; if(stage===2){ solved.add(cur); if(solved.size===OXR.length){ if(!errs) LX.scored(); LX.toast('أنهيت التفاعلات الأربعة!'); } } draw(); }
+      else { errs++; b.classList.add('no'); $('#oxOut').innerHTML='<b>ليست هذه.</b> '+(stage===0?'التي تأكسدت هي التي <b>اكتسبت</b> الأكسجين.':'التي اختُزلت هي التي <b>نُزع</b> منها الأكسجين.'); } }); }
+  host.firstChild.click(); })();
+LX.quiz('#ex1',[{q:'المادّة التي تأكسدت في تفاعل الثيرمايت:',o:['ذرّة الألمنيوم <span class="chem">Al</span>؛ لأنّها اتّحدت مع الأكسجين فتحوّلت إلى <span class="chem">Al<sub>2</sub>O<sub>3</sub></span>','أكسيد الحديد','الحديد الناتج','أكسيد الألمنيوم'],a:0,lvl:2},
+ {q:'المادّة التي اختُزلت:',o:['أيون الحديد <span class="chem">Fe<sup>3+</sup></span> في أكسيد الحديد <span class="chem">Fe<sub>2</sub>O<sub>3</sub></span>؛ لأنّ الأكسجين نُزع منه وتحوّل إلى ذرّة <span class="chem">Fe</span>','ذرّة الألمنيوم','أكسيد الألمنيوم','لا شيء اختُزل'],a:0,lvl:2,why:'إجابة الكتاب ص 41.'}]);
+LX.quiz('#chk1',[{q:'أيّ الإجابات صحيحة؟',o:['المادّة التي تأكسدت: <span class="chem">C</span>، والتي اختُزلت: أيونات <span class="chem">Fe<sup>3+</sup></span> في <span class="chem">Fe<sub>2</sub>O<sub>3</sub></span>','التي تأكسدت: <span class="chem">Fe<sub>2</sub>O<sub>3</sub></span>، والتي اختُزلت: <span class="chem">C</span>','التي تأكسدت: <span class="chem">Fe</span>، والتي اختُزلت: <span class="chem">CO<sub>2</sub></span>','كلتاهما تأكسدتا'],a:0,lvl:2,why:'الكربون اتّحد مع الأكسجين مكوّنًا <span class="chem">CO<sub>2</sub></span>، وأكسيد الحديد نُزع منه الأكسجين (دليل المعلم ص 41).'}]);
+
+/* خطوات المعادلة الأيونية */
+const IS=[
+ ['CuO<sub>(s)</sub> + Zn<sub>(s)</sub> → ZnO<sub>(s)</sub> + Cu<sub>(s)</sub>','المعادلة الكيميائية: <span style="color:#1f6fb2">CuO</span> و<span style="color:#1f6fb2">ZnO</span> مركّبان أيونيان، و<span style="color:#b26a00">Zn</span> و<span style="color:#b26a00">Cu</span> عنصران.'],
+ ['Cu<sup>2+</sup> + O<sup>2−</sup> + Zn → Zn<sup>2+</sup> + O<sup>2−</sup> + Cu','① أكتب المعادلة على الصورة الأيونية: المركّب الأيوني يُكتب أيوناته منفصلة.'],
+ ['Cu<sup>2+</sup> + <s>O<sup>2−</sup></s> + Zn → Zn<sup>2+</sup> + <s>O<sup>2−</sup></s> + Cu','② أحذف الأيونات المتفرّجة التي تظهر على طرفي المعادلة دون تغيير، وهي أيونات الأكسجين.'],
+ ['Cu<sup>2+</sup> + Zn → Zn<sup>2+</sup> + Cu','③ المعادلة الأيونية النهائية: ذرّة Zn تحوّلت إلى أيون Zn<sup>2+</sup>، وأيون Cu<sup>2+</sup> تحوّل إلى ذرّة Cu.'],
+ ['Cu<sup>2+</sup> → Cu &nbsp;&nbsp;|&nbsp;&nbsp; Zn → Zn<sup>2+</sup>','④ أقسم المعادلة قسمين. لاحظ أنّ الشحنة غير متساوية على طرفي كلّ قسم!'],
+ ['<span class="rd">Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu</span> &nbsp;&nbsp;|&nbsp;&nbsp; <span class="ox">Zn → Zn<sup>2+</sup> + 2e<sup>−</sup></span>','⑤ أضيف إلكترونات بعدد الشحنات الموجبة لموازنة الشحنة: <span style="color:#1f6fb2">الإلكترونات يسار السهم = اختزال</span>، <span style="color:#c0392b">الإلكترونات يمين السهم = تأكسد</span>.']];
+(function(){ let i=0; const d=()=>{ $('#isRow').innerHTML=IS[i][0]; $('#isCap').innerHTML=IS[i][1]+' <span class="pill b">'+(i+1)+' / '+IS.length+'</span>'; $('#isPrev').disabled=i===0; $('#isNext').disabled=i===IS.length-1; };
+  $('#isNext').onclick=()=>{ if(i<IS.length-1){i++;d();} }; $('#isPrev').onclick=()=>{ if(i>0){i--;d();} }; d(); })();
+
+/* انتقال الإلكترونات */
+(function(){ let t=0, run=0;
+  function draw(){ const p=Math.min(1,t); const rz=40-10*p, rc=32+8*p;
+    let s='<rect width="360" height="200" fill="#f7f9fc"/>';
+    s+='<circle cx="90" cy="100" r="'+rz+'" fill="#b8c2cc" stroke="#6b7a88" stroke-width="2"/><text x="90" y="106" font-size="17" font-weight="700" text-anchor="middle">'+(p<1?'Zn':'Zn²⁺')+'</text>';
+    s+='<circle cx="270" cy="100" r="'+rc+'" fill="#e0a172" stroke="#a8582a" stroke-width="2"/><text x="270" y="106" font-size="17" font-weight="700" text-anchor="middle">'+(p<1?'Cu²⁺':'Cu')+'</text>';
+    for(let k=0;k<2;k++){ const x0=90+(k?-1:1)*0, y0=100+(k?1:-1)*(rz+0); const sx=90, sy=k?140:60; const ex=270, ey=k?120:80; const q=Math.max(0,Math.min(1,(p-0.1*k)/0.9)); const x=LX.lerp(sx,ex,q), y=LX.lerp(sy,ey,q)-Math.sin(q*Math.PI)*40;
+      s+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="#f4d03f" stroke="#b7950b"/><text x="'+x+'" y="'+(y+4)+'" font-size="10" text-anchor="middle" font-weight="700">e⁻</text>'; }
+    s+='<text x="90" y="185" font-size="12" text-anchor="middle" fill="#c0392b">'+(p<1?'ذرّة متعادلة':'تأكسد: فقد إلكترونين')+'</text><text x="270" y="185" font-size="12" text-anchor="middle" fill="#1f6fb2">'+(p<1?'أيون موجب':'اختزال: كسب إلكترونين')+'</text>';
+    $('#etSvg').innerHTML=s; }
+  function step(){ t+=0.012; draw(); if(t<1) run=requestAnimationFrame(step); else $('#etOut').innerHTML='فقدت ذرّة الخارصين إلكترونين فأصبحت أيونًا <span class="chem">Zn<sup>2+</sup></span> <b style="color:#c0392b">(تأكسدت)</b>، واكتسب أيون النحاس الإلكترونين فأصبح ذرّة <span class="chem">Cu</span> متعادلة <b style="color:#1f6fb2">(اختُزل)</b>. لاحظ: <b>الإلكترونات هي التي انتقلت، لا الشحنات الموجبة</b>. ⭐ ولاحظ أيضًا أنّ الأيون الموجب أصغر من ذرّته، والذرّة أكبر من أيونها الموجب.'; }
+  $('#etGo').onclick=()=>{ cancelAnimationFrame(run); t=0; step(); }; $('#etRst').onclick=()=>{ cancelAnimationFrame(run); t=0; draw(); $('#etOut').innerHTML='ذرّة خارصين متعادلة تقترب من أيون نحاس. اضغط «شغّل».'; }; draw(); })();
+LX.quiz('#defQ',[{q:'التأكسد بمفهوم انتقال الإلكترونات هو:',o:['فقد الإلكترونات في أثناء التفاعل الكيميائي','اكتساب الإلكترونات','فقد البروتونات','اكتساب الشحنات الموجبة'],a:0,lvl:1},
+ {q:'لماذا يُقال إنّ التأكسد والاختزال عمليّتان متلازمتان؟',o:['لأنّ الإلكترونات التي تفقدها مادّة لا بدّ أن تكتسبها مادّة أخرى في التفاعل نفسه','لأنّهما تحدثان في أوقات مختلفة','لأنّ كلّ تفاعل فيه أكسجين','لأنّ المادّة نفسها تتأكسد وتُختزَل دائمًا'],a:0,lvl:2}]);
+
+/* باني نصف التفاعل */
+function halfBuilder(host,cfg){ host=$(host); host.classList.add('hrb'); LX.addTask(); let eL=0,eR=0, first=true, done=false;
+  const qL=cfg.l.q, qR=cfg.r.q;
+  function d(){ const cl=qL-eL, cr=qR-eR; const eb=(side,n)=>'<span class="eb'+(n?'':' off')+'"><button type="button" data-s="'+side+'" data-d="-1">−</button>'+(n?(n>1?n:'')+'e<sup>−</sup>':'e<sup>−</sup>')+'<button type="button" data-s="'+side+'" data-d="1">+</button></span>';
+    host.innerHTML='<div class="mini" style="text-align:center">'+(cfg.title||'')+'</div><div class="row"><span>'+cfg.l.f+'</span> '+eb('L',eL)+' <span>→</span> <span>'+cfg.r.f+'</span> '+eb('R',eR)+'</div><div class="ch"><span>شحنة اليسار: <b class="'+(cl===cr?'ok':'no')+'">'+cl+'</b></span><span>شحنة اليمين: <b class="'+(cl===cr?'ok':'no')+'">'+cr+'</b></span></div><div class="btnrow" style="justify-content:center"><button class="btn sm hk" type="button">تحقّق</button></div><div class="fb"></div>';
+    $$('.eb button',host).forEach(b=>b.onclick=()=>{ if(done) return; const dl=+b.dataset.d; if(b.dataset.s==='L') eL=Math.max(0,Math.min(4,eL+dl)); else eR=Math.max(0,Math.min(4,eR+dl)); d(); });
+    $('.hk',host).onclick=()=>{ const f=$('.fb',host); const ok=(cfg.side==='L'?(eL===cfg.n&&eR===0):(eR===cfg.n&&eL===0));
+      if(ok){ if(first&&!done) LX.scored(); done=true; f.className='fb show ok'; f.innerHTML='<b>نصف تفاعل موزون!</b> الإلكترونات '+(cfg.side==='L'?'جهة المتفاعلات ← <b>نصف تفاعل اختزال</b>':'جهة النواتج ← <b>نصف تفاعل تأكسد</b>')+'. '+(cfg.why||''); $$('.eb button',host).forEach(b=>b.disabled=true); }
+      else { first=false; f.className='fb show no'; f.innerHTML=(qL-eL!==qR-eR)?'<b>الشحنة غير متساوية على الطرفين.</b> الإلكترون شحنته <bdi>−1</bdi>؛ أضفه إلى الطرف الذي شحنته أكبر.':'<b>الشحنة متساوية، لكن ليس بأبسط صورة.</b> ضع الإلكترونات في جهة واحدة فقط.'; } };
+  } d(); }
+halfBuilder('#hb2a',{title:'نصف التفاعل الأوّل',l:{f:'Zn<sub>(s)</sub>',q:0},r:{f:'Zn<sup>2+</sup><sub>(aq)</sub>',q:2},n:2,side:'R',why:'ذرّة Zn فقدت إلكترونين فتأكسدت.'});
+halfBuilder('#hb2b',{title:'نصف التفاعل الثاني',l:{f:'Ni<sup>2+</sup><sub>(aq)</sub>',q:2},r:{f:'Ni<sub>(s)</sub>',q:0},n:2,side:'L',why:'أيون Ni<sup>2+</sup> اكتسب إلكترونين فاختُزل.'});
+halfBuilder('#hb3a',{title:'نصف تفاعل التأكسد',l:{f:'Al<sub>(s)</sub>',q:0},r:{f:'Al<sup>3+</sup><sub>(aq)</sub>',q:3},n:3,side:'R',why:'ذرّة Al فقدت ثلاثة إلكترونات.'});
+halfBuilder('#hb3b',{title:'نصف تفاعل الاختزال (لأيون فضّة واحد)',l:{f:'Ag<sup>+</sup><sub>(aq)</sub>',q:1},r:{f:'Ag<sub>(s)</sub>',q:0},n:1,side:'L',why:'أيون Ag<sup>+</sup> اكتسب إلكترونًا واحدًا.'});
+function combiner(host,cfg){ host=$(host); host.classList.add('hrb'); LX.addTask(); let mo=1,mr=1, first=true, done=false;
+  function d(){ const lost=cfg.ox.n*mo, gain=cfg.rd.n*mr; const ok=lost===gain;
+    const mul=(k,v)=>'<span class="mul"><button type="button" data-k="'+k+'" data-d="-1">−</button>× '+v+'<button type="button" data-k="'+k+'" data-d="1">+</button></span>';
+    host.innerHTML='<div class="row">'+mul('o',mo)+' <span>'+co(mo)+cfg.ox.a+' → '+co(mo)+cfg.ox.b+' + '+co(cfg.ox.n*mo)+'e<sup>−</sup></span></div><div class="row">'+mul('r',mr)+' <span>'+co(mr)+cfg.rd.a+' + '+co(cfg.rd.n*mr)+'e<sup>−</sup> → '+co(mr)+cfg.rd.b+'</span></div><div class="ch"><span>إلكترونات مفقودة: <b class="'+(ok?'ok':'no')+'">'+lost+'</b></span><span>إلكترونات مكتسبة: <b class="'+(ok?'ok':'no')+'">'+gain+'</b></span></div><div class="btnrow" style="justify-content:center"><button class="btn sm ck" type="button">اجمع نصفَي التفاعل</button></div><div class="fb"></div>';
+    $$('.mul button',host).forEach(b=>b.onclick=()=>{ if(done) return; const dl=+b.dataset.d; if(b.dataset.k==='o') mo=Math.max(1,Math.min(4,mo+dl)); else mr=Math.max(1,Math.min(4,mr+dl)); d(); });
+    $('.ck',host).onclick=()=>{ const f=$('.fb',host); if(lost!==gain){ first=false; f.className='fb show no'; f.innerHTML='<b>لا يمكن الجمع بعد:</b> عدد الإلكترونات المفقودة يجب أن يساوي عدد الإلكترونات المكتسبة.'; return; }
+      if(gcd(mo,mr)!==1){ first=false; f.className='fb show no'; f.innerHTML='<b>متساوية، لكن ليست أصغر الأعداد.</b> اقسم المعاملين على '+gcd(mo,mr)+'.'; return; }
+      if(first&&!done) LX.scored(); done=true; f.className='fb show ok'; f.innerHTML='<b>الإلكترونات تُختصر من الطرفين، فتصبح المعادلة الكلّية:</b><div class="eq" style="margin-top:6px"><span class="f">'+co(mo)+cfg.ox.a+' + '+co(mr)+cfg.rd.a+' → '+co(mo)+cfg.ox.b+' + '+co(mr)+cfg.rd.b+'</span></div>'+(cfg.why||''); $$('.mul button',host).forEach(b=>b.disabled=true); };
+  } d(); }
+combiner('#cmb3',{ox:{a:'Al<sub>(s)</sub>',b:'Al<sup>3+</sup><sub>(aq)</sub>',n:3},rd:{a:'Ag<sup>+</sup><sub>(aq)</sub>',b:'Ag<sub>(s)</sub>',n:1},why:'لكي يكون عدد الإلكترونات المفقودة يساوي عدد الإلكترونات المكتسبة، فإنّ ذرّة Al واحدة تفقد ثلاثة إلكترونات، وكلّ أيون Ag<sup>+</sup> يكتسب إلكترونًا واحدًا؛ لذلك يجب توافر ثلاثة أيونات فضّة، ويتحقّق ذلك بضرب معادلة نصف تفاعل الاختزال في العدد 3 (ص 44).'});
+combiner('#cmbX',{ox:{a:'Al<sub>(s)</sub>',b:'Al<sup>3+</sup><sub>(aq)</sub>',n:3},rd:{a:'Cu<sup>2+</sup><sub>(aq)</sub>',b:'Cu<sub>(s)</sub>',n:2},why:'الألمنيوم يفقد 3 إلكترونات وأيون النحاس يكتسب إلكترونين؛ أصغر مضاعف مشترك هو 6: <span class="chem">2Al → 2Al<sup>3+</sup> + 6e<sup>−</sup></span> و<span class="chem">3Cu<sup>2+</sup> + 6e<sup>−</sup> → 3Cu</span> (دليل المعلم ص 44).'});
+LX.quiz('#chk2',[{q:'أيون <span class="chem">Cu<sup>2+</sup></span> في نصف التفاعل <span class="chem">Cu<sup>2+</sup> + e<sup>−</sup> → Cu<sup>1+</sup></span>:',o:['يُختزَل؛ لأنّه اكتسب إلكترونًا وتحوّل إلى أيون النحاس <span class="chem">Cu<sup>1+</sup></span>','يتأكسد؛ لأنّه ما زال أيونًا موجبًا','يتأكسد؛ لأنّ شحنته تغيّرت','لا يتأكسد ولا يُختزَل'],a:0,lvl:3,why:'الاختزال لا يعني بالضرورة الوصول إلى ذرّة متعادلة؛ يكفي <b>اكتساب</b> إلكترونات فتقلّ الشحنة من <bdi>+2</bdi> إلى <bdi>+1</bdi> (دليل المعلم ص 44).'}]);
+LX.sorter('#sortHalf',{title:'صنّف كلّ نصف تفاعل:',bins:[{id:'o',label:'نصف تفاعل تأكسد',color:'#c0392b'},{id:'r',label:'نصف تفاعل اختزال',color:'#1f6fb2'}],items:[
+ {t:'Mg → Mg²⁺ + 2e⁻',bin:'o'},{t:'Fe²⁺ + 2e⁻ → Fe',bin:'r'},{t:'Cl₂ + 2e⁻ → 2Cl⁻',bin:'r'},{t:'Fe²⁺ → Fe³⁺ + e⁻',bin:'o'},{t:'2I⁻ → I₂ + 2e⁻',bin:'o'},{t:'Ag⁺ + e⁻ → Ag',bin:'r'},{t:'O₂ + 4e⁻ → 2O²⁻',bin:'r'},{t:'Al → Al³⁺ + 3e⁻',bin:'o'}],
+ why:'القاعدة: إلكترونات جهة النواتج = تأكسد، وجهة المتفاعلات = اختزال. ⭐ لاحظ أنّ <bdi>Fe²⁺ → Fe³⁺</bdi> تأكسد رغم أنّ الحديد كان أيونًا موجبًا أصلًا، وأنّ <bdi>2I⁻ → I₂</bdi> تأكسد لأيون سالب.'});
+LX.quiz('#onQ',[{q:'⭐ ما عدد تأكسد الكبريت في <span class="chem">SO<sub>2</sub></span>؟',o:['<bdi>+4</bdi>','<bdi>+2</bdi>','<bdi>−2</bdi>','<bdi>0</bdi>'],a:0,lvl:3,why:'x + 2(−2) = 0 ← x = +4. فعند احتراق الكبريت <span class="chem">S + O<sub>2</sub> → SO<sub>2</sub></span> يتغيّر عدد تأكسده من 0 إلى <bdi>+4</bdi>: تأكسد.'},
+ {q:'⭐ في التفاعل <span class="chem">CuO + H<sub>2</sub> → Cu + H<sub>2</sub>O</span>، ماذا حدث للهيدروجين؟',o:['تأكسد: من 0 إلى <bdi>+1</bdi>','اختُزل: من <bdi>+1</bdi> إلى 0','لم يتغيّر','اختُزل: من 0 إلى <bdi>−1</bdi>'],a:0,lvl:3,why:'وهذا يتّفق مع تعريف الأكسجين أيضًا: الهيدروجين اتّحد بالأكسجين فتأكسد، وأكسيد النحاس اختُزل.'}]);
+LX.quiz('#ex4',[{q:'العامل المختزل في <span class="chem">Na<sub>(s)</sub> → Na<sup>+</sup><sub>(aq)</sub> + e<sup>−</sup></span>:',o:['ذرّة <span class="chem">Na</span>؛ لأنّها فقدت إلكترونًا واحدًا فتأكسدت','أيون <span class="chem">Na<sup>+</sup></span>','الإلكترون','لا يوجد عامل مختزل'],a:0,lvl:2,why:'ألاحظ أنّ ذرّة Na قد فقدت إلكترونًا واحدًا، فتكوّن الأيون Na<sup>+</sup>، وهذا يعني أنّ ذرّة Na قد تأكسدت فهي العامل المختزل (ص 45).'}]);
+LX.quiz('#chk3',[{q:'العامل المؤكسد في <span class="chem">Sn<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup> → Sn<sub>(s)</sub></span>:',o:['أيون <span class="chem">Sn<sup>2+</sup></span>؛ لأنّه اكتسب إلكترونين فاختُزل','ذرّة <span class="chem">Sn</span>','الإلكترونات','الماء'],a:0,lvl:2,why:'دليل المعلم ص 45: العامل المؤكسد هو <span class="chem">Sn<sup>2+</sup></span>.'}]);
+pickTable('#roles',['التفاعل','المادّة التي تأكسدت','المادّة التي اختُزلت','العامل المؤكسد','العامل المختزل'],[
+ ['<span class="chem">Ni + Pb<sup>2+</sup> → Ni<sup>2+</sup> + Pb</span>',{o:['Ni','Pb²⁺'],a:'Ni'},{o:['Ni','Pb²⁺'],a:'Pb²⁺'},{o:['Ni','Pb²⁺'],a:'Pb²⁺'},{o:['Ni','Pb²⁺'],a:'Ni'}],
+ ['<span class="chem">Fe<sub>2</sub>O<sub>3</sub> + 2Al → 2Fe + Al<sub>2</sub>O<sub>3</sub></span>',{o:['Al','Fe₂O₃'],a:'Al'},{o:['Al','Fe₂O₃'],a:'Fe₂O₃'},{o:['Al','Fe₂O₃'],a:'Fe₂O₃'},{o:['Al','Fe₂O₃'],a:'Al'}],
+ ['<span class="chem">Mg + Cl<sub>2</sub> → MgCl<sub>2</sub></span>',{o:['Mg','Cl₂'],a:'Mg'},{o:['Mg','Cl₂'],a:'Cl₂'},{o:['Mg','Cl₂'],a:'Cl₂'},{o:['Mg','Cl₂'],a:'Mg'}],
+ ['<span class="chem">CuO + H<sub>2</sub> → Cu + H<sub>2</sub>O</span>',{o:['H₂','CuO'],a:'H₂'},{o:['H₂','CuO'],a:'CuO'},{o:['H₂','CuO'],a:'CuO'},{o:['H₂','CuO'],a:'H₂'}]],'#rolesChk','#rolesFb','لاحظ النمط: المادّة التي تأكسدت هي نفسها العامل المختزل، والتي اختُزلت هي نفسها العامل المؤكسد. وفي الصفّ الأول (دليل المعلم ص 45): ذرّة النيكل فقدت إلكترونين فتأكسدت فهي عامل مختزل، وأيون الرصاص اكتسب إلكترونين فهو عامل مؤكسد.');
+
+/* ورقة العمل 1 */
+(function(){ let s='<rect width="360" height="120" fill="#fff"/>';
+  s+='<circle cx="50" cy="60" r="26" fill="#d9c7f2" stroke="#7b5aa6" stroke-width="2"/><text x="50" y="66" font-size="16" text-anchor="middle" font-weight="700">K</text>';
+  s+='<circle cx="130" cy="60" r="22" fill="#c9f0c9" stroke="#3c8f3c" stroke-width="2"/><text x="130" y="66" font-size="16" text-anchor="middle" font-weight="700">Cl</text>';
+  s+='<path d="M60 32 Q95 5 125 36" stroke="#d6453d" stroke-width="2" fill="none" marker-end="url(#ar)"/><circle cx="92" cy="17" r="6" fill="#f4d03f" stroke="#b7950b"/><text x="92" y="21" font-size="8" text-anchor="middle">e⁻</text>';
+  s+='<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#d6453d"/></marker></defs>';
+  s+='<text x="180" y="66" font-size="22" text-anchor="middle">→</text>';
+  s+='<circle cx="240" cy="60" r="20" fill="#d9c7f2" stroke="#7b5aa6" stroke-width="2"/><text x="240" y="66" font-size="15" text-anchor="middle" font-weight="700">K⁺</text>';
+  s+='<circle cx="310" cy="60" r="27" fill="#c9f0c9" stroke="#3c8f3c" stroke-width="2"/><text x="310" y="66" font-size="15" text-anchor="middle" font-weight="700">Cl⁻</text>';
+  $('#wsKCl').innerHTML=s; })();
+LX.quiz('#w1q1',[{q:'ما الذي حدث لذرّة <span class="chem">K</span>؟',o:['فقدت إلكترونًا أي تأكسدت','اكتسبت إلكترونًا أي اختُزلت','لم يحدث لها شيء'],a:0,lvl:1},{q:'ما الذي حدث لذرّة <span class="chem">Cl</span>؟',o:['اكتسبت الإلكترون أي اختُزلت','فقدت إلكترونًا أي تأكسدت','فقدت بروتونًا'],a:0,lvl:1}]);
+LX.sorter('#w1q2',{title:'انقل كلّ نصف تفاعل (غير موزون) إلى الصندوق المناسب:',bins:[{id:'o',label:'تأكسد',color:'#c0392b'},{id:'r',label:'اختزال',color:'#1f6fb2'}],items:[{t:'أ. Li → Li⁺',bin:'o'},{t:'ب. 2NO → N₂',bin:'r'},{t:'ج. 2Br⁻ → Br₂',bin:'o'},{t:'د. CO → CO₂',bin:'o'},{t:'هـ. Ag⁺ → Ag',bin:'r'}],why:'التبرير (دليل المعلم): أ. ذرّة Li تحوّلت إلى أيون موجب أي فقدت إلكترونًا. ب. نُزع الأكسجين من NO وتحوّل إلى N₂. ج. تحوّل من أيون سالب إلى جزيء متعادل. د. زاد عدد ذرّات الأكسجين المرتبطة بذرّة الكربون. هـ. تحوّل أيون الفضّة الموجب إلى ذرّة متعادلة أي اكتسب إلكترونًا.'});
+(function(){ let s='<rect width="320" height="170" fill="#fff"/>';
+  s+='<circle cx="60" cy="50" r="22" fill="#ffe1dc" stroke="#c0392b" stroke-width="2"/><text x="60" y="56" font-size="16" text-anchor="middle" font-weight="700">X</text>';
+  s+='<circle cx="60" cy="130" r="22" fill="#dcf0ff" stroke="#1f6fb2" stroke-width="2"/><text x="60" y="136" font-size="16" text-anchor="middle" font-weight="700">Y</text>';
+  s+='<path d="M75 66 Q110 90 75 114" stroke="#d6453d" stroke-width="2" fill="none" marker-end="url(#ar2)"/><text x="112" y="95" font-size="12">e⁻</text>';
+  s+='<defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#d6453d"/></marker></defs>';
+  s+='<text x="150" y="55" font-size="18">X → ?</text><text x="150" y="135" font-size="18">Y → ?</text>';
+  $('#wsXY').innerHTML=s; })();
+LX.quiz('#w1q3',[{q:'X بعد فقد الإلكترون يصبح:',o:['X⁺ ويوصف بأنّه تأكسد','X⁻ ويوصف بأنّه اختُزل','X²⁺ ويوصف بأنّه اختُزل'],a:0,lvl:1},{q:'X عامل:',o:['مختزل','مؤكسد'],a:0,lvl:2},{q:'Y بعد اكتساب الإلكترون يصبح:',o:['Y⁻ ويوصف بأنّه اختُزل','Y⁺ ويوصف بأنّه تأكسد'],a:0,lvl:1},{q:'Y عامل:',o:['مؤكسد','مختزل'],a:0,lvl:2}]);
+LX.quiz('#w1q4',[{q:'أ. <span class="chem">Ca + Sn<sup>2+</sup> → Ca<sup>2+</sup> + Sn</span>',o:['Ca عامل مختزل، و Sn²⁺ عامل مؤكسد','Ca عامل مؤكسد، و Sn²⁺ عامل مختزل','Ca²⁺ عامل مؤكسد، و Sn عامل مختزل'],a:0,lvl:2},{q:'ب. <span class="chem">Cr<sub>2</sub>O<sub>3</sub> + 2Al → 2Cr + Al<sub>2</sub>O<sub>3</sub></span>',o:['Cr₂O₃ عامل مؤكسد، و Al عامل مختزل','Cr₂O₃ عامل مختزل، و Al عامل مؤكسد','Al₂O₃ عامل مؤكسد'],a:0,lvl:2,why:'الألمنيوم انتزع الأكسجين (تأكسد) فهو العامل المختزل، وأكسيد الكروم نُزع منه الأكسجين (اختُزل) فهو العامل المؤكسد.'}]);
+LX.quiz('#p1Q',[{q:'في التفاعل <span class="chem">2Mg + O<sub>2</sub> → 2MgO</span>، العامل المؤكسد هو:',o:['<span class="chem">O<sub>2</sub></span>','<span class="chem">Mg</span>','<span class="chem">MgO</span>','لا يوجد'],a:0,lvl:2,why:'الأكسجين اكتسب إلكترونات (اختُزل) وأكسد المغنيسيوم. هذا يؤكّد أنّ الاحتراق تأكسد واختزال معًا.'},
+ {q:'كم إلكترونًا ينتقل في التفاعل <span class="chem">2Al + 3Cu<sup>2+</sup> → 2Al<sup>3+</sup> + 3Cu</span>؟',o:['6','3','2','5'],a:0,lvl:3,why:'ذرّتا ألمنيوم × 3 = 6 إلكترونات مفقودة = 3 أيونات نحاس × 2 مكتسبة.'},
+ {q:'أيّ العبارات خاطئة؟',o:['يمكن أن تتأكسد مادّة دون أن تُختزَل أيّ مادّة أخرى','العامل المختزل يفقد إلكترونات','نصف تفاعل الاختزال تظهر فيه الإلكترونات جهة المتفاعلات','عدد الإلكترونات المفقودة يساوي المكتسبة'],a:0,lvl:2}]);
+
+/* ===================== الجزء 2 ===================== */
+LX.quiz('#jellyQ',[{q:'ما سبب إضاءة قنديل البحر؟ (دليل المعلم ص 46)',o:['تفاعلات كيميائية (تأكسد واختزال) تحدث داخل جسمه تنتج طاقة ضوئية','انعكاس ضوء الشمس عن جسمه فقط','وجود بطارية طبيعية في جسمه','حرارة جسمه المرتفعة'],a:0,lvl:1,why:'ويفيده ذلك في رؤية الكائنات التي تعيش في أعماق البحار. ⭐ تُسمّى الظاهرة «التألّق الحيوي»، وفيها تتأكسد مادّة تُسمّى «لوسيفرين» بمساعدة إنزيم.'}]);
+(function(){ function d(){ const t=+$('#nailR').value, p=t/60; $('#nailT').textContent=t;
+  const sol=LX.mix('#4f9be0','#9fd3a6',p); const coat=Math.min(6,p*6+ (t?1:0));
+  let s='<rect width="300" height="260" fill="#f7f9fc"/>';
+  s+='<path d="M110 30 V210 Q110 240 150 240 Q190 240 190 210 V30" fill="none" stroke="#6d8fb8" stroke-width="3"/>';
+  s+='<path d="M112 90 V210 Q112 238 150 238 Q188 238 188 210 V90 Z" fill="'+sol+'" opacity=".85"/>';
+  s+='<rect x="146" y="15" width="8" height="200" fill="#8a9099"/><path d="M140 15 h20 v6 h-20z" fill="#6e747c"/><path d="M146 215 l4 12 l4 -12z" fill="#8a9099"/>';
+  if(t) s+='<rect x="'+(146-coat/2)+'" y="92" width="'+(8+coat)+'" height="123" fill="#b8733d" opacity="'+(0.35+0.6*p)+'"/>';
+  for(let k=0;k<Math.round(p*10);k++) s+='<circle cx="'+(125+(k*13)%50)+'" cy="'+(232-(k%3)*4)+'" r="3" fill="#a65b2a"/>';
+  s+='<text x="210" y="70" font-size="13">Fe</text><text x="200" y="150" font-size="12">'+(p<.5?'CuSO₄':'FeSO₄')+'</text>';
+  if(t){ for(let k=0;k<3;k++){ const y=110+k*35; s+='<text x="'+(120+((t*3+k*11)%20))+'" y="'+y+'" font-size="10" fill="#1d5fa8">Cu²⁺</text>'; } s+='<text x="160" y="'+(130+(t%20))+'" font-size="10" fill="#2e7d32">Fe²⁺</text>'; }
+  $('#nailSvg').innerHTML=s;
+  $('#nailOut').innerHTML=t===0?'حرّك شريط الزمن.':(p<.5?'تكوّنت طبقة بنّية محمرّة من النحاس على المسمار، وبدأ اللون الأزرق للمحلول يبهت.':'ترسّبت طبقة واضحة من النحاس على المسمار، وتحوّل لون المحلول من الأزرق إلى الأخضر الباهت (تكوّن <span class="chem">FeSO<sub>4</sub></span>).'); }
+  $('#nailR').oninput=d; d(); })();
+LX.quiz('#nailQ',[{q:'ما التغيّرات التي حدثت خلال التفاعل؟ (دليل المعلم ص 46)',o:['ترسّب النحاس، وتغيّر لون المحلول، وتكوّن محلول <span class="chem">FeSO<sub>4</sub></span>','تصاعد غاز الهيدروجين فقط','ذوبان النحاس في المحلول','لم يحدث أيّ تغيّر'],a:0,lvl:1},
+ {q:'ماذا حدث لذرّات <span class="chem">Fe</span> وأيونات <span class="chem">Cu<sup>2+</sup></span>؟ ولماذا؟',o:['تأكسدت ذرّات Fe إلى أيونات Fe²⁺، واختُزلت أيونات Cu²⁺ إلى ذرّات Cu؛ لأنّ الحديد أكثر نشاطًا من النحاس','اختُزلت ذرّات Fe وتأكسدت أيونات Cu²⁺','تأكسد الاثنان معًا','لأنّ النحاس أكثر نشاطًا من الحديد'],a:0,lvl:2},
+ {q:'⭐ لماذا لا نستطيع تشغيل مصباح بهذا الأنبوب رغم حدوث تأكسد واختزال فيه؟',o:['لأنّ الإلكترونات تنتقل مباشرة من الحديد إلى أيونات النحاس الملامسة له، فلا تمرّ في سلك خارجي، وتتحوّل الطاقة إلى حرارة','لأنّ التفاعل لا ينتج طاقة إطلاقًا','لأنّ المحلول لا يحتوي أيونات','لأنّ الحديد لا يفقد إلكترونات'],a:0,lvl:3,why:'هذه هي الفكرة المفتاحية للخلية الجلفانية: <b>فصل</b> مكان التأكسد عن مكان الاختزال، وإجبار الإلكترونات على المرور في سلك.'}]);
+LX.quiz('#batQ',[{q:'كيف تنتج البطاريات الكهرباء؟ (دليل المعلم ص 47)',o:['تحتوي موادّ محدّدة يحدث بينها تفاعلات تأكسد واختزال تؤدّي إلى إنتاج تيار كهربائي','تخزّن الكهرباء جاهزة من المصنع','تحوّل الحرارة إلى كهرباء','تحوّل الضوء إلى كهرباء'],a:0,lvl:1},
+ {q:'ما تحوّلات الطاقة التي تحدث في الخلايا الجلفانية؟',o:['تتحوّل الطاقة الكيميائية إلى طاقة كهربائية','تتحوّل الطاقة الكهربائية إلى طاقة كيميائية','تتحوّل الطاقة الحرارية إلى طاقة كهربائية','تتحوّل الطاقة الضوئية إلى كيميائية'],a:0,lvl:1}]);
+
+/* ===== محاكي الخلية الجلفانية ===== */
+const MT={Mg:{n:'المغنيسيوم',z:2,E:-2.37,M:24.3,col:'#c9ced4',sal:'MgSO<sub>4</sub>',solc:'#eef3f7'},Al:{n:'الألمنيوم',z:3,E:-1.66,M:27.0,col:'#d6dade',sal:'Al(NO<sub>3</sub>)<sub>3</sub>',solc:'#eef3f7'},Zn:{n:'الخارصين',z:2,E:-0.76,M:65.4,col:'#a9b3bc',sal:'ZnSO<sub>4</sub>',solc:'#eef3f7'},Fe:{n:'الحديد',z:2,E:-0.44,M:55.8,col:'#8a9099',sal:'FeSO<sub>4</sub>',solc:'#dff0dc'},Sn:{n:'القصدير',z:2,E:-0.14,M:118.7,col:'#c4c8cc',sal:'SnSO<sub>4</sub>',solc:'#eef3f7'},Pb:{n:'الرصاص',z:2,E:-0.13,M:207.2,col:'#77808a',sal:'Pb(NO<sub>3</sub>)<sub>2</sub>',solc:'#eef3f7'},Cu:{n:'النحاس',z:2,E:0.34,M:63.5,col:'#c46a32',sal:'CuSO<sub>4</sub>',solc:'#7fb6e8'},Ag:{n:'الفضّة',z:1,E:0.80,M:107.9,col:'#e4e6ea',sal:'AgNO<sub>3</sub>',solc:'#f3f5f8'}};
+const plain=s=>s.replace(/<sub>(\d+)<\/sub>/g,(m,d)=>d.split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[c]).join('')).replace(/<[^>]+>/g,'');
+const usup=(k,z)=>k+(z>1?'⁰¹²³⁴⁵⁶⁷⁸⁹'[z]:'')+'⁺';
+let G={a:null,b:null,mode:1,on:false,rev:false,pred:null,t:0,ph:0,raf:0,np:0,ok:0,scored:false};
+LX.addTask();
+(function(){ const h=$('#gM'); Object.keys(MT).forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.dataset.k=k; b.innerHTML=k+'<small>'+MT[k].n+'</small>'; b.onclick=()=>gPick(k); h.appendChild(b); }); })();
+function gPick(k){ if(G.a===k){G.a=null;} else if(G.b===k){G.b=null;} else if(!G.a) G.a=k; else if(!G.b) G.b=k; else { G.a=G.b; G.b=k; }
+  G.on=false; G.rev=false; G.pred=null; G.t=0; $('#gTime').value=0; $('#gT').textContent=0; gUI(); gDraw(); }
+function gRoles(){ if(!G.a||!G.b) return null; const A=MT[G.a].E<MT[G.b].E?G.a:G.b; const K=A===G.a?G.b:G.a; return {an:A,ca:K,E:+(MT[K].E-MT[A].E).toFixed(2)}; }
+function gUI(){ $$('#gM button').forEach(b=>{ b.classList.toggle('a',b.dataset.k===G.a); b.classList.toggle('c',b.dataset.k===G.b); });
+  const p=$('#gPred'); p.innerHTML='<span class="lbl">توقّعي للمصعد:</span>'+(G.a&&G.b?[G.a,G.b].map(k=>'<button type="button" class="chip'+(G.pred===k?' on':'')+'" data-v="'+k+'">'+k+'</button>').join(''):'<span class="mini">اختر فلزّين أوّلًا</span>');
+  $$('#gPred .chip').forEach(c=>c.onclick=()=>{ if(G.on) return; G.pred=c.dataset.v; gUI(); });
+  $('#gScore').textContent=G.ok+' / '+G.np; gText(); }
+function gText(){ const R=gRoles(); const out=$('#gOut'), eq=$('#gEq');
+  if(!R){ out.innerHTML=G.a?'اختر الفلزّ الثاني.':'اختر فلزّين مختلفين.'; eq.innerHTML=''; return; }
+  if(!G.on){ out.innerHTML='القطبان: <b>'+MT[G.a].n+'</b> و<b>'+MT[G.b].n+'</b>. المحلول '+(G.mode===1?'الكهرلي: محلول أحد أملاح الفلزّ الأقلّ نشاطًا '+C(MT[R.ca].sal):'في كلّ وعاء: محلول ملح فلزّ قطبه ('+C(MT[G.a].sal)+' و'+C(MT[G.b].sal)+')، والقنطرة فيها '+C('KNO<sub>3</sub>'))+'. توقّع المصعد، ثم صِل الدارة.'; eq.innerHTML=''; return; }
+  const a=MT[R.an], c=MT[R.ca]; const L=a.z*c.z/gcd(a.z,c.z); const ma=L/a.z, mc=L/c.z;
+  const I=0.2, ne=I*G.t*60/96485; const dA=ne/a.z*a.M, dC=ne/c.z*c.M;
+  out.innerHTML='<span class="tag-an">المصعد (−): '+a.n+' '+R.an+'</span> يتأكسد وتقلّ كتلته. <span class="tag-ca">المهبط (+): '+c.n+' '+R.ca+'</span> تُختزَل عنده أيونات '+C(ion(R.ca,c.z))+' وتترسّب فتزداد كتلته. الإلكترونات تسير في السلك من '+R.an+' إلى '+R.ca+'.'+
+   (G.rev?'<br><b style="color:var(--bad)">⚠ المؤشّر انحرف يسار الصفر!</b> وصلت القطب السالب للخلية بالطرف الموجب للفولتميتر. اعكس التوصيل (تنبيه دليل المعلم ص 53).':'')+
+   (G.t?'<br><span class="mini">⭐ بعد '+G.t+' دقيقة، وبافتراض تيار ثابت <bdi>0.2 A</bdi>: نقص كتلة المصعد ≈ <bdi>'+dA.toFixed(3)+' g</bdi>، وزيادة كتلة المهبط ≈ <bdi>'+dC.toFixed(3)+' g</bdi>. (لماذا يختلفان؟ لاختلاف الكتلة المولية وشحنة الأيون.)</span>':'')+
+   (G.mode===1&&G.t>20?'<br><span class="mini">⭐ في الخلية ذات الوعاء الواحد يلامس المصعدُ أيوناتِ '+R.ca+' مباشرة، فيترسّب جزء منها على المصعد نفسه (تفاعل إحلال مباشر) وتضيع طاقته حرارةً، ويقلّ الجهد مع الوقت. لذلك صُمّمت الخلية ذات الوعاءين.</span>':'');
+  eq.innerHTML='<div class="eq"><span class="tag-an">نصف تفاعل التأكسد/المصعد:</span> <span class="f">'+co(ma)+R.an+'<sub>(s)</sub> → '+co(ma)+ion(R.an,a.z)+'<sub>(aq)</sub> + '+co(L)+'e<sup>−</sup></span></div><div class="eq"><span class="tag-ca">نصف تفاعل الاختزال/المهبط:</span> <span class="f">'+co(mc)+ion(R.ca,c.z)+'<sub>(aq)</sub> + '+co(L)+'e<sup>−</sup> → '+co(mc)+R.ca+'<sub>(s)</sub></span></div><div class="eq"><b>التفاعل الكلّي:</b> <span class="f">'+co(ma)+R.an+'<sub>(s)</sub> + '+co(mc)+ion(R.ca,c.z)+'<sub>(aq)</sub> → '+co(ma)+ion(R.an,a.z)+'<sub>(aq)</sub> + '+co(mc)+R.ca+'<sub>(s)</sub></span></div>';
+}
+function gDraw(){ const R=gRoles(); const two=G.mode===2; let s='<rect width="420" height="300" fill="#f7f9fc"/>';
+  const L=G.a, Rt=G.b; const xL=two?110:165, xR=two?310:255;
+  const decay=(G.mode===1?Math.max(0.85,1-G.t*0.0025):1);
+  const V=R&&G.on?(R.E*decay*(G.rev?-1:1)):0;
+  // beakers
+  if(two){ [[40,180],[240,380]].forEach(([x1,x2],i)=>{ const k=i?Rt:L; const sc=k?MT[k].solc:'#eef3f7'; s+='<rect x="'+(x1+3)+'" y="170" width="'+(x2-x1-6)+'" height="108" fill="'+sc+'" opacity=".9"/><path d="M'+x1+' 140 V280 H'+x2+' V140" fill="none" stroke="#6d8fb8" stroke-width="3"/>'+(k?'<text x="'+((x1+x2)/2)+'" y="272" font-size="11" text-anchor="middle">'+plain(MT[k].sal)+'</text>':''); });
+    s+='<path d="M150 230 V125 Q150 105 170 105 H250 Q270 105 270 125 V230" fill="none" stroke="#e6d3a0" stroke-width="18"/><path d="M150 230 V125 Q150 105 170 105 H250 Q270 105 270 125 V230" fill="none" stroke="#b79a52" stroke-width="2" stroke-dasharray="2 0"/><text x="210" y="98" font-size="11" text-anchor="middle" fill="#7a5d1a">قنطرة ملحية KNO₃</text>';
+  } else { const k=R?R.ca:null; const sc=k?MT[k].solc:'#eef3f7'; s+='<rect x="93" y="160" width="234" height="118" fill="'+sc+'" opacity=".9"/><path d="M90 130 V280 H330 V130" fill="none" stroke="#6d8fb8" stroke-width="3"/>'+(k?'<text x="210" y="272" font-size="11" text-anchor="middle">'+plain(MT[k].sal)+'</text>':''); }
+  // electrodes
+  [[L,xL],[Rt,xR]].forEach(([k,x])=>{ if(!k) return; let w=16, coat=0; if(R&&G.on&&G.t){ if(k===R.an) w=16-Math.min(7,G.t*0.12); else coat=Math.min(6,G.t*0.1); }
+    s+='<rect x="'+(x-w/2)+'" y="80" width="'+w+'" height="'+(two?185:180)+'" fill="'+MT[k].col+'" stroke="#555" stroke-width="1"/>';
+    if(coat) s+='<rect x="'+(x-8-coat/2)+'" y="'+(two?170:160)+'" width="'+(16+coat)+'" height="'+(two?95:100)+'" fill="'+MT[k].col+'" opacity=".6" stroke="#8a4b20" stroke-dasharray="2 2"/>';
+    s+='<text x="'+x+'" y="74" font-size="14" text-anchor="middle" font-weight="700">'+k+'</text>';
+    if(R&&G.on){ const an=k===R.an; s+='<text x="'+(x+(x<210?-14:14))+'" y="128" font-size="12" text-anchor="'+(x<210?'end':'start')+'" fill="'+(an?'#c0392b':'#1f6fb2')+'" font-weight="700">'+(an?'مصعد (−)':'مهبط (+)')+'</text>'; } });
+  // wires + voltmeter
+  if(L&&Rt){ s+='<path d="M'+xL+' 80 V40 H185"  fill="none" stroke="#333" stroke-width="2.5"/><path d="M'+xR+' 80 V40 H235" fill="none" stroke="#333" stroke-width="2.5"/>';
+    s+='<circle cx="210" cy="40" r="25" fill="#fff" stroke="#333" stroke-width="2"/><text x="210" y="60" font-size="10" text-anchor="middle">V</text>';
+    const ang=Math.max(-70,Math.min(70,V/3.2*70)); s+='<line x1="210" y1="44" x2="'+(210+20*Math.sin(ang*Math.PI/180))+'" y2="'+(44-20*Math.cos(ang*Math.PI/180))+'" stroke="#d6453d" stroke-width="2.5"/>';
+    s+='<text x="210" y="12" font-size="13" text-anchor="middle" font-weight="700" fill="'+(V<0?'#c0392b':'#1b5e20')+'">'+(G.on?V.toFixed(2)+' V':'— V')+'</text>';
+    if(R&&G.on&&!G.rev){ const fromL=R.an===L; for(let k=0;k<5;k++){ let q=((G.ph+k/5)%1); const path=[[xL,80],[xL,40],[185,40],[235,40],[xR,40],[xR,80]]; if(!fromL) path.reverse(); const segs=[]; let tot=0; for(let i=1;i<path.length;i++){ const d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]); segs.push(d); tot+=d; } let dist=q*tot, i=0; while(i<segs.length-1&&dist>segs[i]){ dist-=segs[i]; i++; } const f=segs[i]?dist/segs[i]:0; const x=LX.lerp(path[i][0],path[i+1][0],f), y=LX.lerp(path[i][1],path[i+1][1],f); s+='<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#f4d03f" stroke="#b7950b"/>'; }
+      s+='<text x="'+(fromL?150:270)+'" y="32" font-size="11" text-anchor="middle" fill="#8a6d00">e⁻ →</text>';
+      // ions
+      const xa=R.an===L?xL:xR, xc=R.an===L?xR:xL; for(let k=0;k<3;k++){ const q=(G.ph*0.6+k/3)%1; s+='<text x="'+(xa+(xa<210?1:-1)*(14+q*30))+'" y="'+(190+k*25)+'" font-size="10" fill="#c0392b" text-anchor="middle">'+usup(R.an,MT[R.an].z)+'</text>'; const q2=(G.ph*0.6+k/3+.5)%1; s+='<text x="'+(xc+(xc<210?1:-1)*(44-q2*30))+'" y="'+(200+k*25)+'" font-size="10" fill="#1f6fb2" text-anchor="middle">'+usup(R.ca,MT[R.ca].z)+'</text>'; }
+      if(two){ for(let k=0;k<2;k++){ const q=(G.ph*0.5+k/2)%1; const toA=xa<210; s+='<text x="'+(toA?LX.lerp(250,170,q):LX.lerp(170,250,q))+'" y="'+(112+k*0)+'" font-size="10" fill="#7a5d1a" text-anchor="middle">NO₃⁻</text><text x="'+(toA?LX.lerp(170,250,q):LX.lerp(250,170,q))+'" y="'+(126)+'" font-size="10" fill="#7a5d1a" text-anchor="middle">K⁺</text>'; } }
+    }
+  } else s+='<text x="210" y="60" font-size="14" text-anchor="middle" fill="#6b7690">اختر فلزّين للقطبين</text>';
+  $('#gSvg').innerHTML=s; }
+function gLoop(){ G.ph=(G.ph+0.006)%1; gDraw(); G.raf=requestAnimationFrame(gLoop); }
+$('#gGo').onclick=()=>{ const R=gRoles(); if(!R){ LX.toast('اختر فلزّين مختلفين'); return; } if(G.on) return; if(!G.pred){ LX.toast('سجّل توقّعك للمصعد أوّلًا'); return; }
+  G.on=true; G.np++; const ok=G.pred===R.an; if(ok){ G.ok++; LX.toast('توقّع صحيح! '+R.an+' هو المصعد'); if(G.ok>=3&&!G.scored){ G.scored=true; LX.scored(); } } else LX.toast('توقّعك لم يصب: المصعد هو الفلزّ الأنشط '+R.an);
+  gUI(); cancelAnimationFrame(G.raf); gLoop(); };
+$('#gSwap').onclick=()=>{ if(!G.on){ LX.toast('صِل الدارة أوّلًا'); return; } G.rev=!G.rev; gText(); };
+$('#gTime').oninput=()=>{ G.t=+$('#gTime').value; $('#gT').textContent=G.t; if(G.on) gText(); gDraw(); };
+chips('#gMode',v=>{ G.mode=+v; G.on=false; G.rev=false; G.pred=null; G.t=0; $('#gTime').value=0; $('#gT').textContent=0; cancelAnimationFrame(G.raf); gUI(); gDraw(); });
+gPick('Zn'); gPick('Cu');
+LX.open('#think1',[{q:'أتوقّع التغيّر في كتلة قطب الخارصين.',lvl:2,a:'تقلّ كتلة قطب الخارصين بسبب تأكسد ذرّاته وتحوّلها إلى أيونات <span class="chem">Zn<sup>2+</sup></span> في المحلول (دليل المعلم ص 48). ⭐ جرّب ذلك في المختبر أعلاه بتحريك شريط الزمن.'}]);
+LX.quiz('#ex5',[{q:'1. المصعد في الخلية واتّجاه حركة الإلكترونات:',o:['المصعد Mg، والإلكترونات تتحرّك من المصعد Mg إلى المهبط Cu','المصعد Cu، والإلكترونات تتحرّك من Cu إلى Mg','المصعد Mg، والإلكترونات تتحرّك من Cu إلى Mg','لا يوجد مصعد في هذه الخلية'],a:0,lvl:2,why:'بالرجوع إلى سلسلة النشاط الكيميائي، أجد أنّ المغنيسيوم يقع أعلى من النحاس، أي أنّه أكثر نشاطًا منه وأكثر ميلًا لفقد الإلكترونات (ص 49).'}]);
+LX.open('#ex5',[{q:'2. أكتب نصفَي تفاعل التأكسد والاختزال في الخلية.',lvl:2,a:'نصف تفاعل التأكسد/مصعد: <span class="chem">Mg<sub>(s)</sub> → Mg<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup></span><br>نصف تفاعل الاختزال/مهبط: <span class="chem">Cu<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup> → Cu<sub>(s)</sub></span>'},
+ {q:'3. أكتب معادلة كيميائية تمثّل التفاعل الكلّي في الخلية.',lvl:2,a:'<span class="chem">Mg<sub>(s)</sub> + Cu<sup>2+</sup><sub>(aq)</sub> → Mg<sup>2+</sup><sub>(aq)</sub> + Cu<sub>(s)</sub></span>'},
+ {q:'4. أتوقّع التغيّر في كتلة صفيحة النحاس بعد استخدام الخلية مدّة من الزمن.',lvl:2,a:'أتوقّع زيادة كتلة صفيحة النحاس نظرًا إلى ترسّب ذرّات النحاس <span class="chem">Cu</span> عليها (ص 49).'}]);
+LX.open('#exZnPb',[{q:'الحلّ:',lvl:2,a:'1. بالرجوع إلى سلسلة النشاط، أجد أنّ الخارصين يتموضع أعلى من الرصاص، أي أنّه أنشط وأكثر ميلًا إلى فقد الإلكترونات؛ إذًا فالخارصين يمثّل المصعد وتتأكسد ذرّاته.<br>2. نصف تفاعل التأكسد/مصعد: <span class="chem">Zn<sub>(s)</sub> → Zn<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup></span>، نصف تفاعل الاختزال/مهبط: <span class="chem">Pb<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup> → Pb<sub>(s)</sub></span><br>3. التفاعل الكلّي: <span class="chem">Zn<sub>(s)</sub> + Pb<sup>2+</sup><sub>(aq)</sub> → Zn<sup>2+</sup><sub>(aq)</sub> + Pb<sub>(s)</sub></span><br>4. تزداد كتلة صفيحة الرصاص بسبب ترسّب ذرّات الرصاص عليها (دليل المعلم ص 49).'}]);
+LX.quiz('#bridgeQ',[{q:'في خلية (خارصين–نحاس) ذات وعاءين، تتحرّك الأيونات السالبة من القنطرة الملحية نحو:',o:['وعاء الخارصين (نصف خلية التأكسد)؛ لمعادلة الزيادة في أيونات Zn²⁺','وعاء النحاس (نصف خلية الاختزال)','لا تتحرّك الأيونات في القنطرة','نحو السلك الخارجي'],a:0,lvl:3,why:'يزداد تركيز الأيونات الموجبة في وعاء المصعد فتأتي الأيونات السالبة لتعادلها، ويقلّ تركيز الأيونات الموجبة في وعاء المهبط فتأتي الأيونات الموجبة لتعوّضها.'},
+ {q:'وظيفة القنطرة الملحية:',o:['المحافظة على التعادل الكهربائي في الخلية وإكمال الدارة','نقل الإلكترونات بين الوعاءين','تزويد الخلية بالوقود','قياس فرق الجهد'],a:0,lvl:1,why:'⭐ الإلكترونات لا تمرّ عبر المحاليل أو القنطرة أبدًا؛ تمرّ في السلك فقط، أمّا داخل الخلية فتنقل الأيونات الشحنة.'}]);
+(function(){ let s='<rect width="360" height="210" fill="#fff"/>';
+  s+='<path d="M20 90 V200 H150 V90" fill="none" stroke="#6d8fb8" stroke-width="2.5"/><rect x="22" y="120" width="126" height="78" fill="#eef3f7"/><path d="M210 90 V200 H340 V90" fill="none" stroke="#6d8fb8" stroke-width="2.5"/><rect x="212" y="120" width="126" height="78" fill="#f3f5f8"/>';
+  s+='<path d="M120 190 V75 Q120 60 135 60 H225 Q240 60 240 75 V190" fill="none" stroke="#e6d3a0" stroke-width="14"/><text x="180" y="55" font-size="11" text-anchor="middle">KCl</text>';
+  s+='<rect x="55" y="40" width="14" height="150" fill="#d6dade" stroke="#555"/><text x="62" y="34" font-size="13" text-anchor="middle" font-weight="700">Al</text><rect x="290" y="40" width="14" height="150" fill="#e4e6ea" stroke="#555"/><text x="297" y="34" font-size="13" text-anchor="middle" font-weight="700">Ag</text>';
+  s+='<path d="M62 40 V18 H165 M195 18 H297 V40" fill="none" stroke="#333" stroke-width="2"/><circle cx="180" cy="18" r="14" fill="#fff" stroke="#333"/><text x="180" y="23" font-size="11" text-anchor="middle">V</text><text x="110" y="12" font-size="11">e⁻ →</text><text x="235" y="12" font-size="11">e⁻ →</text>';
+  s+='<text x="85" y="150" font-size="10">Al³⁺</text><text x="30" y="175" font-size="10">3NO₃⁻</text><text x="250" y="150" font-size="10">Ag⁺</text><text x="250" y="175" font-size="10">NO₃⁻</text><text x="85" y="208" font-size="10" text-anchor="middle">Al(NO₃)₃(aq)</text><text x="275" y="208" font-size="10" text-anchor="middle">AgNO₃(aq)</text>';
+  $('#ex6Svg').innerHTML=s; })();
+LX.quiz('#ex6',[{q:'1. المصعد والمهبط وشحنة كلّ منهما:',o:['قطب Al هو المصعد وشحنته (−)، وقطب Ag هو المهبط وشحنته (+)','قطب Ag هو المصعد (−)، وقطب Al هو المهبط (+)','قطب Al هو المصعد (+)، وقطب Ag هو المهبط (−)'],a:0,lvl:2,why:'ألاحظ من الشكل حركة الإلكترونات من قطب الألمنيوم Al باتّجاه قطب الفضّة Ag (ص 50).'}]);
+LX.open('#ex6',[{q:'2. أكتب نصفَي تفاعل التأكسد والاختزال.',lvl:2,a:'نصف تفاعل التأكسد: <span class="chem">Al<sub>(s)</sub> → Al<sup>3+</sup><sub>(aq)</sub> + 3e<sup>−</sup></span><br>نصف تفاعل الاختزال: <span class="chem">Ag<sup>+</sup><sub>(aq)</sub> + e<sup>−</sup> → Ag<sub>(s)</sub></span>'},
+ {q:'3. أكتب معادلة التفاعل الكيميائي الكلّية في الخلية الجلفانية.',lvl:3,a:'أجمع نصفَي التأكسد والاختزال معًا بعد التأكّد من أنّ عدد الإلكترونات المفقودة تساوي عدد الإلكترونات المكتسبة، وإذا كانت غير متساوية، أضرب كلّ نصف تفاعل في معامل، هنا سيُضرب نصف تفاعل الاختزال في الرقم (3):<br><span class="chem">3Ag<sup>+</sup><sub>(aq)</sub> + 3e<sup>−</sup> → 3Ag<sub>(s)</sub></span><br>معادلة التفاعل الكيميائي الكلّية: <span class="chem">Al<sub>(s)</sub> + 3Ag<sup>+</sup><sub>(aq)</sub> → Al<sup>3+</sup><sub>(aq)</sub> + 3Ag<sub>(s)</sub></span>'},
+ {q:'4. ما وظيفة القنطرة الملحية في الخلية؟',lvl:1,a:'المحافظة على التعادل الكهربائي في الخلية (ص 50). ⭐ <b>تدقيق للمتميّزين:</b> في الواقع لا يُستخدم <span class="chem">KCl</span> في قنطرة متّصلة بمحلول نترات الفضّة؛ لأنّ أيونات <span class="chem">Cl<sup>−</sup></span> تتفاعل مع <span class="chem">Ag<sup>+</sup></span> وتكوّن راسبًا أبيض من <span class="chem">AgCl</span> يسدّ القنطرة ويُنقص أيونات الفضّة؛ لذلك يختار الكيميائيون <span class="chem">KNO<sub>3</sub></span> في هذه الحالة.'}]);
+LX.open('#exCuAg',[{q:'الحلّ:',lvl:3,a:'1. ألاحظ من المعادلة تأكسد النحاس <span class="chem">Cu</span> واختزال أيون الفضّة <span class="chem">Ag<sup>+</sup></span>؛ فيكون المصعد قطب النحاس وشحنته سالبة، والمهبط قطب الفضّة وشحنته موجبة، وتتحرّك الإلكترونات من المصعد Cu إلى المهبط Ag. (وعاء النحاس فيه <span class="chem">CuSO<sub>4</sub></span> أو <span class="chem">Cu(NO<sub>3</sub>)<sub>2</sub></span>، ووعاء الفضّة فيه <span class="chem">AgNO<sub>3</sub></span>.)<br>2. نصف تفاعل التأكسد: <span class="chem">Cu<sub>(s)</sub> → Cu<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup></span>، ونصف تفاعل الاختزال: <span class="chem">2Ag<sup>+</sup><sub>(aq)</sub> + 2e<sup>−</sup> → 2Ag<sub>(s)</sub></span>؛ لاحظ أنّ ذرّة النحاس تفقد إلكترونين، في حين يكتسب أيون الفضّة إلكترونًا واحدًا، لذلك يُختزَل أيونا فضّة.<br>3. محلول ملحي مشبع، مثل <span class="chem">KNO<sub>3</sub></span> ⭐ (يُفضَّل على <span class="chem">KCl</span> و<span class="chem">NaCl</span> هنا لتجنّب ترسّب <span class="chem">AgCl</span>).'}]);
+LX.quiz('#chk4',[{q:'1. المصعد والمهبط واتّجاه حركة الإلكترونات:',o:['المصعد قطب الحديد، والمهبط الرصاص، وتتحرّك الإلكترونات من Fe إلى Pb','المصعد الرصاص، والمهبط الحديد، والإلكترونات من Pb إلى Fe','المصعد الحديد، والإلكترونات من Pb إلى Fe'],a:0,lvl:2,why:'الحديد أعلى من الرصاص في سلسلة النشاط (دليل المعلم ص 50).'}]);
+LX.open('#chk4',[{q:'2. أكتب نصفَي تفاعل التأكسد والاختزال فيها.',lvl:2,a:'نصف تفاعل التأكسد: <span class="chem">Fe<sub>(s)</sub> → Fe<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup></span><br>نصف تفاعل الاختزال: <span class="chem">Pb<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup> → Pb<sub>(s)</sub></span>'},{q:'3. أفسّر نقصان كتلة صفيحة الحديد Fe بعد تشغيل الخلية مدّة من الزمن.',lvl:2,a:'بسبب تأكسد ذرّات الحديد وتحوّلها إلى أيونات <span class="chem">Fe<sup>2+</sup></span> في المحلول (دليل المعلم ص 50).'}]);
+
+/* قرعة الفلزات */
+const SER=['K','Na','Li','Ca','Mg','Al','Zn','Fe','Sn','Pb','Cu','Ag','Au'];
+(function(){ let pick=[]; const host=$('#ser');
+  function d(){ host.innerHTML='<div class="top">الأكثر نشاطًا</div>'+SER.map(k=>{ let cl=''; if(pick.length===2){ const [i,j]=pick.map(x=>SER.indexOf(x)).sort((a,b)=>a-b); if(SER.indexOf(k)===i) cl=' an'; else if(SER.indexOf(k)===j) cl=' ca'; } else if(pick.includes(k)) cl=' an'; return '<div class="s'+cl+'" data-k="'+k+'"><span>'+NM[k]+'</span><span class="sym">'+k+'</span></div>'; }).join('')+'<div class="bot">الأقلّ نشاطًا</div>';
+    $$('.s',host).forEach(e=>e.onclick=()=>{ const k=e.dataset.k; if(pick.includes(k)) pick=pick.filter(x=>x!==k); else { if(pick.length===2) pick=[]; pick.push(k); } d(); out(); }); }
+  function out(){ if(pick.length<2){ $('#serOut').innerHTML=pick.length?'اختر الفلزّ الثاني.':'اختر فلزّين.'; $('#serBar').style.width='0'; $('#serV').textContent=''; return; }
+    const [i,j]=pick.map(x=>SER.indexOf(x)).sort((a,b)=>a-b); const gap=j-i; const A=SER[i], K=SER[j];
+    $('#serOut').innerHTML='<span class="tag-an">المصعد: '+NM[A]+' '+A+'</span> (الأنشط، يتأكسد) · <span class="tag-ca">المهبط: '+NM[K]+' '+K+'</span><br>التباعد في السلسلة: <b>'+gap+'</b> '+(gap===1?'موقع (متتاليان: فرق جهد صغير)':'مواقع')+'.<br>'+(gap>=8?'فرق جهد <b>كبير جدًّا</b>.':gap>=5?'فرق جهد <b>كبير</b>.':gap>=3?'فرق جهد <b>متوسّط</b>.':'فرق جهد <b>صغير</b>.')+(['K','Na','Li','Ca'].includes(A)?'<br><span class="mini">⚠ تنبيه عملي: '+NM[A]+' يتفاعل بعنف مع الماء، فلا يُستخدم قطبًا مغموسًا في محلول مائي.</span>':'');
+    $('#serBar').style.width=(gap/12*100)+'%'; $('#serV').textContent='طول الشريط يمثّل التباعد في السلسلة (مقارنة نوعية).'; }
+  d(); out(); })();
+ladder('#rankCells',['Mg–Cu','Al–Cu','Zn–Cu','Fe–Cu','Pb–Cu'],{plain:1,top:'الأعلى فرق جهد ⬆',bot:'الأقلّ فرق جهد ⬇',why:'كلّ الخلايا فيها النحاس مهبطًا، فيكفي النظر إلى موقع المصعد: كلّما ارتفع في السلسلة (Mg ثمّ Al ثمّ Zn ثمّ Fe ثمّ Pb) زاد التباعد عن النحاس وزاد فرق الجهد.',hint:'المهبط في جميعها النحاس؛ قارن مواقع المصاعد في السلسلة.'});
+LX.open('#think2',[{q:'أفسّر إجابتي.',lvl:3,a:'الفلزّان اللذان يكوّنان خلية جلفانية لها أقلّ فرق جهد كهربائي يجب أن يكونا متتابعين في سلسلة النشاط الكيميائي، ونظرًا إلى أنّ السلسلة لا تتضمّن قيمًا عددية تدلّ على نشاط كلّ فلزّ، فلا يمكن تحديد أيّ فلزّين متتاليين يكوّنان خلية جلفانية لها أقلّ فرق جهد (دليل المعلم ص 52). ⭐ مثال: Sn وPb متتاليان، وZn وFe متتاليان، لكن السلسلة وحدها لا تخبرنا أيّ الزوجين أقلّ. جهود الاختزال المعيارية تحسم ذلك: <bdi>Sn–Pb ≈ 0.01 V</bdi> بينما <bdi>Zn–Fe ≈ 0.32 V</bdi>.'}]);
+LX.quiz('#chk5',[{q:'عند استبدال قطب الخارصين بقطب ألمنيوم في خلية (خارصين–حديد):',o:['يزداد فرق الجهد؛ لأنّ الألمنيوم أكثر نشاطًا من الخارصين فيكون الفرق في النشاط بين الفلزّين (ألمنيوم–حديد) أكبر','يقلّ فرق الجهد؛ لأنّ الألمنيوم أخفّ','لا يتغيّر؛ لأنّ المهبط نفسه','يصبح صفرًا'],a:0,lvl:2,why:'دليل المعلم ص 52.'}]);
+/* جهود الاختزال المعيارية */
+const E0=[['Mg','Mg²⁺ + 2e⁻ → Mg',-2.37],['Al','Al³⁺ + 3e⁻ → Al',-1.66],['Zn','Zn²⁺ + 2e⁻ → Zn',-0.76],['Fe','Fe²⁺ + 2e⁻ → Fe',-0.44],['Ni','Ni²⁺ + 2e⁻ → Ni',-0.25],['Sn','Sn²⁺ + 2e⁻ → Sn',-0.14],['Pb','Pb²⁺ + 2e⁻ → Pb',-0.13],['H₂','2H⁺ + 2e⁻ → H₂',0],['Cu','Cu²⁺ + 2e⁻ → Cu',0.34],['Ag','Ag⁺ + e⁻ → Ag',0.80]];
+$('#e0Tbl').innerHTML='<table class="data"><tr><th>نصف تفاعل الاختزال</th><th>E° (V)</th></tr>'+E0.map(r=>'<tr><td><bdi>'+r[1]+'</bdi></td><td><bdi>'+(r[2]>0?'+':'')+r[2].toFixed(2)+'</bdi></td></tr>').join('')+'</table>';
+(function(){ let A='Zn',K='Cu'; const mk=(id,cb)=>{ $(id).innerHTML+=E0.map(r=>'<button type="button" class="chip" data-v="'+r[0]+'">'+r[0]+'</button>').join(''); chips(id,cb); };
+  const out=()=>{ const ea=E0.find(r=>r[0]===A)[2], ek=E0.find(r=>r[0]===K)[2]; const v=+(ek-ea).toFixed(2);
+    $('#e0Out').innerHTML=A===K?'القطبان متماثلان: <bdi>E°cell = 0</bdi>، لا تيار.':'<bdi>E°cell = ('+(ek>0?'+':'')+ek.toFixed(2)+') − ('+(ea>0?'+':'')+ea.toFixed(2)+') = '+(v>0?'+':'')+v.toFixed(2)+' V</bdi> '+(v>0?'<span class="pill g">تلقائية: خلية جلفانية تعمل</span>':'<span class="pill r">قيمة سالبة: الاختيار معكوس! المصعد يجب أن يكون الأنشط</span>'); };
+  mk('#e0A',v=>{A=v;out();}); mk('#e0C',v=>{K=v;out();}); $$('#e0A .chip').find(c=>c.dataset.v==='Zn').classList.add('on'); $$('#e0C .chip').find(c=>c.dataset.v==='Cu').classList.add('on'); out(); })();
+LX.quiz('#e0Q',[{q:'⭐ احسب فرق الجهد النظري لخلية (مغنيسيوم–فضّة):',o:['<bdi>3.17 V</bdi>','<bdi>1.57 V</bdi>','<bdi>−3.17 V</bdi>','<bdi>2.37 V</bdi>'],a:0,lvl:3,why:'<bdi>0.80 − (−2.37) = 3.17 V</bdi>. لاحظ: لا نضرب E° في 2 رغم أنّ أيوني فضّة يُختزلان؛ فالجهد خاصيّة لا تعتمد على كمّية المادّة.'}]);
+
+/* البطارية الجافّة */
+const DRY={g:['قطب الجرافيت (المهبط)','قطب من الجرافيت (الكربون) في المركز، لا يتفاعل بنفسه، لكنّه ينقل الإلكترونات إلى أكسيد المنغنيز (IV) الذي يُختزَل عنده.'],m:['عجينة رطبة من مسحوق الكربون و<span class="chem">MnO<sub>2</sub></span>','يحيط بالمهبط عجينة رطبة من مزيج من أكسيد المنغنيز <span class="chem">MnO<sub>2</sub> (IV)</span> ومسحوق الجرافيت (الكربون). <span class="chem">MnO<sub>2</sub></span> هو العامل المؤكسد في البطارية.'],s:['فواصل شبه منفذة','غشاء شبه منفذ يفصل وعاء الخارصين عن العجينة الرطبة، ويسمح بمرور الأيونات.'],e:['المحلول الكهرلي: عجينة <span class="chem">NH<sub>4</sub>Cl</span> و<span class="chem">ZnCl<sub>2</sub></span>','عجينة رطبة من مزيج من مادّتي كلوريد الأمونيوم <span class="chem">NH<sub>4</sub>Cl</span> وكلوريد الخارصين <span class="chem">ZnCl<sub>2</sub></span>، ولها خصائص حمضية.'],z:['وعاء أسطواني من الخارصين (المصعد)','يتكوّن المصعد من وعاء أسطواني من فلزّ الخارصين، يتأكسد: <span class="chem">Zn → Zn<sup>2+</sup> + 2e<sup>−</sup></span>، لذلك يرقّ جدار الوعاء مع الاستعمال، وقد تسرّب البطاريات القديمة.']};
+(function(){ let s='<rect width="300" height="300" fill="#f7f9fc"/>';
+  s+='<g class="hot" data-k="z"><rect x="70" y="40" width="160" height="230" rx="14" fill="#a9b3bc" stroke="#555" stroke-width="2"/></g>';
+  s+='<g class="hot" data-k="e"><rect x="84" y="54" width="132" height="204" rx="8" fill="#e9dcc0"/></g>';
+  s+='<g class="hot" data-k="s"><rect x="100" y="66" width="100" height="182" rx="6" fill="none" stroke="#7a6a4a" stroke-width="3" stroke-dasharray="6 4"/></g>';
+  s+='<g class="hot" data-k="m"><rect x="106" y="72" width="88" height="170" rx="6" fill="#4a4a4a"/></g>';
+  s+='<g class="hot" data-k="g"><rect x="140" y="22" width="20" height="200" rx="4" fill="#1f1f1f"/><rect x="138" y="14" width="24" height="12" rx="3" fill="#c7a23a"/></g>';
+  s+='<text x="150" y="10" font-size="12" text-anchor="middle" font-weight="700">+</text><text x="150" y="290" font-size="12" text-anchor="middle" font-weight="700">−</text>';
+  $('#drySvg').innerHTML=s; let seen=new Set(); LX.addTask();
+  $$('#drySvg .hot').forEach(g=>g.onclick=(e)=>{ e.stopPropagation(); const k=g.dataset.k; seen.add(k); $('#dryOut').innerHTML='<b>'+DRY[k][0]+'</b><br>'+DRY[k][1]+'<br><span class="mini">استكشفت '+seen.size+' / 5 أجزاء.</span>'; if(seen.size===5&&!g._d){ LX.scored(); LX.toast('استكشفت أجزاء البطارية الخمسة!'); g._d=1; } }); })();
+LX.quiz('#dryQ',[{q:'ما التفاعل الذي يحدث عند مهبط البطارية الجافّة؟',o:['اختزال','تأكسد','لا يحدث تفاعل'],a:0,lvl:1},{q:'ما التفاعل الذي يحدث عند المصعد (وعاء الخارصين)؟',o:['تأكسد','اختزال','تعادل'],a:0,lvl:1},{q:'لماذا تُعدّ البطارية الجافّة بطارية أوّلية؟',o:['لأنّها لا يمكن إعادة شحنها عندما تنفد','لأنّها أوّل بطارية اختُرعت','لأنّها تحتوي خلية واحدة','لأنّها صغيرة'],a:0,lvl:2}]);
+(function(){ function d(){ const n=+$('#carR').value; $('#carN').textContent=n; let s='<rect width="320" height="170" fill="#f7f9fc"/><rect x="10" y="40" width="300" height="110" rx="10" fill="#2f3b4a"/>';
+  for(let i=0;i<6;i++){ const x=18+i*49; const on=i<n; s+='<rect x="'+x+'" y="50" width="42" height="90" rx="4" fill="'+(on?'#5c8fc4':'#55606d')+'"/><text x="'+(x+21)+'" y="100" font-size="12" text-anchor="middle" fill="#fff">'+(on?'2 V':'')+'</text>'; if(i<5&&on&&i<n-1) s+='<path d="M'+(x+42)+' 60 h7" stroke="#ffd24d" stroke-width="3"/>'; }
+  s+='<rect x="30" y="22" width="22" height="18" fill="#c0392b"/><text x="41" y="18" font-size="13" text-anchor="middle">+</text><rect x="268" y="22" width="22" height="18" fill="#333"/><text x="279" y="18" font-size="13" text-anchor="middle">−</text>';
+  $('#carSvg').innerHTML=s; $('#carOut').innerHTML='فرق الجهد الكلّي = <bdi>'+n+' × 2 V = '+(2*n)+' V</bdi>'+(n===6?' ✔ وهو فرق جهد بطارية السيارة.':'. تحتاج بطارية السيارة إلى <bdi>12 V</bdi>.')+'<br><span class="mini">⭐ كلّ خلية رصاص–حمض تُنتج نحو <bdi>2 V</bdi>، وتوصيلها على التوالي يجمع الجهود.</span>'; }
+  $('#carR').oninput=d; d(); })();
+LX.quiz('#carQ',[{q:'كم عدد الخلايا الجلفانية المكوّنة لبطارية السيارة؟ (دليل المعلم ص 55)',o:['6','12','2','1'],a:0,lvl:1},{q:'ما المادّة التي تتأكسد في بطارية السيارة؟',o:['الرصاص <span class="chem">Pb</span> (المصعد)','أكسيد الرصاص <span class="chem">PbO<sub>2</sub></span>','حمض الكبريتيك','الماء'],a:0,lvl:2,why:'⭐ أمّا <span class="chem">PbO<sub>2</sub></span> فيُختزَل عند المهبط، وكلاهما ينتهي إلى <span class="chem">PbSO<sub>4</sub></span>.'}]);
+/* خلية الوقود */
+(function(){ let ph=0, raf=0, on=false; function d(){ let s='<rect width="340" height="230" fill="#f7f9fc"/>';
+  s+='<rect x="90" y="50" width="30" height="150" fill="#9aa3ad"/><rect x="220" y="50" width="30" height="150" fill="#9aa3ad"/><rect x="120" y="50" width="100" height="150" fill="#e9f5c9"/><text x="170" y="130" font-size="14" text-anchor="middle" font-weight="700">KOH</text><text x="170" y="216" font-size="11" text-anchor="middle">محلول كهرلي</text>';
+  s+='<text x="105" y="216" font-size="10" text-anchor="middle" fill="#c0392b">مصعد Pt</text><text x="235" y="216" font-size="10" text-anchor="middle" fill="#1f6fb2">مهبط Pt</text>';
+  s+='<path d="M105 50 V20 H155 M185 20 H235 V50" fill="none" stroke="#333" stroke-width="2.5"/><rect x="155" y="10" width="30" height="20" rx="3" fill="#555"/><text x="170" y="24" font-size="9" text-anchor="middle" fill="#fff">⚡</text>';
+  s+='<text x="25" y="90" font-size="13" fill="#2e7d32" font-weight="700">H₂</text><path d="M20 100 H88" stroke="#2e7d32" stroke-width="3"/><text x="300" y="90" font-size="13" fill="#1f6fb2" font-weight="700">O₂</text><path d="M320 100 H252" stroke="#1f6fb2" stroke-width="3"/><text x="290" y="180" font-size="12" fill="#1f6fb2">H₂O</text><text x="20" y="180" font-size="12" fill="#2e7d32">H₂O</text>';
+  if(on){ for(let k=0;k<4;k++){ const q=(ph+k/4)%1; const x=q<.5?LX.lerp(20,88,q*2):88; s+='<circle cx="'+LX.lerp(20,88,(ph+k/4)%1)+'" cy="100" r="4" fill="#2e7d32"/><circle cx="'+LX.lerp(320,252,(ph+k/4)%1)+'" cy="100" r="4" fill="#1f6fb2"/>'; }
+    for(let k=0;k<4;k++){ const q=(ph+k/4)%1; const path=[[105,50],[105,20],[235,20],[235,50]]; const L=[30,130,30], tot=190; let dist=q*tot,i=0; while(i<2&&dist>L[i]){dist-=L[i];i++;} const f=dist/L[i]; s+='<circle cx="'+LX.lerp(path[i][0],path[i+1][0],f)+'" cy="'+LX.lerp(path[i][1],path[i+1][1],f)+'" r="4" fill="#f4d03f" stroke="#b7950b"/>'; }
+    for(let k=0;k<3;k++){ const q=(ph*0.7+k/3)%1; s+='<text x="'+LX.lerp(215,125,q)+'" y="'+(80+k*30)+'" font-size="10" fill="#7a2f9e">OH⁻</text>'; } }
+  $('#fuelSvg').innerHTML=s; }
+  function loop(){ ph=(ph+0.006)%1; d(); raf=requestAnimationFrame(loop); }
+  $('#fuelGo').onclick=()=>{ on=!on; $('#fuelGo').textContent=on?'⏸ أوقف الضخّ':'▶ ضخّ الوقود'; cancelAnimationFrame(raf); if(on) loop(); else d(); };
+  $('#fuelSum').onclick=()=>{ $('#fuelTot').innerHTML='2H<sub>2(g)</sub> + O<sub>2(g)</sub> → 2H<sub>2</sub>O<sub>(l)</sub>'; LX.toast('أيونات OH⁻ والإلكترونات و2H₂O تُختصر من الطرفين'); };
+  d(); })();
+pickTable('#chk6',['وجه المقارنة','البطارية الجافّة','بطارية السيارة'],[['نوع البطارية',{o:['أوّلية','ثانوية'],a:'أوّلية'},{o:['أوّلية','ثانوية'],a:'ثانوية'}],['فرق الجهد الناتج',{o:['1.5 V','12 V','2 V'],a:'1.5 V'},{o:['1.5 V','12 V','2 V'],a:'12 V'}]],'#rolesChk_none','#rolesFb_none');
+$('#chk6').insertAdjacentHTML('beforeend','<div class="btnrow"><button class="btn sm" id="c6b" type="button">تحقّق من الجدول</button></div><div class="fb" id="c6f"></div>');
+(function(){ const host=$('#chk6'); let first=true, done=false; $('#c6b').onclick=()=>{ const s=$$('select',host); if(s.some(x=>!x.value)){ LX.toast('أكمل الجدول'); return; } let bad=0; s.forEach(x=>{ const ok=x.value===x.dataset.a; x.classList.toggle('ok',ok); x.classList.toggle('no',!ok); if(!ok) bad++; }); const f=$('#c6f'); if(!bad){ if(first&&!done) LX.scored(); done=true; f.className='fb show ok'; f.innerHTML='<b>صحيح!</b> (دليل المعلم ص 56)'; } else { first=false; f.className='fb show no'; f.innerHTML=bad+' خانات غير صحيحة.'; } }; })();
+LX.open('#chk6',[{q:'2- أكتب المعادلة الكلّية للتفاعل في خلية الوقود.',lvl:2,a:'<span class="chem">2H<sub>2(g)</sub> + O<sub>2(g)</sub> → 2H<sub>2</sub>O<sub>(l)</sub></span>'}]);
+LX.sorter('#sortCells',{title:'صنّف كلّ مصدر للطاقة:',bins:[{id:'p',label:'بطارية أوّلية',color:'#c0392b'},{id:'s',label:'بطارية ثانوية',color:'#1f6fb2'},{id:'f',label:'خلية وقود',color:'#2e7d32'}],items:[{t:'بطارية (خارصين–جرافيت) الجافّة',bin:'p'},{t:'البطارية الجافّة القلوية',bin:'p'},{t:'بطارية السيارة (الرصاص الحمضية)',bin:'s'},{t:'بطارية أيون الليثيوم في الهاتف',bin:'s'},{t:'خلية H₂/O₂ في مركبة فضائية',bin:'f'},{t:'خلية تُزوَّد بالهيدروجين باستمرار في باص',bin:'f'}],why:'⭐ بطارية أيون الليثيوم يمكن أن تكون أوّلية أو ثانوية (ص 55)، لكنّ بطاريات الهواتف قابلة للشحن فهي ثانوية.'});
+
+/* ورقة العمل 2 */
+LX.open('#w2q1',[{q:'أ. أرسم الخلية الجلفانية (في دفترك)، ثم أحدّد عليها المصعد والمهبط واتّجاه حركة الإلكترونات.',lvl:2,a:'المصعد: Mg (السالب)، المهبط: Pb (الموجب)، وتتحرّك الإلكترونات عبر السلك والفولتميتر من Mg إلى Pb. القطبان مغموسان في محلول <span class="chem">Pb(NO<sub>3</sub>)<sub>2</sub></span>.'},
+ {q:'ب. أسمّي المحلول الكهرلي المستخدم في الخلية.',lvl:1,a:'نترات الرصاص <span class="chem">Pb(NO<sub>3</sub>)<sub>2</sub></span>.'},
+ {q:'جـ. أفسّر تولّد التيار الكهربائي في الخلية.',lvl:3,a:'لأنّ فلزّ المغنيسيوم أكثر نشاطًا من فلزّ الرصاص، أي أنّ ميله إلى التأكسد أكبر، وهذا يولّد فرق جهد كهربائي بينهما، ويدفع الإلكترونات الناتجة من تأكسد المغنيسيوم إلى الحركة عبر الأسلاك باتّجاه قطب الرصاص، وتتحرّك أيونات الرصاص الموجودة في المحلول الكهرلي باتّجاه قطب الرصاص حيث تكتسب الإلكترونات، أي تحدث لها عملية اختزال وتترسّب على القطب.'},
+ {q:'د. أكتب نصفَي تفاعل التأكسد والاختزال في الخلية.',lvl:2,a:'نصف تفاعل التأكسد: <span class="chem">Mg → Mg<sup>2+</sup> + 2e<sup>−</sup></span><br>نصف تفاعل الاختزال: <span class="chem">Pb<sup>2+</sup> + 2e<sup>−</sup> → Pb</span>'},
+ {q:'هـ. أكتب معادلة كيميائية للتفاعل الكلّي في الخلية.',lvl:2,a:'<span class="chem">Mg + Pb<sup>2+</sup> → Mg<sup>2+</sup> + Pb</span>'}]);
+LX.quiz('#w2q2',[{q:'1. القطب الذي يمثّل المهبط في الخلية الجلفانية (X–W) هو:',o:['W','X'],a:0,noShuffle:1,lvl:2},
+ {q:'2. اتّجاه حركة الإلكترونات في الخلية الجلفانية (X–Y):',o:['من X إلى Y','من Y إلى X'],a:0,noShuffle:1,lvl:2},
+ {q:'3. القطبان اللذان يكوّنان خلية جلفانية تنتج أعلى فرق جهد كهربائي:',o:['Z–Y','Z–X','W–Y','X–W'],a:0,lvl:2,why:'Z الأكثر نشاطًا وY الأقلّ: أكبر تباعد.'},
+ {q:'4. يتأكسد الفلزّ ...... في الخلية الجلفانية (W–Y):',o:['W','Y'],a:0,noShuffle:1,lvl:2},
+ {q:'5. المحلول الكهرلي المستخدم في الخلية الجلفانية البسيطة (Z–W) هو لأحد أملاح الفلزّ:',o:['W','Z'],a:0,noShuffle:1,lvl:2,why:'محلول أحد أملاح الفلزّ الأقلّ نشاطًا.'},
+ {q:'6. تزداد كتلة القطب X في الخلية الجلفانية:',o:['(Z–X)','(X–W)','(X–Y)'],a:0,lvl:3,why:'يكون X مهبطًا (تزداد كتلته) فقط مع فلزّ أنشط منه، وهو Z.'}]);
+LX.open('#w2q3',[{q:'أنشأ أحد الطلبة خلية جلفانية باستخدام قطبين متماثلين. أتوقّع فرق الجهد الكهربائي الذي يقيسه جهاز الفولتميتر، مبرّرًا إجابتي.',lvl:3,a:'فرق الجهد الكهربائي الذي يقيسه جهاز الفولتميتر يساوي صفرًا؛ لأنّ القطبين المكوّنين للخلية متماثلان، وعليه، فإنّ عدم وجود فرق في النشاط بينهما لا يؤدّي لوجود فرق جهد كهربائي بينهما (دليل المعلم). ⭐ جرّب: اختر في مختبر الخلية فلزّين متطابقين؟ لا يسمح المختبر بذلك أصلًا، لأنّه لا توجد خلية!'}]);
+
+/* مراجعة الدرس */
+LX.open('#r1',[{q:'1. <b>الفكرة الرئيسة:</b> كيف تُنتِج الخلايا الجلفانية تيارًا كهربائيًّا؟',lvl:3,a:'يحدث تأكسد للفلزّ الأكثر نشاطًا (المصعد) لوجوده مع فلزّ أقلّ نشاطًا في محلول لأحد أملاح الفلزّ الأقلّ نشاطًا، فتندفع الإلكترونات الناتجة من التأكسد إلى الحركة عبر الأسلاك من المصعد باتّجاه المهبط، الذي تُختزَل عنده أيونات الفلزّ الأقلّ نشاطًا، وحركة الإلكترونات هذه تمثّل التيار الكهربائي الناتج.'},
+ {q:'2. أوضّح المقصود بكلّ ممّا يأتي: أ. الخلايا الكهركيميائية. ب. المصعد. جـ. العامل المؤكسد.',lvl:1,a:'أ. الخلايا الكهركيميائية: الأدوات التي تحدث فيها تفاعلات تأكسد واختزال، وهي منتجة للطاقة الكهربائية أو مستهلكة لها.<br>ب. المصعد: القطب الذي يحدث عنده نصف تفاعل التأكسد.<br>جـ. العامل المؤكسد: المادّة التي تُختزَل وتسبّب تأكسد غيرها في التفاعل.'}]);
+pickTable('#r3',['وجه المقارنة','التأكسد','الاختزال'],[['وَفقًا لوجود الأكسجين',{o:['زيادة في عدد ذرّات الأكسجين','نقص في عدد ذرّات الأكسجين'],a:'زيادة في عدد ذرّات الأكسجين'},{o:['زيادة في عدد ذرّات الأكسجين','نقص في عدد ذرّات الأكسجين'],a:'نقص في عدد ذرّات الأكسجين'}],['وَفقًا للإلكترونات',{o:['فقد إلكترونات','كسب إلكترونات'],a:'فقد إلكترونات'},{o:['فقد إلكترونات','كسب إلكترونات'],a:'كسب إلكترونات'}]],'#r3Chk','#r3Fb','(دليل المعلم ص 57)');
+LX.quiz('#r4',[{q:'4. المادّة التي تأكسدت والتي اختُزلت في <span class="chem">Zn<sub>(s)</sub> + CuO<sub>(s)</sub> —Δ→ ZnO<sub>(s)</sub> + Cu<sub>(s)</sub></span>:',o:['Zn تأكسد حيث ارتبط بالأكسجين، وأيون Cu²⁺ في CuO اختُزل حيث نُزع منه الأكسجين','Cu تأكسد وZn اختُزل','ZnO اختُزل وCuO تأكسد'],a:0,lvl:2},
+ {q:'5. في <span class="chem">F<sub>2(g)</sub> + 2e<sup>−</sup> → 2F<sup>−</sup><sub>(aq)</sub></span> و<span class="chem">Cd<sub>(s)</sub> → Cd<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup></span>:',o:['ذرّات F في F₂ اختُزلت لأنّها اكتسبت إلكترونات، وCd تأكسد لأنّه فقد إلكترونات','F₂ تأكسد وCd اختُزل','كلاهما تأكسد','كلاهما اختُزل'],a:0,lvl:2},
+ {q:'6. <b>أستنتج</b> العامل المختزل والعامل المؤكسد في <span class="chem">Mg<sub>(s)</sub> + Pb<sup>2+</sup><sub>(aq)</sub> → Mg<sup>2+</sup><sub>(aq)</sub> + Pb<sub>(s)</sub></span>:',o:['Mg عامل مختزل، وPb²⁺ عامل مؤكسد','Mg عامل مؤكسد، وPb²⁺ عامل مختزل','Mg²⁺ عامل مؤكسد، وPb عامل مختزل'],a:0,lvl:2}]);
+LX.quiz('#r7a',[{q:'أ. <b>أستنتج</b> عدد الخلايا الجلفانية التي يمكن تكوينها من الفلزات الأربعة:',o:['6 خلايا جلفانية','4 خلايا','3 خلايا','12 خلية'],a:0,lvl:2,why:'كلّ زوج مختلف من 4 فلزات: (4 × 3) ÷ 2 = 6: Al–Zn، Al–Pb، Al–Cu، Zn–Pb، Zn–Cu، Pb–Cu.'}]);
+const NIT={Zn:'Zn(NO₃)₂',Pb:'Pb(NO₃)₂',Cu:'Cu(NO₃)₂',Al:'Al(NO₃)₃'}; const PRS=[['Al','Zn'],['Al','Pb'],['Al','Cu'],['Zn','Pb'],['Zn','Cu'],['Pb','Cu']];
+pickTable('#r7b',['قطبا الخلية','المصعد','المهبط','المحلول الكهرلي','اتّجاه حركة الإلكترونات'],PRS.map(([a,c])=>['<bdi>'+a+' – '+c+'</bdi>',{o:[a,c],a:a},{o:[a,c],a:c},{o:[NIT[a],NIT[c]],a:NIT[c]},{o:['من '+a+' إلى '+c,'من '+c+' إلى '+a],a:'من '+a+' إلى '+c}]),'#r7Chk','#r7Fb','ترتيب النشاط: Al &gt; Zn &gt; Pb &gt; Cu. الأنشط في كلّ زوج هو المصعد، والمحلول من نترات الفلزّ الأقلّ نشاطًا (المهبط).');
+LX.quiz('#r7c',[{q:'جـ. الفلزّان اللذان يشكّلان قطبَي الخلية الجلفانية التي تُنتج أعلى فرق جهد كهربائي:',o:['الألمنيوم Al والنحاس Cu','الخارصين Zn والرصاص Pb','الرصاص Pb والنحاس Cu','الألمنيوم Al والخارصين Zn'],a:0,lvl:2,why:'لأنّ الألمنيوم أكثر هذه العناصر نشاطًا والنحاس أقلّها نشاطًا (دليل المعلم ص 58).'}]);
+LX.quiz('#r8',[{q:'أ. المصعد والمهبط وشحنة كلّ منهما:',o:['قطب القصدير Sn هو المصعد (−)، وقطب النحاس Cu هو المهبط (+)','قطب النحاس هو المصعد (−)، والقصدير المهبط (+)','القصدير مهبط (−) والنحاس مصعد (+)'],a:0,lvl:2,why:'لأنّ الإلكترونات تحرّكت باتّجاه قطب النحاس.'},
+ {q:'ب. المحلول الكهرلي الذي يمكن استخدامه في هذه الخلية:',o:['محلول أحد أملاح النحاس مثل Cu(NO₃)₂ أو CuSO₄','محلول نترات القصدير فقط','الماء المقطّر','محلول السكّر'],a:0,lvl:2,why:'يُستخدم محلول الفلزّ الأقلّ نشاطًا وهو النحاس.'},
+ {q:'هـ. <b>أستنتج</b> التغيّر في كتلة Sn بعد انتهاء التجربة:',o:['تقلّ كتلة Sn','تزداد كتلة Sn','لا تتغيّر'],a:0,lvl:2}]);
+LX.open('#r8',[{q:'جـ. أكتب نصفَي تفاعل التأكسد والاختزال. د. أكتب التفاعل الكلّي الذي يحدث في الخلية الجلفانية.',lvl:2,a:'جـ. نصف تفاعل التأكسد: <span class="chem">Sn<sub>(s)</sub> → Sn<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup></span><br>نصف تفاعل الاختزال: <span class="chem">Cu<sup>2+</sup><sub>(aq)</sub> + 2e<sup>−</sup> → Cu<sub>(s)</sub></span><br>د. المعادلة الكلّية: <span class="chem">Sn<sub>(s)</sub> + Cu<sup>2+</sup><sub>(aq)</sub> → Sn<sup>2+</sup><sub>(aq)</sub> + Cu<sub>(s)</sub></span>'}]);
+LX.quiz('#r9',[{q:'أ. <b>أستنتج</b> رمز الفلزّ الأكثر نشاطًا:',o:['C','D','B','A'],a:0,noShuffle:1,lvl:3,why:'بالنظر إلى الخلايا 1 و2 و3، ألاحظ أنّ الفلزّ A يشكّل أحد الأقطاب في كلّ منها وهو أقلّ هذه الفلزات نشاطًا، والخلية المكوّنة من الفلزّين A وC لها أعلى فرق جهد كهربائي، وعليه، يكون الفلزّ C هو أكثر هذه الفلزات نشاطًا؛ لأنّه كلّما زاد الفرق في النشاط بين الفلزّين زاد فرق الجهد (دليل المعلم).'}]);
+$('#r9').insertAdjacentHTML('beforeend','<p class="mini">ب. أرتّب الفلزات وَفقًا لتزايد نشاطها الكيميائي (ضع الأنشط في الأعلى):</p><div id="r9b"></div>');
+ladder('#r9b',['C','D','B','A'],{plain:1,why:'C &gt; D &gt; B &gt; A (دليل المعلم ص 58).',hint:'A الأقلّ نشاطًا، وفرق جهده مع كلّ فلزّ يدلّ على بُعد ذلك الفلزّ عنه.'});
+LX.open('#r9',[{q:'جـ. أرسم خلية جلفانية بسيطة تمثّل الخلية (3)، ثمّ أوضّح عليها: المصعد، والمهبط، والمحلول الكهرلي المقترح، واتّجاه حركة الإلكترونات عبر الأسلاك، وقراءة الفولتميتر.',lvl:3,a:'الخلية (3) قطباها A وD: <b>المصعد D</b> (الأنشط، سالب)، <b>المهبط A</b> (موجب)، المحلول الكهرلي: محلول أحد أملاح الفلزّ الأقلّ نشاطًا مثل <span class="chem">A(NO<sub>3</sub>)<sub>2</sub></span>، والإلكترونات تتحرّك عبر الأسلاك من D إلى A، وقراءة الفولتميتر <bdi>1.6 V</bdi>.'}]);
+LX.quiz('#r9',[{q:'د. <b>أستنتج</b> رمزي المصعد والمهبط في الخلية <bdi>B–C</bdi>:',o:['المصعد C والمهبط B','المصعد B والمهبط C'],a:0,noShuffle:1,lvl:2},
+ {q:'⭐ تحدّي التميّز: لو كانت الفروق «تُجمع» تمامًا، فما فرق الجهد المتوقّع للخلية <bdi>B–C</bdi> من الخليّتين 1 و2؟ ولماذا قد يختلف عن <bdi>1.9 V</bdi> المقيسة؟',o:['<bdi>2.2 − 0.1 = 2.1 V</bdi>؛ والقيم المقيسة عمليًّا تتأثّر بتركيز المحاليل وحالة سطوح الأقطاب ومقاومة الدارة','<bdi>2.3 V</bdi>؛ لأنّنا نجمع القيمتين','<bdi>1.9 V</bdi> تمامًا دائمًا','صفر'],a:0,lvl:3,why:'جهد الخلية النظري = الفرق بين «موقعَي» الفلزّين على سلّم الجهد؛ فإذا كان A–B = 0.1 وA–C = 2.2 فإنّ B–C نظريًّا ≈ 2.1. القيمة 1.9 تقع قريبًا منها، والفرق يعود إلى ظروف القياس.'}]);
+
+LX.init();
+</script>
+</body>
+</html>
