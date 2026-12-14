@@ -172,6 +172,7 @@ input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
 select.pick{min-height:36px}
 .topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
 .topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
 
 .labgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
 @media (max-width:760px){.labgrid{grid-template-columns:1fr}}
@@ -265,6 +266,7 @@ textarea.hyp{width:100%;min-height:60px;border:1.5px solid var(--line);border-ra
       </div>
     </div>
     <div id="qx"></div>
+  <div class="chk"><div class="h">⭐ تحدي التميز: صمّم كعالِم سلوك</div><div id="eqx"></div></div>
   </div>
 </section>
 
@@ -371,6 +373,18 @@ LX.init=function(){
   if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
   upd();
 };
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
 LX.lerp=(a,b,t)=>a+(b-a)*t;
 LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
 })();
@@ -447,6 +461,7 @@ LX.quiz('#qx',[{q:'بعد النقر المتكرّر على الزجاج توق
 function report(){ if(!obs.length) return; const h=$('#hyp').value.trim(); $('#report').innerHTML='<b>تجربة الدرس: سلوك الأسماك</b><br>الهدف: أفسّر أثر عوامل خارجية معيّنة في تغيّر سلوك الأسماك.<br><b>فرضيّتي:</b> '+(h?h.replace(/</g,'&lt;'):'(لم أكتبها)')+'<br>'+obs.map(r=>'الخطوة '+r[0]+' ('+r[1]+'): '+r[2]).join('<br>')+(finished?'<br><b>الاستنتاج:</b> تستجيب الأسماك للمثيرات الخارجية؛ فتتّجه بسرعة إلى الغذاء، وتهرب وتتجمّع في سرب عند المؤثّرات المفاجئة، وهو سلوك فطري مشترك بينها.':''); }
 $('#hypB').onclick=()=>{ $('#hypA').classList.toggle('show'); }; $('#hyp').oninput=report;
 $('#printBtn').onclick=()=>window.print();
+LX.quiz('#eqx',[{"q": "لماذا يجب أن تبقى الأسماك في الحوض الجديد مدّة كافية قبل بدء التجربة؟", "o": ["لأن نقلها مثير قوي يغيّر سلوكها، فقد نخلط بين أثر النقل وأثر المثير الذي ندرسه", "لأنها تحتاج إلى النوم أولًا", "لكي تكبر قليلًا", "لأن الماء الجديد يكون ساخنًا"], "a": 0, "lvl": 3, "why": "نريد أن يكون المثير الذي ندرسه (الغذاء أو النقر) هو السبب الوحيد لتغيّر السلوك؛ فنُزيل أثر الإزعاج الناتج من النقل أولًا."}, {"q": "قرع طالب جرسًا ثم وضع الغذاء، وقاس زمن وصول السمكة إلى السطح خمسة أيام: 40، 25، 15، 9، 6 ثوانٍ. ماذا يدلّ تناقص الزمن؟", "o": ["السمكة تعلّمت ربط الجرس بالغذاء، وهذا سلوك متعلّم", "السمكة أصبحت أسرع لأنها كبرت", "السمكة تعبت من التجربة", "الجرس يجذب الأسماك فطريًّا من أول يوم"], "a": 0, "lvl": 3, "why": "لو كانت الاستجابة فطرية لظهرت بالسرعة نفسها من اليوم الأول. تناقص الزمن مع التكرار دليل على التعلّم."}, {"q": "لماذا يُفضَّل استخدام عدّة أسماك وتكرار المحاولة، بدل سمكة واحدة ومحاولة واحدة؟", "o": ["لأن سلوك السمكة الواحدة قد يختلف لأسباب فردية، والتكرار وحساب المتوسّط يجعلان النتيجة موثوقة", "لأن الأسماك تحبّ الجماعة فقط", "لكي ينتهي الطعام أسرع", "لا فرق بين الطريقتين"], "a": 0, "lvl": 3, "why": "قاعدة في كلّ تجربة علمية: كلّما زاد عدد الأفراد والتكرارات قلّ أثر الصدفة، وصارت النتيجة أقرب إلى الحقيقة."}]);
 LX.init();
 </script>
 </body>

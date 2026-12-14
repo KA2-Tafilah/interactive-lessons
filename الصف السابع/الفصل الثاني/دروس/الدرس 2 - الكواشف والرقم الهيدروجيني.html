@@ -172,6 +172,7 @@ input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
 select.pick{min-height:36px}
 .topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
 .topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
 
 .lab2{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
 @media (max-width:760px){.lab2{grid-template-columns:1fr}}
@@ -180,6 +181,8 @@ select.pick{min-height:36px}
 .scale button{appearance:none;border:0;border-radius:8px;padding:0;height:46px;color:#fff;font-weight:800;font-size:16px;cursor:pointer;position:relative;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .scale button.on{outline:3px solid var(--navy);outline-offset:2px;transform:translateY(-3px)}
 .scale-ic{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;direction:ltr;font-size:clamp(14px,3.4vw,24px);text-align:center}
+.scale .mi{display:none}
+@media(max-width:520px){.scale,.chart{grid-template-columns:repeat(8,1fr);row-gap:6px}.scale-ic{display:none}.scale button{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.scale .mi{display:block;font-size:18px;text-shadow:none}}
 .scale-arrows{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);direction:ltr}
 .scale-arrows span{direction:rtl}
 .phpanel{border-radius:14px;padding:12px 14px;background:#f7f9fd;border:1px solid var(--line);min-height:70px;margin-top:8px}
@@ -607,6 +610,18 @@ LX.init=function(){
   if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
   upd();
 };
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
 LX.lerp=(a,b,t)=>a+(b-a)*t;
 LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
 })();
@@ -673,7 +688,7 @@ LX.quiz('#q7',[
 
 /* ---------- pH scale (fig 13) ---------- */
 const FIG=[['🔋','البطارية (حمض البطارية)'],['🫃','حمض المعدة'],['🍋','الليمون'],['🫙','الخلّ'],['🍅','البندورة'],['☕','القهوة'],['🥛','الحليب'],['💧','الماء العذب'],['🌊','ماء البحر'],['🧁','مسحوق الخبيز'],['💊','مضادّ الحموضة'],['⚗️','محلول الأمونيا'],['🧼','الصابون'],['🧴','المبيّض'],['🚿','منظّف (مسلّك) أنابيب التصريف']];
-FIG.forEach((f,i)=>{ $('#scIc').insertAdjacentHTML('beforeend','<span title="'+f[1]+'">'+f[0]+'</span>'); const b=document.createElement('button'); b.type='button'; b.style.background=UI[i]; b.textContent=i; b.onclick=()=>{ $$('#sc button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); const k=kind(i);
+FIG.forEach((f,i)=>{ $('#scIc').insertAdjacentHTML('beforeend','<span title="'+f[1]+'">'+f[0]+'</span>'); const b=document.createElement('button'); b.type='button'; b.style.background=UI[i]; b.innerHTML='<span class="mi">'+f[0]+'</span>'+i; b.onclick=()=>{ $$('#sc button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); const k=kind(i);
   const cmp= i<7? '⭐ أكثر حمضية من الماء النقي بنحو <b>'+Math.pow(10,7-i).toLocaleString('en')+'</b> مرة.' : i>7? '⭐ أكثر قاعدية من الماء النقي بنحو <b>'+Math.pow(10,i-7).toLocaleString('en')+'</b> مرة.' : 'لا حمضي ولا قاعدي.';
   $('#scPanel').innerHTML='<span style="font-size:28px">'+f[0]+'</span> <b>'+f[1]+'</b> · pH = <b>'+i+'</b> · <span class="badge '+kindCls(i)+'" style="padding:1px 10px;border-radius:999px">'+k+'</span><br>'+cmp; }; $('#sc').appendChild(b); });
 $('#whyPh').onclick=()=>{ const f=$('#whyPhFb'); f.className='fb show ok'; f.innerHTML='<b>لا تكفي.</b> كلاهما يحوّل الورقة الزرقاء إلى الأحمر، فورقة تبّاع الشمس تخبرنا <b>بنوع</b> المحلول فقط، ولا تخبرنا <b>بدرجة</b> حمضيته. لذلك نحتاج إلى مقياس رقمي هو <b>الرقم الهيدروجيني pH</b>.'; };
