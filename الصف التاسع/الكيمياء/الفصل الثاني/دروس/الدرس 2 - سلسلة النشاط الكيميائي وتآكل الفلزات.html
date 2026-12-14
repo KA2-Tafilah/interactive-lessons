@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 2: سلسلة النشاط الكيميائي وتآكل الفلزات | كيمياء التاسع ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
+
+.lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+sub{font-size:.72em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.chips .lbl{font-size:13px;color:var(--muted);align-self:center;margin-inline-end:4px}
+.mini{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:700}
+.pill.g{background:var(--ok-soft);color:var(--ok)}.pill.b{background:#e8f0ff;color:var(--base)}.pill.r{background:var(--bad-soft);color:var(--bad)}.pill.y{background:#fff4d6;color:#8a6100}
+/* balancer */
+.bal{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;margin:10px 0}
+.bal .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;direction:ltr;font-family:"Cambria Math","Times New Roman",serif;font-size:20px}
+.bal .sp{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px;padding:3px 6px;background:#f7f9fd}
+.bal .sp button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;line-height:1;padding:0}
+.bal .sp b{min-width:16px;text-align:center;color:var(--teal2)}
+.bal table{margin:8px auto 0;border-collapse:collapse;font-size:14px;direction:ltr}
+.bal td,.bal th{border:1px solid var(--line);padding:3px 10px;text-align:center}
+.bal td.ok{background:var(--ok-soft);color:var(--ok);font-weight:700}.bal td.no{background:var(--bad-soft);color:var(--bad);font-weight:700}
+/* activity series arrow */
+.series{display:flex;flex-direction:column;align-items:stretch;gap:3px;max-width:260px;margin:8px auto;position:relative}
+.series .s{display:flex;justify-content:space-between;align-items:center;padding:5px 12px;border-radius:8px;color:#123;font-weight:700;background:#e9f3ff;border:1px solid #c9dcf3;transition:.35s}
+.series .s .sym{font-family:"Segoe UI",Arial,sans-serif;direction:ltr}
+.series .s.h{background:#fff3c4;border-color:#e6cf7a}
+.series .s.new{animation:pop .6s}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.series .top,.series .bot{text-align:center;font-size:13px;font-weight:800;border-radius:8px;padding:3px}
+.series .top{background:#ffd6e7;color:#9b1d55}.series .bot{background:#d6f1ff;color:#0a5b85}
+.evid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:760px){.evid{grid-template-columns:1fr}}
+.metals{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;margin:6px 0}
+.metals button{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:6px 2px;cursor:pointer;font-weight:700;font-family:"Segoe UI",Arial,sans-serif;line-height:1.2;touch-action:manipulation}
+.metals button small{display:block;font-weight:500;font-size:11px;color:var(--muted);font-family:inherit}
+.metals button.on{border-color:var(--teal);background:#e8f7f5}
+.ladder{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.rung{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff;cursor:pointer;min-height:38px}
+.rung.ok{border-color:var(--ok);background:var(--ok-soft)}.rung.no{border-color:var(--bad);background:var(--bad-soft)}
+.rung .k{font-weight:800;font-family:"Segoe UI",Arial,sans-serif;direction:ltr}
+.rung .p{font-size:12px;color:var(--muted);min-width:70px}
+.rate{height:12px;border-radius:99px;background:#eef2f8;overflow:hidden;margin:4px 0}
+.rate i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffcf5a,#e0574f);transition:width .5s}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.zone{cursor:pointer}
+.mat{display:grid;grid-template-columns:auto repeat(4,1fr);gap:4px;direction:ltr;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;max-width:460px;margin:8px auto}
+.mat b{display:grid;place-items:center;padding:4px}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">كيمياء التاسع · الفصل الثاني · الوحدة 3: نشاط الفلزات</div><div class="ttl">الدرس 2: سلسلة النشاط الكيميائي وتآكل الفلزات</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 3 · الدرس الثاني · كتاب الطالب ص 21 إلى 36</div>
+  <h1>سلسلة النشاط الكيميائي وتآكل الفلزات <span class="en" style="color:#cfe3ff">Reactivity Series and Corrosion of Metals</span></h1>
+  <p><b>الفكرة الرئيسة:</b> رُتِّبت الفلزات وَفقًا لسرعة تفاعلها مع الهواء والماء وحمض الهيدروكلوريك في سلسلة النشاط الكيميائي، التي يمكن الاستفادة منها بالتنبّؤ بحدوث التفاعلات وقابلية الفلزات للتآكل.</p>
+  <div class="tags"><span class="tag">⚔ الجزء 1: سلسلة النشاط وتفاعلات الإحلال</span><span class="tag">🛡 الجزء 2: التآكل والصدأ والحماية والمراجعة</span><span class="tag">🔥 الفرن اللافح</span><span class="tag">📝 مراجعة الوحدة وأسئلة TIMSS</span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-width="4"><path d="M50 8 L80 40 H62 V92 H38 V40 H20 Z"/></g></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: سلسلة النشاط وتفاعلات الإحلال<small>ترتيب الفلزات، الإحلال، الاستخلاص، تفاعلات التنافس</small></button><button type="button" data-p="p2">الجزء 2: تآكل الفلزات وحمايتها<small>الصدأ، الجلفنة، ورقة العمل، المراجعة، استخلاص الحديد، مراجعة الوحدة، TIMSS</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc">
+  <a href="#a1">مدخل الدرس</a><a href="#a2">ترتيب الفلزات</a><a href="#a3">تفاعلات الإحلال</a><a href="#a4">الاستخلاص والتنافس</a><a href="#a5">السلسلة كاملة</a><a href="#a6">خلاصة الجزء 1</a>
+</nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>سلسلة النشاط <span class="en">Reactivity Series</span> <span class="book">ص 21 · الشكل 12</span></h2>
+  <p>تُستخدَم الفلزات في حياتنا اليومية في مجالات عملية عديدة ومتنوّعة، ويعتمد استخدام العناصر في المجالات المختلفة على خصائصها الفيزيائية والكيميائية أو نشاطها الكيميائي. وقد عرفتُ سابقًا <span class="mini">(في <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D9%81%D9%84%D8%B2%D8%A7%D8%AA.html">الدرس 1: تفاعلات الفلزات</a>)</span> أنّ الفلزات تتفاوت في نشاطها الكيميائي خلال تفاعلها مع أكسجين الهواء والماء وحمض الهيدروكلوريك؛ فبعضها نشط جدًّا في تفاعله معها، مثل الصوديوم والبوتاسيوم، وبعضها أقلّ نشاطًا مثل الكالسيوم والمغنيسيوم، وبعضها لا يظهر له تفاعل مثل النحاس والذهب والفضّة.</p>
+  <p>وكذلك فلزّ <b>التيتانيوم <span class="chem">Ti</span></b> الذي يتميّز بمقاومته التآكل بفعل سوائل الجسم وعدم تفاعله معها، ولذلك يُستخدَم في تصنيع المفاصل الصناعية التي يتمّ إدخالها جسم الإنسان في عمليات استبدال مفاصل الورك أو الركبة أو الكتف (الشكل 12).</p>
+  <div class="grid2">
+    <div class="term"><b>🖼 الشكل (12): استخدام التيتانيوم في المفاصل الصناعية</b><div id="tiQ"></div></div>
+    <div class="term"><b>🔁 الربط بالمعرفة السابقة</b> <span class="book">دليل المعلم ص 21</span><div id="prevQ"></div></div>
+  </div>
+  <p>يتّضح ممّا سبق أنّ الفلزات تتفاوت في نشاطها واستخداماتها، <b>فكيف يمكن ترتيب الفلزات وَفقًا لنشاطها الكيميائي؟ وماذا يُطلَق على هذا الترتيب؟</b></p>
+  <h3>نتاجات التعلّم <span class="book">ص 21</span></h3>
+  <ul>
+    <li>أوضّح المقصود بالمفاهيم الآتية: سلسلة النشاط الكيميائي، تفاعل الإحلال، تآكل الفلزّ، صدأ الحديد، الجلفنة.</li>
+    <li>أرتّب بعض الفلزات الشائعة في سلسلة بحَسَب نشاطها الكيميائي ترتيبًا صحيحًا.</li>
+    <li>أقارن نتائج التجارب الخاصّة بنشاط العناصر بالتوقّعات المبنيّة على مواقع العناصر في الجدول الدوري.</li>
+    <li>أتوقّع نتائج تفاعلات إحلال الفلزات، مستخدمًا سلسلة النشاط الكيميائي للفلزات.</li>
+    <li>أعبّر عن تفاعلات الإحلال بمعادلات كيميائية موزونة.</li>
+    <li>أحدّد العوامل التي تساعد على حدوث تآكل الفلزات وحدوث الصدأ.</li>
+    <li>أتعرّف طرائق حماية الحديد من الصدأ.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> سلسلة النشاط الكيميائي <span class="en">Chemical Activity Series</span> · تفاعل الإحلال <span class="en">Displacement Reaction</span> · تآكل الفلزّ <span class="en">Metal Corrosion</span> · صدأ الحديد <span class="en">Iron Rust</span> · الجلفنة <span class="en">Galvanizing</span></p>
+  <div class="note">🌐 <b>توظيف التكنولوجيا</b> <span class="book">دليل المعلم ص 21</span>: ابحث في المواقع الإلكترونية الموثوقة عن أمثلة متنوّعة على استخدامات الفلزات في الطبّ، مثل التيتانيوم والبلاتين الطبّي، وشارك ما تجده مع زملائك.</div>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>ترتيب الفلزات في سلسلة النشاط <span class="en">Arranging the Metals in the Activity Series</span> <span class="book">ص 22 – 24 · الأشكال 13 و14 و15</span></h2>
+  <p>يُعدّ الجدول الدوري وسيلة لترتيب العناصر الكيميائية وَفقًا للتشابه والاختلاف في خصائصها؛ حيث تتشابه العناصر في المجموعة الواحدة بصورة عامّة في خصائصها الكيميائية والفيزيائية، لكنّها تتفاوت في تلك الخصائص بالاتّجاه من الأعلى إلى الأسفل، في حين تتدرّج عناصر الدورة الواحدة في خصائصها الكيميائية والفيزيائية، بالاتّجاه من اليسار إلى اليمين.</p>
+  <p>وكذلك تُعدّ <span class="kw">سلسلة النشاط الكيميائي</span> <span class="en">Chemical Activity Series</span> طريقة أخرى لترتيب العناصر، وهي ترتيب الفلزات وَفقًا لنشاطها النسبي من الأكثر نشاطًا إلى الأقلّ نشاطًا، ويُطلَق عليها أيضًا <b>سلسلة التفاعلية</b>، ويُستفاد منها في التنبّؤ بتفاعلات العناصر، وقدرة العنصر على أن يحلّ محلّ عنصر آخر في أثناء التفاعل، ولها كثير من التطبيقات العملية، مثل الحصول على معلومات عن تفاعلات الفلزات مع الماء والحموض، والتنبّؤ بكيفية استخلاص الفلزات من خاماتها.</p>
+  <p>تُصنع الجواهر والحُليّ المستخدمة في الزينة في حياتنا من فلزّي الذهب والفضّة؛ لأنّها تحافظ على بريقها ولمعانها مدّة طويلة، ما يشير إلى أنّها لا تتأثّر بالماء أو بالهواء الجوي المحيط. أمّا الحُليّ التقليدية المصنوعة من النحاس وفلزات أخرى فتفقد بريقها مع الزمن، وتغطّي سطحها طبقة معتمة؛ وهذا يعني أنّها تتفاعل مع الماء والهواء المحيط، وهو يُعدّ مؤشّرًا على تفاوت نشاط الفلزات في تفاعلاتها.</p>
+  <div id="jewQ"></div>
+
+  <h3>🔍 لوحة الأدلّة: من التجارب إلى السلسلة</h3>
+  <p class="mini">اختر نوع الدليل لترى ماذا تخبرنا التجارب، ثم اضغط «ادمج الأدلّة» لتحصل على الشكل (15).</p>
+  <div class="chips" id="evC"><button class="chip on" data-v="o" type="button">🌬 الأكسجين والماء (الشكل 13)</button><button class="chip" data-v="a" type="button">🧪 حمض HCl المخفّف (الشكل 14)</button><button class="chip" data-v="m" type="button">🔗 ادمج الأدلّة (الشكل 15)</button></div>
+  <div class="lab2 lab">
+    <div id="evSer"></div>
+    <div class="term" id="evOut" style="min-height:160px"></div>
+  </div>
+  <div class="elite"><b>⭐ لماذا يقع الهيدروجين (وهو لافلزّ) في سلسلة الفلزات؟</b> الهيدروجين يكوّن أيونًا موجبًا <span class="chem">H⁺</span> كالفلزات، فيُوضَع في السلسلة <b>مرجعًا</b>: كلّ فلزّ فوقه يستطيع أن يحلّ محلّه في الحموض المخفّفة فيطلق غاز <span class="chem">H<sub>2</sub></span>، وكلّ فلزّ تحته (مثل <span class="chem">Cu</span> و<span class="chem">Ag</span> و<span class="chem">Au</span>) لا يستطيع. لذا تكفي نظرة واحدة إلى السلسلة لتعرف: هل يتفاعل الفلزّ مع <span class="chem">HCl</span> المخفّف أم لا؟</div>
+  <div class="elite"><b>⭐ تنبيه دقيق للمتميّزين:</b> في الشكل (13) جاء الليثيوم بعد الصوديوم، وهذا ترتيب حسب <b>سرعة التفاعل مع الماء</b> (كما في كتابك). في الجداول الكهربائية المتقدّمة قد يظهر الليثيوم في أعلى السلسلة؛ لأنّها تقيس شيئًا مختلفًا (ميل الفلزّ لفقد إلكتروناته في المحلول عند الاتزان، لا سرعة التفاعل). ستلتقي بهذه الفكرة في الوحدة الرابعة؛ أمّا الآن فاعتمد ترتيب كتابك.</div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 24</span></div><div id="chk1"></div><div id="chk1b"></div></div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>تفاعلات الإحلال <span class="en">Displacement Reactions</span> <span class="book">ص 25 – 26 · الشكلان 16 و17</span></h2>
+  <p>هناك العديد من الفلزات لا تتفاعل مع محلول حمض الهيدروكلوريك، فكيف يمكن إدراج هذه الفلزات ضمن سلسلة النشاط الكيميائي؟ يشير <span class="kw">تفاعل الإحلال</span> <span class="en">Displacement Reaction</span> إلى أنّ العنصر النشط يحلّ محلّ العنصر الأقلّ نشاطًا في محلول أحد أملاحه أو مركّباته في أثناء التفاعل، ويُعدّ تفاعل الفلزّ مع محلول حمض الهيدروكلوريك مثالًا على هذا النوع من التفاعلات؛ فالفلزّ الأكثر نشاطًا من الهيدروجين يحلّ محلّه في أثناء التفاعل، ففي تفاعل الخارصين مع محلول حمض الهيدروكلوريك حلّ الخارصين محلّ الهيدروجين، وهذا يعني أنّ الخارصين أكثر نشاطًا من الهيدروجين وأنّه يقع فوقه في سلسلة النشاط.</p>
+  <p>وكذلك عند تفاعل فلزّ المغنيسيوم مع محلول كبريتات النحاس <span class="chem">CuSO<sub>4</sub></span> يُلاحَظ أنّ المغنيسيوم يحلّ محلّ النحاس في المحلول، ويتكوّن راسب من ذرّات النحاس، وهذا يعني أنّ المغنيسيوم أكثر نشاطًا من النحاس:</p>
+  <div class="eq"><span class="f">Mg<sub>(s)</sub> + CuSO<sub>4(aq)</sub> → MgSO<sub>4(aq)</sub> + Cu<sub>(s)</sub></span></div>
+  <p>ولا يحلّ النحاس <span class="chem">Cu</span> محلّ المغنيسيوم في محلول كبريتات المغنيسيوم <span class="chem">MgSO<sub>4</sub></span>؛ لأنّ النحاس أقلّ نشاطًا من المغنيسيوم. ويُستفاد من هذا النوع من التفاعلات في تحديد نشاط الفلزات الأقلّ نشاطًا من الهيدروجين، والتنبّؤ بمواقعها في سلسلة النشاط؛ فمثلًا عند تفاعل النحاس <span class="chem">Cu</span> مع محلول نترات الفضّة <span class="chem">AgNO<sub>3</sub></span> نجد أنّ النحاس يحلّ محلّ الفضّة في المحلول، ويتكوّن راسب من الفضّة كما في الشكل (16):</p>
+  <div class="eq"><span class="f">Cu<sub>(s)</sub> + 2AgNO<sub>3(aq)</sub> → Cu(NO<sub>3</sub>)<sub>2(aq)</sub> + 2Ag<sub>(s)</sub></span></div>
+  <p>وهذا يعني أنّ النحاس أكثر نشاطًا من الفضّة، وعليه يمكن ترتيب الفضّة أسفل النحاس في سلسلة النشاط، ويمكن إعادة ترتيب الفلزات في سلسلة النشاط كما في الشكل (17).</p>
+
+  <h3>🔬 مختبر الإحلال: اغمس شريطًا فلزّيًّا في محلول</h3>
+  <p class="mini">اختر الفلزّ ثم المحلول، ثم اضغط «اغمس» وراقب. توقّع قبل أن تغمس! (تذكّر: الفلزّ يحلّ محلّ ما هو <b>تحته</b> في السلسلة فقط.)</p>
+  <div class="chips" id="dM"><span class="lbl">الشريط:</span></div>
+  <div class="chips" id="dS"><span class="lbl">المحلول:</span></div>
+  <div class="lab2 lab">
+    <svg id="dBk" viewBox="0 0 300 250" class="svgbox"></svg>
+    <div>
+      <div class="chips" id="dP"><span class="lbl">توقّعي:</span><button class="chip" data-v="1" type="button">سيحدث تفاعل</button><button class="chip" data-v="0" type="button">لن يحدث تفاعل</button></div>
+      <div class="btnrow"><button class="btn sm" id="dGo" type="button">⬇ اغمس الشريط</button></div>
+      <div class="term" id="dOut" style="min-height:120px">اختر فلزًّا ومحلولًا.</div>
+      <div class="eq" id="dEq" style="font-size:16px">—</div>
+      <div class="readout"><div class="m">توقّعات صحيحة: <b id="dScore">0 / 0</b></div></div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ ماذا يجري فعلًا على مستوى الذرّات؟ (المعادلة الأيونية)</b> في تفاعل <span class="chem">Mg + CuSO<sub>4</sub></span> لا تتغيّر أيونات الكبريتات <span class="chem">SO<sub>4</sub><sup>2−</sup></span> (أيونات متفرّجة). الذي يحدث فقط: ذرّة <span class="chem">Mg</span> تفقد إلكترونين فتصبح <span class="chem">Mg<sup>2+</sup></span> وتذوب، وأيون <span class="chem">Cu<sup>2+</sup></span> يكتسبهما فيصبح ذرّة نحاس تترسّب:
+    <div class="eq" style="font-size:17px"><span class="f">Mg<sub>(s)</sub> + Cu<sup>2+</sup><sub>(aq)</sub> → Mg<sup>2+</sup><sub>(aq)</sub> + Cu<sub>(s)</sub></span></div>
+    إذن تفاعل الإحلال هو «انتقال إلكترونات» من الفلزّ الأنشط (الأسهل فقدًا للإلكترونات) إلى أيون الفلزّ الأقلّ نشاطًا. ولهذا يختفي اللون الأزرق للمحلول: أيونات <span class="chem">Cu<sup>2+</sup></span> هي سبب اللون، وهي تُستهلَك.<div id="ionQ"></div></div>
+  <div class="note"><b>🏭 الربط بالصناعة: الرصاص</b> <span class="book">ص 26</span><br>يُستخدَم فلزّ الرصاص في تبطين خزانات السفن لنقل الموادّ الكيميائية الخطرة، ويُستخدَم طبقة مبطّنة لخزانات حفظ الموادّ عالية الحموضة، مثل حمضي الفوسفوريك والكبريتيك؛ بسبب قلّة النشاط الكيميائي للرصاص ومقاومته التآكل.</div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>استخلاص الفلزات وتفاعلات التنافس <span class="book">ص 26</span></h2>
+  <p>يتّضح ممّا سبق أنّه في تفاعلات الإحلال يمكن للفلزّ الأكثر نشاطًا أن يطرد الفلزّ الأقلّ نشاطًا من مركّباته أو من محلول أحد أملاحه ليحلّ محلّه، وبهذا يمكن استخلاص الفلزّ الأقلّ نشاطًا باستخدام فلزّ آخر أكثر نشاطًا. فمثلًا، عند غمس صفيحة من الخارصين <span class="chem">Zn</span> في محلول كبريتات الرصاص <span class="chem">PbSO<sub>4</sub></span> فإنّه يُتوقّع حدوث تفاعل؛ ذلك أنّ الخارصين أكثر نشاطًا من الرصاص، فيحلّ محلّه، وينتُج الرصاص على هيئة عنصر حرّ:</p>
+  <div class="eq"><span class="f">Zn<sub>(s)</sub> + PbSO<sub>4(aq)</sub> → ZnSO<sub>4(aq)</sub> + Pb<sub>(s)</sub></span></div>
+  <p>وعند غمس صفيحة من النحاس <span class="chem">Cu</span> في محلول كبريتات الرصاص <span class="chem">PbSO<sub>4</sub></span> فإنّه لا يُتوقّع حدوث تفاعل؛ وذلك أنّ النحاس أقلّ نشاطًا من الرصاص، فلا يمكنه أن يحلّ محلّه، وبذلك لا يحدث تفاعل ولا يمكن استخلاص فلزّ الرصاص باستخدام فلزّ النحاس.</p>
+  <div class="elite"><b>⭐ ملاحظة مخبرية دقيقة:</b> كبريتات الرصاص <span class="chem">PbSO<sub>4</sub></span> في الواقع <b>شحيحة الذوبان جدًّا</b> في الماء؛ لذا يستخدم الكيميائيون في المختبر محلول <b>نترات الرصاص</b> <span class="chem">Pb(NO<sub>3</sub>)<sub>2</sub></span> لإجراء هذه التجربة. الفكرة نفسها صحيحة تمامًا: <span class="chem">Zn + Pb(NO<sub>3</sub>)<sub>2</sub> → Zn(NO<sub>3</sub>)<sub>2</sub> + Pb</span>، ويتكوّن على الخارصين راسب رمادي إسفنجي من الرصاص يُسمّى «شجرة الرصاص». في الامتحان اكتب ما في كتابك.</div>
+  <p>كما يمكن استخلاص بعض العناصر قليلة النشاط من أكاسيدها، فمثلًا، عند تسخين مسحوق من المغنيسيوم <span class="chem">Mg</span> مع مسحوق من أكسيد النحاس <span class="chem">CuO</span> فإنّ المغنيسيوم يحلّ محلّ النحاس وينتُج أكسيد المغنيسيوم <span class="chem">MgO</span> والنحاس <span class="chem">Cu</span>:</p>
+  <div class="eq"><span class="f">Mg<sub>(s)</sub> + CuO<sub>(s)</sub> <span style="display:inline-block;text-align:center;line-height:1"><small style="display:block;font-size:11px">تسخين</small>→</span> MgO<sub>(s)</sub> + Cu<sub>(s)</sub></span></div>
+  <p>يُطلَق على هذا النوع من التفاعلات <b>تفاعلات التنافس على الأكسجين</b>؛ وذلك لأنّ المغنيسيوم <span class="chem">Mg</span> يرتبط بالأكسجين بدلًا من النحاس، مكوّنًا أكسيد المغنيسيوم <span class="chem">MgO</span>.</p>
+
+  <h3>🔥 مختبر التنافس على الأكسجين: سخّن خليط مسحوقين</h3>
+  <p class="mini">اختر مسحوق العنصر ومسحوق الأكسيد، ثم سخّن. ⭐ أضفنا الكربون (فحم الكوك) لأنّه أساس استخلاص الحديد (انظر «الإثراء والتوسّع» في الجزء 2).</p>
+  <div class="chips" id="cM"><span class="lbl">المسحوق:</span></div>
+  <div class="chips" id="cO"><span class="lbl">الأكسيد:</span></div>
+  <div class="lab2 lab">
+    <svg id="cBk" viewBox="0 0 300 220" class="svgbox"></svg>
+    <div>
+      <div class="btnrow"><button class="btn sm" id="cGo" type="button">🔥 سخّن</button></div>
+      <div class="term" id="cOut" style="min-height:110px">اختر مسحوقًا وأكسيدًا.</div>
+      <div class="eq" id="cEq" style="font-size:16px">—</div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ تفاعل الثرميت (التنافس الأشهر):</b> عند إشعال خليط مسحوق الألمنيوم وأكسيد الحديد <span class="chem">Fe<sub>2</sub>O<sub>3</sub></span> ينتزع الألمنيوم الأكسجين من الحديد بتفاعل شديد، تصل حرارته إلى نحو <bdi>2500 °C</bdi> فينتُج حديد منصهر يُستخدَم في لحام قضبان السكك الحديدية:
+    <div class="eq" style="font-size:17px"><span class="f">2Al<sub>(s)</sub> + Fe<sub>2</sub>O<sub>3(s)</sub> → Al<sub>2</sub>O<sub>3(s)</sub> + 2Fe<sub>(l)</sub></span></div>
+    جرّبه في المختبر أعلاه. وهذا جواب سؤال (2-ب) في مراجعة الوحدة.</div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 26</span>: أيّ التفاعلين الآتيين قابل للحدوث بالاعتماد على سلسلة نشاط الفلزات؟</div><div id="chk2"></div></div>
+  <div class="note">❤ <b>الربط بالعلوم الحياتية: المغنيسيوم في الجسم</b> <span class="book">ص 26</span><br>يحمي عنصر المغنيسيوم من الإصابة بالسكّري، ويحافظ على انتظام نبض القلب والأوعية الدموية وارتفاع ضغط الدم. كما يمنع تكوّن الحصى في الجهاز البولي. وتكمن أهمّية هذا العنصر في أنّ جميع عمليات الطاقة التي تجري في جسم الإنسان يتحكّم فيها مركّب أدينوسين ثلاثي الفوسفات، الذي يرتبط بعمله بالمغنيسيوم.</div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>سلسلة النشاط كاملة <span class="book">ص 26 · الشكل 17</span></h2>
+  <p>اجمع كلّ ما تعلّمته: رتّب الفلزات الشائعة والهيدروجين من الأكثر نشاطًا (الأعلى) إلى الأقلّ نشاطًا (الأسفل). انقر عنصرًا ثم انقر الخانة.</p>
+  <div id="fullLad"></div>
+  <h3>🎴 بطاقة خروج <span class="book">دليل المعلم ص 26 · طريقة أخرى للتدريس</span></h3>
+  <p class="mini">في كلّ بطاقة مجموعة عناصر مختلفة: رتّبها وَفقًا لنشاطها الكيميائي. حاول إنهاء ثلاث بطاقات متتالية دون خطأ.</p>
+  <div id="exitCard"></div>
+  <div class="elite"><b>⭐ تحدّي التميّز: لغز الفلزات المجهولة</b><br>لديك ثلاثة فلزات <span class="chem">P</span> و<span class="chem">Q</span> و<span class="chem">R</span> ومحاليل نتراتها. النتائج: يتكوّن راسب عند وضع <span class="chem">Q</span> في محلول نترات <span class="chem">P</span>؛ لا يحدث شيء عند وضع <span class="chem">P</span> في محلول نترات <span class="chem">R</span>؛ ويتفاعل <span class="chem">R</span> مع <span class="chem">HCl</span> المخفّف ولا يتفاعل <span class="chem">P</span>.<div id="puzQ"></div></div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>خلاصة الجزء 1</h2>
+  <div class="terms">
+    <div class="term"><b>سلسلة النشاط الكيميائي:</b> ترتيب الفلزات وَفقًا لنشاطها من الأكثر نشاطًا إلى الأقلّ نشاطًا.</div>
+    <div class="term"><b>تفاعل الإحلال:</b> العنصر الأنشط يحلّ محلّ الأقلّ نشاطًا في محلول أحد أملاحه أو مركّباته.</div>
+    <div class="term"><b>القاعدة الذهبية:</b> الفلزّ يحلّ محلّ أيّ فلزّ يقع <b>تحته</b> في السلسلة، ولا يحلّ محلّ ما فوقه.</div>
+    <div class="term"><b>التنافس على الأكسجين:</b> الفلزّ الأنشط ينتزع الأكسجين من أكسيد الفلزّ الأقلّ نشاطًا عند التسخين.</div>
+  </div>
+  <div id="p1Q"></div>
+  <div class="btnrow"><button class="btn" type="button" onclick="showPart('p2')">انتقل إلى الجزء 2 ←</button></div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc">
+  <a href="#b1">تآكل الفلزات</a><a href="#b2">صدأ الحديد</a><a href="#b3">حماية الحديد</a><a href="#ws">ورقة العمل</a><a href="#b4">مراجعة الدرس</a><a href="#b5">استخلاص الحديد</a><a href="#b6">التجارب الإثرائية</a><a href="#b7">مراجعة الوحدة</a><a href="#b8">أسئلة TIMSS</a>
+</nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>تآكل الفلزات <span class="en">Metal Corrosion</span> <span class="book">ص 27 · الشكلان 18 و19</span></h2>
+  <p>لعلّنا شاهدنا الكراسي المتحرّكة التي يستخدمها المرضى في المستشفيات ودور المسنّين، وذوو الإعاقة لمساعدتهم على الحركة، وهذه الكراسي تُصنع من الفولاذ وفلزات أخرى خفيفة الوزن مقاومة للتآكل، مثل الألمنيوم والتيتانيوم (الشكل 18). فما المقصود بالتآكل؟ وكيف يمكن حماية الفلزات من التآكل؟</p>
+  <p>تتفاعل الفلزات مع الهواء الجوي والموادّ في البيئة المحيطة، فتفقد العديد من خصائصها وتتحوّل إلى موادّ جديدة أكثر ثباتًا كيميائيًّا، كأكاسيد الفلزات وهيدروكسيداتها وكبريتيداتها وكربوناتها، وهو ما يسمّى <span class="kw">تآكل الفلزّ</span> <span class="en">Metal Corrosion</span>. فمثلًا يتآكل الحديد بفعل الهواء الجوي الرطب، فينتج صدأ الحديد الصُّلب الهشّ، ويتآكل النحاس مكوّنًا طبقة على سطحه تُسمّى الزنجار (الشكل 19).</p>
+  <p>عملية التآكل عملية بطيئة تعتمد على نشاط الفلزّ وطبيعة المركّبات التي تتكوّن على سطحه نتيجة تفاعله مع مكوّنات الهواء، فمثلًا، يتفاعل فلزّ الكالسيوم مع أكسجين الهواء، مكوّنًا طبقة من أكسيد الكالسيوم لا تمنع استمرار تآكله، في حين يتفاعل فلزّ الألمنيوم مع أكسجين الهواء مكوّنًا طبقة من أكسيد الألمنيوم تمنع استمرار تآكله وتحميه من التآكل.</p>
+  <h3>🔬 مختبر الطبقة السطحية: هل تحمي الفلزّ أم لا؟</h3>
+  <p class="mini">اختر فلزًّا وحرّك شريط الزمن لترى مقطعًا عرضيًّا في سطحه.</p>
+  <div class="chips" id="lyC"><button class="chip on" data-v="Ca" type="button">كالسيوم Ca</button><button class="chip" data-v="Al" type="button">ألمنيوم Al</button><button class="chip" data-v="Fe" type="button">حديد Fe</button><button class="chip" data-v="Cu" type="button">نحاس Cu</button><button class="chip" data-v="Au" type="button">ذهب Au</button></div>
+  <div class="lab2 lab">
+    <div><svg id="lySvg" viewBox="0 0 320 170" class="svgbox"></svg><label class="mini">الزمن: <b id="lyT">0</b></label><input type="range" id="lyR" min="0" max="100" value="0"></div>
+    <div class="term" id="lyOut" style="min-height:140px"></div>
+  </div>
+  <div id="corrQ"></div>
+  <div class="note">🧩 <b>نشاط سريع</b> <span class="book">دليل المعلم ص 27</span>: أحضر صورًا لفلزات على سطحها طبقة ناتجة من تآكل الفلزّ (سياج حديدي، صنبور نحاسي، ملعقة فضّية...)، ثم ناقشها مع زملائك: هذه الطبقة سببها تفاعل الفلزّ مع الهواء الجوي والموادّ في البيئة.</div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>صدأ الحديد <span class="en">Iron Rust</span> <span class="book">ص 28 · الشكلان 20 و21</span></h2>
+  <p>يُعدّ الحديد من الفلزات شائعة الاستخدام في حياتنا اليومية؛ فهو يُستخدم في بناء الجسور والمباني، وصناعة الأبواب والنوافذ وهياكل السيارات والقطارات وغيرها، إلّا أنّ هناك مشكلة ترافق هذه الاستخدامات وهي <span class="kw">صدأ الحديد</span> <span class="en">Iron Rust</span> وهو طبقة هشّة من أكسيد الحديد <span class="chem">Fe<sub>2</sub>O<sub>3</sub>.nH<sub>2</sub>O</span> (تشير <span class="chem">n</span> إلى عدد جزيئات الماء المرتبطة بأكسيد الحديد) تنشأ على سطح الحديد نتيجة تفاعله مع أكسجين الهواء الجوي بوجود الماء أو بخار الماء، انظر إلى الشكل (20) الذي يبيّن طبقة الصدأ المتكوّنة على أنبوب تصريف المياه العادمة.</p>
+  <p>يتكوّن الصدأ على سطح الحديد عندما يتفاعل مع الأكسجين بوجود الماء، مكوّنًا طبقة بنّية هشّة على هيئة قشور تتراكم على سطح الحديد وتتساقط بمرور الوقت، فينكشف السطح من جديد معرّضًا للهواء الجوي، فيتفاعل مع الأكسجين والماء مرّة أخرى، وتتكرّر هذه العملية تلقائيًّا، مسبّبة تآكل الحديد. وبهذا يُعدّ وجود الأكسجين والماء أو بخار الماء شرطين رئيسين لتكوّن الصدأ (الشكل 21).</p>
+  <h3>🎞 حلقة الصدأ: لماذا لا يتوقّف؟</h3>
+  <div class="lab2 lab">
+    <svg id="rcSvg" viewBox="0 0 320 180" class="svgbox"></svg>
+    <div>
+      <div class="btnrow"><button class="btn sm" id="rcGo" type="button">⏩ مرّت سنة</button><button class="btn sm ghost" id="rcR" type="button">↺ من جديد</button></div>
+      <div class="readout"><div class="m">الزمن: <b id="rcT">0 سنة</b></div><div class="m">سُمك الحديد المتبقّي: <b id="rcW">100%</b></div></div>
+      <div class="term" id="rcOut" style="margin-top:8px;min-height:90px">صفيحة حديد جديدة معرّضة للهواء الرطب.</div>
+    </div>
+  </div>
+  <h3>⚖ الشكل (21): زِن معادلة تكوّن الصدأ <span class="mini">(عندما <span class="chem">n = 1</span>)</span></h3>
+  <div id="balRust"></div>
+  <div class="grid2">
+    <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 28</span>: أحدّد الشروط اللازمة لتكوّن الصدأ.</div><div id="chk3"></div></div>
+    <div class="note"><b>🤔 أفكّر</b> <span class="book">ص 28</span>: أفسّر عدم استخدام الحديد في صناعة أسلاك التوصيل الكهربائي.<div id="thinkWire"></div></div>
+  </div>
+  <div class="elite"><b>⭐ الصدأ خليّة كهربائية صغيرة!</b> قطرة الماء على سطح الحديد تعمل كبطّارية: في وسط القطرة (حيث الأكسجين قليل) تفقد ذرّات الحديد إلكتروناتها <span class="chem">Fe → Fe<sup>2+</sup> + 2e<sup>−</sup></span>، وتنتقل الإلكترونات عبر الحديد إلى حافّة القطرة (حيث الأكسجين وفير) فيكتسبها الأكسجين والماء. ثم تتّحد الأيونات لتكوّن الصدأ. لهذا: <b>الماء المالح</b> (موصل أفضل للأيونات) يسرّع الصدأ، ولهذا تصدأ السيارات أسرع قرب البحر، وفي البلاد التي ترشّ الملح على الطرق شتاءً. ستدرس هذه الخلايا في الوحدة الرابعة.<div id="saltQ"></div></div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>طرائق حماية الحديد من التآكل <span class="en">Methods of Iron Protection from Corrosion</span> <span class="book">ص 29 · الشكلان 22 و23</span></h2>
+  <p>تحظى مشكلة تآكل الفلزات باهتمام كبير عالميًّا؛ لما لها من آثار سلبية في الاقتصاد بسبب تلف الفلزات المستخدمة في المجالات الصناعية المختلفة، والصدأ مثال على تآكل الفلزات عمومًا. فكيف يمكن الحدّ من تكوّن الصدأ؟ وما الطرائق المتّبعة في ذلك؟ يتكوّن الصدأ بوجود الأكسجين والماء معًا، ويمكن الحدّ من تكوّنه بعزل الحديد عنهما، وهناك طرائق عدّة متّبعة لعزل الحديد ومنع تكوّن الصدأ، منها:</p>
+  <ul>
+    <li>طلاء سطح الحديد بطبقة من الدهان أو الشحمة أو تغليفه بطبقة من البلاستيك كما في الشكل (22).</li>
+    <li>خلط الحديد بفلزات أخرى مثل الكروم والنيكل لإنتاج سبائك لا تصدأ مثل الفولاذ المقاوم للصدأ.</li>
+    <li>تغطية الحديد بطبقة من فلزّ آخر أكثر نشاطًا من الحديد، مثل الخارصين، حيث يتآكل الفلزّ بدلًا من الحديد ويحميه من التآكل، وتُسمّى هذه العملية <span class="kw">الجلفنة</span> <span class="en">Galvanizing</span>. انظر إلى الشكل (23): جسور حديد مجلفنة.</li>
+    <li>طلاء سطح الحديد بطبقة من فلزّ غير الخارصين، مثل النيكل أو الكروم أو القصدير بإجراء ترسيب كهربائي لها على سطح الحديد.</li>
+  </ul>
+  <h3>🛡 مختبر الحماية: اختر طريقة، ثم اخدش السطح!</h3>
+  <p class="mini">قطعة حديد في هواء رطب لمدّة سنتين. ⭐ السؤال الحاسم للمتميّز: ماذا يحدث إذا خُدشت طبقة الحماية؟</p>
+  <div class="chips" id="pmC"><button class="chip on" data-v="none" type="button">بلا حماية</button><button class="chip" data-v="paint" type="button">🎨 دهان</button><button class="chip" data-v="grease" type="button">🛢 شحمة</button><button class="chip" data-v="plastic" type="button">🧴 بلاستيك</button><button class="chip" data-v="ss" type="button">⚙ فولاذ مقاوم للصدأ</button><button class="chip" data-v="zn" type="button">🔩 جلفنة (Zn)</button><button class="chip" data-v="sn" type="button">🥫 قصدير (Sn)</button><button class="chip" data-v="cr" type="button">✨ كروم (Cr)</button></div>
+  <label class="mini"><input type="checkbox" id="pmS"> اخدش الطبقة الواقية حتى يظهر الحديد</label>
+  <div class="lab2 lab">
+    <svg id="pmSvg" viewBox="0 0 320 170" class="svgbox"></svg>
+    <div>
+      <div class="btnrow"><button class="btn sm" id="pmGo" type="button">⏩ مرّت سنتان</button></div>
+      <div class="term" id="pmOut" style="min-height:130px">اختر طريقة الحماية ثم اضغط الزر.</div>
+    </div>
+  </div>
+  <div id="protQ"></div>
+  <div class="grid2">
+    <div class="note"><b>🤔 أفكّر</b> <span class="book">ص 29</span>: تُلصَق قضبان من الخارصين بهياكل السفن المصنوعة من الحديد. أفسّر ذلك.<div id="thinkShip"></div></div>
+    <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 29</span>: أبيّن الطرائق المستخدمة في حماية الفلزات من التآكل.</div><div id="chk4"></div></div>
+  </div>
+  <div class="note">🎬 <b>أستخدم برنامج صانع الأفلام (Movie Maker) أو الكاميرا الرقمية</b> <span class="book">ص 29</span>، وأصمّم فيلمًا قصيرًا عن تآكل الفلزات وطرائق تجنّبه، ثم أعرضه على زملائي/ زميلاتي في الصفّ، أو أشاركهم فيه.</div>
+</section>
+
+<section class="sec" id="ws">
+  <h2><span class="num">4</span>ورقة العمل (2): صدأ الحديد <span class="book">دليل المعلم · ملحق A4</span></h2>
+  <p>يُعدّ الحديد من أكثر الفلزات استخدامًا في معظم مجالات حياتنا اليومية، ورغم ذلك؛ فهناك مشكلة صدأ الحديد.</p>
+  <div id="ws2"></div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">5</span>مراجعة الدرس <span class="book">ص 30 – 31</span></h2>
+  <div id="r1"></div>
+  <h3>4. تجربة الحمض: أجرى مجموعة من الطلبة تجربة لمقارنة تفاعل أربعة فلزات مع حمض الكبريتيك <span class="chem">H<sub>2</sub>SO<sub>4</sub></span> المخفّف، ودوّنوا ملاحظاتهم:</h3>
+  <table class="data"><tr><th>الفلزّ</th><th>الملاحظات</th></tr>
+    <tr><td>الحديد</td><td>يُنتِج بعض الفقاقيع، ولكن، لا يُسمع صوت أزيز للتفاعل.</td></tr>
+    <tr><td>النحاس</td><td>لا يُلاحظ تكوّن فقاقيع من الغاز.</td></tr>
+    <tr><td>المغنيسيوم</td><td>يكون التفاعل قويًّا، وهناك كثير من فقاقيع الغاز المنبعث، ويُسمع صوت أزيز للتفاعل، ويُسخّن الأنبوب الذي يحدث فيه التفاعل.</td></tr>
+    <tr><td>الخارصين</td><td>يُنتِج بعض فقاقيع الغاز ويمكن سماع أزيز هادئ للتفاعل.</td></tr>
+  </table>
+  <div id="r4"></div>
+  <p class="mini">جـ. أستخدم النتائج في ترتيب هذه الفلزات في سلسلة نشاط مختصرة:</p><div id="r4c"></div>
+  <p class="mini">د. <b>أتنبّأ:</b> بالاعتماد على المعلومات الآتية التي زُوِّد بها الطلبة عن بعض الفلزات بعد انتهائهم من بناء السلسلة، أتنبّأ بمواقع هذه الفلزات في السلسلة، ثم أعيد ترتيبها: إذا أُضيف الكالسيوم إلى الحمض فإنّ التفاعل يكون خطرًا ولا يُفضّل إجراؤه في المختبر · إذا أُضيف الرصاص إلى الحمض ستتكوّن بعض الفقاقيع، ولكن، ببطء شديد · إذا أُضيف الألمنيوم إلى الحمض فسيكون هناك كثير من الفقاقيع، ويمكن سماع صوت أزيز التفاعل، وقد تَنتُج حرارة من التفاعل.</p><div id="r4d"></div>
+  <h3>5. <b>أتوقّع:</b> أيّ التفاعلات الآتية قابل للحدوث بالاعتماد على سلسلة نشاط الفلزات؟</h3>
+  <div id="r5"></div>
+  <div id="r6"></div>
+  <h3>7. أدرس سلسلة نشاط الفلزات (<span class="chem">Na, Li, Ca, Mg, Zn, Fe, Pb, Cu, Ag</span> من الأكثر نشاطًا إلى الأقلّ)، ثم أجيب:</h3>
+  <div id="r7"></div>
+  <div class="note">🧠 <b>القضايا المشتركة: التفكير (التحليل)</b>: عند حلّ أسئلة المراجعة تفحّص المعطيات وابحث عن «المؤشّرات»: الفقاقيع، والحرارة، والأزيز، وتكوّن الراسب، وتغيّر اللون؛ ثم اربطها بموقع الفلزّ في السلسلة.</div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">6</span>الإثراء والتوسّع: استخلاص الحديد <span class="en">Iron Extraction</span> <span class="book">ص 32</span></h2>
+  <p>يُنتَج الحديد على نطاق واسع جدًّا عالميًّا بطرائق عدّة؛ حيث تُستخرَج صخور القشرة الأرضية التي تحتوي خامات الحديد مثل الهيماتيت <span class="chem">(Fe<sub>2</sub>O<sub>3</sub>)</span>، حيث تُكسَّر الصخور الكبيرة وتُطحن، ثمّ يُنقَل خام الحديد المُستخلَص منها إلى فرن بدرجة حرارة عالية يُسمّى <b>الفرن اللافح</b>، كما يُضاف الصخر الجيري (كربونات الكالسيوم <span class="chem">CaCO<sub>3</sub></span>) لتنقية الحديد الناتج من الشوائب، وتتمّ العملية عبر ثلاث مراحل رئيسة. <b>انقر أجزاء الفرن</b> لتتبّع ما يحدث:</p>
+  <div class="lab2 lab">
+    <svg id="bfSvg" viewBox="0 0 300 330" class="svgbox"></svg>
+    <div class="term" id="bfOut" style="min-height:200px">انقر أيّ منطقة ملوّنة في الفرن (ابدأ من الأعلى: المدخل).</div>
+  </div>
+  <p>يندفع الحديد المنصهر من الفتحات أسفل الفرن لتبريده وتحويله إلى مادّة صُلبة، ويمكن كتابة معادلة التفاعل الكلية على النحو الآتي — زِنها بنفسك:</p>
+  <div id="balFe"></div>
+  <div id="bfQ"></div>
+  <div class="elite"><b>⭐ لماذا الكربون وليس المغنيسيوم؟</b> يقع الكربون في «سلسلة الاختزال» فوق الحديد وتحت الألمنيوم؛ لذا ينتزع الأكسجين من أكاسيد الحديد والخارصين والرصاص والنحاس، لكنّه لا يستطيع انتزاعه من أكسيد الألمنيوم أو المغنيسيوم. والكربون (فحم الكوك) <b>رخيص ومتوافر</b>، أمّا المغنيسيوم فأغلى بكثير من الحديد نفسه! لهذا تُستخلَص الفلزات الأنشط من الكربون (مثل <span class="chem">Al</span> و<span class="chem">Na</span>) بالتحليل الكهربائي (الوحدة الرابعة). <br><b>ودور الحجر الجيري بالتفصيل:</b> يتفكّك بالحرارة <span class="chem">CaCO<sub>3</sub> → CaO + CO<sub>2</sub></span>، ثم يتّحد أكسيد الكالسيوم مع الرمل (السيليكا) الموجود شائبةً في الخام <span class="chem">CaO + SiO<sub>2</sub> → CaSiO<sub>3</sub></span> مكوّنًا <b>الخَبَث</b> الذي يطفو فوق الحديد المنصهر لأنّه أقلّ كثافة منه، فيُفصل بسهولة.</div>
+  <div class="note"><b>🔎 أبحث</b> <span class="book">ص 32</span>: أبحث عن خصائص سبائك الفولاذ <span class="en">(Steel)</span> وأهمّ الفلزات الداخلة في تركيبها، مستعينًا بالإنترنت والمصادر العلمية المتاحة، ثمّ أصمّم عرضًا تقديميًّا، ثمّ أعرضه على زملائي/ زميلاتي.<div id="steelQ"></div></div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">7</span>التجارب الإثرائية <span class="book">كتاب الأنشطة ص 8 – 12</span></h2>
+  <div class="grid2">
+    <div class="note">🧪 <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A5%D8%AB%D8%B1%D8%A7%D8%A6%D9%8A%D8%A9%20-%20%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D8%AD%D9%84%D8%A7%D9%84.html"><b>التجربة الإثرائية 1: تفاعلات الإحلال</b></a><br>اغمس أشرطة <span class="chem">Mg</span> و<span class="chem">Zn</span> و<span class="chem">Fe</span> و<span class="chem">Cu</span> في محاليل كبريتات الفلزات الأربعة، واملأ جدول «يحدث / لا يحدث»، وابنِ السلسلة بنفسك.</div>
+    <div class="note">🧽 <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A5%D8%AB%D8%B1%D8%A7%D8%A6%D9%8A%D8%A9%20-%20%D8%B7%D8%B1%D8%A7%D8%A6%D9%82%20%D8%A5%D8%B2%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AF%D8%A3%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AF.html"><b>التجربة الإثرائية 2: طرائق إزالة طبقة من الصدأ عن سطح موادّ مصنوعة من الحديد</b></a><br>قارن بين البصل وكربونات الصوديوم الهيدروجينية وورق الألمنيوم في إزالة الصدأ عن أسياخ الشواء.</div>
+  </div>
+</section>
+
+<section class="sec" id="b7">
+  <h2><span class="num">8</span>مراجعة الوحدة 3 <span class="book">ص 33 – 36</span></h2>
+  <div id="u1"></div>
+  <h3>3. قطّع مدرّس الكيمياء عيّنات من فلزات لينة بالسكّين، وتركها معرّضة للهواء بحذر بعد أن كلّف مجموعات من طلابه حساب الزمن المستغرق في تحوّل سطح كلّ فلزّ في مكان القطع من لامع إلى باهت.</h3>
+  <table class="data"><tr><th>الفلزّ</th><th>الصوديوم</th><th>الكالسيوم</th><th>البوتاسيوم</th><th>الليثيوم</th></tr><tr><td>الزمن</td><td><bdi>57 s</bdi></td><td>دقيقتان ونصف</td><td><bdi>13 s</bdi></td><td><bdi>92 s</bdi></td></tr></table>
+  <div id="u3"></div><div id="u3b"></div>
+  <h3>4. <b>أقارن:</b> تفاوت سرعة تفاعل الفلزات <span class="chem">Ca, Mg, Zn</span> مع الماء: ارسم الفقاقيع في كلّ أنبوب</h3>
+  <p class="mini">اضغط على كلّ أنبوب لتغيير كمّية الفقاقيع فيه، ثم تحقّق.</p>
+  <div class="lab"><svg id="u4Svg" viewBox="0 0 300 170" class="svgbox" style="max-width:420px;margin:auto"></svg><div class="btnrow" style="justify-content:center"><button class="btn sm" id="u4C" type="button">تحقّق</button></div><div class="fb" id="u4F"></div></div>
+  <div id="u5"></div>
+  <h3>6. <b>أتأمّل</b> سلسلة النشاط: (الأقلّ نشاطًا) <span class="chem">Y</span> ← الهيدروجين <span class="chem">H</span> ← الخارصين <span class="chem">Zn</span> ← المغنيسيوم <span class="chem">Mg</span> ← <span class="chem">X</span> (الأكثر نشاطًا)، ثم أحدّد الفقرة الصحيحة:</h3>
+  <div id="u6"></div>
+  <h3>7. الجدول الآتي يوضّح نتائج تجارب تفاعلات الفلزات <span class="chem">A, B, C, D</span> مع الماء ومع حمض الهيدروكلوريك المخفّف:</h3>
+  <table class="data"><tr><th>الفلزّ</th><th>التجربة الأولى: تفاعل الفلزّ مع الماء</th><th>التجربة الثانية: تفاعل الفلزّ مع حمض الهيدروكلوريك المخفّف</th></tr>
+    <tr><td>A</td><td>تنتج كمّية من فقاقيع غاز الهيدروجين</td><td>تنتج كمّية كبيرة من فقاقيع غاز الهيدروجين وبسرعة</td></tr>
+    <tr><td>B</td><td>لا يحدث تفاعل</td><td>تنتج كمّية قليلة من فقاقيع الغاز على سطحه</td></tr>
+    <tr><td>C</td><td>لا يحدث تفاعل</td><td>لا يحدث تفاعل</td></tr>
+    <tr><td>D</td><td>تنتج كمّية قليلة من فقاقيع الغاز على سطحه</td><td>تنتج كمّية كبيرة من فقاقيع الغاز</td></tr></table>
+  <div id="u7"></div><p class="mini">ب. أرتّب الفلزات في الجدول عموديًّا، بدءًا بالفلزّ الأكثر نشاطًا:</p><div id="u7b"></div><div id="u7c"></div>
+  <h3>8. عند تفاعل المغنيسيوم مع محلول كبريتات النحاس <span class="chem">CuSO<sub>4</sub></span> يترسّب النحاس على هيئة ذرّات النحاس الصُّلبة. أكتب معادلة تمثّل التفاعل الناتج:</h3>
+  <div id="u8"></div>
+  <h3>9. المعلومات الآتية تمثّل بيانات مجموع تجارب أُجريت على عدد من الفلزات الافتراضية <span class="chem">(A, B, C, D, E)</span>. أستخدم هذه المعلومات في بناء سلسلة نشاط كيميائي لهذه الفلزات:</h3>
+  <ul><li>يرسّب الفلزّ <span class="chem">D</span> الفلزات الأخرى في محاليلها المائية على هيئة عناصر حرّة.</li><li>يحلّ الفلزّ <span class="chem">C</span> محلّ الفلزّ <span class="chem">A</span> عند تسخين مسحوق <span class="chem">C</span> مع مسحوق من أكسيد <span class="chem">A</span>.</li><li>يستخلص الفلزّ <span class="chem">B</span> الفلزّ <span class="chem">E</span> من خاماته، ولا يمكنه استخلاص الفلزّ <span class="chem">A</span> من خاماته.</li></ul>
+  <div id="u9"></div>
+  <h3>10. <b>أتأمّل</b> سلسلة النشاط الآتية التي تتضمّن فلزّين مجهولين، ثمّ أجيب عن الأسئلة التي تليها:</h3>
+  <div class="eq" style="direction:ltr;font-size:17px">(الأقلّ نشاطًا) Cu &lt; Fe &lt; <b style="color:#d6453d">E</b> &lt; Zn &lt; Al &lt; Mg &lt; Ca &lt; <b style="color:#d6453d">R</b> &lt; K (الأكثر نشاطًا)</div>
+  <div id="u10"></div>
+  <h3>11. أختار الإجابة الصحيحة لكلّ فقرة في ما يأتي:</h3>
+  <div id="u11"></div>
+  <div class="lab" style="max-width:420px;margin:10px auto"><svg id="u11Svg" viewBox="0 0 300 150" class="svgbox"></svg><p class="mini" style="text-align:center;margin:4px 0 0">للفقرة 5: رموز افتراضية لعيّنات من الفلزات تتفاعل مع الماء.</p></div>
+  <div id="u11b"></div>
+</section>
+
+<section class="sec" id="b8">
+  <h2><span class="num">9</span>محاكاة لأسئلة الاختبارات الدولية (TIMSS) <span class="book">كتاب الأنشطة ص 13 – 15</span></h2>
+  <h3>السؤال الأوّل: يحتوي الجدول الآتي معلومات عن الفلزات القلوية النشطة</h3>
+  <table class="data"><tr><th>الفلزّ/ رمزه</th><th>الكثافة <bdi>(g/cm³)</bdi></th><th>نصف قطر ذرّة الفلزّ <bdi>(nm)</bdi></th><th>تفاعل الفلزّ مع الماء</th></tr>
+    <tr><td>ليثيوم Li</td><td><bdi>0.53</bdi></td><td><bdi>0.157</bdi></td><td>..........</td></tr>
+    <tr><td>صوديوم Na</td><td><bdi>0.97</bdi></td><td><bdi>0.191</bdi></td><td>تفاعل سريع</td></tr>
+    <tr><td>بوتاسيوم K</td><td><bdi>0.86</bdi></td><td><bdi>0.235</bdi></td><td>تفاعل سريع جدًّا</td></tr>
+    <tr><td>روبيديوم Rb</td><td><bdi>1.53</bdi></td><td><bdi>0.250</bdi></td><td>تفاعل شديد</td></tr>
+    <tr><td>سيزيوم Cs</td><td><bdi>1.88</bdi></td><td>—</td><td>يتفاعل بانفجار</td></tr></table>
+  <div id="t1"></div>
+  <h3>السؤال الثاني: ملاحظات وضع فلزات عدّة بحذر في أنابيب تحتوي حمض الهيدروكلوريك المخفّف</h3>
+  <table class="data"><tr><th>رمز الفلزّ</th><th>ملاحظات عند وضع الفلزّ في حمض الهيدروكلوريك المخفّف</th></tr>
+    <tr><td>Cu</td><td>لا يحدث تفاعل</td></tr><tr><td>Fe</td><td>تصاعد قليل من فقاقيع الغاز وظهور لون أخضر باهت للمحلول</td></tr><tr><td>Pb</td><td>مشاهدة قليل من فقاقيع الغاز التي تظهر على سطح الفلزّ</td></tr><tr><td>Mg</td><td>تفاعل سريع يُنتج كمّية من فقاقيع الغاز، ويؤدّي إلى اختفاء الفلزّ</td></tr><tr><td>Ca</td><td>تفاعل سريع جدًّا يؤدّي إلى فوران الغاز في الأنبوب وتعكّر المحلول</td></tr></table>
+  <p class="mini">1. أعبّر بالرسم عن مؤشّرات حدوث تفاعلات الفلزات: اضغط على كلّ أنبوب لاختيار كمّية الفقاقيع المناسبة.</p>
+  <div class="lab"><svg id="t2Svg" viewBox="0 0 340 170" class="svgbox" style="max-width:480px;margin:auto"></svg><div class="btnrow" style="justify-content:center"><button class="btn sm" id="t2C" type="button">تحقّق</button></div><div class="fb" id="t2F"></div></div>
+  <p class="mini">2. أصمّم سلسلة نشاط تعبّر عن ترتيب هذه الفلزات تصاعديًّا (من الأقلّ نشاطًا إلى الأكثر نشاطًا):</p>
+  <div id="t2L"></div>
+  <h3>السؤال الثالث: في إحدى التجارب الكيميائية المتعلّقة بالصدأ، وُضِعت كومة أسلاك حديدية رفيعة في أنبوب اختبار، ثمّ قُلِب الأنبوب في كأس زجاجية تحتوي الماء، وتُرِك الأنبوب أيّامًا عدّة</h3>
+  <div class="lab2 lab">
+    <div><svg id="t3Svg" viewBox="0 0 260 230" class="svgbox"></svg><label class="mini">الأيّام: <b id="t3D">0</b></label><input type="range" id="t3R" min="0" max="10" value="0"></div>
+    <div id="t3"></div>
+  </div>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="terms">
+    <div class="term"><b>سلسلة النشاط الكيميائي</b> <span class="en">Chemical Activity Series</span>: ترتيب الفلزات وَفقًا لنشاطها من الأكثر نشاطًا إلى الأقلّ نشاطًا.</div>
+    <div class="term"><b>تفاعل الإحلال</b> <span class="en">Displacement Reaction</span>: العنصر النشط يحلّ محلّ العنصر الأقلّ نشاطًا في محلول أحد أملاحه أو مركّباته في أثناء التفاعل.</div>
+    <div class="term"><b>تآكل الفلزّ</b> <span class="en">Metal Corrosion</span>: تفاعل الفلزات مع الهواء الجوي والموادّ في البيئة المحيطة، فتفقد العديد من خصائصها وتتحوّل إلى موادّ جديدة أكثر ثباتًا كيميائيًّا.</div>
+    <div class="term"><b>صدأ الحديد</b> <span class="en">Iron Rust</span>: طبقة هشّة من أكسيد الحديد <span class="chem">Fe<sub>2</sub>O<sub>3</sub>.nH<sub>2</sub>O</span> تنشأ على سطح الحديد نتيجة تفاعله مع أكسجين الهواء الجوي بوجود الماء أو بخار الماء.</div>
+    <div class="term"><b>الجلفنة</b> <span class="en">Galvanizing</span>: تغطية الحديد بطبقة من فلزّ آخر أكثر نشاطًا منه، مثل الخارصين، حيث يتآكل الفلزّ بدلًا من الحديد ويحميه من التآكل.</div>
+  </div>
+  <div class="nextnav">
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D9%81%D9%84%D8%B2%D8%A7%D8%AA.html"><small>الدرس السابق</small><b>الدرس 1: تفاعلات الفلزات</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A5%D8%AB%D8%B1%D8%A7%D8%A6%D9%8A%D8%A9%20-%20%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D8%AD%D9%84%D8%A7%D9%84.html"><small>تجربة إثرائية 1</small><b>تفاعلات الإحلال</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A5%D8%AB%D8%B1%D8%A7%D8%A6%D9%8A%D8%A9%20-%20%D8%B7%D8%B1%D8%A7%D8%A6%D9%82%20%D8%A5%D8%B2%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AF%D8%A3%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AF.html"><small>تجربة إثرائية 2</small><b>طرائق إزالة الصدأ</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر علوم الأرض</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='/interactive-lessons/'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+/* مهام إضافية (موازن معادلات، سلّم ترتيب...) تُحسب بالعدّاد */
+LX.addTask=function(){total++;upd();}; LX.scored=function(){got++;upd();};
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); setTimeout(()=>dispatchEvent(new Event('resize')),80); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2'||/^#(b\d|ws)/.test(location.hash)) showPart('p2');
+function chips(sel,cb){ $$(sel+' .chip').forEach(c=>c.onclick=()=>{ $$(sel+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v); }); }
+function F(s){ return s.replace(/\((s|l|g|aq)\)/g,'§$1§').replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>').replace(/§(s|l|g|aq)§/g,'<sub>($1)</sub>'); }
+function EQ(s){ return '<span class="f">'+F(s).replace(/->/g,'→')+'</span>'; }
+const gcd=(a,b)=>{while(b){[a,b]=[b,a%b];}return a;}, lcm=(...xs)=>xs.reduce((a,b)=>a*b/gcd(a,b));
+
+/* ---------- موازن المعادلات ---------- */
+function balancer(host,spec){
+  host=typeof host==='string'?$(host):host; const all=spec.r.concat(spec.p); const c=all.map(()=>1); let first=true, done=false;
+  host.classList.add('bal'); LX.addTask();
+  function draw(){
+    const sp=(i)=>'<span class="sp"><button type="button" data-i="'+i+'" data-d="-1">−</button><b>'+c[i]+'</b><button type="button" data-i="'+i+'" data-d="1">+</button></span>';
+    const side=(arr,off)=>arr.map((x,j)=>sp(off+j)+'<span>'+F(x[0])+'</span>').join(' <span>+</span> ');
+    const els=[...new Set(all.flatMap(x=>Object.keys(x[1])))];
+    const cnt=(arr,off,e)=>arr.reduce((t,x,j)=>t+(x[1][e]||0)*c[off+j],0);
+    let tb='<table><tr><th>الذرّة</th><th>المتفاعلات</th><th>النواتج</th></tr>'+els.map(e=>{const a=cnt(spec.r,0,e),b=cnt(spec.p,spec.r.length,e);const k=a===b?'ok':'no';return '<tr><td>'+e+'</td><td class="'+k+'">'+a+'</td><td class="'+k+'">'+b+'</td></tr>';}).join('')+'</table>';
+    host.innerHTML=(spec.title?'<div class="mini" style="text-align:center;margin-bottom:6px">'+spec.title+'</div>':'')+'<div class="row">'+side(spec.r,0)+' <span>→</span> '+side(spec.p,spec.r.length)+'</div>'+tb+'<div class="btnrow" style="justify-content:center"><button class="btn sm chkb" type="button">تحقّق من الوزن</button></div><div class="fb"></div>';
+    $$('.sp button',host).forEach(b=>b.onclick=()=>{ if(done) return; const i=+b.dataset.i; c[i]=Math.max(1,Math.min(9,c[i]+(+b.dataset.d))); draw(); });
+    $('.chkb',host).onclick=check;
+  }
+  function check(){ const fb=$('.fb',host); const els=[...new Set(all.flatMap(x=>Object.keys(x[1])))];
+    const ok=els.every(e=>spec.r.reduce((t,x,j)=>t+(x[1][e]||0)*c[j],0)===spec.p.reduce((t,x,j)=>t+(x[1][e]||0)*c[spec.r.length+j],0));
+    const g=c.reduce((a,b)=>gcd(a,b));
+    if(ok&&g===1){ done=true; if(first) LX.scored(); fb.className='fb show ok'; fb.innerHTML='<b>معادلة موزونة بأصغر المعاملات! </b>'+(spec.note||''); $$('.sp button',host).forEach(b=>b.disabled=true); }
+    else if(ok){ fb.className='fb show no'; fb.innerHTML='<b>موزونة، لكن ليست بأصغر أعداد صحيحة.</b> اقسم المعاملات كلّها على '+g+'.'; first=false; }
+    else { first=false; fb.className='fb show no'; fb.innerHTML='<b>غير موزونة بعد.</b> انظر إلى الخانات الحمراء: عدد ذرّات كلّ عنصر يجب أن يتساوى في الطرفين. '+(spec.hint||''); }
+  }
+  draw();
+}
+
+/* ---------- سلّم الترتيب ---------- */
+const NM={K:'بوتاسيوم',Na:'صوديوم',Li:'ليثيوم',Ca:'كالسيوم',Mg:'مغنيسيوم',Al:'ألمنيوم',Zn:'خارصين',Fe:'حديد',Sn:'قصدير',Pb:'رصاص',H:'هيدروجين',Cu:'نحاس',Ag:'فضّة',Au:'ذهب',C:'كربون'};
+function ladder(host,order,o={}){
+  host=typeof host==='string'?$(host):host; const slots=order.map(()=>null); let sel=null, first=true, done=false; if(!o.noTask) LX.addTask();
+  const pool=LX.shuffle(order); const top=o.top||'الأكثر نشاطًا ⬆', bot=o.bot||'الأقلّ نشاطًا ⬇';
+  const lab=k=>'<span class="k">'+k+'</span>'+(NM[k]&&!o.plain?' <span class="mini">'+NM[k]+'</span>':'');
+  function d(){ host.innerHTML='<div class="chips">'+pool.filter(x=>!slots.includes(x)).map(x=>'<button type="button" class="chip'+(sel===x?' on':'')+'" data-k="'+x+'">'+lab(x)+'</button>').join('')+'</div><div class="ladder">'+slots.map((x,i)=>'<div class="rung" data-i="'+i+'"><span class="p">'+(i===0?top:i===slots.length-1?bot:(i+1))+'</span>'+(x?lab(x):'<span class="mini">…</span>')+'</div>').join('')+'</div><div class="btnrow"><button class="btn sm lc" type="button">تحقّق</button><button class="btn sm ghost lr" type="button">↺</button></div><div class="fb"></div>';
+    $$('.chip',host).forEach(b=>b.onclick=()=>{ if(done) return; sel=sel===b.dataset.k?null:b.dataset.k; d(); });
+    $$('.rung',host).forEach(r=>r.onclick=()=>{ if(done) return; const i=+r.dataset.i; if(sel){ const j=slots.indexOf(sel); if(j>=0) slots[j]=null; slots[i]=sel; sel=null; } else slots[i]=null; d(); });
+    $('.lr',host).onclick=()=>{ if(done) return; slots.fill(null); sel=null; d(); };
+    $('.lc',host).onclick=()=>{ const f=$('.fb',host); if(slots.includes(null)){ LX.toast('ضع كلّ العناصر في السلّم أوّلًا'); return; }
+      let bad=0; $$('.rung',host).forEach((r,i)=>{ const ok=slots[i]===order[i]; r.classList.toggle('ok',ok); r.classList.toggle('no',!ok); if(!ok) bad++; });
+      if(!bad){ done=true; if(first&&!o.noTask) LX.scored(); f.className='fb show ok'; f.innerHTML='<b>ترتيب صحيح!</b> '+(o.why||''); if(o.onOk) o.onOk(); }
+      else { first=false; f.className='fb show no'; f.innerHTML='<b>'+bad+' مواقع غير صحيحة</b> (بالأحمر). '+(o.hint||'راجع الأدلّة وأعد المحاولة.'); if(o.onFail) o.onFail(); } };
+  }
+  d(); return {reset(){ slots.fill(null); sel=null; done=false; d(); }};
+}
+
+/* ---------- مولّد معادلات الإحلال والتنافس ---------- */
+const RANK=['K','Na','Li','Ca','Mg','Al','C','Zn','Fe','Sn','Pb','H','Cu','Ag','Au'];
+const rk=x=>RANK.indexOf(x);
+function formula(cat,qc,an,qa,poly){ const L=lcm(qc,qa), nc=L/qc, na=L/qa; let s=cat+(nc>1?nc:''); s+= (poly&&na>1)?'('+an+')'+na : an+(na>1?na:''); return s; }
+function genEq(M,m,N,n,an,qa,poly,st){
+  const LM=lcm(m,qa), LN=lcm(n,qa); const k=lcm(m,n,LM,LN,N==='H'?2*n:1);
+  let a=k/m, bs=k/LN, cs=k/LM, d=k/n; if(N==='H') d=d/2;
+  const g=[a,bs,cs,d].reduce(gcd); a/=g; bs/=g; cs/=g; d/=g;
+  const co=x=>x>1?x:''; const ps=M==='C'?'(g)':st;
+  const rs=N==='H'?formula('H',1,an,qa,poly)+'(aq)':formula(N,n,an,qa,poly)+st;
+  return co(a)+M+'(s) + '+co(bs)+rs+' -> '+co(cs)+formula(M,m,an,qa,poly)+ps+' + '+co(d)+(N==='H'?'H2(g)':N+'(s)');
+}
+</script>
+<script>
+/* ===== مدخل ===== */
+LX.quiz('#tiQ',[{q:'ما سبب استخدام فلزّ التيتانيوم مفصلًا صناعيًّا؟',o:['صلابته، ومقاومته التآكل بفعل سوائل الجسم وعدم تفاعله معها','لأنّه أكثر الفلزات نشاطًا','لأنّه يتفاعل مع سوائل الجسم ببطء فيذوب تدريجيًّا','لأنّه رخيص الثمن'],a:0,lvl:1,why:'إجابة دليل المعلم: التيتانيوم غير نشط كيميائيًّا داخل الجسم.'}]);
+LX.open('#tiQ',[{q:'ماذا لو استُخدم فلزّ الحديد عوضًا عن التيتانيوم في المفاصل الصناعية؟',lvl:3,a:'على الرغم من صلابة الحديد، إلّا أنّه قد يتآكل بفعل تفاعله مع سوائل الجسم، ويترسّب إلى الدم مسبّبًا أضرارًا للجسم (دليل المعلم ص 21).'}]);
+LX.open('#prevQ',[{q:'فيمَ تُستخدم فلزات الحديد والفضّة والنحاس والألمنيوم في حياتنا اليومية؟ وعلامَ يعتمد استخدامها في المجالات المختلفة؟',lvl:2,a:'تُستخدم في الأبواب والنوافذ والحُليّ والجواهر وغيرها. ويعتمد استخدامها على خصائصها الفيزيائية والكيميائية (ومنها نشاطها الكيميائي) واختلاف الغرض من استخدامها.'}]);
+
+/* ===== الحُليّ ===== */
+LX.quiz('#jewQ',[{q:'ممّ تُصنع الحُليّ والجواهر المستخدمة في الزينة؟ ولماذا؟',o:['من الذهب والفضّة والبلاتين؛ لأنّها تحافظ على بريقها ولا تتفاعل ولا تتأثّر بالماء أو الهواء الجوي','من الحديد؛ لأنّه أقوى الفلزات','من الصوديوم؛ لأنّه لامع','من النحاس فقط؛ لأنّه لا يفقد لمعانه أبدًا'],a:0,lvl:1,why:'دليل المعلم ص 22.'},
+ {q:'ما الذي سيحدث لو صُنعت الحُليّ من فلزات أخرى مثل الحديد والنحاس؟ وعلامَ يدلّ ذلك؟',o:['ستفقد بريقها مع مرور الزمن وتتكوّن على سطحها طبقة معتمة ثمّ تتآكل؛ ويدلّ ذلك على تفاوت نشاط الفلزات في تفاعلاتها','ستبقى لامعة للأبد','ستذوب في الهواء فورًا','ستصبح أكثر لمعانًا مع الزمن'],a:0,lvl:2,why:'تفاعل هذه الفلزات مع الماء والهواء مؤشّر على أنّها أنشط من الذهب والفضّة.'}]);
+
+/* ===== لوحة الأدلّة ===== */
+const EV={
+ o:{list:['K','Na','Li','Ca','Mg'],t:'<b>الدليل: التفاعل مع أكسجين الهواء والماء (الشكل 13)</b><br>تتفاعل الفلزات القلوية مع الماء: <span class="chem">K</span> بسرعة كبيرة جدًّا، و<span class="chem">Na</span> بسرعة أقلّ منه، و<span class="chem">Li</span> أقلّ من الصوديوم. أمّا في المجموعة الثانية فيتفاعل <span class="chem">Ca</span> مع الماء بسهولة، و<span class="chem">Mg</span> ببطء شديد (ويتفاعل بسرعة مع الماء الساخن).<br><b>الربط بالجدول الدوري:</b> البوتاسيوم أسفل الصوديوم والليثيوم في المجموعة الأولى؛ ذرّته أكبر فيفقد إلكترونه بسهولة: <span class="chem">K &gt; Na &gt; Li</span>. والكالسيوم أسفل المغنيسيوم: <span class="chem">Ca &gt; Mg</span>.'},
+ a:{list:['Al','Zn','Fe','Pb','H','Cu'],t:'<b>الدليل: كمّية غاز الهيدروجين مع حمض HCl المخفّف (الشكل 14)</b><br>عند تفاعل كمّيات متماثلة من الفلزات مع الحمض خلال المدّة الزمنية نفسها: <span class="chem">Al</span> يُنتج أكبر كمّية من الهيدروجين، ثم <span class="chem">Zn</span>، ثم <span class="chem">Fe</span>، ثم <span class="chem">Pb</span> (قليل جدًّا)، أمّا <span class="chem">Cu</span> فلا يتفاعل. <br>يعتمد نشاط الفلزات على سهولة فقدها الإلكترونات؛ فعند تفاعل الفلزّ مع حمض <span class="chem">HCl</span> يفقد الفلزّ الإلكترونات ويكتسبها أيون الهيدروجين فيتكوّن غاز الهيدروجين:<div class="eq" style="font-size:16px">'+EQ('Zn(s) + 2HCl(aq) -> ZnCl2(aq) + H2(g)')+'</div>الفلزّ الذي يتفاعل مع الحمض أنشط من الهيدروجين، والذي لا يتفاعل أقلّ نشاطًا منه؛ لذا وُضع النحاس أسفل الهيدروجين.'},
+ m:{list:['K','Na','Li','Ca','Mg','Al','Zn','Fe','Pb','H','Cu'],t:'<b>دمج الترتيبين (الشكل 15): جزء من سلسلة نشاط الفلزات والهيدروجين</b><br>يمكن دمج الترتيبين السابقين في الشكلين (13) و(14) للحصول على سلسلة نشاط للفلزات أكثر شمولًا. لاحظ أنّ الألمنيوم أقلّ نشاطًا من المغنيسيوم إلّا أنّه أكثر نشاطًا من الخارصين.<br><span class="mini">أمّا الفضّة التي لا تتفاعل مع الحمض أيضًا، فكيف نعرف موقعها مقارنةً بالنحاس؟ الجواب في «تفاعلات الإحلال».</span>'}};
+let evPrev=[];
+function showEv(k){ const e=EV[k]; $('#evSer').innerHTML='<div class="series"><div class="top">الأكثر نشاطًا</div>'+e.list.map(x=>'<div class="s'+(x==='H'?' h':'')+(k==='m'&&!evPrev.includes(x)?' new':'')+'"><span>'+NM[x]+'</span><span class="sym">'+x+'</span></div>').join('')+'<div class="bot">الأقلّ نشاطًا</div></div>'; $('#evOut').innerHTML=e.t; if(k!=='m') evPrev=k==='o'?EV.o.list.concat(evPrev.filter(x=>!EV.o.list.includes(x))):evPrev.concat(EV.a.list); }
+chips('#evC',showEv); showEv('o');
+LX.quiz('#chk1',[{q:'1- أحدّد الفلزّ الأكثر نشاطًا في مجموعة الفلزات الآتية: (الرصاص، المغنيسيوم، الخارصين، الألمنيوم).',o:['المغنيسيوم','الألمنيوم','الخارصين','الرصاص'],a:0,lvl:2,why:'في السلسلة: Mg فوق Al فوق Zn فوق Pb.'}]);
+LX.open('#chk1b',[{q:'2- أقترح طريقة للتحقّق من ذلك، موضّحًا إجابتي.',lvl:3,a:'إمّا بجعل الفلزات تتفاعل مع الماء الساخن، حيث سيتفاعل المغنيسيوم ولن تتفاعل الفلزات الأخرى، وإمّا بجعلها تتفاعل مع حمض HCl المخفّف، فالفلزّ الذي يُنتج أكبر كمّية من غاز H<sub>2</sub> خلال نفس الفترة الزمنية هو الأكثر نشاطًا (دليل المعلم). ⭐ لتكون المقارنة عادلة: كتل متساوية، ومساحة سطح متقاربة (أشرطة أو مساحيق بالحجم نفسه)، وتركيز وحجم ودرجة حرارة متساوية للحمض، وإزالة طبقة الأكسيد بالصنفرة (خصوصًا عن الألمنيوم).'}]);
+
+/* ===== مختبر الإحلال ===== */
+const DM={Mg:2,Al:3,Zn:2,Fe:2,Pb:2,Cu:2,Ag:1};
+const DS=[{id:'MgSO4',N:'Mg',n:2,an:'SO4',qa:2,poly:1,col:'#d6e9fb'},{id:'ZnSO4',N:'Zn',n:2,an:'SO4',qa:2,poly:1,col:'#d6e9fb'},{id:'FeSO4',N:'Fe',n:2,an:'SO4',qa:2,poly:1,col:'#d4ecbf'},{id:'Pb(NO3)2',N:'Pb',n:2,an:'NO3',qa:1,poly:1,col:'#d6e9fb'},{id:'CuSO4',N:'Cu',n:2,an:'SO4',qa:2,poly:1,col:'#4f9ad8'},{id:'AgNO3',N:'Ag',n:1,an:'NO3',qa:1,poly:1,col:'#d6e9fb'},{id:'HCl',N:'H',n:1,an:'Cl',qa:1,poly:0,col:'#d6e9fb'}];
+const DEP={Cu:'#b4532a',Ag:'#e4e7ea',Fe:'#4b4b4b',Zn:'#8d969c',Pb:'#5d6268',Mg:'#c9ccd0'};
+const STRIP={Mg:'#c9ccd0',Al:'#d9dde1',Zn:'#a9b2b8',Fe:'#7d7f82',Pb:'#6d7379',Cu:'#c46a32',Ag:'#e9ecef'};
+const MCOL={Cu:'#6aaee0',Fe:'#d4ecbf'};
+$('#dM').insertAdjacentHTML('beforeend',Object.keys(DM).map(m=>'<button class="chip" data-v="'+m+'" type="button">'+NM[m]+' '+m+'</button>').join(''));
+$('#dS').insertAdjacentHTML('beforeend',DS.map((s,i)=>'<button class="chip" data-v="'+i+'" type="button">'+F(s.id)+'</button>').join(''));
+const D={m:null,s:null,p:null,t:0,run:0,react:0}; let dGood=0,dTot=0; const dSeen={};
+chips('#dM',v=>{D.m=v;D.t=0;D.run=0;dDraw();$('#dEq').textContent='—';$('#dOut').textContent='اختر توقّعك ثم اغمس.';});
+chips('#dS',v=>{D.s=+v;D.t=0;D.run=0;dDraw();$('#dEq').textContent='—';$('#dOut').textContent='اختر توقّعك ثم اغمس.';});
+chips('#dP',v=>{D.p=v;});
+function dDraw(){ const s=D.s!=null?DS[D.s]:null; const t=D.t; let g='<rect width="300" height="250" fill="#f7f9fc"/>';
+  let col='#d6e9fb'; if(s){ col=s.col; if(D.react){ const fin=MCOL[D.m]||'#d6e9fb'; col=LX.mix(s.col,fin,Math.min(1,t)); } }
+  g+='<path d="M70 70 V215 Q70 232 87 232 H213 Q230 232 230 215 V70" fill="none" stroke="#6d8fb8" stroke-width="3"/>';
+  if(s) g+='<path d="M72 120 V215 Q72 230 87 230 H213 Q228 230 228 215 V120Z" fill="'+col+'" opacity=".9"/><line x1="72" y1="120" x2="228" y2="120" stroke="#7fa8d6" stroke-width="2"/><text x="150" y="222" font-size="12" text-anchor="middle" fill="#334">'+s.id.replace(/(\d)/g,'$1')+'</text>';
+  if(D.m){ const y=D.run?Math.min(1,t*3):0; const top=30+y*70; g+='<rect x="140" y="'+top+'" width="20" height="120" rx="3" fill="'+STRIP[D.m]+'" stroke="#555"/><text x="150" y="'+(top-6)+'" font-size="13" font-weight="700" text-anchor="middle">'+D.m+'</text>';
+    if(D.react&&s){ const dep=Math.max(0,t-.15);
+      if(s.N==='H'){ const rate={Mg:9,Al:7,Zn:5,Fe:3,Pb:1}[D.m]||0; for(let b=0;b<rate*2;b++){ const ph=(t*400*(0.5+rate/10)+b*37)%110; g+='<circle cx="'+(138+((b*7)%24))+'" cy="'+(225-ph)+'" r="'+(1.5+(b%3)*.8)+'" fill="#fff" stroke="#8fb4d8"/>'; } }
+      else if(s.N==='Ag'){ for(let k=0;k<14;k++){ const yy=150+k*5; const L=dep*(10+(k*7)%14); g+='<path d="M140 '+yy+' l-'+L+' -'+(L*.4)+' M160 '+yy+' l'+L+' -'+(L*.5)+'" stroke="#cfd5dc" stroke-width="2"/>'; } }
+      else { g+='<rect x="138" y="'+(top+50)+'" width="24" height="'+(70)+'" rx="3" fill="'+DEP[s.N]+'" opacity="'+Math.min(.95,dep*1.2)+'"/>'; }
+    } }
+  $('#dBk').innerHTML=g; }
+dDraw();
+$('#dGo').onclick=()=>{ if(!D.m||D.s==null){LX.toast('اختر الشريط والمحلول أوّلًا');return;} const s=DS[D.s]; if(s.N===D.m){LX.toast('الفلزّ ومحلوله من العنصر نفسه: لا معنى للإحلال هنا. اختر محلولًا آخر.');return;} if(D.p==null){LX.toast('اختر توقّعك أوّلًا: سيحدث تفاعل أم لا؟');return;}
+  D.react=rk(D.m)<rk(s.N)?1:0; D.run=1; D.t=0; const key=D.m+'|'+s.id; if(!dSeen[key]){ dSeen[key]=1; dTot++; if(+D.p===D.react) dGood++; }
+  $('#dScore').textContent=dGood+' / '+dTot;
+  const st=s.N==='H'?'(aq)':'(aq)'; let o='';
+  if(D.react){ const rate={Mg:'سريع جدًّا مع فوران',Al:'سريع (بعد ثوانٍ من التأخير)',Zn:'متوسّط',Fe:'بطيء',Pb:'بطيء جدًّا'};
+    o=s.N==='H'?'تتصاعد فقاقيع غاز الهيدروجين، والتفاعل '+rate[D.m]+'.':s.N==='Cu'?'تتكوّن طبقة بنّية محمرّة من النحاس على الشريط، ويبهت اللون الأزرق للمحلول تدريجيًّا.':s.N==='Ag'?'تنمو بلّورات فضّية لامعة على هيئة إبر على الشريط.'+(D.m==='Cu'?' ويصبح المحلول أزرق بسبب تكوّن أيونات النحاس (الشكل 16).':''):s.N==='Fe'?'تتكوّن طبقة داكنة من الحديد على الشريط، ويختفي اللون الأخضر الباهت.':s.N==='Pb'?'يتكوّن على الشريط راسب رمادي إسفنجي من الرصاص (شجرة الرصاص).':'يتكوّن على الشريط راسب رمادي من '+NM[s.N]+'.';
+    if(D.m==='Fe') o+=' ويصبح المحلول أخضر باهتًا (أيونات <span class="chem">Fe<sup>2+</sup></span>).';
+    if(D.m==='Al') o+='<br><span class="mini">⭐ قد يتأخّر التفاعل في البداية بسبب طبقة <span class="chem">Al<sub>2</sub>O<sub>3</sub></span> الواقية على سطح الألمنيوم.</span>';
+    if(D.m==='Pb'&&s.N==='H') o+='<br><span class="mini">⭐ يتكوّن <span class="chem">PbCl<sub>2</sub></span> شحيح الذوبان يغطّي السطح فيبطئ التفاعل أكثر.</span>';
+    o='<span class="pill g">حدث تفاعل</span> '+o+'<br><b>السبب:</b> '+NM[D.m]+' يقع فوق '+NM[s.N]+' في سلسلة النشاط؛ فيحلّ محلّه.';
+    $('#dEq').innerHTML=EQ(genEq(D.m,DM[D.m],s.N,s.n,s.an,s.qa,s.poly,st));
+  } else { o='<span class="pill r">لم يحدث تفاعل</span> يبقى الشريط كما هو، ولا يتغيّر لون المحلول.<br><b>السبب:</b> '+NM[D.m]+' يقع تحت '+NM[s.N]+' في سلسلة النشاط؛ فلا يستطيع أن يحلّ محلّه.'; $('#dEq').innerHTML=F(D.m)+'<sub>(s)</sub> + '+F(s.id)+'<sub>(aq)</sub> → لا يحدث تفاعل'; }
+  o+='<br>'+(+D.p===D.react?'<span class="pill g">توقّعك صحيح</span>':'<span class="pill r">توقّعك لم يكن صحيحًا</span>');
+  $('#dOut').innerHTML=o; const t0=performance.now(); const f=n=>{ D.t=Math.min(1.2,(n-t0)/3500); dDraw(); if(D.t<1.2) requestAnimationFrame(f); }; requestAnimationFrame(f);
+};
+LX.quiz('#ionQ',[{q:'في التفاعل <span class="chem">Zn + CuSO<sub>4</sub> → ZnSO<sub>4</sub> + Cu</span>، ما الأيونات المتفرّجة؟',o:['<span class="chem">SO<sub>4</sub><sup>2−</sup></span>','<span class="chem">Zn<sup>2+</sup></span>','<span class="chem">Cu<sup>2+</sup></span>','لا توجد أيونات متفرّجة'],a:0,lvl:3,why:'تبقى أيونات الكبريتات في المحلول قبل التفاعل وبعده دون تغيير؛ المعادلة الأيونية: <span class="chem">Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu</span>.'},
+ {q:'⭐ غُمس مسمار حديد كتلته <bdi>5.60 g</bdi> في محلول كبريتات النحاس مدّة، ثم جُفّف ووُزن. ماذا تتوقّع لكتلته؟ (كتلة ذرّة Cu أكبر من كتلة ذرّة Fe: <bdi>63.5</bdi> مقابل <bdi>56</bdi>)',o:['تزداد؛ لأنّ كلّ ذرّة حديد تذوب تحلّ محلّها ذرّة نحاس أثقل منها على السطح','تنقص؛ لأنّ الحديد يذوب','لا تتغيّر؛ لأنّ ذرّة تحلّ محلّ ذرّة','تصبح صفرًا لأنّ المسمار يختفي كلّه'],a:0,lvl:3,why:'التفاعل <span class="chem">Fe + Cu<sup>2+</sup> → Fe<sup>2+</sup> + Cu</span>: ذرّة مقابل ذرّة، لكنّ ذرّة النحاس أثقل؛ فتزداد كتلة المسمار المغطّى بالنحاس (إذا التصق النحاس به).'}]);
+
+/* ===== مختبر التنافس ===== */
+const CM={Mg:2,Al:3,C:4,Zn:2,Fe:2,Cu:2};
+const CO=[{id:'MgO',N:'Mg',n:2},{id:'Al2O3',N:'Al',n:3},{id:'ZnO',N:'Zn',n:2},{id:'Fe2O3',N:'Fe',n:3},{id:'PbO',N:'Pb',n:2},{id:'CuO',N:'Cu',n:2}];
+const OXC={MgO:'#f4f4f4',Al2O3:'#f4f4f4',ZnO:'#f6f3e6',Fe2O3:'#9b3b1d',PbO:'#e8c34a',CuO:'#222'};
+const PROD={Mg:'#f4f4f4',Al:'#f4f4f4',C:'#ddd',Zn:'#f6f3e6',Fe:'#f4f4f4',Cu:'#f4f4f4'};
+const METC={Zn:'#9aa3a9',Fe:'#555',Pb:'#6d7379',Cu:'#c4642c',Al:'#ccc',Mg:'#ccc'};
+$('#cM').insertAdjacentHTML('beforeend',Object.keys(CM).map(m=>'<button class="chip" data-v="'+m+'" type="button">'+NM[m]+' '+m+'</button>').join(''));
+$('#cO').insertAdjacentHTML('beforeend',CO.map((o,i)=>'<button class="chip" data-v="'+i+'" type="button">'+F(o.id)+'</button>').join(''));
+const C={m:null,o:null,t:0,r:0};
+chips('#cM',v=>{C.m=v;C.t=0;cDraw();$('#cEq').textContent='—';$('#cOut').textContent='اضغط «سخّن».';});
+chips('#cO',v=>{C.o=+v;C.t=0;cDraw();$('#cEq').textContent='—';$('#cOut').textContent='اضغط «سخّن».';});
+function cDraw(){ const t=C.t; let g='<rect width="300" height="220" fill="#f7f9fc"/>';
+  g+='<path d="M120 170 L110 210 H190 L180 170Z" fill="#555"/><rect x="138" y="150" width="24" height="22" fill="#777"/>';
+  if(t>0){ const fl=12+6*Math.sin(t*40); g+='<path d="M150 150 q-12 -'+fl+' 0 -'+(fl*2)+' q12 '+fl+' 0 '+(fl*2)+'" fill="#4a90ff" opacity=".8"/>'; }
+  g+='<path d="M95 40 V115 Q95 130 110 130 H190 Q205 130 205 115 V40" fill="#fff" stroke="#6d8fb8" stroke-width="3" transform="rotate(0)"/>';
+  if(C.m&&C.o!=null){ const o=CO[C.o]; const a=C.r?Math.min(1,t*1.5):0; const base=LX.mix(OXC[o.id],'#bbbbbb',.35);
+    g+='<path d="M98 95 V115 Q98 127 110 127 H190 Q202 127 202 115 V95Z" fill="'+LX.mix(base,PROD[C.m],a)+'"/>';
+    if(C.r){ for(let k=0;k<26;k++){ const x=104+(k*37)%92, y=100+(k*13)%24; g+='<circle cx="'+x+'" cy="'+y+'" r="2.4" fill="'+(METC[o.N]||'#888')+'" opacity="'+a+'"/>'; } if(t>.2&&t<.9) g+='<circle cx="150" cy="110" r="'+(30*Math.sin((t-.2)/.7*Math.PI))+'" fill="#ffd34d" opacity=".55"/>'; }
+    g+='<text x="150" y="30" font-size="13" text-anchor="middle" fill="#334">'+C.m+' + '+o.id+'</text>'; }
+  $('#cBk').innerHTML=g; }
+cDraw();
+$('#cGo').onclick=()=>{ if(!C.m||C.o==null){LX.toast('اختر المسحوق والأكسيد');return;} const o=CO[C.o]; if(o.N===C.m){LX.toast('الأكسيد للعنصر نفسه؛ اختر أكسيدًا آخر');return;}
+  C.r=rk(C.m)<rk(o.N)?1:0; const t0=performance.now(); const f=n=>{ C.t=Math.min(1,(n-t0)/3000); cDraw(); if(C.t<1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+  if(C.r){ $('#cOut').innerHTML='<span class="pill g">حدث تفاعل</span> يتوهّج الخليط ويتغيّر لونه، ويتكوّن '+NM[o.N]+' حرّ وأكسيد '+(C.m==='C'?'(غاز ثاني أكسيد الكربون يتصاعد)':NM[C.m])+'.<br><b>السبب:</b> '+NM[C.m]+' أنشط من '+NM[o.N]+'؛ فيرتبط بالأكسجين بدلًا منه.'+(C.m==='Al'&&o.N==='Fe'?'<br>⭐ هذا هو تفاعل الثرميت!':'')+(C.m==='C'?'<br>⭐ هكذا يُستخلص '+NM[o.N]+' صناعيًّا بفحم الكوك.':'');
+    $('#cEq').innerHTML=EQ(genEq(C.m,CM[C.m],o.N,o.n,'O',2,0,'(s)')); }
+  else { $('#cOut').innerHTML='<span class="pill r">لا يحدث تفاعل</span> مهما سخّنّا.<br><b>السبب:</b> '+NM[C.m]+' أقلّ نشاطًا من '+NM[o.N]+'؛ فلا ينتزع منه الأكسجين.'+(C.m==='C'&&(o.N==='Al'||o.N==='Mg')?'<br>⭐ لهذا لا يُستخلص الألمنيوم ولا المغنيسيوم بالكربون، بل بالتحليل الكهربائي.':''); $('#cEq').innerHTML=F(C.m)+'<sub>(s)</sub> + '+F(o.id)+'<sub>(s)</sub> → لا يحدث تفاعل'; } };
+LX.quiz('#chk2',[{q:'<span class="chem">Pb<sub>(s)</sub> + FeSO<sub>4(aq)</sub> → PbSO<sub>4(aq)</sub> + Fe<sub>(s)</sub></span><br><span class="chem">Mg<sub>(s)</sub> + ZnSO<sub>4(aq)</sub> → MgSO<sub>4(aq)</sub> + Zn<sub>(s)</sub></span>',o:['التفاعل الثاني (المغنيسيوم مع كبريتات الخارصين)','التفاعل الأوّل (الرصاص مع كبريتات الحديد)','كلاهما','لا شيء منهما'],a:0,lvl:2,noShuffle:1,why:'المغنيسيوم أنشط من الخارصين فيحلّ محلّه، أمّا الرصاص فأقلّ نشاطًا من الحديد فلا يحلّ محلّه (دليل المعلم).'}]);
+
+/* ===== السلسلة كاملة ===== */
+ladder('#fullLad',['K','Na','Li','Ca','Mg','Al','Zn','Fe','Pb','H','Cu','Ag'],{why:'هذه هي سلسلة النشاط في الشكل (17). احفظ «الهيدروجين» حدًّا فاصلًا: ما فوقه يتفاعل مع الحموض المخفّفة.',hint:'استعن بالشكل (15) ثم أضف الفضّة: النحاس يحلّ محلّ الفضّة.'});
+(function(){ const host=$('#exitCard'); const POOL=['K','Na','Ca','Mg','Al','Zn','Fe','Pb','Cu','Ag','Au']; let streak=0, done=false; LX.addTask();
+  function round(){ const pick=LX.shuffle(POOL).slice(0,4).sort((a,b)=>rk(a)-rk(b)); host.innerHTML='<div class="readout"><div class="m">البطاقات الصحيحة المتتالية: <b>'+streak+' / 3</b></div></div><div class="ec"></div>';
+    const box=$('.ec',host); let tries=0;
+    ladder(box,pick,{noTask:1,why:'',onFail(){ tries++; streak=0; $('.readout b',host).textContent=streak+' / 3'; },onOk(){ if(tries===0) streak++; else streak=0; $('.readout b',host).textContent=streak+' / 3'; if(streak>=3&&!done){ done=true; LX.scored(); LX.toast('🎉 ثلاث بطاقات متتالية صحيحة!'); } setTimeout(round,1100); }}); }
+  round(); })();
+LX.quiz('#puzQ',[{q:'أُضيفت معلومة: «لا يحدث شيء عند وضع <span class="chem">Q</span> في محلول نترات <span class="chem">R</span>». ما ترتيب الفلزات الثلاثة من الأنشط إلى الأقلّ نشاطًا؟',o:['R &gt; Q &gt; P','Q &gt; R &gt; P','P &gt; Q &gt; R','R &gt; P &gt; Q'],a:0,lvl:3,why:'Q رسّب P ← Q &gt; P. والفلزّ P لم يحلّ محلّ R ← R &gt; P. والفلزّ Q لم يحلّ محلّ R ← R &gt; Q. إذن: R &gt; Q &gt; P.'},
+ {q:'بالاعتماد على المعطيات فقط، أيّ العبارات الآتية <b>لا يمكن الجزم بها</b>؟',o:['هل يتفاعل Q مع حمض HCl المخفّف أم لا','أنّ R أنشط من الهيدروجين','أنّ P أقلّ نشاطًا من الهيدروجين','أنّ R أنشط من P'],a:0,lvl:3,why:'نعرف أنّ R فوق الهيدروجين وP تحته، أمّا Q فيقع بينهما في النشاط، ولا نعلم أهو فوق الهيدروجين أم تحته؛ نحتاج تجربة Q مع الحمض. هذا هو التفكير العلمي: لا نستنتج أكثر ممّا تسمح به البيانات.'}]);
+LX.quiz('#p1Q',[{q:'غُمست قطعة خارصين في محلول كبريتات الحديد <span class="chem">FeSO<sub>4</sub></span>. ماذا يحدث؟',o:['يحلّ الخارصين محلّ الحديد ويترسّب الحديد','لا يحدث تفاعل','يحلّ الحديد محلّ الخارصين','يتصاعد غاز الهيدروجين'],a:0,lvl:2,why:'<span class="chem">Zn + FeSO<sub>4</sub> → ZnSO<sub>4</sub> + Fe</span>؛ الخارصين فوق الحديد في السلسلة.'},
+ {q:'أيّ الفلزات الآتية يمكن حفظ محلول نترات الفضّة في وعاء مصنوع منه دون أن يتلف؟',o:['الذهب','النحاس','الحديد','الخارصين'],a:0,lvl:3,why:'كلّ الفلزات التي فوق الفضّة تحلّ محلّها وتتآكل؛ الذهب وحده تحت الفضّة.'},
+ {q:'ما الذي يحدث عند تسخين مسحوق النحاس مع أكسيد الخارصين <span class="chem">ZnO</span>؟',o:['لا يحدث تفاعل؛ لأنّ النحاس أقلّ نشاطًا من الخارصين','يتكوّن أكسيد النحاس والخارصين','يتصاعد غاز الهيدروجين','يتكوّن خليط من النحاس والخارصين المنصهرين'],a:0,lvl:2,why:'تفاعل التنافس على الأكسجين لا يحدث إلّا إذا كان العنصر المسخَّن أنشط من فلزّ الأكسيد.'}]);
+</script>
+<script>
+/* ===== الجزء 2: الطبقة السطحية ===== */
+const LY={Ca:{oc:'#f2f2ee',mc:'#d9d6cc',lay:'porous',t:'<b>الكالسيوم:</b> يتفاعل مع أكسجين الهواء مكوّنًا طبقة من أكسيد الكالسيوم <span class="chem">CaO</span>، لكنّها <b>مسامّية متشقّقة</b> لا تمنع وصول الهواء إلى الفلزّ تحتها؛ فيستمرّ التآكل إلى العمق.',sp:1},
+ Al:{oc:'#dfe6ee',mc:'#c7ced6',lay:'thin',t:'<b>الألمنيوم:</b> يتفاعل مع أكسجين الهواء مكوّنًا طبقة رقيقة <b>متماسكة</b> من أكسيد الألمنيوم <span class="chem">Al<sub>2</sub>O<sub>3</sub></span> تلتصق بالسطح وتمنع استمرار تآكله وتحميه. لذلك يُستخدم في الكراسي المتحرّكة وإطارات النوافذ مع أنّه فلزّ نشط!',sp:.08},
+ Fe:{oc:'#a4492a',mc:'#7d7f82',lay:'flaky',t:'<b>الحديد:</b> بوجود الرطوبة يتكوّن الصدأ <span class="chem">Fe<sub>2</sub>O<sub>3</sub>.nH<sub>2</sub>O</span>: طبقة بنّية <b>هشّة</b> تتقشّر وتتساقط فيتعرّض سطح جديد للهواء؛ فيستمرّ التآكل.',sp:.6},
+ Cu:{oc:'#4fb59a',mc:'#c46a32',lay:'thin',t:'<b>النحاس:</b> يتآكل ببطء شديد مكوّنًا طبقة خضراء رقيقة (الزنجار) من كربونات النحاس القاعدية تغلّف سطحه وتحميه من استمرار التآكل (الشكل 19).',sp:.12},
+ Au:{oc:'#f1c40f',mc:'#e2b007',lay:'none',t:'<b>الذهب:</b> لا يتفاعل مع مكوّنات الهواء؛ فيبقى لامعًا مئات السنين. لهذا يُستخدم في الحُليّ وفي توصيلات الأجهزة الإلكترونية الدقيقة.',sp:0}};
+let lyK='Ca';
+function lyDraw(){ const v=+$('#lyR').value/100, L=LY[lyK]; const grow=L.lay==='thin'?Math.min(1,v*8)*6:L.lay==='none'?0:v*40*L.sp+ (L.lay==='porous'?v*10:0);
+  const lost=L.lay==='thin'?Math.min(1,v*8)*3:L.lay==='none'?0:v*45*L.sp; const top=60+lost;
+  let g='<rect width="320" height="170" fill="#eaf4ff"/><text x="10" y="18" font-size="12" fill="#335">هواء: O₂ + H₂O</text>';
+  for(let i=0;i<8;i++){ const x=20+i*38, y=28+((i*17)%18); const blocked=L.lay==='thin'||L.lay==='none'; const reach=blocked?top-grow-6:top+4; g+='<circle cx="'+x+'" cy="'+(y+(reach-y)*Math.min(1,(v*6+i*.1)%1))+'" r="3" fill="#e0574f"/>'; }
+  g+='<rect x="0" y="'+top+'" width="320" height="'+(170-top)+'" fill="'+L.mc+'"/><text x="160" y="155" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">'+lyK+'</text>';
+  if(grow>0){ if(L.lay==='porous'){ for(let x=0;x<320;x+=10){ g+='<rect x="'+x+'" y="'+(top-grow)+'" width="8" height="'+grow+'" fill="'+L.oc+'" stroke="#bbb"/>'; } }
+    else if(L.lay==='flaky'){ for(let x=0;x<320;x+=22){ const h=grow*(0.6+((x*7)%10)/20); g+='<path d="M'+x+' '+top+' l4 -'+h+' l14 '+(h*.3)+' l2 '+(h*.7)+'Z" fill="'+L.oc+'"/>'; } if(v>.3) for(let k=0;k<Math.floor(v*8);k++) g+='<path d="M'+(30+k*37)+' '+(top+20+k*6)+' l8 -3 l3 6 l-9 2Z" fill="'+L.oc+'" opacity=".8"/>'; }
+    else g+='<rect x="0" y="'+(top-grow)+'" width="320" height="'+grow+'" fill="'+L.oc+'"/>'; }
+  $('#lySvg').innerHTML=g; const yrs=Math.round(v*20); $('#lyT').textContent=yrs+' سنة';
+  $('#lyOut').innerHTML=L.t+'<br><span class="mini">سُمك الفلزّ المفقود تقريبيًّا: '+Math.round(lost/1.1)+'%</span>'; }
+chips('#lyC',v=>{lyK=v;lyDraw();}); $('#lyR').oninput=lyDraw; lyDraw();
+LX.quiz('#corrQ',[{q:'ما المقصود بتآكل الفلزّ؟',o:['تفاعل الفلزات مع الهواء الجوي والموادّ في البيئة المحيطة فتفقد العديد من خصائصها وتتحوّل إلى موادّ أكثر ثباتًا كيميائيًّا','انصهار الفلزّ بالحرارة','تحوّل الفلزّ إلى سبيكة','ذوبان الفلزّ في الماء النقيّ'],a:0,lvl:1,why:'مثل الأكاسيد والهيدروكسيدات والكبريتيدات والكربونات.'},
+ {q:'علامَ تعتمد عملية تآكل الفلزّ؟',o:['نشاط الفلزّ وطبيعة المركّبات المتكوّنة على سطحه وطبيعة العوامل الجوية المحيطة (رطوبة، أكاسيد حمضية)','لون الفلزّ فقط','كتلة القطعة فقط','شكل القطعة فقط'],a:0,lvl:2,why:'إجابة دليل المعلم ص 27.'},
+ {q:'الألمنيوم أنشط من الحديد، ومع ذلك تُصنع منه إطارات النوافذ. لماذا؟',o:['لأنّ طبقة أكسيد الألمنيوم متماسكة تمنع استمرار تآكله','لأنّ الألمنيوم لا يتفاعل مع الأكسجين أبدًا','لأنّ الحديد أنشط من الألمنيوم','لأنّ الألمنيوم يصدأ أسرع فيُستبدل بسهولة'],a:0,lvl:3,why:'النشاط وحده لا يحدّد التآكل؛ طبيعة الطبقة المتكوّنة مهمّة جدًّا.'}]);
+
+/* ===== حلقة الصدأ ===== */
+let rcY=0;
+function rcDraw(){ const w=Math.max(20,100-rcY*13); let g='<rect width="320" height="180" fill="#eaf4ff"/><text x="10" y="18" font-size="12" fill="#335">O₂ + H₂O</text>';
+  const h=w*.8; const top=150-h; g+='<rect x="20" y="'+top+'" width="280" height="'+h+'" fill="#7d7f82"/>';
+  if(rcY>0){ for(let x=20;x<300;x+=20){ const hh=8+((x+rcY*13)%9); g+='<path d="M'+x+' '+top+' l3 -'+hh+' l13 3 l4 '+(hh-3)+'Z" fill="#a4492a"/>'; }
+    for(let k=0;k<rcY*3;k++){ g+='<path d="M'+(30+(k*53)%260)+' '+(160+(k%3)*6)+' l9 -3 l3 6 l-9 2Z" fill="#a4492a" opacity=".85"/>'; } }
+  g+='<line x1="0" y1="170" x2="320" y2="170" stroke="#999"/><text x="160" y="'+(top+h/2+5)+'" font-size="13" fill="#fff" text-anchor="middle">حديد</text>';
+  $('#rcSvg').innerHTML=g; $('#rcT').textContent=rcY+' سنة'; $('#rcW').textContent=Math.round(w)+'%'; }
+$('#rcGo').onclick=()=>{ if(rcY>=6){LX.toast('تآكلت الصفيحة كثيرًا! أعد التجربة.');return;} rcY++; rcDraw();
+  const T=['','تكوّنت قشور بنّية هشّة من الصدأ على السطح.','تساقطت بعض القشور، فانكشف سطح حديد جديد للهواء الرطب.','تفاعل السطح الجديد مع الأكسجين والماء مرّة أخرى، وتكوّنت قشور جديدة.','تتكرّر الحلقة تلقائيًّا: تكوّن ← تراكم ← تساقط ← انكشاف.','ترقّق الحديد كثيرًا؛ هذا ما يحدث للأسلاك والجسور غير المحميّة.','لو كان الألمنيوم مكان الحديد لتوقّف التآكل بعد طبقة رقيقة جدًّا!']; $('#rcOut').textContent=T[rcY]; };
+$('#rcR').onclick=()=>{ rcY=0; rcDraw(); $('#rcOut').textContent='صفيحة حديد جديدة معرّضة للهواء الرطب.'; }; rcDraw();
+balancer('#balRust',{r:[['Fe',{Fe:1}],['O2',{O:2}],['H2O',{H:2,O:1}]],p:[['Fe2O3·H2O',{Fe:2,O:4,H:2}]],title:'الشكل (21): الحديد + الأكسجين + الماء ← صدأ الحديد',note:'<span class="chem">4Fe + 3O<sub>2</sub> + 2H<sub>2</sub>O → 2Fe<sub>2</sub>O<sub>3</sub>.H<sub>2</sub>O</span> وهي المعادلة في الشكل (21) من كتابك.',hint:'ابدأ بالحديد، ثم الهيدروجين، واترك الأكسجين أخيرًا.'});
+LX.quiz('#chk3',[{q:'الشرطان اللازمان لتكوّن الصدأ هما توافر:',o:['الأكسجين والماء أو بخار الماء','الأكسجين وحده','الماء وحده','الهيدروجين والماء'],a:0,lvl:1,why:'في الهواء الجافّ أو في الماء الخالي من الأكسجين لا يصدأ الحديد.'}]);
+LX.open('#thinkWire',[{q:'لماذا لا يُستخدم الحديد في صناعة أسلاك التوصيل الكهربائي؟',lvl:3,a:'لأنّه يتفاعل مع مكوّنات الوسط المحيط مثل الأكسجين والماء، وهذا يؤدّي إلى تكوّن طبقة من صدأ الحديد على هيئة قشور تتراكم على سطح الحديد وتتساقط بمرور الوقت فتتآكل الأسلاك وتتقطّع باستمرار (دليل المعلم). ⭐ إضافة: الصدأ موصل رديء للكهرباء، ثمّ إنّ النحاس موصل أفضل من الحديد بنحو ستّ مرّات ولا يصدأ.'}]);
+LX.quiz('#saltQ',[{q:'⭐ سيّارتان متماثلتان: الأولى في العقبة قرب البحر، والثانية في معان الجافّة. أيّهما يصدأ هيكلها أسرع؟',o:['سيّارة العقبة: الرطوبة ورذاذ الماء المالح يسرّعان الصدأ','سيّارة معان: الحرارة الشديدة تسبّب الصدأ','تصدآن بالسرعة نفسها','لا تصدأ أيّ منهما لأنّها مدهونة'],a:0,lvl:3,why:'الماء المالح يحتوي أيونات توصل الكهرباء فتسرّع «الخليّة» التي تكوّن الصدأ، والرطوبة العالية توفّر الماء باستمرار.'}]);
+
+/* ===== مختبر الحماية ===== */
+const PM={none:{c:null,t:['صدأ شديد على السطح كلّه: الحديد معرّض للأكسجين والماء مباشرة.','صدأ شديد على السطح كلّه.'],r:[1,1]},
+ paint:{c:'#2f6fd6',t:['الدهان يعزل الحديد عن الأكسجين والماء: لا صدأ.','يبدأ الصدأ عند الخدش وينتشر تحت الدهان فيتقشّر. لذا يجب إصلاح الخدوش فورًا.'],r:[0,.5]},
+ grease:{c:'#c9a227',t:['الشحمة تعزل أجزاء الآلات المتحرّكة عن الهواء والماء: لا صدأ (وتقلّل الاحتكاك أيضًا).','يصدأ الحديد المكشوف عند الخدش، لكن يمكن إعادة التشحيم بسهولة.'],r:[0,.4]},
+ plastic:{c:'#27ae60',t:['الغلاف البلاستيكي (مثل أسلاك السياج) يعزل الحديد: لا صدأ.','يصدأ الحديد عند موضع تمزّق البلاستيك.'],r:[0,.45]},
+ ss:{c:'#b8c2cc',t:['الفولاذ المقاوم للصدأ (حديد + كروم + نيكل) لا يصدأ.','حتى بعد الخدش لا يصدأ! ⭐ لأنّ السبيكة نفسها مكشوفة، والكروم فيها يكوّن فورًا طبقة أكسيد رقيقة متماسكة «تُرمّم نفسها».'],r:[0,0]},
+ zn:{c:'#9aa3a9',t:['الخارصين يغطّي الحديد ويعزله، ويتكوّن على سطحه طبقة واقية: لا صدأ.','لا يصدأ الحديد حتى عند الخدش! يتآكل الخارصين المحيط بالخدش (طبقة بيضاء) بدلًا من الحديد؛ لأنّه أنشط منه. هذه هي الجلفنة: «فلزّ الحماية» يضحّي بنفسه.'],r:[0,0],w:1},
+ sn:{c:'#dfe4e8',t:['القصدير يعزل الحديد (علب الأغذية): لا صدأ ما دامت الطبقة سليمة.','⚠ يصدأ الحديد عند الخدش <b>أسرع ممّا لو كان بلا حماية</b>! لأنّ الحديد أنشط من القصدير؛ فيتآكل الحديد بدلًا من القصدير. لهذا لا نشتري علبة أغذية مخدوشة.'],r:[0,.8]},
+ cr:{c:'#e9eef5',t:['طبقة الكروم اللامعة (بالترسيب الكهربائي) تعزل الحديد وتعطيه شكلًا جميلًا: لا صدأ.','يصدأ الحديد المكشوف عند الخدش وتحت حوافّه، كما في المقابض والمصدّات القديمة.'],r:[0,.5]}};
+let pmK='none', pmY=0;
+function pmDraw(){ const P=PM[pmK], s=$('#pmS').checked; const rr=P.r[s?1:0]*pmY; let g='<rect width="320" height="170" fill="#eaf4ff"/><text x="10" y="18" font-size="12" fill="#335">هواء رطب</text>';
+  g+='<rect x="20" y="80" width="280" height="60" fill="#7d7f82"/>';
+  if(P.c) g+='<rect x="20" y="70" width="280" height="10" fill="'+P.c+'"/>';
+  if(s&&P.c) g+='<path d="M140 70 l10 14 l10 -14Z" fill="#7d7f82" stroke="#444"/>';
+  if(rr>0){ if(!P.c){ for(let x=20;x<300;x+=14) g+='<rect x="'+x+'" y="'+(72-rr*8)+'" width="12" height="'+(8+rr*8)+'" fill="#a4492a" opacity=".9"/>'; }
+    else { const W=40+rr*120; g+='<ellipse cx="150" cy="80" rx="'+W/2+'" ry="'+(4+rr*8)+'" fill="#a4492a" opacity=".9"/>'; } }
+  if(P.w&&s&&pmY){ g+='<ellipse cx="150" cy="72" rx="34" ry="6" fill="#fff" opacity=".9"/><text x="150" y="58" font-size="11" text-anchor="middle" fill="#335" style="direction:rtl;unicode-bidi:plaintext">يتآكل الخارصين: ZnO</text>'; }
+  g+='<text x="160" y="118" font-size="13" fill="#fff" text-anchor="middle">حديد</text>'; $('#pmSvg').innerHTML=g; }
+chips('#pmC',v=>{pmK=v;pmY=0;pmDraw();$('#pmOut').textContent='اضغط «مرّت سنتان».';}); $('#pmS').onchange=()=>{pmY=0;pmDraw();$('#pmOut').textContent='اضغط «مرّت سنتان».';};
+$('#pmGo').onclick=()=>{ pmY=1; pmDraw(); $('#pmOut').innerHTML=PM[pmK].t[$('#pmS').checked?1:0]; }; pmDraw();
+LX.quiz('#protQ',[{q:'⭐ علبتان من الحديد خُدشت كلّ منهما: الأولى مطليّة بالخارصين، والثانية بالقصدير. ماذا يحدث عند الخدش؟',o:['تصدأ علبة القصدير عند الخدش، ولا تصدأ علبة الخارصين','تصدأ علبة الخارصين، ولا تصدأ علبة القصدير','تصدأ العلبتان بالسرعة نفسها','لا تصدأ أيّ منهما'],a:0,lvl:3,why:'الخارصين أنشط من الحديد فيتآكل هو بدلًا منه، أمّا القصدير فأقلّ نشاطًا من الحديد؛ فالحديد هو الذي يتآكل بدلًا منه.'},
+ {q:'ما المقصود بالجلفنة؟',o:['تغطية الحديد بطبقة من فلزّ أكثر نشاطًا منه مثل الخارصين','دهن الحديد بالشحمة','خلط الحديد بالكروم والنيكل','تغطية الحديد بطبقة من القصدير'],a:0,lvl:1,why:'حيث يتآكل الفلزّ بدلًا من الحديد ويحميه من التآكل.'}]);
+LX.open('#thinkShip',[{q:'أفسّر إلصاق قضبان من الخارصين بهياكل السفن الحديدية.',lvl:3,a:'لأنّ الخارصين أكثر نشاطًا من الحديد، وعند تعرّضهما للماء والهواء في الوقت نفسه، فإنّ الخارصين يتفاعل تفاعلًا أسرع من الحديد، فيتأكسد ويتآكل بدلًا من الحديد، وهذا يساعد على الحدّ من تآكل الحديد (دليل المعلم). ⭐ تُسمّى «أقطاب التضحية»، وتُستبدل دوريًّا بعد تآكلها، وهي تطبيق على «فلزّ الحماية» الذي مرّ في الدرس 1.'}]);
+LX.open('#chk4',[{q:'الطرائق المستخدمة في حماية الفلزات من التآكل:',lvl:1,a:'• طلاء سطح الحديد بطبقة من الدهان أو الشحمة أو تغليفه بطبقة بلاستيكية.<br>• خلط الحديد بفلزات أخرى مثل الكروم والنيكل لإنتاج سبائك لا تصدأ مثل الفولاذ المقاوم للصدأ.<br>• تغطية الحديد بطبقة من فلزّ آخر أكثر نشاطًا من الحديد مثل الخارصين، حيث يتآكل الفلزّ بدلًا من الحديد ويحميه من التآكل (الجلفنة).<br>• طلاء سطح الحديد بطبقة من فلزّ غير الخارصين، مثل النيكل أو الكروم أو القصدير بإجراء ترسيب كهربائي لها على سطح الحديد.'}]);
+
+/* ===== ورقة العمل 2 ===== */
+LX.open('#ws2',[{q:'1. ما المقصود بصدأ الحديد؟',lvl:1,a:'طبقة هشّة من أكسيد الحديد تتكوّن على سطح الحديد نتيجة تفاعله مع أكسجين الهواء الجوي بوجود الماء أو بخار الماء.'},
+ {q:'2. أكتب الصيغة الكيميائية لصدأ الحديد.',lvl:1,a:'<span class="chem">Fe<sub>2</sub>O<sub>3</sub>.nH<sub>2</sub>O</span>'},
+ {q:'3. كيف يمكن حماية الحديد من الصدأ؟',lvl:2,a:'هنالك عدّة طرائق لحماية الحديد من الصدأ، منها: الدهان، والتزييت (التشحيم)، والطلاء الكهربائي (وكذلك الجلفنة والسبائك المقاومة للصدأ والتغليف بالبلاستيك).'},
+ {q:'4. ما الهدف من حماية الحديد من الصدأ؟',lvl:2,a:'الحدّ من تلف الموادّ والأدوات المصنوعة منه؛ لما لها من آثار اقتصادية تتمثّل في ارتفاع تكاليف التشغيل والصيانة.'}]);
+</script>
+<script>
+/* ===== مراجعة الدرس ===== */
+LX.open('#r1',[{q:'1- <b>الفكرة الرئيسة:</b> أوضّح كيف رُتّبت الفلزات في سلسلة النشاط الكيميائي.',lvl:2,a:'رُتّبت الفلزات في سلسلة النشاط وَفقًا لتفاعلها مع كلٍّ من الهواء والماء وحمض الهيدروكلوريك (من الأكثر نشاطًا إلى الأقلّ نشاطًا)، واستُعين بتفاعلات الإحلال لترتيب الفلزات الأقلّ نشاطًا من الهيدروجين.'},
+ {q:'2- أوضّح المقصود بكلٍّ من: سلسلة النشاط الكيميائي، صدأ الحديد، عملية الجلفنة.',lvl:1,a:'<b>سلسلة النشاط الكيميائي:</b> ترتيب الفلزات وَفقًا لنشاطها من الأكثر نشاطًا إلى الأقلّ نشاطًا.<br><b>صدأ الحديد:</b> طبقة هشّة من أكسيد الحديد <span class="chem">Fe<sub>2</sub>O<sub>3</sub>.nH<sub>2</sub>O</span> تنشأ على سطح الحديد نتيجة تفاعله مع أكسجين الهواء الجوي بوجود الماء أو بخار الماء.<br><b>عملية الجلفنة:</b> تغطية الحديد بطبقة من فلزّ آخر أكثر نشاطًا من الحديد، مثل الخارصين، حيث يتآكل الفلزّ بدلًا من الحديد ويحميه من التآكل.'},
+ {q:'3- <b>أفسّر</b>: أ. يُعدّ النحاس فلزًّا مناسبًا لصناعة العملة الفلزّية.',lvl:2,a:'لأنّه قليل النشاط، ولا يتفاعل مع أكسجين الهواء والماء والحموض المخفّفة (دليل المعلم).'},
+ {q:'3- <b>أفسّر</b>: ب. لا يمكن حفظ محلول كبريتات الحديد في وعاء من الألمنيوم.',lvl:2,a:'لأنّ الألمنيوم يتفاعل مع محلول كبريتات الحديد، فيحلّ محلّ الحديد في المحلول، وهذا يذيب الألمنيوم ويترسّب الحديد: <span class="chem">2Al + 3FeSO<sub>4</sub> → Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + 3Fe</span>.'}]);
+LX.open('#r4',[{q:'4- أ. أحدّد المؤشّرات التي لاحظها الطلبة التي تدلّ على حدوث التفاعل.',lvl:2,a:'ظهور الفقاقيع الغازية، وسماع صوت أزيز للتفاعل، وارتفاع درجة حرارة الأنبوب الذي يحدث فيه التفاعل.'}]);
+LX.quiz('#r4',[{q:'4- ب. أسمّي الغاز المنبعث في أثناء التفاعل.',o:['غاز الهيدروجين','غاز الأكسجين','غاز ثاني أكسيد الكربون','بخار الماء'],a:0,lvl:1,why:'مثلًا: <span class="chem">Mg + H<sub>2</sub>SO<sub>4</sub> → MgSO<sub>4</sub> + H<sub>2</sub></span>.'}]);
+ladder('#r4c',['Mg','Zn','Fe','Cu'],{why:'المغنيسيوم (الأكثر نشاطًا)، فالخارصين، فالحديد، فالنحاس (الأقلّ نشاطًا).'});
+ladder('#r4d',['Ca','Mg','Al','Zn','Fe','Pb','Cu'],{why:'الكالسيوم (الأكثر نشاطًا)، فالمغنيسيوم، فالألمنيوم، فالخارصين، فالحديد، فالرصاص، فالنحاس (الأقلّ نشاطًا).',hint:'الكالسيوم «خطر» = الأنشط. الألمنيوم يشبه المغنيسيوم لكن بلا ذكر للتسخين القويّ. الرصاص «ببطء شديد» = تحت الحديد.'});
+LX.quiz('#r5',[{q:'أ. <span class="chem">2Al<sub>(s)</sub> + 3CuSO<sub>4(aq)</sub> → Al<sub>2</sub>(SO<sub>4</sub>)<sub>3(aq)</sub> + 3Cu<sub>(s)</sub></span>',o:['يحدث','لا يحدث'],a:0,noShuffle:1,lvl:2,why:'الألمنيوم أنشط من النحاس.'},
+ {q:'ب. <span class="chem">Mg<sub>(s)</sub> + CaCl<sub>2(aq)</sub> → MgCl<sub>2(aq)</sub> + Ca<sub>(s)</sub></span>',o:['يحدث','لا يحدث'],a:1,noShuffle:1,lvl:2,why:'المغنيسيوم أقلّ نشاطًا من الكالسيوم.'},
+ {q:'جـ. <span class="chem">Ca<sub>(s)</sub> + ZnCl<sub>2(aq)</sub> → CaCl<sub>2(aq)</sub> + Zn<sub>(s)</sub></span>',o:['يحدث','لا يحدث'],a:0,noShuffle:1,lvl:2,why:'الكالسيوم أنشط من الخارصين. ⭐ عمليًّا الكالسيوم يتفاعل مع ماء المحلول أيضًا؛ لكنّ إجابة الكتاب: يحدث.'}]);
+LX.open('#r6',[{q:'6- <b>أتوقّع:</b> بالاعتماد على سلسلة نشاط الفلزات، هل يمكن استخلاص الخارصين <span class="chem">Zn</span> من أكسيده <span class="chem">ZnO</span> باستخدام فلزّ الرصاص <span class="chem">Pb</span>؟ أبرّر إجابتي.',lvl:2,a:'لا يمكن؛ لأنّ الرصاص أقلّ نشاطًا من الخارصين فلا يحلّ محلّه في تفاعلاته (دليل المعلم).'}]);
+LX.quiz('#r7',[{q:'أ. أحدّد الفلزّ الذي يُحفظ تحت الكاز.',o:['الصوديوم','الفضّة','النحاس','الخارصين'],a:0,lvl:1,why:'لأنّه نشط جدًّا يتفاعل مع أكسجين الهواء ورطوبته. ⭐ والليثيوم أيضًا يُحفظ في الزيت.'},
+ {q:'ب. أحدّد الفلزات التي يمكن أن تتفاعل مع الماء البارد.',o:['الصوديوم والليثيوم والكالسيوم','الخارصين والحديد','النحاس والفضّة','الرصاص والنحاس'],a:0,lvl:2,why:'إجابة دليل المعلم.'},
+ {q:'جـ. أحدّد فلزًّا لا يتفاعل مع الماء البارد، إنّما يتفاعل مع الماء الساخن أو بخار الماء.',o:['المغنيسيوم','الصوديوم','الفضّة','النحاس'],a:0,lvl:2},
+ {q:'د. <b>أتوقّع:</b> أيّ هذه الفلزات لا يظهر له تفاعل مع أكسجين الهواء؟',o:['الخارصين والحديد، والنحاس والفضّة والرصاص','الصوديوم والليثيوم','الكالسيوم والمغنيسيوم','الصوديوم فقط'],a:0,lvl:2,why:'إجابة دليل المعلم. ⭐ بدقّة أكبر: هذه الفلزات تتفاعل ببطء شديد في درجة حرارة الغرفة (تفقد لمعانها تدريجيًّا مع الزمن)، فلا يظهر لها تفاعل واضح مقارنة بالصوديوم والليثيوم والكالسيوم.'},
+ {q:'هـ. <b>أتوقّع:</b> ماذا يحدث لفلزّي الكالسيوم والرصاص عند تسخين كلّ منهما مع غاز الأكسجين؟',o:['يتفاعل الكالسيوم ويتكوّن أكسيد الكالسيوم، في حين أنّ الرصاص لا يتفاعل','يتفاعل الرصاص فقط','لا يتفاعل أيّ منهما','يتفاعلان بالسرعة نفسها'],a:0,lvl:2,why:'إجابة دليل المعلم: <span class="chem">2Ca + O<sub>2</sub> → 2CaO</span>.'},
+ {q:'و. <b>أتوقّع:</b> أيّ هذه الفلزات يمكن أن يوجد حرًّا في الطبيعة؟',o:['النحاس والفضّة','الصوديوم والليثيوم','الكالسيوم والمغنيسيوم','الخارصين والحديد'],a:0,lvl:2,why:'الفلزات قليلة النشاط في أسفل السلسلة (ومعها الذهب) يمكن أن توجد عناصر حرّة.'},
+ {q:'ز. <b>أتوقّع:</b> أيّ هذه الفلزات يمكنه أن يحلّ محلّ الحديد في مركّباته، ولا يمكنه أن يحلّ محلّ المغنيسيوم في مركّباته؟',o:['الخارصين','النحاس','الكالسيوم','الرصاص'],a:0,lvl:3,why:'الخارصين يقع بين المغنيسيوم والحديد في السلسلة.'}]);
+
+/* ===== الفرن اللافح ===== */
+const BF={in:'<b>المدخل (أعلى الفرن):</b> يوضع خام الحديد المطحون (الهيماتيت <span class="chem">Fe<sub>2</sub>O<sub>3</sub></span>) وفحم الكوك (كربون <span class="chem">C</span>) والصخر الجيري (<span class="chem">CaCO<sub>3</sub></span>) في الجزء العلوي من الفرن.',
+ z1500:'<b>المرحلة 1 (قرب أنابيب الهواء، نحو <bdi>1500 °C</bdi>):</b> يُضخّ هواء ساخن من الأنابيب أسفل الفرن، فيحترق فحم الكوك منتجًا غاز ثاني أكسيد الكربون وحرارة كبيرة تسخّن الفرن كلّه:<div class="eq" style="font-size:16px">'+EQ('C(s) + O2(g) -> CO2(g)')+'</div>',
+ z900:'<b>المرحلة 2 (نحو <bdi>800 – 1000 °C</bdi>):</b> يتفاعل غاز ثاني أكسيد الكربون مع فحم الكوك مرّة أخرى لتكوين أوّل أكسيد الكربون:<div class="eq" style="font-size:16px">'+EQ('CO2(g) + C(s) -> 2CO(g)')+'</div>',
+ z700:'<b>المرحلة 3 (نحو <bdi>700 °C</bdi> وأعلى):</b> يتفاعل غاز أوّل أكسيد الكربون مع أكسيد الحديد، وينتُج من ذلك الحديد المنصهر، وغاز ثاني أكسيد الكربون:<div class="eq" style="font-size:16px">'+EQ('Fe2O3(s) + 3CO(g) -> 2Fe(l) + 3CO2(g)')+'</div>⭐ هنا ينتزع <span class="chem">CO</span> الأكسجين من أكسيد الحديد: تفاعل «تنافس على الأكسجين».',
+ z250:'<b>أعلى الفرن (نحو <bdi>250 °C</bdi>):</b> تخرج الغازات الساخنة (ومنها <span class="chem">CO<sub>2</sub></span>) من أعلى الفرن، ويُسخَّن بها الخام الداخل ويُجفَّف.',
+ slag:'<b>الشوائب والخَبَث:</b> يتفكّك الحجر الجيري ويتّحد مع الرمل الموجود في الخام مكوّنًا الخبث، وهو أقلّ كثافة من الحديد فيطفو فوقه ويخرج من فتحة خاصّة.',
+ iron:'<b>الحديد المنصهر:</b> يتجمّع في قاع الفرن (لأنّه الأعلى كثافة)، ويندفع من الفتحات أسفل الفرن لتبريده وتحويله إلى مادّة صلبة.'};
+(function(){ let g='<rect width="300" height="330" fill="#f7f9fc"/>';
+  g+='<defs><linearGradient id="bfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd25a"/><stop offset=".55" stop-color="#ff8a2a"/><stop offset="1" stop-color="#d9341f"/></linearGradient></defs>';
+  g+='<path d="M115 30 H185 L215 110 L225 230 L205 270 H95 L75 230 L85 110Z" fill="url(#bfg)" stroke="#444" stroke-width="4"/>';
+  const Z=[['in',80,6,140,24,'#8c6b4f','المدخل: خام + كوك + جير'],['z250',100,36,100,30,'rgba(255,255,255,.35)','250 °C'],['z700',95,92,110,34,'rgba(255,255,255,.3)','700 °C'],['z900',88,140,124,40,'rgba(255,255,255,.25)','800–1000 °C'],['z1500',84,192,132,32,'rgba(255,255,255,.25)','1500 °C'],['slag',85,232,130,14,'#9a8f6a','خَبَث'],['iron',95,248,110,18,'#e0574f','حديد منصهر']];
+  Z.forEach(z=>{ g+='<g class="zone" data-z="'+z[0]+'"><rect x="'+z[1]+'" y="'+z[2]+'" width="'+z[3]+'" height="'+z[4]+'" rx="6" fill="'+z[5]+'" stroke="#333" stroke-dasharray="3 3"/><text x="'+(z[1]+z[3]/2)+'" y="'+(z[2]+z[4]/2+4)+'" font-size="11" text-anchor="middle" fill="#111" font-weight="700">'+z[6]+'</text></g>'; });
+  g+='<path d="M30 205 H80 M270 205 H220" stroke="#2f6fd6" stroke-width="6" marker-end=""/><text x="30" y="198" font-size="10">هواء ساخن</text><text x="226" y="198" font-size="10">هواء ساخن</text>';
+  g+='<path d="M215 240 H260 M90 258 H40" stroke="#555" stroke-width="5"/><text x="232" y="232" font-size="10">خبث</text><text x="40" y="278" font-size="10">حديد</text>';
+  $('#bfSvg').innerHTML=g; $$('#bfSvg .zone').forEach(z=>z.onclick=()=>{ $('#bfOut').innerHTML=BF[z.dataset.z]; $$('#bfSvg .zone rect').forEach(r=>r.setAttribute('stroke-width',1)); $('rect',z).setAttribute('stroke-width',3); }); })();
+balancer('#balFe',{r:[['Fe2O3',{Fe:2,O:3}],['C',{C:1}]],p:[['Fe',{Fe:1}],['CO2',{C:1,O:2}]],title:'معادلة التفاعل الكلية لاستخلاص الحديد',note:'<span class="chem">2Fe<sub>2</sub>O<sub>3(s)</sub> + 3C<sub>(s)</sub> → 4Fe<sub>(s)</sub> + 3CO<sub>2(g)</sub></span> (كتاب الطالب ص 32).'});
+LX.quiz('#bfQ',[{q:'ما الغرض من إضافة الصخر الجيري إلى الفرن اللافح؟',o:['تنقية الحديد الناتج من الشوائب','إنتاج الحرارة','اختزال أكسيد الحديد مباشرة','تبريد الحديد المنصهر'],a:0,lvl:1,why:'كتاب الطالب ص 32: لتنقية الحديد الناتج من الشوائب.'},
+ {q:'أيّ الموادّ الآتية تنتزع الأكسجين من أكسيد الحديد في المرحلة الثالثة؟',o:['أوّل أكسيد الكربون CO','ثاني أكسيد الكربون CO₂','كربونات الكالسيوم','الأكسجين'],a:0,lvl:2,why:'<span class="chem">Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub></span>.'},
+ {q:'⭐ لماذا يخرج الحديد من فتحة أسفل من فتحة الخبث؟',o:['لأنّ الحديد المنصهر أعلى كثافة من الخبث فيستقرّ تحته','لأنّ الحديد أخفّ من الخبث','لأنّ الخبث غاز','لأنّ الحديد صلب والخبث سائل'],a:0,lvl:3,why:'الفصل يعتمد على اختلاف الكثافة؛ كما يطفو الزيت فوق الماء.'}]);
+LX.open('#steelQ',[{q:'لخّص ما وجدته عن سبائك الفولاذ.',lvl:3,a:'<b>نموذج:</b> الفولاذ سبيكة من الحديد والكربون (عادة أقلّ من <bdi>2%</bdi> كربون). كلّما زاد الكربون ازدادت الصلادة وقلّت المرونة. وأهمّ أنواعه: الفولاذ الكربوني (إنشاءات وسكك حديدية)، والفولاذ المقاوم للصدأ (حديد + كروم نحو <bdi>18%</bdi> + نيكل نحو <bdi>8%</bdi>) لأواني الطبخ والأدوات الطبّية، وفولاذ المنغنيز (شديد المقاومة للصدمات)، وفولاذ التنغستن (أدوات القطع؛ يحتفظ بصلابته عند الحرارة العالية).'}]);
+
+/* ===== مراجعة الوحدة ===== */
+LX.open('#u1',[{q:'1. أوضّح المقصود بكلٍّ من: أكسيد الفلزّ، تفاعل الإحلال، تآكل الفلزّ.',lvl:1,a:'<b>أكسيد الفلزّ:</b> مركّب كيميائي ينتج من تفاعل الفلزّ مع الأكسجين.<br><b>تفاعل الإحلال:</b> العنصر النشط يحلّ محلّ العنصر الأقلّ نشاطًا في محلول أحد أملاحه أو مركّباته في أثناء التفاعل.<br><b>تآكل الفلزّ:</b> تفاعل الفلزات مع الهواء الجوي والموادّ في البيئة المحيطة، فتفقد العديد من خصائصها وتتحوّل إلى موادّ جديدة أكثر ثباتًا كيميائيًّا، كأكاسيد الفلزات وهيدروكسيداتها وكبريتيداتها وكربوناتها.'},
+ {q:'2. أفسّر: أ. يُحفَظ فلزّ الصوديوم تحت الكيروسين.',lvl:2,a:'لأنّ فلزّ الصوديوم نشط، فيُحفظ تحت الكيروسين لمنع تفاعله مع أكسجين الهواء أو الماء (الرطوبة).'},
+ {q:'2. أفسّر: ب. يمكن استخلاص الحديد من أكاسيده مثل <span class="chem">Fe<sub>2</sub>O<sub>3</sub></span> باستخدام الألمنيوم.',lvl:2,a:'لأنّ الألمنيوم أكثر نشاطًا من الحديد، وعند تسخين مسحوق من الألمنيوم مع مسحوق أكسيد الحديد يحلّ الألمنيوم محلّ الحديد ونحصل على الحديد على شكل عنصر حرّ: <span class="chem">2Al + Fe<sub>2</sub>O<sub>3</sub> → Al<sub>2</sub>O<sub>3</sub> + 2Fe</span>.'},
+ {q:'2. أفسّر: جـ. على الرغم من أنّ البلاتين أقلّ نشاطًا من القصدير، إلّا أنّ عُلب الموادّ الغذائية المصنوعة من الحديد تُطلى من الداخل بالقصدير لا البلاتين.',lvl:3,a:'وذلك لأنّ الكلفة الاقتصادية للقصدير أقلّ من الكلفة الاقتصادية للبلاتين (دليل المعلم). ⭐ والقصدير أيضًا غير سامّ ويتشكّل بسهولة مع صفائح الحديد.'}]);
+LX.quiz('#u3',[{q:'أ. أحدّد الفلزّ الأكثر سرعة في تفاعله مع الهواء.',o:['البوتاسيوم','الصوديوم','الليثيوم','الكالسيوم'],a:0,lvl:1,why:'أقصر زمن (<bdi>13 s</bdi>).'}]);
+balancer('#u3b',{r:[['Ca',{Ca:1}],['O2',{O:2}]],p:[['CaO',{Ca:1,O:1}]],title:'ب. أكتب معادلة التفاعل للفلزّ الأقلّ سرعة في تفاعله مع غاز الأكسجين (الكالسيوم: دقيقتان ونصف):',note:'<span class="chem">2Ca<sub>(s)</sub> + O<sub>2(g)</sub> → 2CaO<sub>(s)</sub></span> (دليل المعلم).'});
+/* أنابيب الفقاقيع */
+function tubes(svgSel,btn,fbSel,items,check,okMsg){ const lv=items.map(()=>0); const n=items.length; const W=+$(svgSel).getAttribute('viewBox').split(' ')[2]; let first=true,done=false; LX.addTask();
+  function d(){ let g='<rect width="'+W+'" height="170" fill="#fff"/>'; items.forEach((it,i)=>{ const x=(i+.5)*W/n; g+='<g class="zone" data-i="'+i+'"><path d="M'+(x-16)+' 20 V130 Q'+(x-16)+' 150 '+x+' 150 Q'+(x+16)+' 150 '+(x+16)+' 130 V20" fill="'+(it.col||'#eaf4ff')+'" stroke="#6d8fb8" stroke-width="2.5"/><rect x="'+(x-9)+'" y="132" width="18" height="10" fill="#999"/>'; for(let b=0;b<lv[i]*5;b++) g+='<circle cx="'+(x-10+(b*7)%20)+'" cy="'+(125-(b*13)%95)+'" r="'+(2+(b%2))+'" fill="#fff" stroke="#6d8fb8"/>'; g+='<text x="'+x+'" y="166" font-size="13" text-anchor="middle" font-weight="700">'+it.l+'</text></g>'; });
+    $(svgSel).innerHTML=g; $$(svgSel+' .zone').forEach(z=>z.onclick=()=>{ if(done) return; const i=+z.dataset.i; lv[i]=(lv[i]+1)%4; d(); }); }
+  d(); $(btn).onclick=()=>{ const f=$(fbSel); if(check(lv)){ done=true; if(first) LX.scored(); f.className='fb show ok'; f.innerHTML='<b>صحيح!</b> '+okMsg; } else { first=false; f.className='fb show no'; f.innerHTML='ليس بعد. كمّية الفقاقيع يجب أن تعكس نشاط الفلزّ: الأنشط أكثر فقاقيع، ومن لا يتفاعل بلا فقاقيع.'; } }; }
+tubes('#u4Svg','#u4C','#u4F',[{l:'Ca'},{l:'Mg'},{l:'Zn'}],v=>v[2]===0&&v[1]>0&&v[0]>v[1],'فقاقيع H<sub>2</sub> في أنبوب Ca أكثر منها في أنبوب Mg، ولا فقاقيع في أنبوب Zn (دليل المعلم).');
+LX.open('#u5',[{q:'5. أكتب اسم فلزّ واحد تنطبق عليه الخصائص في كلٍّ من العبارتين، ثمّ أكتب معادلة كيميائية موزونة للتفاعل: أ. فلزّ يتفاعل مع الماء بسرعة متحرّكًا على سطحه. ب. فلزّ يتفاعل ببطء مع حمض الهيدروكلوريك المخفّف.',lvl:2,a:'أ. الصوديوم: <span class="chem">2Na<sub>(s)</sub> + 2H<sub>2</sub>O<sub>(l)</sub> → 2NaOH<sub>(aq)</sub> + H<sub>2(g)</sub></span><br>ب. الحديد: <span class="chem">Fe<sub>(s)</sub> + 2HCl<sub>(aq)</sub> → FeCl<sub>2(aq)</sub> + H<sub>2(g)</sub></span><br><span class="mini">⭐ تنبيه: في دليل المعلم كُتبت معادلة الصوديوم «Na + 2H<sub>2</sub>O → 2NaOH + 2H<sub>2</sub>» وهي غير موزونة؛ الصحيحة كما أعلاه.</span>'}]);
+LX.quiz('#u6',[{q:'أيّ الفقرات الآتية صحيحة؟',o:['ب. الفلزّ X يتفاعل مع الماء','أ. الفلزّ Y يتفاعل مع حمض HCl ويُنتج غاز الهيدروجين','جـ. الفلزّ Y يحلّ محلّ الفلزّ X في المحلول المائي لكبريتاته X₂SO₄','لا شيء ممّا سبق'],a:0,noShuffle:1,lvl:2,why:'X أنشط من المغنيسيوم فيتفاعل مع الماء. أمّا Y فتحت الهيدروجين: لا يتفاعل مع HCl، ولا يحلّ محلّ X.'}]);
+LX.open('#u7',[{q:'أ. أحدّد مثالين لإرشادات السلامة الواجب اتّباعها عند إجراء التجارب في الجدول.',lvl:1,a:'أرتدي معطف المختبر والقفّازات، أتوخّى الحذر عند استخدام حمض الهيدروكلوريك المخفّف (والنظّارات الواقية).'}]);
+ladder('#u7b',['A','D','B','C'],{plain:1,why:'A الأكثر نشاطًا (يتفاعل مع الماء والحمض بسرعة)، ثم D، ثم B، ثم C الأقلّ نشاطًا.'});
+LX.quiz('#u7c',[{q:'جـ. أختار رمز فلزّ من الجدول يمثّل فلزّ النحاس، مبرّرًا اختياري.',o:['C','B','A','D'],a:0,noShuffle:1,lvl:2,why:'الفلزّ C يمكن أن يمثّل النحاس؛ لأنّه لم يتفاعل مع الماء ومع حمض الهيدروكلوريك المخفّف.'},
+ {q:'د. <b>أتوقّع:</b> أيّ الفلزات في الجدول يمكن أن يكون الكالسيوم؟',o:['A','D','B','C'],a:0,noShuffle:1,lvl:2,why:'الفلزّ A يمكن أن يكون الكالسيوم: <span class="chem">Ca<sub>(s)</sub> + 2HCl<sub>(aq)</sub> → CaCl<sub>2(aq)</sub> + H<sub>2(g)</sub></span>.'}]);
+LX.quiz('#u8',[{q:'المعادلة الصحيحة:',o:['<span class="chem">Mg<sub>(s)</sub> + CuSO<sub>4(aq)</sub> → MgSO<sub>4(aq)</sub> + Cu<sub>(s)</sub></span>','<span class="chem">Mg<sub>(s)</sub> + CuSO<sub>4(aq)</sub> → MgSO<sub>4(aq)</sub> + H<sub>2(g)</sub></span>','<span class="chem">Cu<sub>(s)</sub> + MgSO<sub>4(aq)</sub> → CuSO<sub>4(aq)</sub> + Mg<sub>(s)</sub></span>','<span class="chem">2Mg<sub>(s)</sub> + CuSO<sub>4(aq)</sub> → Mg<sub>2</sub>SO<sub>4(aq)</sub> + Cu<sub>(s)</sub></span>'],a:0,lvl:2,why:'المغنيسيوم يحلّ محلّ النحاس؛ لا يتكوّن هيدروجين لأنّه لا يوجد حمض.'}]);
+ladder('#u9',['D','C','A','B','E'],{plain:1,why:'D يرسّب الجميع ← الأنشط. C يحلّ محلّ A ← C &gt; A. B لا يستخلص A لكنّه يستخلص E ← A &gt; B &gt; E. الترتيب: D &gt; C &gt; A &gt; B &gt; E (دليل المعلم).',hint:'ابدأ بالأكيد: D الأنشط. ثم استخدم كلّ معلومة لتقارن فلزّين فقط.'});
+LX.quiz('#u10',[{q:'أ. هل يتفاعل الفلزّ R مع الماء البارد؟',o:['نعم؛ لأنّه يقع بين K وCa، وكلاهما يتفاعل مع الماء البارد','لا؛ لأنّه فلزّ مجهول','لا؛ لأنّه أقلّ نشاطًا من الحديد'],a:0,lvl:2},
+ {q:'ب. هل يتفاعل الفلزّ E مع الماء البارد؟',o:['لا؛ لأنّه يقع بين Zn وFe، وكلاهما لا يتفاعل مع الماء البارد','نعم؛ لأنّه أنشط من النحاس','نعم بشدّة'],a:0,lvl:2},
+ {q:'جـ. هل يرسّب الفلزّ R ذرّات الفلزّ Mg في محلول كبريتات المغنيسيوم MgSO₄؟',o:['نعم؛ لأنّ R أكثر نشاطًا من المغنيسيوم فيحلّ محلّه في محاليل أملاحه ويرسّبه على هيئة ذرّات','لا؛ لأنّ R أقلّ نشاطًا من Mg'],a:0,lvl:2,why:'⭐ عمليًّا: فلزّ بنشاط R سيتفاعل أوّلًا مع ماء المحلول بشدّة؛ لكنّ الإجابة المطلوبة وفق السلسلة: نعم.'},
+ {q:'د. هل يتفاعل الفلزّ E مع حمض الهيدروكلوريك HCl المخفّف؟',o:['نعم؛ لأنّه يقع بين فلزّين كلاهما يتفاعل مع حمض HCl المخفّف (Zn وFe)','لا؛ لأنّه تحت الهيدروجين'],a:0,lvl:2},
+ {q:'هـ. هل يمكن استخدام الفلزّ E في استخلاص الخارصين من أكسيده ZnO؟',o:['لا؛ لأنّ E أقلّ نشاطًا من الخارصين فلا يحلّ محلّه','نعم؛ لأنّ E أنشط من النحاس'],a:0,lvl:2}]);
+LX.quiz('#u11',[{q:'1. الفلزّ الأسرع في تفاعله مع الماء البارد ممّا يأتي هو:',o:['الصوديوم','المغنيسيوم','الخارصين','النحاس'],a:0,lvl:1},
+ {q:'2. المادّتان المتفاعلتان لتكوين ملح كلوريد المغنيسيوم هما:',o:['مغنيسيوم وحمض الهيدروكلوريك','مغنيسيوم وماء','مغنيسيوم وأكسجين','مغنيسيوم وبخار الماء'],a:0,lvl:1},
+ {q:'3. اسم الملح الناتج من تفاعل فلزّ الكالسيوم مع حمض الهيدروكلوريك هو:',o:['كلوريد الكالسيوم','هيدروكلوريك الكالسيوم','ثاني أكسيد الكربون','كلورات الكالسيوم'],a:0,lvl:1},
+ {q:'4. الغاز الناتج عند تفاعل الفلزات مع حمض الهيدروكلوريك HCl هو:',o:['الهيدروجين','الأكسجين','النيتروجين','ثاني أكسيد الكربون'],a:0,lvl:1}]);
+(function(){ const L={A:3,B:5,C:1,D:2}; let g='<rect width="300" height="150" fill="#fff"/>'; ['A','B','C','D'].forEach((k,i)=>{ const x=45+i*70; g+='<path d="M'+(x-15)+' 10 V110 Q'+(x-15)+' 128 '+x+' 128 Q'+(x+15)+' 128 '+(x+15)+' 110 V10" fill="#eaf4ff" stroke="#6d8fb8" stroke-width="2.5"/><circle cx="'+x+'" cy="116" r="7" fill="#8a6b45"/>'; for(let b=0;b<L[k]*4;b++) g+='<circle cx="'+(x-9+(b*7)%18)+'" cy="'+(104-(b*11)%85)+'" r="1.8" fill="#fff" stroke="#6d8fb8"/>'; g+='<text x="'+x+'" y="145" font-size="13" text-anchor="middle" font-weight="700">'+k+'</text>'; }); $('#u11Svg').innerHTML=g; })();
+LX.quiz('#u11b',[{q:'5. يوضّح الشكل رموزًا افتراضية لعيّنات من الفلزات تتفاعل مع الماء، وعليه، فإنّ الترتيب الصحيح لها مبتدئًا برمز الفلزّ الأكثر نشاطًا هو:',o:['BADC','ABCD','ADCB','DBCA'],a:0,lvl:2,why:'B أكثر فقاقيع، ثم A، ثم D، ثم C أقلّها.'},
+ {q:'6. الفلزّ الذي يقاوم التآكل في ما يأتي هو:',o:['الألمنيوم','المغنيسيوم','الخارصين','النحاس'],a:0,lvl:2,why:'إجابة دليل المعلم: الألمنيوم؛ لطبقة الأكسيد المتماسكة التي تحميه.'},
+ {q:'7. التفاعل غير القابل للحدوث بناءً على سلسلة نشاط الفلزات هو:',o:['<span class="chem">CaO + Zn → Ca + ZnO</span>','<span class="chem">CuO + Mg → Cu + MgO</span>','<span class="chem">PbO + Zn → Pb + ZnO</span>','<span class="chem">CuO + Pb → Cu + PbO</span>'],a:0,lvl:2,why:'الخارصين أقلّ نشاطًا من الكالسيوم فلا ينتزع منه الأكسجين.'},
+ {q:'8. الظرف المناسب لتكوّن صدأ الحديد هو توافر:',o:['الأكسجين والماء','الأكسجين','الماء','الهيدروجين والماء'],a:0,lvl:1},
+ {q:'9. فلزّ R يقع بين الكالسيوم والخارصين، وعليه، فإنّ الطريقة الأنسب للتحقّق من ذلك تجربة تفاعله مع:',o:['حمض الهيدروكلوريك','الأكسجين','الماء','الأكسجين والماء'],a:0,lvl:3,why:'الفلزات بين Ca وZn تتفاعل مع حمض HCl بسرعات متفاوتة يمكن مقارنتها، أمّا معظمها فلا يتفاعل مع الماء البارد (دليل المعلم: د).'}]);
+
+/* ===== TIMSS ===== */
+LX.open('#t1',[{q:'1. <b>أستنتج</b> سبب تفاعل الفلزات <span class="chem">Li, Na, K</span> على سطح الماء.',lvl:2,a:'لأنّ قيم كثافتها قليلة (أقلّ من كثافة الماء <bdi>1 g/cm³</bdi>) فتطفو. ⭐ أمّا Rb وCs فكثافتهما أكبر من الماء فتغوصان وتتفاعلان بانفجار.'},
+ {q:'2. أستعين بمعلومات الجدول في وصف تفاعل فلزّ الليثيوم مع الماء.',lvl:2,a:'يتفاعل الليثيوم Li بسرعة أقلّ من القلويات الأخرى (تفاعل أبطأ من الصوديوم)؛ لأنّ نصف قطر ذرّته هو الأصغر.'},
+ {q:'3. <b>أستنتج</b> علاقة حجم ذرّة الفلزّ القلوي بسرعة تفاعله مع الماء.',lvl:3,a:'كلّما زاد حجم ذرّة الفلزّ القلوي، زادت سرعة تفاعله مع الماء.'},
+ {q:'4. يتصاعد غاز الهيدروجين نتيجة لتفاعل فلزّ الصوديوم مع الماء وفقًا للمعادلة: <span class="chem">2Na + 2H<sub>2</sub>O → 2NaOH + H<sub>2</sub> + Heat</span>. 1- ما المركّب الناتج من التفاعل؟ 2- أصف طريقة الكشف عن غاز الهيدروجين المتصاعد.',lvl:1,a:'1- هيدروكسيد الصوديوم <span class="chem">NaOH</span>.<br>2- بتقريب عود ثقاب مشتعل من فوهة أنبوب التفاعل فيُسمع صوت فرقعة.'}]);
+tubes('#t2Svg','#t2C','#t2F',[{l:'Cu'},{l:'Fe',col:'#e3f2d6'},{l:'Pb'},{l:'Mg'},{l:'Ca',col:'#f4f4f4'}],v=>v[0]===0&&v[1]>0&&v[2]>0&&v[3]>Math.max(v[1],v[2])&&v[4]>v[3],'Cu بلا فقاقيع، وFe وPb فقاقيع قليلة، وMg أكثر، وCa الأكثر (دليل المعلم).');
+ladder('#t2L',['Cu','Pb','Fe','Mg','Ca'],{top:'الأقلّ نشاطًا ⬆',bot:'الأكثر نشاطًا ⬇',why:'تصاعديًّا: Cu &lt; Pb &lt; Fe &lt; Mg &lt; Ca (دليل المعلم).',hint:'تصاعديًّا: ابدأ بالأقلّ نشاطًا في الأعلى. وبين Fe وPb: تذكّر موقعيهما في سلسلة الكتاب.'});
+function t3Draw(){ const d=+$('#t3R').value; const rise=Math.min(1,d/7)*0.2; let g='<rect width="260" height="230" fill="#fff"/>';
+  g+='<rect x="30" y="120" width="200" height="100" fill="#cfe9fb" stroke="#6d8fb8" stroke-width="2.5"/>';
+  const tubeTop=20, tubeBot=200, L=tubeBot-tubeTop; const wl=150-rise*L; g+='<rect x="112" y="'+tubeTop+'" width="36" height="'+L+'" fill="#fff" stroke="#6d8fb8" stroke-width="2.5"/><rect x="114" y="'+wl+'" width="32" height="'+(tubeBot-wl)+'" fill="#cfe9fb"/>';
+  const rc=LX.mix('#8a8d91','#a4492a',Math.min(1,d/6)); for(let k=0;k<18;k++) g+='<path d="M'+(116+(k*5)%28)+' '+(26+(k*3)%22)+' q5 6 10 0" stroke="'+rc+'" stroke-width="2" fill="none"/>';
+  g+='<line x1="152" y1="150" x2="190" y2="150" stroke="#999" stroke-dasharray="3 3"/><text x="194" y="154" font-size="10">البداية</text><line x1="152" y1="'+wl+'" x2="190" y2="'+wl+'" stroke="#d6453d"/><text x="194" y="'+(wl+4)+'" font-size="10" fill="#d6453d">الآن</text><text x="50" y="40" font-size="11">كومة الحديد</text>';
+  $('#t3Svg').innerHTML=g; $('#t3D').textContent=d; }
+$('#t3R').oninput=t3Draw; t3Draw();
+LX.open('#t3',[{q:'1- <b>أتوقّع</b> ما يحدث لكومة الحديد بعد أيّام عدّة، ثمّ أبرّر إجابتي.',lvl:2,a:'تتعرّض كومة الحديد للصدأ بسبب تعرّضها لأكسجين الهواء وبخار الماء.'},
+ {q:'2- <b>أتوقّع</b> ما يحدث لمستوى سطح الماء في أنبوب الاختبار، ثمّ أبرّر إجابتي.',lvl:3,a:'يحدث ارتفاع قليل في مستوى سطح الماء داخل أنبوب الاختبار؛ بسبب تفاعل الأكسجين وبخار الماء الموجودين داخل الأنبوب مع كومة الحديد (فيقلّ حجم الغاز ويدفع الضغط الجوي الماء إلى الأعلى).'}]);
+LX.quiz('#t3',[{q:'⭐ تحدّي التميّز: إذا استُهلك كلّ الأكسجين في الأنبوب، فإلى أيّ جزء تقريبًا من حجم الهواء الأصلي يرتفع الماء؟',o:['نحو الخُمس (لأنّ الأكسجين يشكّل نحو <bdi>21%</bdi> من الهواء)','نحو النصف','يمتلئ الأنبوب كلّه','لا يرتفع أبدًا'],a:0,lvl:3,why:'هذه طريقة تاريخية لقياس نسبة الأكسجين في الهواء! يبقى النيتروجين (نحو أربعة أخماس) لأنّه لا يتفاعل مع الحديد.'}]);
+LX.init();
+</script>
+</body>
+</html>
