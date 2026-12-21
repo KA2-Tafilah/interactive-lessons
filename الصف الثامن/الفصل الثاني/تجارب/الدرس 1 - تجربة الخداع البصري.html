@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تجربة الدرس: الخداع البصري | علوم الثامن ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
+
+/* أزرار الانتقال بين الدروس: التالي أخضر، السابق رمادي مزرق */
+.nextnav a.next{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.nextnav a.next small{color:#e3f6eb}
+.nextnav a.prev{background:#5f7d95;border-color:#5f7d95;color:#fff}
+.nextnav a.prev small{color:#e6edf3}
+.nextnav a.next:hover{background:#178246}.nextnav a.prev:hover{background:#4e6a80}
+
+/* 🏆 تحدّي النخبة */
+.ech{margin:26px 0 18px;border-radius:18px;padding:18px 18px 16px;background:linear-gradient(160deg,#fff7dc 0%,#ffeebe 55%,#ffe39a 100%);border:2px solid #d4a017;box-shadow:0 8px 26px rgba(168,111,0,.18)}
+.ech-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ech-h .cup{font-size:34px;line-height:1}
+.ech-h b{display:block;font-size:21px;color:#7a5200}
+.ech-h small{display:block;color:#7a6331;font-size:14px;line-height:1.6}
+.ech-q{background:#fffdf6;border:1px solid #edd690;border-radius:12px;padding:10px 14px}
+.ech-q p{margin:6px 0}.ech-q .qp b{color:#a86f00}
+.ech-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ech-f label{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:#5c4a1e;gap:4px}
+.ech-f .full{grid-column:1/-1}
+.ech-f input,.ech-f select,.ech-f textarea{font:inherit;font-weight:400;border:1.5px solid #e0c56e;border-radius:10px;padding:8px 10px;background:#fff;width:100%}
+.ech-f textarea{min-height:150px;resize:vertical}
+.ech-f input:focus,.ech-f select:focus,.ech-f textarea:focus{outline:none;border-color:#b8860b;box-shadow:0 0 0 3px rgba(212,160,23,.25)}
+.ech{position:relative}.ech-f .hp{position:absolute;top:0;right:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.ech-send{background:#b8860b}.ech-send:hover{background:#946b06}
+.ech-msg{margin-top:10px;font-size:15px}
+.ech-msg.ok{background:var(--ok-soft);color:#14663a;border-radius:10px;padding:8px 12px}
+.ech-msg.no{background:var(--bad-soft);color:#9c2f2f;border-radius:10px;padding:8px 12px}
+.ech-ok{background:#fff;border:2px solid #b8860b;border-radius:12px;padding:10px 14px}.ech-ok .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ech-note{font-size:13px;color:#7a6331;margin-top:8px}
+@media (max-width:560px){.ech-f{grid-template-columns:1fr}.ech-h b{font-size:19px}}
+@media print{.ech-f,.ech-send,.ech-msg{display:none!important}}
+
+.labgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.stepbox{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.55}
+.stepbox h4{margin:0 0 4px;font-size:16px}
+.stepbox.cur{opacity:1;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.15)}
+.stepbox.done{opacity:1;border-color:var(--ok);background:var(--ok-soft)}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+svg{direction:ltr}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.free[hidden]{display:none}
+.mini{font-size:13px;color:var(--muted)}
+canvas.stage{width:100%;max-width:420px;aspect-ratio:1/1;display:block;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+.cards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cards canvas{width:150px;height:150px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.see{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم الثامن · الوحدة 5 · الدرس 1 · تجربة الدرس</div><div class="ttl">الخداع البصري</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">تجربة الدرس · المختبر الافتراضي</div>
+  <h1>الخداع البصري</h1>
+  <p><b>الهدف:</b> أفسّر كيف تتآزر أعضاء الجسم.</p><p style="opacity:.85;font-size:14px">كتاب الطالب ص 16 · كتاب الأنشطة والتمارين ص 6 – 7</p>
+  <div class="tags"><span class="tag">⏱ 20 دقيقة</span><span class="tag">🐦 بطاقة العصفور والقفص</span><span class="tag">🌀 دوران حقيقي بسرعات مختلفة</span><span class="tag">⭐ مختبر حرّ: أقيس عتبة الدمج</span><span class="tag">🖨 تقرير قابل للطباعة</span></div>
+</div></div>
+
+<div class="wrap">
+<nav class="toc"><a href="#s1">التحضير</a><a href="#s2">أعمل نموذجًا</a><a href="#s3">أجرّب</a><a href="#s4">الملاحظات</a><a href="#s5">التحليل</a><a href="#s6">المختبر الحرّ ⭐</a><a href="#s7">التقرير</a></nav>
+
+<section class="sec" id="s1">
+  <h2><span class="num">1</span>التحضير</h2>
+  <div class="grid2">
+    <div class="term"><b>الموادّ والأدوات:</b> قطعتان من الكرتون الأبيض مساحة كلٍّ منهما <bdi>(9 cm²)</bdi>، قلم تخطيط، قلم رصاص، لاصق، مسطرة.</div>
+    <div class="term" style="background:#fff8f7;border-color:#f3c2bd"><b style="color:var(--acid)">⚠ إرشادات السلامة:</b> أتّبع إرشادات الأمن والسلامة في المختبر.</div>
+  </div>
+  <p class="mini">⭐ قطعة الكرتون مربّعة مساحتها <bdi>9 cm²</bdi>، إذن طول ضلعها <bdi>3 cm</bdi> (لأن <bdi>3 × 3 = 9</bdi>).</p>
+</section>
+
+<section class="sec" id="s2">
+  <h2><span class="num">2</span>أعمل نموذجًا (الخطوات 1 – 3)</h2>
+  <div class="labgrid lab">
+    <div>
+      <b>اختر الرسمين:</b>
+      <div class="chips" id="pair"><button class="chip on" data-v="0" type="button">🐦 عصفور + قفص (الكتاب)</button><button class="chip" data-v="1" type="button">🐟 سمكة + حوض</button><button class="chip" data-v="2" type="button">🌸 زهرة + مزهرية</button><button class="chip" data-v="3" type="button">🙂 وجه + قبّعة</button></div>
+      <div class="cards"><div style="text-align:center"><canvas id="cA" width="300" height="300"></canvas><div class="mini">الوجه الأول</div></div><div style="text-align:center"><canvas id="cB" width="300" height="300"></canvas><div class="mini">الوجه الثاني</div></div></div>
+    </div>
+    <div id="steps"></div>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <h2><span class="num">3</span>أجرّب (الخطوات 4 – 6)</h2>
+  <p><b>4. أجرّب:</b> ألفّ القلم حول نفسه بتحريك راحتَي يديّ إلى الأمام والخلف ببطء باتّجاهين متعاكسين. <b>5. أجرّب:</b> أزيد سرعة حركة يديّ تدريجيًّا إلى أن أصل إلى أقصى سرعة ممكنة. <b>6. ألاحظ</b> الرسوم على قطعتَي الكرتون، وأدوّن ملاحظاتي.</p>
+  <div class="labgrid lab">
+    <div><canvas id="stage" class="stage" width="420" height="420"></canvas><p class="mini" style="text-align:center">انظر إلى مركز البطاقة. 💡 الأفضل أن تنظر إلى الشاشة من مسافة متوسّطة.</p></div>
+    <div>
+      <b>سرعة الدوران: <bdi id="fV">0.5</bdi> دورة في الثانية</b>
+      <input type="range" class="slider" id="f" min="0" max="100" value="5" style="direction:ltr" disabled>
+      <div class="btnrow"><button class="btn sm" id="spin" type="button" disabled>🌀 ابدأ الدوران</button><button class="btn sm ghost" id="stop" type="button">⏸ أوقف</button></div>
+      <p><b>ماذا ترى الآن؟</b> (اختر بعد أن تنظر جيّدًا)</p>
+      <div class="see"><button class="btn sm ghost" data-s="two" type="button">صورتان منفصلتان تتبادلان</button><button class="btn sm ghost" data-s="flick" type="button">صورتان مع وميض سريع</button><button class="btn sm ghost" data-s="one" type="button">صورة واحدة مدمجة</button></div>
+      <div class="note" id="sMsg">أكمل خطوات عمل النموذج أوّلًا.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s4">
+  <h2><span class="num">4</span>أدوّن ملاحظاتي</h2>
+  <table class="data"><thead><tr><th>سرعة الدوران (دورة/ثانية)</th><th>ما رأيتُه</th></tr></thead><tbody id="obsT"><tr><td colspan="2">—</td></tr></tbody></table>
+</section>
+
+<section class="sec" id="s5">
+  <h2><span class="num">5</span>التحليل والاستنتاج</h2>
+  <div id="an"></div>
+</section>
+
+<section class="sec" id="s6">
+  <h2><span class="num">6</span>⭐ المختبر الحرّ: أين يحدث «الخداع»؟</h2>
+  <p id="freeLock" class="note">سجّل ثلاث ملاحظات على الأقلّ بسرعات مختلفة ليُفتح المختبر الحرّ.</p>
+  <div class="free" id="free" hidden>
+    <p>ابحث عن <b>عتبة الدمج</b>: أقلّ سرعة يبدأ عندها الرسمان يظهران صورة واحدة. ابدأ من سرعة بطيئة، وزِدها قليلًا قليلًا، ثم اضغط الزرّ لحظة يحدث الدمج. كرّر 3 مرّات.</p>
+    <div class="btnrow"><button class="btn sm" id="thr" type="button">📍 الآن صارت صورة واحدة</button></div>
+    <div class="readout"><div class="m">قياساتي لعتبة الدمج: <b id="thrL">—</b></div><div class="m">المتوسّط: <b id="thrA">—</b></div></div>
+    <p class="mini">كلّ دورة واحدة تعرض كلّ رسم مرّة واحدة؛ إذن عدد مرّات ظهور كلّ رسم في الثانية = عدد الدورات في الثانية.</p>
+    <div id="fq"></div>
+    <div class="chk"><div class="h">⭐ تحدّي التميز: العين والدماغ والشاشات</div><div id="eq"></div></div>
+  </div>
+</section>
+
+<section class="sec" id="s7">
+  <h2><span class="num">7</span>تقريري</h2>
+  <div class="term" id="report">أكمل التجربة لتظهر هنا خلاصة تقريرك.</div>
+  <div class="btnrow"><button class="btn" id="printBtn" type="button">🖨 اطبع التقرير أو احفظه PDF</button></div>
+  <div class="nextnav">
+    <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D8%A7%D9%84%D8%B6%D8%A8%D8%B7%20%D9%88%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85.html"><small>الدرس</small><b>الدرس 1: الضبط والتنظيم</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D8%B3%D8%AA%D9%83%D8%B4%D8%A7%D9%81%D9%8A%20-%20%D9%86%D9%85%D8%B0%D8%AC%D8%A9%20%D8%B9%D9%85%D9%84%20%D8%A7%D9%84%D9%82%D9%84%D8%A8.html"><small>أستكشف</small><b>نمذجة عمل القلب</b></a>
+  </div>
+</section>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر العلوم</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='/interactive-lessons/'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+/* مهام إضافية (موازن معادلات، سلّم ترتيب...) تُحسب بالعدّاد */
+LX.addTask=function(){total++;upd();}; LX.scored=function(){got++;upd();};
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+
+/* 🏆 تحدّي النخبة: السؤال بالصفحة، والإجابة بتروح لشيت خاص (الإجابة النموذجية مش موجودة هون أبدًا) */
+LX.echURL='https://script.google.com/macros/s/AKfycby_iQioW9zjI9Vx9KlTgKqRunjJ0JhaPG5vCS72Gj248NyVoiO-IhiGc2QA8srl7mj9zw/exec';
+function ech(){
+  $$('.ech[data-key]').forEach(box=>{ if(box.dataset.ready) return; box.dataset.ready=1;
+    const key=box.dataset.key, g=box.dataset.grade||'';
+    const grades=['السابع','الثامن','التاسع','العاشر'];
+    box.insertAdjacentHTML('afterbegin','<div class="ech-h"><span class="cup">🏆</span><div><b>تحدّي النخبة</b><small>سؤال واحد صعب لطلبة التميّز من معلومات هذا الدرس. فكّر جيدًا واكتب إجابة كاملة مع التعليل والحسابات. الإجابة لا تظهر هنا؛ تصل إلى معلّمك ليراجعها.</small></div></div>');
+    box.insertAdjacentHTML('beforeend','<form class="ech-f" novalidate>'+
+      '<label class="full">إجابتي<textarea name="ans" maxlength="3000" placeholder="اكتب إجابتك هنا بالتفصيل: (أ) ... (ب) ... (ج) ..."></textarea></label>'+
+      '<label class="full">الاسم الثلاثي<input name="nm" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد العمري"></label>'+
+      '<label>الصف<select name="gr">'+grades.map(x=>'<option'+(x===g?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
+      '<label>الشعبة<select name="sc"><option value="">اختر الشعبة</option>'+['أ','ب','ج'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
+      '<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+      '<div class="full ech-ok" hidden></div><div class="full"><button class="btn ech-send" type="submit">أرسل إجابتي</button><div class="ech-msg" aria-live="polite"></div><div class="ech-note">تُرسَل إجابتك مع اسمك وصفّك وشعبتك إلى معلّمك فقط، ولا تظهر لأحد على الموقع.</div></div></form>');
+    const f=$('form',box), msg=$('.ech-msg',box), btn=$('.ech-send',box);
+    const say=(t,ok)=>{msg.className='ech-msg '+(ok?'ok':'no'); msg.textContent=t;};
+    f.addEventListener('input',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.addEventListener('change',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.onsubmit=e=>{ e.preventDefault();
+      const ans=f.ans.value.trim(), sc=f.sc.value, gr=f.gr.value;
+      const nm=f.nm.value.replace(/[\u064B-\u0652\u0640]/g,'').trim().replace(/\s+/g,' ');
+      if(f.web.value) return;
+      if(ans.length<20){ say('اكتب إجابة أكمل قبل الإرسال.'); f.ans.focus(); return; }
+      if(!/^[\u0621-\u064A ]+$/.test(nm)){ say('اكتب اسمك بالحروف العربية فقط، بدون أرقام أو رموز أو حروف إنجليزية.'); f.nm.focus(); return; }
+      const parts=nm.split(' ');
+      if(parts.length<3){ say('اكتب اسمك الثلاثي كاملًا: اسمك، ثم اسم أبيك، ثم اسم العائلة.'); f.nm.focus(); return; }
+      if(parts.some(w=>w.length<2)){ say('كل جزء من الاسم يجب أن يكون حرفين أو أكثر. تأكّد من كتابة اسمك صحيحًا.'); f.nm.focus(); return; }
+      if(!sc){ say('اختر شعبتك من القائمة.'); f.sc.focus(); return; }
+      f.nm.value=nm;
+      if(!f.dataset.ok){ const ok=$('.ech-ok',f);
+        ok.innerHTML='<b>تأكّد من بياناتك قبل الإرسال:</b><div>الاسم: <b class="v1"></b></div><div>الصف: <b class="v2"></b> · الشعبة: <b class="v3"></b></div><div class="btnrow"><button type="button" class="btn sm ech-yes">نعم، بياناتي صحيحة، أرسل</button><button type="button" class="btn sm ghost ech-no">لا، سأعدّلها</button></div>';
+        $('.v1',ok).textContent=nm; $('.v2',ok).textContent=gr; $('.v3',ok).textContent=sc; ok.hidden=false; msg.className='ech-msg'; msg.textContent=''; btn.hidden=true;
+        $('.ech-yes',ok).onclick=()=>{ f.dataset.ok=1; ok.hidden=true; btn.hidden=false; f.requestSubmit?f.requestSubmit():btn.click(); };
+        $('.ech-no',ok).onclick=()=>{ ok.hidden=true; btn.hidden=false; f.nm.focus(); };
+        ok.scrollIntoView({block:'nearest'}); return; }
+      delete f.dataset.ok;
+      let last=0; try{ last=+(sessionStorage.getItem('ech_t_'+key)||0); }catch(_){}
+      if(Date.now()-last<30000){ say('انتظر قليلًا قبل إرسال إجابة أخرى.'); return; }
+      if(navigator.onLine===false){ say('لا يوجد اتصال بالإنترنت. اتصل ثم أعد الإرسال (إجابتك ما زالت مكتوبة).'); return; }
+      btn.disabled=true; btn.textContent='جارٍ الإرسال...';
+      const d={ev:'elite',key:key,title:document.title.split('|')[0].trim(),url:/^https?:/.test(location.protocol)?location.href.split('#')[0]:'',name:nm,grade:gr,section:sc,answer:ans};
+      fetch(LX.echURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+        .then(()=>{ try{sessionStorage.setItem('ech_t_'+key,Date.now());}catch(_){}
+          say('✅ وصلت إجابتك يا '+nm.split(' ')[0]+'. سيراجعها معلّمك. يمكنك تعديلها وإرسالها من جديد، وتُعتمد آخر إجابة.',true);
+          btn.disabled=false; btn.textContent='أرسل إجابة معدّلة'; })
+        .catch(()=>{ say('تعذّر الإرسال. تأكّد من الاتصال بالإنترنت ثم حاول مرة أخرى.'); btn.disabled=false; btn.textContent='أرسل إجابتي'; });
+    };
+  });
+}
+/* رابط لقسم داخل جزء مخفي (مثل ...#b4): افتح الجزء ثم انزل للقسم */
+function deepLink(){ let h=''; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(_){ return; }
+  if(!h||/^p\d$/.test(h)) return; const el=document.getElementById(h); if(!el) return;
+  const p=el.closest('.part'); if(p && !p.classList.contains('on')){ const b=document.querySelector('.parttabs button[data-p="'+p.id+'"]'); if(b) b.click(); }
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),400); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ech); else ech();
+addEventListener('load',deepLink);
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function chips(sel,cb){ $$(sel+' .chip').forEach(c=>c.onclick=()=>{ $$(sel+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v); }); }
+/* ---- drawings (300x300 space) ---- */
+const PAIRS=[['عصفور','قفص'],['سمكة','حوض'],['زهرة','مزهرية'],['وجه','قبّعة']]; let pi=0, built=0;
+function drawA(g,k){ g.save(); g.lineWidth=6; g.lineCap='round'; g.lineJoin='round';
+  if(k===0){ g.fillStyle='#f2a03a'; g.beginPath(); g.ellipse(150,165,48,36,0,0,7); g.fill(); g.beginPath(); g.arc(196,130,24,0,7); g.fill(); g.fillStyle='#e0533d'; g.beginPath(); g.moveTo(218,128); g.lineTo(244,136); g.lineTo(218,142); g.fill(); g.fillStyle='#222'; g.beginPath(); g.arc(202,124,4,0,7); g.fill(); g.fillStyle='#d9741e'; g.beginPath(); g.moveTo(104,160); g.lineTo(70,140); g.lineTo(80,178); g.fill(); g.strokeStyle='#8a5a00'; g.beginPath(); g.moveTo(140,200); g.lineTo(136,226); g.moveTo(162,200); g.lineTo(166,226); g.stroke(); }
+  if(k===1){ g.fillStyle='#f28c28'; g.beginPath(); g.ellipse(150,170,50,28,0,0,7); g.fill(); g.beginPath(); g.moveTo(102,170); g.lineTo(70,148); g.lineTo(70,192); g.fill(); g.fillStyle='#fff'; g.beginPath(); g.arc(178,162,6,0,7); g.fill(); g.fillStyle='#222'; g.beginPath(); g.arc(179,162,3,0,7); g.fill(); }
+  if(k===2){ g.strokeStyle='#3f8f4a'; g.beginPath(); g.moveTo(150,150); g.lineTo(150,250); g.stroke(); g.fillStyle='#e86aa6'; for(let i=0;i<6;i++){ const a=i*Math.PI/3; g.beginPath(); g.ellipse(150+Math.cos(a)*26,110+Math.sin(a)*26,20,13,a,0,7); g.fill(); } g.fillStyle='#ffd400'; g.beginPath(); g.arc(150,110,14,0,7); g.fill(); }
+  if(k===3){ g.fillStyle='#f6c9a4'; g.beginPath(); g.arc(150,175,62,0,7); g.fill(); g.fillStyle='#222'; g.beginPath(); g.arc(128,165,6,0,7); g.arc(172,165,6,0,7); g.fill(); g.strokeStyle='#a33'; g.beginPath(); g.arc(150,185,26,0.2,Math.PI-0.2); g.stroke(); }
+  g.restore(); }
+function drawB(g,k){ g.save(); g.lineWidth=6; g.lineCap='round';
+  if(k===0){ g.strokeStyle='#3a4a5e'; g.beginPath(); g.arc(150,90,62,Math.PI,0); g.stroke(); for(let x=88;x<=212;x+=20.6){ g.beginPath(); g.moveTo(x,90); g.lineTo(x,250); g.stroke(); } g.beginPath(); g.moveTo(80,250); g.lineTo(220,250); g.moveTo(88,90); g.lineTo(212,90); g.stroke(); g.beginPath(); g.arc(150,22,8,0,7); g.stroke(); }
+  if(k===1){ g.strokeStyle='#2f6fd6'; g.fillStyle='rgba(95,179,209,.35)'; g.beginPath(); g.moveTo(80,100); g.quadraticCurveTo(50,190,100,250); g.lineTo(200,250); g.quadraticCurveTo(250,190,220,100); g.closePath(); g.fill(); g.stroke(); g.strokeStyle='#3f8f4a'; g.beginPath(); g.moveTo(110,250); g.quadraticCurveTo(100,210,116,180); g.stroke(); }
+  if(k===2){ g.fillStyle='#7a4fd6'; g.beginPath(); g.moveTo(118,150); g.lineTo(182,150); g.quadraticCurveTo(210,200,180,260); g.lineTo(120,260); g.quadraticCurveTo(90,200,118,150); g.fill(); }
+  if(k===3){ g.fillStyle='#2c3442'; g.fillRect(100,60,100,70); g.fillRect(70,124,160,16); g.fillStyle='#e0533d'; g.fillRect(100,112,100,12); }
+  g.restore(); }
+function card(c,which){ const g=c.getContext('2d'); g.clearRect(0,0,300,300); g.fillStyle='#fff'; g.fillRect(0,0,300,300); g.strokeStyle='#c9d3e0'; g.lineWidth=4; g.strokeRect(2,2,296,296); if(built>=(which?2:1)) (which?drawB:drawA)(g,pi); else { g.fillStyle='#b8c2d0'; g.font='bold 22px Tahoma'; g.textAlign='center'; g.fillText('فارغة',150,155); } }
+function cards(){ card($('#cA'),0); card($('#cB'),1); }
+chips('#pair',v=>{ pi=+v; cards(); obsReset(); });
+/* ---- build steps ---- */
+const STEPS=[
+ {h:'1. <b>أعمل نموذجًا:</b> أرسم عصفورًا على وجه إحدى قطعتَي الكرتون في المنتصف.',b:'✏ ارسم على القطعة الأولى'},
+ {h:'... وعلى وجه القطعة الأخرى أرسم قفصًا في المنتصف أيضًا، على أن يكون القفص أكبر حجمًا من العصفور بحيث يمكن أن يحتويه.',b:'✏ ارسم على القطعة الثانية'},
+ {h:'2. <b>أجرّب:</b> ألصق وجهَي قطعتَي الكرتون بعضهما ببعض على أن يكون جزء من القلم بينهما، وأحرص على أن تبقى الرسوم ظاهرة من الوجهين.',b:'📎 ألصق القطعتين على القلم'},
+ {h:'3. أمسك الجزء السفلي من القلم بين راحتَي يديّ وهما منبسطتان ومتقابلتان.',b:'🤲 أمسك القلم'}];
+function renderSteps(){ $('#steps').innerHTML=STEPS.map((st,i)=>'<div class="stepbox '+(i<built?'done':(i===built?'cur':''))+'"><h4>'+st.h+'</h4>'+(i===built?'<button class="btn sm" type="button" id="stb">'+st.b+'</button>':'')+'</div>').join('')+(built>=STEPS.length?'<div class="note">🎉 النموذج جاهز. انتقل إلى الخطوة 4.</div>':'');
+  const b=$('#stb'); if(b) b.onclick=()=>{ built++; renderSteps(); cards(); if(built>=STEPS.length){ $('#f').disabled=false; $('#spin').disabled=false; $('#sMsg').textContent='ابدأ الدوران ببطء، ثم زِد السرعة تدريجيًّا، واختر ما تراه عند كل سرعة.'; } }; }
+renderSteps(); cards();
+/* ---- spinning stage ---- */
+const st=$('#stage'), sg=st.getContext('2d'); const offA=document.createElement('canvas'), offB=document.createElement('canvas'); offA.width=offB.width=300; offA.height=offB.height=300;
+let spinning=false, theta=0, last=performance.now(), face=0, lastSwap=0;
+function freq(){ const v=+$('#f').value; return +(0.5*Math.pow(40,v/100)).toFixed(1); } /* 0.5 → 20 rps */
+$('#f').oninput=()=>{ $('#fV').textContent=freq(); };
+function stage(now){ const f=freq(); const dt=(now-last)/1000; last=now; sg.clearRect(0,0,420,420); sg.fillStyle='#f4f6fa'; sg.fillRect(0,0,420,420);
+  /* pencil */ sg.fillStyle='#e8b21c'; sg.fillRect(204,40,12,360); sg.fillStyle='#c98b6b'; sg.fillRect(196,360,28,40);
+  if(!spinning||built<STEPS.length){ face=0; card(offA,0); sg.save(); sg.translate(210,200); sg.drawImage(offA,-110,-110,220,220); sg.restore(); requestAnimationFrame(stage); return; }
+  card(offA,0); card(offB,1);
+  if(f<=6){ theta+=2*Math.PI*f*dt; const c=Math.cos(theta); const back=c<0; const sx=Math.abs(c); sg.save(); sg.translate(210,200); sg.scale(Math.max(0.02,sx),1); sg.drawImage(back?offB:offA,-110,-110,220,220); sg.restore(); }
+  else { const per=1/(2*f); if((now-lastSwap)/1000>=per){ face^=1; lastSwap=now; } sg.save(); sg.translate(210,200); sg.drawImage(face?offB:offA,-110,-110,220,220); sg.restore(); }
+  requestAnimationFrame(stage); }
+card(offA,0); card(offB,1); requestAnimationFrame(stage);
+$('#spin').onclick=()=>{ spinning=true; $('#sMsg').textContent='البطاقة تدور. زِد السرعة تدريجيًّا، واختر ما تراه.'; }; $('#stop').onclick=()=>{ spinning=false; };
+/* ---- observations ---- */
+const SEE={two:'صورتان منفصلتان تتبادلان (العصفور ثم القفص)',flick:'صورتان مع وميض سريع، بدأتا تقتربان من التداخل',one:'صورة واحدة مدمجة: العصفور داخل القفص!'}; let obs=[], seeN=0, thrs=[];
+function obsReset(){ obs=[]; $('#obsT').innerHTML='<tr><td colspan="2">—</td></tr>'; report(); }
+$$('.see button').forEach(b=>b.onclick=()=>{ if(!spinning){ LX.toast('ابدأ الدوران أوّلًا'); return; } const f=freq(); const t=SEE[b.dataset.s].replace('العصفور داخل القفص',PAIRS[pi][0]+' داخل '+PAIRS[pi][1]).replace('العصفور',PAIRS[pi][0]).replace('القفص',PAIRS[pi][1]);
+  obs=obs.filter(o=>o[0]!==f); obs.push([f,t]); obs.sort((a,b)=>a[0]-b[0]); $('#obsT').innerHTML=obs.map(o=>'<tr><td><bdi>'+o[0]+'</bdi></td><td><b>'+o[1]+'</b></td></tr>').join(''); seeN++;
+  $('#sMsg').innerHTML=b.dataset.s==='one'?'<b>لاحظ:</b> الرسمان يظهران معًا كأنهما رسمة واحدة! لكن على البطاقة لا يوجد إلّا رسم واحد في كلّ لحظة. أين حدث الدمج إذن؟':'سجّلتُ ملاحظتك. جرّب سرعة أخرى.';
+  if(obs.length>=3){ $('#freeLock').hidden=true; $('#free').hidden=false; } report(); });
+/* ---- analysis ---- */
+LX.open('#an',[{q:'1. <b>أفسّر</b> ما لاحظته على الرسوم عند تحريك راحتَي يديّ بسرعات عدّة.',lvl:2,a:'لاحظتُ أن الرسمين قد تداخلا وكأنهما رسمة واحدة (أصبح العصفور داخل القفص) (دليل المعلم).<br>⭐ عند السرعة البطيئة يرى الدماغ كلّ رسم وحده، وعند السرعة العالية تتعاقب الصورتان أسرع من قدرة الجهاز البصري على الفصل بينهما، فيدمجهما الدماغ في صورة واحدة.'},
+ {q:'2. <b>أستنتج</b> كيف تتآزر أعضاء الجسم خلال التجربة.',lvl:3,a:'تتعاون أعضاء الجسم المختلفة من خلال تبادل الغازات بين الدم والحويصلات الهوائية؛ لتزوّد الدم بالأكسجين، ثم ينتقل عبر جهاز الدوران إلى أجزاء الجسم ومنها: الدماغ، والعضلات والعين، بما يمكّنها من أداء وظائفها، فمثلًا: يعطي الدماغ الأوامر لحركة اليدين، وتتآزر العظام والعضلات لتحريكهما، كما يتمّ استقبال الضوء المنعكس عن قطعتَي الكرتون، ومن ثم يتمّ إدراك الدماغ للصورة (دليل المعلم).'}]);
+LX.quiz('#an',[{q:'أين حدث «دمج» العصفور والقفص فعلًا؟',o:['في الدماغ الذي يفسّر السيالات القادمة من العين','على قطعة الكرتون نفسها','في عدسة العين','في القلم'],a:0,lvl:3,why:'على البطاقة رسم واحد فقط في كل لحظة؛ العين تحوّل الضوء إلى سيالات، والدماغ هو الذي يفسّرها ويدمج الصورتين. لذا يُعرّف الخداع البصري بأنه تفسير خاطئ من الدماغ للمعلومات البصرية.'},
+ {q:'أيّ أجهزة الجسم لم يكن له دور مباشر في هذه التجربة؟',o:['جهاز الإخراج','الجهاز العصبي','الجهاز العضلي والهيكلي','جهاز الدوران والجهاز التنفّسي'],a:0,lvl:2,why:'العين والدماغ (العصبي) يريان ويفسّران، والعضلات والعظام تحرّك اليدين، والتنفّس والدوران يزوّدان الدماغ والعضلات والعين بالأكسجين والغذاء.'}]);
+/* ---- free lab ---- */
+$('#thr').onclick=()=>{ if(!spinning){ LX.toast('ابدأ الدوران أوّلًا'); return; } const f=freq(); thrs.push(f); if(thrs.length>3) thrs.shift(); $('#thrL').innerHTML=thrs.map(x=>'<bdi>'+x+'</bdi>').join('، ')+' دورة/ثانية'; $('#thrA').innerHTML='<bdi>'+(thrs.reduce((a,b)=>a+b,0)/thrs.length).toFixed(1)+'</bdi> دورة/ثانية'; report(); };
+LX.quiz('#fq',[{q:'إذا كانت عتبة الدمج عندك <bdi>8</bdi> دورات في الثانية، فكم جزءًا من الثانية يظهر كلّ رسم تقريبًا قبل أن يأتي الآخر؟',o:['<bdi>1 ÷ 16 ≈ 0.06 s</bdi>','<bdi>8 s</bdi>','<bdi>0.5 s</bdi>','<bdi>16 s</bdi>'],a:0,lvl:3,why:'في الدورة الواحدة يظهر رسمان، أي <bdi>16</bdi> رسمًا في الثانية؛ فمدّة كلّ رسم <bdi>1 ÷ 16 ≈ 0.06 s</bdi>. إذا تتابعت الصور أسرع من ذلك تقريبًا، يعجز الجهاز البصري عن فصلها.'},
+ {q:'لماذا يختلف قليلًا رقم العتبة بين طالب وآخر، وبين غرفة مضاءة وغرفة مظلمة؟',o:['لأنه يعتمد على استجابة المستقبلات الضوئية والدماغ، وهي تختلف بين الأفراد وتتأثّر بشدّة الإضاءة','لأن البطاقة تتغيّر','لأن القلم يختلف','لا يمكن أن يختلف'],a:0,lvl:3,why:'الدمج ظاهرة في الجهاز البصري (المستقبلات + الدماغ)، لا في البطاقة؛ لذا يتأثّر بالفرد وبالإضاءة وبمدى الانتباه.'}]);
+LX.quiz('#eq',[{q:'تعرض أفلام السينما عادة <bdi>24</bdi> صورة ثابتة في الثانية، ومع ذلك نراها حركة متّصلة. ما علاقة ذلك بتجربتنا؟',o:['المبدأ نفسه: تتابع الصور الثابتة بسرعة يجعل الدماغ يدمجها ويفسّرها حركة متّصلة','لا علاقة بينهما','لأن الشاشة تتحرّك فعلًا','لأن العين تصوّر فيديو'],a:0,lvl:3,why:'الصور ثابتة ومنفصلة، والدماغ هو الذي «يملأ» ما بينها؛ وهذا تطبيق عملي للخداع البصري.'},
+ {q:'بعض مصابيح الفلورسنت تومض <bdi>100</bdi> مرّة في الثانية (لأن تردّد التيّار المتردّد في الأردن <bdi>50 Hz</bdi>) ولا نلاحظ الوميض. لكن تحت ضوء ساطع جدًّا قد نلاحظ وميضًا أسرع ممّا رأيناه في البطاقة. ماذا تستنتج؟',o:['سرعة الدمج ليست رقمًا ثابتًا؛ تعتمد على شدّة الضوء وما نراه','العين لا تتأثّر بالضوء','المصابيح لا تومض أبدًا','البطاقة أسرع من المصباح'],a:0,lvl:3,why:'كلّما زادت شدّة الضوء احتاج الجهاز البصري إلى تتابع أسرع ليدمج الصور. لذا تختلف العتبة باختلاف الظروف.'}]);
+/* ---- report ---- */
+function report(){ if(!obs.length) return; $('#report').innerHTML='<b>تجربة الدرس: الخداع البصري</b><br>الهدف: أفسّر كيف تتآزر أعضاء الجسم.<br>الرسمان: '+PAIRS[pi][0]+' و'+PAIRS[pi][1]+'.<br>'+obs.map(o=>'• عند <bdi>'+o[0]+'</bdi> دورة/ثانية: '+o[1]).join('<br>')+(thrs.length?'<br><b>عتبة الدمج (متوسّط قياساتي):</b> <bdi>'+(thrs.reduce((a,b)=>a+b,0)/thrs.length).toFixed(1)+'</bdi> دورة/ثانية':'')+'<br><b>الاستنتاج:</b> الدماغ هو الذي يدمج الصورتين المتتابعتين بسرعة؛ وتتآزر العين والدماغ والعضلات والعظام (وجهازا التنفّس والدوران اللذان يمدّانها بالأكسجين) في أثناء التجربة.'; }
+$('#printBtn').onclick=()=>window.print();
+LX.init();
+</script>
+</body>
+</html>

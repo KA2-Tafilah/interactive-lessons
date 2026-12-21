@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 1: الضبط والتنظيم | علوم الثامن ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
+
+/* أزرار الانتقال بين الدروس: التالي أخضر، السابق رمادي مزرق */
+.nextnav a.next{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.nextnav a.next small{color:#e3f6eb}
+.nextnav a.prev{background:#5f7d95;border-color:#5f7d95;color:#fff}
+.nextnav a.prev small{color:#e6edf3}
+.nextnav a.next:hover{background:#178246}.nextnav a.prev:hover{background:#4e6a80}
+
+/* 🏆 تحدّي النخبة */
+.ech{margin:26px 0 18px;border-radius:18px;padding:18px 18px 16px;background:linear-gradient(160deg,#fff7dc 0%,#ffeebe 55%,#ffe39a 100%);border:2px solid #d4a017;box-shadow:0 8px 26px rgba(168,111,0,.18)}
+.ech-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ech-h .cup{font-size:34px;line-height:1}
+.ech-h b{display:block;font-size:21px;color:#7a5200}
+.ech-h small{display:block;color:#7a6331;font-size:14px;line-height:1.6}
+.ech-q{background:#fffdf6;border:1px solid #edd690;border-radius:12px;padding:10px 14px}
+.ech-q p{margin:6px 0}.ech-q .qp b{color:#a86f00}
+.ech-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ech-f label{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:#5c4a1e;gap:4px}
+.ech-f .full{grid-column:1/-1}
+.ech-f input,.ech-f select,.ech-f textarea{font:inherit;font-weight:400;border:1.5px solid #e0c56e;border-radius:10px;padding:8px 10px;background:#fff;width:100%}
+.ech-f textarea{min-height:150px;resize:vertical}
+.ech-f input:focus,.ech-f select:focus,.ech-f textarea:focus{outline:none;border-color:#b8860b;box-shadow:0 0 0 3px rgba(212,160,23,.25)}
+.ech{position:relative}.ech-f .hp{position:absolute;top:0;right:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.ech-send{background:#b8860b}.ech-send:hover{background:#946b06}
+.ech-msg{margin-top:10px;font-size:15px}
+.ech-msg.ok{background:var(--ok-soft);color:#14663a;border-radius:10px;padding:8px 12px}
+.ech-msg.no{background:var(--bad-soft);color:#9c2f2f;border-radius:10px;padding:8px 12px}
+.ech-ok{background:#fff;border:2px solid #b8860b;border-radius:12px;padding:10px 14px}.ech-ok .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ech-note{font-size:13px;color:#7a6331;margin-top:8px}
+@media (max-width:560px){.ech-f{grid-template-columns:1fr}.ech-h b{font-size:19px}}
+@media print{.ech-f,.ech-send,.ech-msg{display:none!important}}
+
+.lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.verse{text-align:center;font-size:19px;line-height:2.1}
+.mini{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:700}
+.pill.g{background:var(--ok-soft);color:var(--ok)}.pill.b{background:#e8f0ff;color:var(--base)}.pill.r{background:var(--bad-soft);color:var(--bad)}.pill.y{background:#fff4d6;color:#8a6100}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.calc input{width:90px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;font:inherit;text-align:center;direction:ltr}
+.calc input.ok{border-color:var(--ok);background:var(--ok-soft)}.calc input.no{border-color:var(--bad);background:var(--bad-soft)}
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:6px;align-items:stretch;margin:8px 0}
+.chain .box{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;text-align:center;font-size:14px}
+.chain .box small{display:block;color:var(--muted);font-weight:700}
+.chain .arr{align-self:center;font-size:22px;color:var(--muted)}
+@media (max-width:680px){.chain{grid-template-columns:1fr}.chain .arr{transform:rotate(-90deg);justify-self:center}}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ladder button{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:6px 10px;font:inherit;cursor:pointer}
+.ladder button.used{opacity:.35;pointer-events:none}
+.seq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:40px;border:1.5px dashed var(--line);border-radius:12px;padding:8px;margin:6px 0;background:#fbfcfe}
+.seq span{background:#eefaf8;border:1px solid #bfe7e1;border-radius:9px;padding:4px 9px;font-weight:700}
+.seq span.no{background:var(--bad-soft);border-color:#f0b9b1}
+.tbl-mini td,.tbl-mini th{font-size:14px}
+.big{font-size:22px;font-weight:800}
+.ruler-wrap{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.catch{font-size:20px;padding:14px 22px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.gl button{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:7px 4px;font:inherit;cursor:pointer;font-size:14px}
+.gl button.on{border-color:var(--teal);background:#eefaf8;box-shadow:0 0 0 3px rgba(14,159,142,.15)}
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم الثامن · الفصل الثاني · الوحدة 5: جسم الإنسان وصحّته</div><div class="ttl">الدرس 1: الضبط والتنظيم</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 5 · الدرس الأول · كتاب الطالب ص 6 إلى 24</div>
+  <h1>الضبط والتنظيم <span class="en" style="color:#cfe3ff">Control and Regulation</span></h1>
+  <p><b>الفكرة الرئيسة:</b> يتآزر الجهاز العصبي وجهاز الغدد الصمّ في ضبط وتنظيم عمل أعضاء جسم الإنسان وأجهزته معًا في أداء وظائفها.</p>
+  <div class="tags"><span class="tag">🧠 الجزء 1: الجهاز العصبي وأعضاء الحس</span><span class="tag">🫀 الجزء 2: الغدد الصمّ وتكامل أجهزة الجسم</span><span class="tag">🔬 15 مختبرًا تفاعليًّا</span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-width="4"><path d="M30 40 q0 -22 22 -22 q22 0 22 22 q0 14 -12 18 l-2 14 h-16 l-2 -14 q-12 -4 -12 -18z"/><path d="M52 18 v54"/></g></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: الجهاز العصبي وأعضاء الحس<small>تمهيد الوحدة، الدماغ والأعصاب، العصبون، اللسان والأنف والأذن والعين والجلد</small></button><button type="button" data-p="p2">الجزء 2: الغدد الصمّ وتكامل الأجهزة<small>الهرمونات، التجربة، التنفس والدوران، الدعامة والحركة، الهضم والإخراج، ورقة العمل، المراجعة</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc">
+  <a href="#a1">تمهيد الوحدة</a><a href="#a2">الجهاز العصبي</a><a href="#a3">العصبون والسيالات</a><a href="#a4">اللسان والأنف</a><a href="#a5">الأذن</a><a href="#a6">العين</a><a href="#a7">الجلد</a><a href="#a8">خلاصة الجزء 1</a>
+</nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>الوحدة 5: جسم الإنسان وصحّته <span class="en">Human Body and Health</span> <span class="book">ص 6 – 9</span></h2>
+  <div class="note verse">قال تعالى: ﴿وَفِي أَنفُسِكُمْ ۚ أَفَلَا تُبْصِرُونَ﴾ <small>(سورة الذاريات، الآية 21)</small></div>
+  <p>تُظهر صورة الوحدة <b>جسم الإنسان من الداخل</b>: الدماغ، والحبل الشوكي، والأعصاب الممتدّة إلى أطراف الجسم كلّها، والهيكل العظمي. فهل يمكنك تسمية الأجزاء التي تراها؟</p>
+  <div class="q" id="poll">
+    <div class="qt">🏀 أتأمّل الصورة <span class="book">ص 8</span>: يتآزر أفراد الفريق الواحد معًا لتحقيق الفوز في التحدّيات التي يواجهونها. فكيف تتآزر أجهزة جسم الإنسان لتمكينه من أداء وظائفه والحفاظ على صحّته؟ (اختر ما تراه، ثم اقرأ التعليق)</div>
+    <div class="chips"><button class="chip" data-v="a" type="button">كل جهاز يعمل وحده تمامًا</button><button class="chip" data-v="b" type="button">يؤدّي كل جزء وظيفة محدّدة تساعد الأجزاء الأخرى على إتمام وظائفها</button><button class="chip" data-v="c" type="button">الدماغ وحده يقوم بكل الوظائف</button></div>
+    <div class="fb" id="pollfb"></div>
+  </div>
+  <p><b>الفكرة العامة للوحدة:</b> تعمل أجزاء جسم الإنسان معًا لتلبية احتياجاته، والحفاظ على اتّزانه الداخلي، واستجابته للمؤثّرات المحيطة به، ووقايته من الأمراض.</p>
+  <div class="grid3">
+    <div class="term"><b>الدرس الأول: الضبط والتنظيم</b><br>يتآزر الجهاز العصبي وجهاز الغدد الصمّ في ضبط وتنظيم عمل أعضاء جسم الإنسان وأجهزته معًا في أداء وظائفها.</div>
+    <div class="term"><b>الدرس الثاني: المناعة</b><br>يحافظ جهاز المناعة على صحّة الجسم، ويحميه من مسبّبات الأمراض بطرائق مختلفة.</div>
+    <div class="term"><b>الدرس الثالث: التكاثر والنموّ</b><br>يُنتج الجهازان التناسليّان الذكري والأنثوي الجاميتات اللازمة لتكاثر الإنسان، وتؤدّي الهرمونات دورًا مهمًّا في تكاثره ونموّه.</div>
+  </div>
+  <div class="note"><b>📌 مشروعات الوحدة <span class="book">ص 7</span>:</b> أبحث في المصادر المتنوّعة وشبكة الإنترنت لتنفيذ المشروعات المقترحة الآتية:
+  <ul style="margin:6px 0 0">
+    <li><b>التاريخ:</b> يُعدّ علم الجراحة من أهمّ العلوم التي ساعدت الإنسان على استكشاف التركيب الداخلي والدقيق لجسمه، وقد كان للجرّاح العربي <b>أبو القاسم الزهراوي</b> دور مهمّ في إثراء هذا العلم حتى إن كثيرًا من مؤلّفاته تُرجمت للغة اللاتينية. أبحث عن إسهاماته في علم الجراحة، وأُعدّ عرضًا تقديميًّا أعرضه على زملائي/زميلاتي.</li>
+    <li><b>المهن:</b> تُعدّ مهنة <b>الرسم الطبّي</b> <span class="en">Medical Illustration</span> مزيجًا من العلم والفن. أبحث عن هذه المهنة وأهمّيتها في دراسة العلوم الطبّية وتطوير المعرفة فيها، وأقدّم تقريرًا لمعلّمي/معلّمتي.</li>
+    <li><b>التقنية:</b> يُعدّ <b>الروبوت الجرّاح</b> أحد أهمّ تطبيقات الذكاء الاصطناعي في المجال الطبّي. أبحث عن أهمّ ميزاته وإمكاناته، وأُعدّ مقطع فيديو أعرضه على زملائي/زميلاتي.</li>
+    <li><b>🖥 طبّ الفضاء:</b> أبحث في شبكة الإنترنت عن طبّ الفضاء <span class="en">Space Medicine</span> وعن التجهيزات اللازمة والبرامج الصحّية لروّاد الفضاء قبل انطلاقهم في رحلاتهم الفضائية، وأُعدّ مطويّة بالمعلومات التي أتوصّل إليها، وأعرضها أمام زملائي/زميلاتي.</li>
+  </ul></div>
+  <div class="note">🫀 قبل أن تبدأ، نفّذ نشاط <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D8%B3%D8%AA%D9%83%D8%B4%D8%A7%D9%81%D9%8A%20-%20%D9%86%D9%85%D8%B0%D8%AC%D8%A9%20%D8%B9%D9%85%D9%84%20%D8%A7%D9%84%D9%82%D9%84%D8%A8.html"><b>أستكشف: نمذجة عمل القلب</b></a> (ص 9)، وانظر كيف يضخّ القلب الدم إلى أجزاء الجسم.</div>
+  <h3>نتاجات التعلّم <span class="book">ص 10</span></h3>
+  <ul>
+    <li>أوضّح دور الجهاز العصبي في تنظيم عمل أجهزة الجسم واتّزانه.</li>
+    <li>أصف تركيب المستقبلات الحسّية وترابط عملها مع الجهاز العصبي.</li>
+    <li>أوضّح دور الهرمونات في تنظيم عمل أجهزة الجسم واستجابته لمؤثّرات البيئة.</li>
+    <li>أصف تركيب أجهزة الجسم ووظائفها، وتآزرها.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> الجهاز العصبي المركزي <span class="en">Central Nervous System</span> · الجهاز العصبي الطرفي <span class="en">Peripheral Nervous System</span> · العصبون <span class="en">Neuron</span> · السيالات العصبية <span class="en">Nerve Impulses</span> · المستقبلات الحسّية <span class="en">Sensory Receptors</span> · الغدّة <span class="en">Gland</span> · الهرمونات <span class="en">Hormones</span> · الجهاز الهيكلي <span class="en">Skeletal System</span> · العضلات <span class="en">Muscles</span></p>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>الجهاز العصبي <span class="en">Nervous System</span> <span class="book">ص 10 – 11 · الشكل 1</span></h2>
+  <p>يتكامل عمل كلٍّ من الجهاز العصبي وجهاز الغدد الصمّ في ضبط عمل أجهزة الجسم المختلفة وتنظيمها، والحفاظ على اتّزانه الداخلي. يضبط <span class="kw">الجهاز العصبي</span> عمل أجهزة الجسم جميعها، ويتحكّم في وظائف أعضاء كلٍّ منها.</p>
+  <p>يتكوّن الجهاز العصبي في جسم الإنسان من جزأين هما: <span class="kw">الجهاز العصبي المركزي</span> <span class="en">Central Nervous System</span> ويتكوّن من الدماغ والحبل الشوكي، و<span class="kw">الجهاز العصبي الطرفي</span> <span class="en">Peripheral Nervous System</span> ويتكوّن من الأعصاب التي تنقل المعلومات من الجهاز العصبي المركزي وإليه.</p>
+  <h3>🔬 مختبر: خريطة الجهاز العصبي</h3>
+  <div class="lab2 lab">
+    <svg id="ns" viewBox="0 0 300 400" class="svgbox"></svg>
+    <div>
+      <p class="mini">انقر جزءًا لتراه مضاءً على الخريطة، واقرأ وظيفته وإلى أيّ قسم ينتمي.</p>
+      <div class="chips" id="nsPick"><button class="chip" data-v="brain" type="button">🧠 الدماغ</button><button class="chip" data-v="cord" type="button">🦴 الحبل الشوكي</button><button class="chip" data-v="nerves" type="button">〰 الأعصاب</button><button class="chip" data-v="all" type="button">👁 الكل</button></div>
+      <div class="readout"><div class="m">القسم: <b id="nsPart">—</b></div></div>
+      <div class="note" id="nsTxt">اختر جزءًا.</div>
+    </div>
+  </div>
+  <div id="nsSort"></div>
+  <div class="elite"><b>⭐ إثراء: لماذا يُحمى الجهاز العصبي المركزي بالعظام؟</b> الدماغ محاط بعظام <b>الجمجمة</b>، والحبل الشوكي يمرّ داخل قناة في <b>العمود الفقري</b>؛ لأن تلفهما خطير، فالخلايا العصبية في الجهاز العصبي المركزي لا تتجدّد بسهولة. لذا تُعدّ الخوذة وحزام الأمان وسائل لحماية الجهاز العصبي.</div>
+  <div class="chk"><div class="h">✔ أتحقّق: ما أهمّية الجهاز العصبي؟</div><div id="chk1"></div></div>
+  <div class="note">⚡ <b>نشاط سريع</b> <span class="book">دليل المعلم ص 11</span>: أُعدّ نموذجًا لمكوّنات الجهاز العصبي باستخدام موادّ من خامات البيئة (خيوط، معجون، أنابيب...)، وأعرضه أمام الصف موضّحًا مصادر الخامات وكيفية إعداد النموذج.</div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>العصبون والسيالات العصبية <span class="en">Neuron · Nerve Impulses</span> <span class="book">ص 12 · الشكل 2</span></h2>
+  <p>تُعدّ الخليّة العصبية <span class="kw">(العصبون)</span> <span class="en">Neuron</span> وحدة التركيب الأساسية للجهاز العصبي، وتشكّل معًا الأنسجة العصبية.</p>
+  <p>وتستقبل بعض العصبونات التي تُسمّى مستقبلات حسّية، منبّهات خارجية، وتنقل معلوماتها بصورة <span class="kw">سيالات عصبية</span> <span class="en">Nerve Impulses</span> وهي رسائل تحمل معلومات تنتقل باتّجاه واحد من عصبون إلى آخر، ليتمّ إدراكها ومعالجتها في الدماغ الذي يُصدر أوامر بصورة سيالات عصبية إلى الأعضاء المتخصّصة في تنفيذها.</p>
+  <h3>🔬 مختبر: أرسل سيالًا عصبيًّا</h3>
+  <div class="lab2 lab">
+    <svg id="neu" viewBox="0 0 440 200" class="svgbox"></svg>
+    <div>
+      <div class="btnrow"><button class="btn sm" id="fire" type="button">⚡ أرسل سيالًا عصبيًّا</button></div>
+      <b>⭐ الغلاف الدهني (الميلين) حول المحور:</b>
+      <div class="chips" id="myl"><button class="chip on" data-v="1" type="button">موجود</button><button class="chip" data-v="0" type="button">غير موجود</button></div>
+      <div class="readout"><div class="m">سرعة السيال: <b id="nSpd">—</b></div><div class="m">زمن قطع <bdi>1 m</bdi> (من القدم إلى الحبل الشوكي تقريبًا): <b id="nT">—</b></div></div>
+      <p class="mini">لاحظ اتّجاه انتقال السيال: من الزوائد الشجيرية ← جسم الخليّة ← المحور ← النهايات. السيال ينتقل باتّجاه واحد.</p>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ إثراء: لماذا الميلين؟</b> يُحاط محور كثير من العصبونات بغلاف دهني عازل اسمه <b>الميلين</b>، تتخلّله فجوات صغيرة. يقفز السيال من فجوة إلى أخرى فيصبح أسرع بكثير: قد تصل السرعة في الألياف المغلّفة إلى نحو <bdi>100 m/s</bdi>، بينما لا تتجاوز في بعض الألياف غير المغلّفة نحو <bdi>1 m/s</bdi>. ومرض <b>التصلّب المتعدّد</b> يُتلف هذا الغلاف فيُبطئ الإشارات العصبية.</div>
+  <div id="neuQ"></div>
+  <div class="note" style="background:#f3fbf2;border-color:#cfe9cc">🩺 <b>الربط بالطبّ</b> <span class="book">ص 12</span>: يُعدّ <b>مرض الزهايمر</b> <span class="en">Alzheimer</span> من المشكلات الصحّية التي تواجه الجهاز العصبي، ويؤدّي إلى اختلال في الذاكرة. وقد شُخّص أوّل مرّة في ألمانيا عام 1906م على يد طبيب يُسمّى ألويس ألزهايمر. <span class="mini">(يوجّه دليل المعلم إلى البحث في أسبابه المحتملة وسبل الوقاية منه، وإعداد عروض تقديمية عنه.)</span></div>
+  <h3>⭐ مختبر: قِس زمن استجابتك (اختبار المسطرة الساقطة)</h3>
+  <p>عندما ترى المسطرة تسقط، تنتقل الإشارة من العين إلى الدماغ، ثم من الدماغ إلى عضلات اليد. كلّما كانت المسافة التي تسقطها المسطرة قبل أن تمسكها أقلّ، كان زمن استجابتك أقصر. يُحسب الزمن من قانون السقوط الحرّ: <bdi>d = ½ g t²</bdi> حيث <bdi>g = 9.8 m/s²</bdi>.</p>
+  <div class="lab2 lab">
+    <div class="ruler-wrap"><svg id="rul" viewBox="0 0 160 380" class="svgbox" style="max-width:190px"></svg>
+      <div style="flex:1;min-width:150px">
+        <div class="btnrow"><button class="btn sm" id="rReady" type="button">▶ جاهز</button></div>
+        <button class="btn catch" id="rCatch" type="button" disabled>✋ أمسك!</button>
+        <p class="mini">اضغط «جاهز»، وانتظر. ستسقط المسطرة فجأة بعد زمن عشوائي؛ اضغط «أمسك!» (أو مفتاح المسافة) بأسرع ما يمكن.</p>
+      </div></div>
+    <div>
+      <table class="data tbl-mini"><thead><tr><th>المحاولة</th><th>المسافة <bdi>(cm)</bdi></th><th>زمن الاستجابة <bdi>(s)</bdi></th></tr></thead><tbody id="rT"><tr><td colspan="3">لا توجد محاولات بعد</td></tr></tbody></table>
+      <div class="readout"><div class="m">متوسّط زمن استجابتك: <b id="rAvg">—</b></div></div>
+    </div>
+  </div>
+  <div id="rulQ"></div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>أعضاء الحسّ: اللسان والأنف <span class="en">Sense Organs: Tongue · Nose</span> <span class="book">ص 12 – 13 · الشكلان 3، 4</span></h2>
+  <p>يُعدّ اللسان، والأنف، والأذن، والعين من أعضاء الحسّ التي تحوي <span class="kw">المستقبلات الحسّية</span> <span class="en">Sensory Receptors</span>، وهي عصبونات مسؤولة عن استقبال المنبّهات الخارجية وتحويلها إلى سيالات عصبية، وقد تكون هذه المنبّهات <b>كيميائية</b> مثل الروائح، أو <b>فيزيائية</b> مثل الصوت.</p>
+  <div class="grid2">
+    <div class="term"><b>👅 اللسان <span class="en">Tongue</span></b><br>تغطّي اللسانَ نتوءاتٌ تحوي براعم تذوّق، وهي مستقبلات حسّية تستجيب للموادّ الكيميائية المسؤولة عن مذاق الأطعمة؛ إذ تذوب هذه الموادّ في اللعاب، ليتكوّن سيال عصبي ينتقل إلى الدماغ لإدراك مذاق الأطعمة، وتمييز بعضها من بعض، مثل المالح والحلو والحامض والمرّ.</div>
+    <div class="term"><b>👃 الأنف <span class="en">Nose</span></b><br>توجد مستقبلات الشمّ في أعلى تجويف الأنف، وتُسمّى الخلايا الشمّية، وتستجيب للروائح المختلفة؛ إذ تذوب الموادّ الكيميائية التي نستنشقها في مخاط الأنف، فتصل إلى مستقبلات الشمّ، وترتبط بها ليتكوّن سيال عصبي ينتقل إلى الدماغ لإدراك الروائح وتمييزها.</div>
+  </div>
+  <h3>🔬 مختبر: النكهة = التذوّق + الشمّ</h3>
+  <p class="mini">اختر طعامًا، ثم جرّب أن تتذوّقه والأنف مفتوح ثم مسدود (كما يحدث عند الإصابة بالزكام). تتبّع مسار المعلومة حتى الدماغ.</p>
+  <div class="chips" id="food"><button class="chip on" data-v="apple" type="button">🍎 تفاحة</button><button class="chip" data-v="onion" type="button">🧅 بصل نيء</button><button class="chip" data-v="coffee" type="button">☕ قهوة</button><button class="chip" data-v="lemon" type="button">🍋 ليمون</button><button class="chip" data-v="choc" type="button">🍫 شوكولاتة</button></div>
+  <div class="chips" id="nose"><button class="chip on" data-v="open" type="button">👃 الأنف مفتوح</button><button class="chip" data-v="closed" type="button">🤧 الأنف مسدود</button></div>
+  <div class="chain"><div class="box"><small>المنبّه (كيميائي)</small><b id="fS">—</b></div><div class="arr">←</div><div class="box"><small>المستقبلات</small><b id="fR">—</b></div><div class="arr">←</div><div class="box"><small>السيال العصبي</small><b>عبر الأعصاب</b></div><div class="arr">←</div><div class="box"><small>ما يُدركه الدماغ</small><b id="fB">—</b></div></div>
+  <div class="elite"><b>⭐ إثراء:</b> ما نسمّيه «طعم» الطعام هو في الحقيقة <b>نكهة</b> يُكوّنها الدماغ من دمج معلومات براعم التذوّق مع معلومات مستقبلات الشمّ؛ لذا يفقد الطعام نكهته عند الزكام. ويعدّ العلماء اليوم <b>مذاقًا خامسًا</b> اسمه «الأومامي» (طعم المرق واللحوم). كما أن خريطة اللسان القديمة التي تقسم اللسان إلى مناطق لكلّ مذاق <b>غير دقيقة</b>؛ فكلّ مناطق اللسان التي فيها براعم تذوّق تستجيب للمذاقات كلّها.</div>
+  <div class="note" style="background:#f7f1fd;border-color:#e2d3f5">☕ <b>الربط بالمهن</b> <span class="book">ص 13</span>: تسعى شركات عالمية متخصّصة في بيع القهوة إلى توظيف أفراد لهم قدرة عالية على تذوّق القهوة، وتمييز أنواعها المختلفة بعضها من بعض، والحكم على جودتها. أبحث عن أهمّية دور هؤلاء الأفراد في هذه الشركات، وأكتب تقريرًا أعرضه على زملائي/زميلاتي في الصف.</div>
+  <div class="chk"><div class="h">✔ أتحقّق: أوضّح كيفية حدوث عملية الشمّ.</div><div id="chk2"></div></div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>الأذن <span class="en">Ear</span> <span class="book">ص 14 · الشكل 5</span></h2>
+  <p>تُجمّع الموجات الصوتية وتُضخّم في أجزاء محدّدة من الأذن، لتصل إلى المستقبلات الصوتية في الأذن الداخلية التي تحوّلها إلى سيالات عصبية، ينقلها العصب السمعي إلى الدماغ لإدراكها وتفسيرها.</p>
+  <h3>🔬 مختبر: رحلة الصوت داخل الأذن</h3>
+  <svg id="ear" viewBox="0 0 520 230" class="svgbox"></svg>
+  <div class="btnrow"><button class="btn sm ghost" id="earPrev" type="button">→ السابق</button><button class="btn sm" id="earNext" type="button">التالي ←</button><button class="btn sm ghost" id="earPlay" type="button">🔊 أطلق صوتًا</button></div>
+  <div class="readout"><div class="m">الجزء: <b id="earPart">—</b></div></div>
+  <div class="note" id="earTxt">اضغط «التالي» لتتبّع الصوت جزءًا جزءًا.</div>
+  <div class="elite"><b>⭐ إثراء: كيف تُضخّم الأذن الوسطى الصوت؟</b> مساحة غشاء الطبلة نحو <bdi>55 mm²</bdi>، بينما مساحة «النافذة البيضية» التي يضغط عليها الركاب عند مدخل الأذن الداخلية نحو <bdi>3.2 mm²</bdi> فقط. القوّة نفسها حين تتركّز على مساحة أصغر يزداد ضغطها (الضغط = القوّة ÷ المساحة)، والعظيمات الثلاث تعمل أيضًا كرافعة صغيرة تزيد القوّة نحو <bdi>1.3</bdi> مرّة.</div>
+  <div id="earQ"></div>
+  <div class="note">🔎 <b>معلومة إضافية</b> <span class="book">دليل المعلم ص 14</span>: إن حدوث ثقب في غشاء الطبلة في الأذن قد يؤدّي إلى فقدان السمع أو تقليل القدرة على السمع بصورة طبيعية. يكون هذا الغشاء غالبًا متينًا ومقاومًا للتمزّق، وقد يحدث ثقب فيه نتيجة لعوامل عدّة، مثل: الإصابة، أو التهاب الأذن الوسطى المزمن، أو ضغط شديد في الأذن. وعند حدوث الثقب، يمكن أن يتسرّب السائل من الأذن الوسطى إلى الأذن الخارجية، فيؤدّي إلى التهابات وفقدان السمع مؤقّتًا.</div>
+  <div class="note">🔍 <b>أبحث</b> <span class="book">ص 14</span>: أبحث في مصادر المعرفة المتاحة عن السلوكات السليمة التي تُسهم في الحفاظ على سلامة أعضاء الحسّ، وأكتب تقريرًا أعرضه على زملائي/زميلاتي في الصف.</div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>العين <span class="en">Eye</span> <span class="book">ص 15 · الشكل 6</span></h2>
+  <p>يمرّ الضوء الصادر عن الأجسام أو المنعكس عنها عبر أجزاء في مقدّمة العين ليصل إلى الشبكية التي تحوي خلايا متخصّصة، تُسمّى المستقبلات الضوئية التي تستقبل الضوء، وتحوّله إلى سيالات عصبية تُرسَل إلى الدماغ عبر العصب البصري؛ لإدراك الصورة وتفسيرها، وتحديد حجوم الأجسام وألوانها.</p>
+  <div class="grid3">
+    <div class="term"><b>القرنية:</b> الجزء الأمامي الشفّاف من العين.</div>
+    <div class="term"><b>القزحية:</b> قرص عضلي ملوّن.</div>
+    <div class="term"><b>البؤبؤ:</b> فتحة في وسط القزحية تتحكّم في كمية الضوء التي تدخل العين.</div>
+    <div class="term"><b>العدسة:</b> تُجمّع الضوء على الشبكية.</div>
+    <div class="term"><b>الجسم الهدبي:</b> يغيّر شكل العدسة.</div>
+    <div class="term"><b>الشبكية:</b> الطبقة الداخلية التي تحوي المستقبلات الضوئية، ويخرج منها <b>العصب البصري</b>.</div>
+  </div>
+  <h3>🔬 مختبر: البؤبؤ والعدسة</h3>
+  <div class="lab2 lab">
+    <svg id="eye" viewBox="0 0 440 230" class="svgbox"></svg>
+    <div>
+      <b>شدّة الإضاءة: <bdi id="lxV">متوسّطة</bdi></b>
+      <input type="range" class="slider" id="lx" min="0" max="100" value="50" style="direction:ltr">
+      <b>بُعد الجسم عن العين: <bdi id="dV">6 m</bdi></b>
+      <input type="range" class="slider" id="dist" min="0" max="100" value="100" style="direction:ltr">
+      <div class="readout"><div class="m">قطر البؤبؤ: <b id="pupV">—</b></div><div class="m">كمية الضوء الداخلة (مقارنة بأصغر بؤبؤ): <b id="pupA">—</b></div><div class="m">شكل العدسة: <b id="lensV">—</b></div></div>
+    </div>
+  </div>
+  <div class="warn"><b>❌ خطأ شائع</b> <span class="book">دليل المعلم ص 15</span>: يعتقد بعض الطلبة خطأً أن البؤبؤ هو القرص الملوّن في العين، والصواب أنه فتحة في وسط القزحية التي تمثّل القرص الملوّن.</div>
+  <div id="eyeQ"></div>
+  <div class="chk"><div class="h">✔ أتحقّق: ما الفرق بين القرنية والقزحية؟</div><div id="chk3"></div></div>
+  <div class="note">💡 <b>إضاءة للمعلّم/المعلّمة</b> <span class="book">دليل المعلم ص 15</span>: يعبّر <b>الخداع البصري</b> عن ظاهرة تحدث عندما يشاهد الفرد صورة تعطي انطباعًا خاطئًا أو مغلوطًا على العقل، وذلك بحيث يرى شيئًا معيّنًا بطريقة تختلف عن الواقع. ويتّضح من الخداع البصري أن الدماغ معرّض للتفسير الخاطئ للمعلومات البصرية. (ستجرّب ذلك في <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D8%AE%D8%AF%D8%A7%D8%B9%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A.html"><b>تجربة الدرس: الخداع البصري</b></a>.)</div>
+</section>
+
+<section class="sec" id="a7">
+  <h2><span class="num">7</span>الجلد <span class="en">Skin</span> <span class="book">ص 15 · الشكل 7</span></h2>
+  <p>يغطّي جلد الإنسان جسمه كلّه، ويحتوي على أنواع متعدّدة من المستقبلات الحسّية التي تختلف باختلاف المنبّه، ومن المنبّهات التي تستجيب لها: <b>الحرارة، والضغط، والألم</b>. يحوي الجلد مستقبلات حسّية تستجيب للضغط البسيط، وأخرى للضغط العالي، فيحسّ الإنسان بحركة حشرة على يده مثلًا.</p>
+  <h3>⭐ مختبر: اختبار النقطتين (أين يكون الجلد أكثر حساسية؟)</h3>
+  <p>يلمس زميلك جلدك برأسَي فرجار معًا وأنت مغمض العينين. إذا كان الرأسان قريبين جدًّا تشعر بنقطة واحدة؛ لأنهما يلمسان منطقة المستقبل الحسّي نفسه. كلّما كانت المستقبلات أكثف، استطعت تمييز نقطتين أقرب.</p>
+  <div class="lab2 lab">
+    <svg id="tp" viewBox="0 0 360 220" class="svgbox"></svg>
+    <div>
+      <b>المنطقة:</b>
+      <div class="chips" id="tpA"><button class="chip on" data-v="tip" type="button">رأس الإصبع</button><button class="chip" data-v="lip" type="button">الشفة</button><button class="chip" data-v="palm" type="button">راحة اليد</button><button class="chip" data-v="arm" type="button">الساعد</button><button class="chip" data-v="back" type="button">الظهر</button><button class="chip" data-v="calf" type="button">ربلة الساق</button></div>
+      <b>المسافة بين رأسَي الفرجار: <bdi id="tpV">10 mm</bdi></b>
+      <input type="range" class="slider" id="tpD" min="1" max="60" value="10" style="direction:ltr">
+      <div class="btnrow"><button class="btn sm" id="tpGo" type="button">✋ المس الجلد</button></div>
+      <div class="readout"><div class="m">أشعر بـ: <b id="tpR">—</b></div></div>
+    </div>
+  </div>
+  <table class="data tbl-mini"><thead><tr><th>المنطقة</th><th>أصغر مسافة شعرتُ عندها بنقطتين</th></tr></thead><tbody id="tpT"></tbody></table>
+  <div class="chk"><div class="h">🤔 أفكّر <span class="book">ص 15</span>: أيّ المستقبلات الحسّية الموجودة في الجلد يستخدمها الكفيف في القراءة بلغة برايل؟</div><div id="think1"></div></div>
+</section>
+
+<section class="sec" id="a8">
+  <h2><span class="num">8</span>خلاصة الجزء 1</h2>
+  <div class="grid3">
+    <div class="term"><b>الجهاز العصبي</b><br>مركزي (الدماغ والحبل الشوكي) + طرفي (الأعصاب).</div>
+    <div class="term"><b>العصبون</b><br>وحدة التركيب الأساسية؛ ينقل السيال العصبي باتّجاه واحد.</div>
+    <div class="term"><b>أعضاء الحسّ</b><br>مستقبلات حسّية تحوّل المنبّه (كيميائي أو فيزيائي) إلى سيال عصبي يُدركه الدماغ.</div>
+  </div>
+  <div id="sum1"></div>
+  <div class="note">➡ انتقل إلى <a href="#p2" onclick="showPart('p2');return false"><b>الجزء 2: الغدد الصمّ وتكامل أجهزة الجسم</b></a>.</div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc">
+  <a href="#b1">جهاز الغدد الصمّ</a><a href="#b2">تنظيم السكّر ⭐</a><a href="#b3">تجربة الدرس</a><a href="#b4">التنفّس والدوران</a><a href="#b5">الدعامة والحركة</a><a href="#b6">الهضم والإخراج</a><a href="#b7">أجهزة تعمل معًا</a><a href="#ws">ورقة العمل</a><a href="#b8">مراجعة الدرس</a>
+</nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>جهاز الغدد الصمّ <span class="en">Endocrine System</span> <span class="book">ص 17 · الشكل 8</span></h2>
+  <p>تحوي <span class="kw">الغدّة</span> <span class="en">Gland</span> خلايا متخصّصة بإفراز موادّ كيميائية تؤدّي وظائف محدّدة في الجسم، والغدد نوعان: <b>غدد قنوية</b> لها قنوات خاصّة تمرّ منها إفرازاتها، مثل الغدّة اللعابية، و<b>غدد لاقنوية (صمّ)</b> تصبّ إفرازاتها في الدم مباشرة، مثل الغدّة الدرقية.</p>
+  <p>وتُسمّى إفرازات الغدد الصمّ <span class="kw">الهرمونات</span> <span class="en">Hormones</span>، وهي موادّ كيميائية مسؤولة عن تنظيم وظائف أعضاء في الجسم، والمحافظة على اتّزانه الداخلي، وتنتقل عبر الدم إلى خلايا محدّدة في الجسم تحوي مستقبلات خاصّة بالهرمونات، تُسمّى <span class="kw">الخلايا الهدف</span>.</p>
+  <h3>🔬 مختبر: خريطة الغدد الصمّ</h3>
+  <div class="lab2 lab">
+    <svg id="endo" viewBox="0 0 300 414" class="svgbox"></svg>
+    <div>
+      <p class="mini">انقر غدّة لتراها على الخريطة، وتقرأ مثالًا على هرمون تفرزه ووظيفته.</p>
+      <div class="gl" id="glPick"></div>
+      <div class="note" id="glTxt">اختر غدّة.</div>
+    </div>
+  </div>
+  <h3>🔬 مختبر: لماذا يؤثّر الهرمون في خلايا دون أخرى؟</h3>
+  <p class="mini">أطلق الهرمون في الدم، وراقب: الهرمون يصل إلى كل الخلايا مع الدم، لكن أيّها يستجيب؟</p>
+  <div class="lab2 lab">
+    <svg id="tgt" viewBox="0 0 440 240" class="svgbox"></svg>
+    <div>
+      <b>الهرمون:</b>
+      <div class="chips" id="hK"><button class="chip on" data-v="tri" type="button">🔺 هرمون (أ)</button><button class="chip" data-v="sq" type="button">🟦 هرمون (ب)</button></div>
+      <div class="btnrow"><button class="btn sm" id="hGo" type="button">💉 أطلق الهرمون في الدم</button></div>
+      <div class="note" id="hMsg">كلّ خليّة عليها نوع من المستقبلات (أشكال صغيرة على سطحها).</div>
+    </div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق: لماذا تؤثّر الهرمونات في خلايا معيّنة من الجسم دون الأخرى؟</div><div id="chk4"></div></div>
+  <div class="warn"><b>❌ خطأ شائع</b> <span class="book">دليل المعلم ص 17</span>: يعتقد بعض الطلبة خطأً أن الهرمونات والإنزيمات موادّ متشابهة في التركيب والوظيفة، والصواب أن الإنزيمات هي بروتينات تُسهم في التفاعلات الكيميائية، أمّا الهرمونات فهي مركّبات كيميائية تنظّم عمل الأعضاء والأنظمة في الجسم، ولكلٍّ منها دوره في الجسم.</div>
+  <h3>كنتُ أعتقد ... والآن أعرف <span class="book">دليل المعلم ص 17</span></h3>
+  <div id="kwl"></div>
+  <div class="note" style="background:#f7f1fd;border-color:#e2d3f5">🌿 <b>الربط بالحياة</b> <span class="book">ص 17</span>: تفيد دراسات علمية أن أحداث الحياة المرهقة للإنسان قد تؤدّي إلى اضطرابات في إفراز هرمونات الغدد الصمّ، مثل إفراز البنكرياس لهرمون الإنسولين؛ ما ينعكس على صحّة الجسم.</div>
+  <div class="note">🔍 <b>أبحث</b> <span class="book">ص 17</span>: أبحث في مصادر المعرفة المتاحة عن غدد صمّ والهرمونات التي تفرزها، ووظيفة كلٍّ منها. وأنظّم معلوماتي في جدول أعرضه على زملائي/زميلاتي في الصف.</div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>⭐ إثراء: كيف يضبط الجهازان السكّر في الدم؟</h2>
+  <p>بعد الوجبة يرتفع سكّر الغلوكوز في الدم، فيُفرز <b>البنكرياس</b> هرمون <b>الإنسولين</b> في الدم، فتأخذ خلايا الكبد والعضلات الغلوكوز من الدم، فينخفض تركيزه إلى المستوى الطبيعي. وعندما ينخفض السكّر كثيرًا يُفرز البنكرياس هرمونًا آخر (الغلوكاغون) يرفعه. هذا مثال على <b>الاتّزان الداخلي</b>: الجسم يُعيد نفسه إلى الوضع الطبيعي.</p>
+  <div class="lab2 lab">
+    <svg id="glu" viewBox="0 0 440 250" class="svgbox"></svg>
+    <div>
+      <div class="btnrow"><button class="btn sm" id="gMeal" type="button">🍞 تناول وجبة</button><button class="btn sm" id="gRun" type="button">🏃 مارس رياضة</button><button class="btn sm ghost" id="gReset" type="button">↺ من جديد</button></div>
+      <b>البنكرياس:</b>
+      <div class="chips" id="gPan"><button class="chip on" data-v="ok" type="button">يُفرز الإنسولين طبيعيًّا</button><button class="chip" data-v="no" type="button">لا يُفرز الإنسولين (خلل)</button></div>
+      <div class="readout"><div class="m">سكّر الدم: <b id="gV">—</b></div><div class="m">الإنسولين في الدم: <b id="gI">—</b></div><div class="m">الزمن: <b id="gT">—</b></div></div>
+      <p class="mini">المدى الطبيعي التقريبي قبل الأكل: <bdi>70 – 100 mg/dL</bdi>، ويبقى بعد الأكل عادة أقلّ من <bdi>140 mg/dL</bdi>.</p>
+    </div>
+  </div>
+  <div id="gluQ"></div>
+  <h3>أقارن: الجهاز العصبي وجهاز الغدد الصمّ</h3>
+  <div id="cmpSort"></div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>تجربة الدرس: الخداع البصري <span class="book">ص 16 · كتاب الأنشطة ص 6</span></h2>
+  <div class="note">🐦 نفّذ <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D8%AE%D8%AF%D8%A7%D8%B9%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A.html"><b>تجربة الدرس: الخداع البصري</b></a> لتستنتج كيف تتآزر أعضاء الجسم (العين، والدماغ، والعضلات) في أثناء التجربة.</div>
+  <p class="mini">الفكرة: ترسم عصفورًا على وجه بطاقة، وقفصًا على الوجه الآخر، وتدير البطاقة بسرعة بين راحتَي يديك... فماذا ترى؟</p>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>تكامل أجهزة الجسم: التنفّس والدوران <span class="en">Body Systems Integration · Respiration and Circulation</span> <span class="book">ص 18 – 19 · الشكلان 9، 10</span></h2>
+  <p>تتآزر أجهزة الجسم جميعها لأداء عملياته الحيوية، ويحتاج الجسم إلى تعاون أجهزة الجسم وأعضائه المختلفة؛ لتزويد خلاياه باحتياجاتها لتأدية عملها على الوجه الصحيح.</p>
+  <p>يتكوّن <b>الجهاز التنفّسي</b> من أجزاء عدّة أهمّها: الأنف، والممرّات التنفّسية التي تتفرّع داخل الرئتين لتنتهي بأكياس غشائية دقيقة تُسمّى <b>الحويصلات الهوائية</b>، وتُحاط بشبكة من الشعيرات الدموية. وتتمّ عملية تبادل الغازات بين الدم والحويصلات الهوائية من خلال <b>الانتشار البسيط</b>.</p>
+  <p>فيوفّر الجهاز التنفّسي الأكسجين ليُنقل إلى خلايا الجسم عبر <b>جهاز الدوران</b>، وهو جهاز النقل في جسم الإنسان؛ إذ ينقل الغذاء والأكسجين إلى خلايا الجسم لتستمرّ بأنشطتها الحيوية، وينقل الفضلات وثاني أكسيد الكربون للتخلّص منها خارج الجسم. ويتكوّن جهاز الدوران من القلب والأوعية الدموية والدم. وتُصنّف الأوعية الدموية إلى: <b>شرايين</b> تنقل الدم بعيدًا عن القلب، و<b>أوردة</b> تنقل الدم من أعضاء الجسم المختلفة إلى القلب، وتتفرّع كلٌّ من الشرايين والأوردة إلى <b>شعيرات دموية</b> أصغر.</p>
+  <h3>🔬 مختبر: جسمك في أثناء الرياضة</h3>
+  <div class="lab2 lab">
+    <svg id="ex" viewBox="0 0 440 250" class="svgbox"></svg>
+    <div>
+      <b>مستوى النشاط:</b>
+      <div class="chips" id="exL"><button class="chip on" data-v="0" type="button">😴 راحة</button><button class="chip" data-v="1" type="button">🚶 مشي</button><button class="chip" data-v="2" type="button">🏃 جري</button><button class="chip" data-v="3" type="button">⛹ مباراة سلّة</button></div>
+      <div class="readout"><div class="m">نبض القلب: <b id="exH">—</b></div><div class="m">معدّل التنفّس: <b id="exB">—</b></div><div class="m">⭐ حجم الدم الذي يضخّه القلب في الدقيقة: <b id="exQ">—</b></div><div class="m">حاجة العضلات إلى الأكسجين: <b id="exO">—</b></div></div>
+      <p class="mini">⭐ حجم الدم في الدقيقة = عدد النبضات في الدقيقة × حجم الدم في النبضة الواحدة.</p>
+    </div>
+  </div>
+  <div id="exQz"></div>
+  <div class="chk"><div class="h">✔ أتحقّق: أوضّح التآزر بين جهازَي التنفّس والدوران.</div><div id="chk5"></div></div>
+  <div class="note" style="background:#f7f1fd;border-color:#e2d3f5">🚗 <b>الربط بالحياة</b> <span class="book">ص 18</span>: تُزوَّد السيّارات بمرشّحات للهواء تمنع دخول الغبار والجزيئات وبعض الملوّثات إلى محرّكات السيّارات، لضمان جودة عمل المحرّك، ويعمل الجهاز التنفّسي في الإنسان بصورة مشابهة؛ إذ يحول دون دخول الجسيمات العالقة في الهواء إلى الرئتين.</div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">5</span>الدعامة والحركة <span class="en">Support and Movement</span> <span class="book">ص 20 – 21 · الشكلان 11، 12</span></h2>
+  <p>يتكوّن <span class="kw">الجهاز الهيكلي</span> <span class="en">Skeletal System</span> من العظام، وأنسجة أخرى أقلّ صلابة. ويدعم الجهاز الهيكلي أجزاء الجسم المختلفة، ويحمي أعضاءه الداخلية، ويؤدّي دورًا مهمًّا في إنتاج خلايا الدم. وتُسمّى منطقة اتّصال عظمتين أو أكثر معًا <b>بالمفصل</b>. وقد تكون المفاصل <b>ثابتة</b> مثل المفاصل بين عظام الجمجمة، أو <b>متحرّكة</b> مثل مفصل الركبة؛ تسمح بتحريك أجزاء الجسم. ويؤدّي ارتباط العضلات بالعظام دورًا في تسهيل الحركة.</p>
+  <p><span class="kw">العضلات</span> <span class="en">Muscles</span> أنسجة متخصّصة تتكوّن من البروتينات بشكل رئيس تسمح بانقباضها وانبساطها. والعضلات ثلاثة أنواع: الهيكلية، والملساء، والقلبية، ولكلٍّ منها وظيفة محدّدة داخل الجسم. وتُصنّف العضلات من حيث إمكانية التحكّم في حركتها إلى نوعين؛ إذ تُسمّى العضلات التي يتحكّم الإنسان في تحريكها <b>العضلات الإرادية</b>، أمّا التي لا يتحكّم في حركتها مثل العضلات الملساء والقلبية فتُسمّى <b>اللاإرادية</b>.</p>
+  <div class="grid3">
+    <div class="term"><b>العضلات الملساء</b><br>توجد في أجزاء الجسم الداخلية مثل الأمعاء، والأوعية الدموية، وتنقل الموادّ من خلال الانقباض والانبساط.</div>
+    <div class="term"><b>العضلات القلبية</b><br>توجد في القلب، ويؤدّي انقباضها وانبساطها إلى ضخّ الدم إلى جميع أجزاء الجسم.</div>
+    <div class="term"><b>العضلات الهيكلية</b><br>ترتبط بالهيكل العظمي وتنقبض وتنبسط بإرادة الإنسان، فتساعد على حركة أجزاء الجسم المختلفة.</div>
+  </div>
+  <div id="musSort"></div>
+  <div class="chk"><div class="h">✔ أتحقّق: أعدّد أنواع العضلات.</div><div id="chk6"></div></div>
+  <div id="jSort"></div>
+  <h3>🤔 أفكّر <span class="book">ص 21</span>: تعمل العظام والعضلات والمفاصل في الجسم معًا عمل الرافعة التي درستها سابقًا. أفسّر ذلك.</h3>
+  <div class="lab2 lab">
+    <svg id="lev" viewBox="0 0 440 240" class="svgbox"></svg>
+    <div>
+      <b>كتلة الجسم في اليد: <bdi id="lvM">5 kg</bdi></b>
+      <input type="range" class="slider" id="lvS" min="1" max="20" value="5" style="direction:ltr">
+      <div class="readout"><div class="m">وزن الجسم (المقاومة): <b id="lvW">—</b></div><div class="m">⭐ القوّة التي تبذلها العضلة ذات الرأسين: <b id="lvF">—</b></div></div>
+      <p class="mini">⭐ شرط اتّزان الرافعة: القوّة × ذراعها = المقاومة × ذراعها. العضلة تتّصل بالساعد على بُعد <bdi>4 cm</bdi> من المرفق، والكفّ على بُعد <bdi>32 cm</bdi>.</p>
+    </div>
+  </div>
+  <div id="think2"></div>
+  <div class="note" style="background:#fff5f2;border-color:#f3cfc3">❤️ <b>الربط بالصحّة</b> <span class="book">ص 21</span>: يعاني بعض الأفراد من مرض وراثي يُسمّى <b>ضمور العضلات</b> <span class="en">Muscular Dystrophy</span>، وتظهر أعراضه بصورة صعوبة في المشي أو التحكّم في الأطراف، بالإضافة إلى عدم القدرة على التوازن نتيجة ضعف في بنية العضلات الهيكلية تحديدًا.</div>
+  <div class="note">🧩 <b>تعزيز</b> <span class="book">دليل المعلم ص 20</span>: أرسم الجهاز الهيكلي في دفتري، وأحدّد أماكن وجود المفاصل وأصنّفها إلى أنواعها: الثابتة والمتحرّكة.</div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">6</span>الهضم والإخراج <span class="en">Digestion and Excretion</span> <span class="book">ص 22 · الشكل 13</span></h2>
+  <p>يحوّل <b>الجهاز الهضمي</b> الأطعمة التي أتناولها إلى موادّ بسيطة التركيب يمكن امتصاصها عبر أغشية الخلايا، ما يسهّل الحصول على الطاقة، ويسهم في بناء خلايا جديدة في الجسم، وتعويض التالف منها. ويتكوّن الجهاز الهضمي من قناة طويلة تبدأ بالفم وتنتهي بفتحة الشرج، ويضمّ مجموعة من الغدد الملحقة بالقناة مثل البنكرياس والكبد.</p>
+  <p>وعند تأدية الخلايا وظائفها المختلفة؛ تنتج بعض الفضلات مثل غاز ثاني أكسيد الكربون، الذي يُتخلّص منه عن طريق الرئتين في الجهاز التنفّسي، واليوريا التي يُتخلّص منها عن طريق <b>جهاز الإخراج</b> المتمثّل في الكليتين والجلد، وتُعدّ هذه الموادّ سامّة للخلايا قد يؤدّي تراكمها فيها إلى موتها.</p>
+  <h3>🔬 نشاط: رتّب رحلة اللقمة في القناة الهضمية</h3>
+  <p class="mini">انقر الأجزاء بالترتيب الذي يمرّ به الطعام من الدخول إلى الخروج.</p>
+  <div class="ladder" id="digPool"></div>
+  <div class="seq" id="digSeq"></div>
+  <div class="btnrow"><button class="btn sm" id="digChk" type="button">تحقّق</button><button class="btn sm ghost" id="digRst" type="button">أعد</button></div>
+  <div class="fb" id="digFb"></div>
+  <div id="digQ"></div>
+  <div class="chk"><div class="h">✔ أتحقّق: ما أهمّية الجهاز الهضمي؟</div><div id="chk7"></div></div>
+  <div class="note">🔍 <b>أبحث</b> <span class="book">ص 22</span>: أبحث في مصادر المعرفة المتاحة عن أنواع الهضم التي تحدث داخل الجهاز الهضمي، وأبيّن أبرز الفروق في ما بينها، وأناقش زملائي/زميلاتي في الصف في ما توصّلت إليه. ⚡ <b>نشاط سريع</b> (دليل المعلم): أبني نموذجًا لجهاز الإخراج من موادّ وأدوات موجودة في البيئة.</div>
+</section>
+
+<section class="sec" id="b7">
+  <h2><span class="num">7</span>أجهزة الجسم تعمل معًا <span class="en">Body Systems Work Together</span> <span class="book">ص 23</span></h2>
+  <p>درست سابقًا أن الجهاز يتكوّن من مجموعة من أعضاء تؤدّي معًا وظيفة عامّة؛ ونظرًا إلى أن لكلّ عضو وظيفة متخصّصة داخل الجهاز الواحد، فإنّ بعض الأعضاء تُعدّ جزءًا من أجهزة عدّة في وقت واحد، فالقلب مثلًا عضو في جهاز الدوران، وهو جزء من الجهاز العضلي أيضًا، وكذلك البنكرياس عضو في جهاز الغدد الصمّ، وغدّة ملحقة بالجهاز الهضمي.</p>
+  <p>وتؤدّي بعض أعضاء الجسم أدوارًا تساعد من خلالها أجهزة عدّة على إتمام وظائفها بهدف تلبية احتياجات خلايا الجسم؛ فمثلًا عند ممارسة الرياضة، تحتاج خلايا العضلات التي تُنتج الطاقة بعملية التنفّس الخلوي إلى الأكسجين وسكّر الغلوكوز، ويُصدر الجهاز العصبي سيالات عصبية إلى أجهزة الجسم المختلفة، فتؤدّي أعضاء الجهاز الهضمي بدءًا من الفم وصولًا إلى المعدة والأمعاء الدقيقة والغليظة، دورها في هضم الموادّ الغذائية وامتصاصها، وتعمل أعضاء الجهاز التنفّسي، مثل الأنف والرئتين، على تبادل الغازات للحصول على الأكسجين، والتخلّص من ثاني أكسيد الكربون. ويؤدّي جهاز الدوران دوره؛ إذ يضخّ القلب الدم المحمّل بالغذاء والأكسجين إلى أجزاء الجسم المختلفة بما فيها العضلات.</p>
+  <h3>🔬 مختبر: من يعمل حين تُسدّد الكرة؟</h3>
+  <p class="mini">انقر كل جهاز لترى دوره في هذه اللحظة. لاحظ أنها كلّها تعمل معًا.</p>
+  <div class="chips" id="sysP"></div>
+  <div class="note" id="sysT">اختر جهازًا.</div>
+  <div class="chk"><div class="h">✔ أتحقّق: أعطي مثالًا على عضو يؤدّي أكثر من وظيفة في آنٍ واحد.</div><div id="chk8"></div></div>
+  <div class="chk"><div class="h">🤔 أفكّر <span class="book">ص 23</span>: لماذا تتوقّف أجهزة الجسم المختلفة عن العمل إذا توقّفت عضلة القلب عن الانقباض والانبساط؟</div><div id="think3"></div></div>
+  <div class="note">🔍 <b>أبحث</b> <span class="book">ص 23</span>: أبحث في مصادر المعرفة المتاحة عن المشكلات الصحّية التي يتعرّض لها أحد أجهزة الجسم، وكيفية تأثيرها في أنشطة الجسم كلّه، وأصمّم مقطع فيديو أعرضه على زملائي/زميلاتي في الصف. 🎫 <b>بطاقة الخروج</b> (دليل المعلم): كيف تتكامل أجهزة الجسم معًا؟</div>
+</section>
+
+<section class="sec" id="ws">
+  <h2><span class="num">8</span>ورقة العمل (1): التكامل بين أجهزة الجسم المختلفة <span class="book">دليل المعلم · ملحق A2</span></h2>
+  <p>في ضوء دراستي التكامل بين أجهزة الجسم المختلفة، وبالاستعانة بالشكلين الآتيين، أجيب عن الأسئلة التي تليهما:</p>
+  <svg id="wsFig" viewBox="0 0 440 200" class="svgbox" style="max-width:520px"></svg>
+  <div id="w1"></div>
+</section>
+
+<section class="sec" id="b8">
+  <h2><span class="num">9</span>مراجعة الدرس <span class="book">ص 24</span></h2>
+  <div id="r1"></div>
+  <h3>7. أستخدم الأرقام: أحسب أعداد نبضات قلبي خلال <bdi>(30 s)</bdi>، وأحسب معدّل النبض في الدقيقة الواحدة.</h3>
+  <div class="lab">
+    <p class="mini">ضع إصبعيك (السبّابة والوسطى) على جانب الرسغ من جهة الإبهام، أو على جانب الرقبة. اضغط «ابدأ» وعُدّ النبضات حتى ينتهي العدّاد.</p>
+    <div class="calc"><button class="btn sm" id="pGo" type="button">⏱ ابدأ <bdi>30 s</bdi></button><b class="big" id="pClock"><bdi>30</bdi></b></div>
+    <div class="calc">عدد النبضات في <bdi>30 s</bdi>: <input id="pN" type="number" min="10" max="120" inputmode="numeric"><button class="btn sm" id="pCalc" type="button">احسب المعدّل</button></div>
+    <div class="readout"><div class="m">معدّل النبض: <b id="pOut">—</b></div></div>
+  </div>
+  <div id="r7"></div>
+  <div id="r8"></div>
+  <div class="note" style="background:#fff5f2;border-color:#f3cfc3"><b>🔬 تطبيق العلوم <span class="book">ص 24</span>:</b> تشير الدراسات المتخصّصة إلى أن عدد العصبونات المكوّنة لدماغ الإنسان يتجاوز <bdi>100</bdi> مليار، والدماغ مسؤول عن قدرات الإنسان المختلفة في التعلّم، والتفكير، واكتساب اللغة، والتذكّر على سبيل المثال. أبحث في مصادر المعرفة المتاحة عن أجزاء الدماغ المختلفة، ودور كلٍّ منها في هذه العمليات، وأُعدّ فيلمًا قصيرًا أعرضه على زملائي/زميلاتي في الصف.
+  <div class="elite" style="margin-top:8px"><b>⭐ ملاحظة دقيقة:</b> يذكر دليل المعلم (معلومة إضافية ص 10) أن عدد الخلايا العصبية في الدماغ يصل إلى نحو <bdi>86</bdi> مليار خليّة وفق الدراسات العالمية. وهذا هو الرقم الذي توصّلت إليه دراسة حديثة (2009م) عدّت الخلايا فعلًا، بينما كان الرقم <bdi>100</bdi> مليار تقديرًا قديمًا شائعًا. وقد يتجاوز العدد <bdi>100</bdi> مليار إذا حُسبت <b>الخلايا الدبقية</b> (الخلايا المساندة للعصبونات) معها.</div><div id="appQ"></div></div>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="terms">
+    <div class="term"><b>الجهاز العصبي المركزي</b> <span class="en">Central Nervous System</span>: يتكوّن من الدماغ والحبل الشوكي.</div>
+    <div class="term"><b>الجهاز العصبي الطرفي</b> <span class="en">Peripheral Nervous System</span>: يتكوّن من الأعصاب التي تنقل المعلومات من الجهاز العصبي المركزي وإليه.</div>
+    <div class="term"><b>العصبون</b> <span class="en">Neuron</span>: الخليّة العصبية، وحدة التركيب الأساسية للجهاز العصبي.</div>
+    <div class="term"><b>السيالات العصبية</b> <span class="en">Nerve Impulses</span>: رسائل تحمل معلومات، تنتقل باتّجاه واحد من عصبون إلى آخر.</div>
+    <div class="term"><b>المستقبلات الحسّية</b> <span class="en">Sensory Receptors</span>: عصبونات مسؤولة عن استقبال المنبّهات الخارجية وتحويلها إلى سيالات عصبية.</div>
+    <div class="term"><b>الغدّة</b> <span class="en">Gland</span>: تحوي خلايا متخصّصة بإفراز موادّ كيميائية تؤدّي وظائف محدّدة في الجسم.</div>
+    <div class="term"><b>الهرمونات</b> <span class="en">Hormones</span>: إفرازات الغدد الصمّ، موادّ كيميائية تنظّم وظائف أعضاء الجسم وتحافظ على اتّزانه الداخلي، وتنتقل عبر الدم إلى الخلايا الهدف.</div>
+    <div class="term"><b>الجهاز الهيكلي</b> <span class="en">Skeletal System</span>: يتكوّن من العظام وأنسجة أخرى أقلّ صلابة؛ يدعم الجسم ويحمي أعضاءه وينتج خلايا الدم.</div>
+    <div class="term"><b>العضلات</b> <span class="en">Muscles</span>: أنسجة متخصّصة تتكوّن من البروتينات بشكل رئيس، تسمح بانقباضها وانبساطها.</div>
+  </div>
+  <div class="note">🩺 <b>المهارات الحياتية: الوعي الصحّي</b> <span class="book">دليل المعلم ص 12</span>: من المهارات الحياتية الأساسية زيادة ثقافة الإنسان الصحّية حول الوقاية من الأمراض. أُعدّ مع زملائي/زميلاتي إعلانًا لعرضه على لوحة حائط تتضمّن سلوكات تساعد على الوقاية من مرض الزهايمر، والابتعاد عن الأسباب المحتملة للإصابة به.</div>
+
+  <div class="ech" data-key="g8-1" data-grade="الثامن">
+    <div class="ech-q">
+      <p>في فحص طبّي يُسمّى «دراسة التوصيل العصبي»، يُنبَّه عصب الذراع بنبضة كهربائية صغيرة عند الرسغ، ثم عند المرفق، ويُقاس الزمن حتى تنقبض عضلة في راحة اليد. كان الزمن <bdi>3.4 ms</bdi> عند التنبيه من الرسغ، و<bdi>7.4 ms</bdi> عند التنبيه من المرفق، والمسافة بين نقطتَي التنبيه <bdi>24 cm</bdi>. (<bdi>1 ms = 0.001 s</bdi>)</p>
+      <p class="qp"><b>(أ)</b> احسب سرعة انتقال السيال العصبي في هذا العصب بوحدة <bdi>m/s</bdi>. ثم فسّر: لماذا لا يصحّ حساب السرعة بقسمة المسافة من الرسغ إلى العضلة على <bdi>3.4 ms</bdi> وحدها؟</p>
+      <p class="qp"><b>(ب)</b> داس شخص على مسمار. المسافة من القدم إلى الحبل الشوكي <bdi>1.0 m</bdi>، ومن الحبل الشوكي إلى الدماغ <bdi>0.5 m</bdi>. تنقل الإشارةَ نوعان من الألياف: ألياف مغلّفة بالميلين سرعتها <bdi>60 m/s</bdi> (إحساس الوخز الحادّ)، وألياف غير مغلّفة سرعتها <bdi>1 m/s</bdi> (الألم الحارق). احسب زمن وصول كلٍّ منهما إلى الدماغ، وفسّر لماذا يشعر الإنسان بألمين منفصلين بينهما فاصل زمني.</p>
+      <p class="qp"><b>(ج)</b> يسحب الشخص قدمه تلقائيًّا قبل أن «يُدرك» الألم ويفكّر فيه. استخدم أرقامك ومعرفتك بأجزاء الجهاز العصبي لتفسير كيف يمكن ذلك.</p>
+      <p class="qp"><b>(د)</b> في الموقف نفسه تُفرز الغدّة الكظرية هرمون الأدرينالين في الدم، والدم يحتاج إلى نحو <bdi>60 s</bdi> ليُكمل دورة كاملة في الجسم. قارن بين الاستجابتين العصبية والهرمونية من حيث السرعة ومدّة التأثير، واستنتج لماذا يحتاج الجسم إلى الجهازين معًا.</p>
+    </div>
+  </div>
+  <div class="nextnav">
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D8%B3%D8%AA%D9%83%D8%B4%D8%A7%D9%81%D9%8A%20-%20%D9%86%D9%85%D8%B0%D8%AC%D8%A9%20%D8%B9%D9%85%D9%84%20%D8%A7%D9%84%D9%82%D9%84%D8%A8.html"><small>أستكشف</small><b>نمذجة عمل القلب</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D8%AE%D8%AF%D8%A7%D8%B9%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A.html"><small>تجربة الدرس</small><b>الخداع البصري</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر العلوم</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='/interactive-lessons/'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+/* مهام إضافية (موازن معادلات، سلّم ترتيب...) تُحسب بالعدّاد */
+LX.addTask=function(){total++;upd();}; LX.scored=function(){got++;upd();};
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+
+/* 🏆 تحدّي النخبة: السؤال بالصفحة، والإجابة بتروح لشيت خاص (الإجابة النموذجية مش موجودة هون أبدًا) */
+LX.echURL='https://script.google.com/macros/s/AKfycby_iQioW9zjI9Vx9KlTgKqRunjJ0JhaPG5vCS72Gj248NyVoiO-IhiGc2QA8srl7mj9zw/exec';
+function ech(){
+  $$('.ech[data-key]').forEach(box=>{ if(box.dataset.ready) return; box.dataset.ready=1;
+    const key=box.dataset.key, g=box.dataset.grade||'';
+    const grades=['السابع','الثامن','التاسع','العاشر'];
+    box.insertAdjacentHTML('afterbegin','<div class="ech-h"><span class="cup">🏆</span><div><b>تحدّي النخبة</b><small>سؤال واحد صعب لطلبة التميّز من معلومات هذا الدرس. فكّر جيدًا واكتب إجابة كاملة مع التعليل والحسابات. الإجابة لا تظهر هنا؛ تصل إلى معلّمك ليراجعها.</small></div></div>');
+    box.insertAdjacentHTML('beforeend','<form class="ech-f" novalidate>'+
+      '<label class="full">إجابتي<textarea name="ans" maxlength="3000" placeholder="اكتب إجابتك هنا بالتفصيل: (أ) ... (ب) ... (ج) ..."></textarea></label>'+
+      '<label class="full">الاسم الثلاثي<input name="nm" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد العمري"></label>'+
+      '<label>الصف<select name="gr">'+grades.map(x=>'<option'+(x===g?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
+      '<label>الشعبة<select name="sc"><option value="">اختر الشعبة</option>'+['أ','ب','ج'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
+      '<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+      '<div class="full ech-ok" hidden></div><div class="full"><button class="btn ech-send" type="submit">أرسل إجابتي</button><div class="ech-msg" aria-live="polite"></div><div class="ech-note">تُرسَل إجابتك مع اسمك وصفّك وشعبتك إلى معلّمك فقط، ولا تظهر لأحد على الموقع.</div></div></form>');
+    const f=$('form',box), msg=$('.ech-msg',box), btn=$('.ech-send',box);
+    const say=(t,ok)=>{msg.className='ech-msg '+(ok?'ok':'no'); msg.textContent=t;};
+    f.addEventListener('input',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.addEventListener('change',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.onsubmit=e=>{ e.preventDefault();
+      const ans=f.ans.value.trim(), sc=f.sc.value, gr=f.gr.value;
+      const nm=f.nm.value.replace(/[\u064B-\u0652\u0640]/g,'').trim().replace(/\s+/g,' ');
+      if(f.web.value) return;
+      if(ans.length<20){ say('اكتب إجابة أكمل قبل الإرسال.'); f.ans.focus(); return; }
+      if(!/^[\u0621-\u064A ]+$/.test(nm)){ say('اكتب اسمك بالحروف العربية فقط، بدون أرقام أو رموز أو حروف إنجليزية.'); f.nm.focus(); return; }
+      const parts=nm.split(' ');
+      if(parts.length<3){ say('اكتب اسمك الثلاثي كاملًا: اسمك، ثم اسم أبيك، ثم اسم العائلة.'); f.nm.focus(); return; }
+      if(parts.some(w=>w.length<2)){ say('كل جزء من الاسم يجب أن يكون حرفين أو أكثر. تأكّد من كتابة اسمك صحيحًا.'); f.nm.focus(); return; }
+      if(!sc){ say('اختر شعبتك من القائمة.'); f.sc.focus(); return; }
+      f.nm.value=nm;
+      if(!f.dataset.ok){ const ok=$('.ech-ok',f);
+        ok.innerHTML='<b>تأكّد من بياناتك قبل الإرسال:</b><div>الاسم: <b class="v1"></b></div><div>الصف: <b class="v2"></b> · الشعبة: <b class="v3"></b></div><div class="btnrow"><button type="button" class="btn sm ech-yes">نعم، بياناتي صحيحة، أرسل</button><button type="button" class="btn sm ghost ech-no">لا، سأعدّلها</button></div>';
+        $('.v1',ok).textContent=nm; $('.v2',ok).textContent=gr; $('.v3',ok).textContent=sc; ok.hidden=false; msg.className='ech-msg'; msg.textContent=''; btn.hidden=true;
+        $('.ech-yes',ok).onclick=()=>{ f.dataset.ok=1; ok.hidden=true; btn.hidden=false; f.requestSubmit?f.requestSubmit():btn.click(); };
+        $('.ech-no',ok).onclick=()=>{ ok.hidden=true; btn.hidden=false; f.nm.focus(); };
+        ok.scrollIntoView({block:'nearest'}); return; }
+      delete f.dataset.ok;
+      let last=0; try{ last=+(sessionStorage.getItem('ech_t_'+key)||0); }catch(_){}
+      if(Date.now()-last<30000){ say('انتظر قليلًا قبل إرسال إجابة أخرى.'); return; }
+      if(navigator.onLine===false){ say('لا يوجد اتصال بالإنترنت. اتصل ثم أعد الإرسال (إجابتك ما زالت مكتوبة).'); return; }
+      btn.disabled=true; btn.textContent='جارٍ الإرسال...';
+      const d={ev:'elite',key:key,title:document.title.split('|')[0].trim(),url:/^https?:/.test(location.protocol)?location.href.split('#')[0]:'',name:nm,grade:gr,section:sc,answer:ans};
+      fetch(LX.echURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+        .then(()=>{ try{sessionStorage.setItem('ech_t_'+key,Date.now());}catch(_){}
+          say('✅ وصلت إجابتك يا '+nm.split(' ')[0]+'. سيراجعها معلّمك. يمكنك تعديلها وإرسالها من جديد، وتُعتمد آخر إجابة.',true);
+          btn.disabled=false; btn.textContent='أرسل إجابة معدّلة'; })
+        .catch(()=>{ say('تعذّر الإرسال. تأكّد من الاتصال بالإنترنت ثم حاول مرة أخرى.'); btn.disabled=false; btn.textContent='أرسل إجابتي'; });
+    };
+  });
+}
+/* رابط لقسم داخل جزء مخفي (مثل ...#b4): افتح الجزء ثم انزل للقسم */
+function deepLink(){ let h=''; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(_){ return; }
+  if(!h||/^p\d$/.test(h)) return; const el=document.getElementById(h); if(!el) return;
+  const p=el.closest('.part'); if(p && !p.classList.contains('on')){ const b=document.querySelector('.parttabs button[data-p="'+p.id+'"]'); if(b) b.click(); }
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),400); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ech); else ech();
+addEventListener('load',deepLink);
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2') showPart('p2');
+function chips(sel,cb){ $$(sel+' .chip').forEach(c=>c.onclick=()=>{ $$(sel+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v); }); }
+const f1=(x,d=1)=>(+x).toFixed(d);
+
+/* ---------- poll ---------- */
+$$('#poll .chip').forEach(c=>c.onclick=()=>{ $$('#poll .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); const f=$('#pollfb'); f.className='fb show '+(c.dataset.v==='b'?'ok':'no'); f.innerHTML=c.dataset.v==='b'?'<b>أحسنت.</b> يؤدّي كل جزء من أجزاء الجسم وظيفة محدّدة تساعد الأجزاء الأخرى على إتمام وظائفها (دليل المعلم)، تمامًا كلاعبي الفريق. في الصورة: الدماغ يرى الكرة ويقرّر، والأعصاب تنقل الأوامر، والعضلات والعظام تتحرّك، والقلب والرئتان تزوّد العضلات بالأكسجين.':'فكّر مرّة أخرى: هل يستطيع جهاز واحد أن يُسدّد الكرة وحده؟ تذكّر الفريق في الصورة.'; });
+
+/* ---------- nervous system map ---------- */
+function body(fill){ return '<g transform="translate(0 14)"><ellipse cx="150" cy="40" rx="26" ry="30" fill="'+fill+'"/><rect x="140" y="64" width="20" height="28" fill="'+fill+'"/><path d="M128 88 q22 10 44 0 l34 14 q10 6 12 18 l10 96 q2 10 -8 10 q-8 0 -9 -9 l-12 -80 l-4 70 l8 140 q1 10 -10 10 q-10 0 -11 -9 l-12 -120 l-12 120 q-1 9 -11 9 q-11 0 -10 -10 l8 -140 l-4 -70 l-12 80 q-1 9 -9 9 q-10 0 -8 -10 l10 -96 q2 -12 12 -18 Z" fill="'+fill+'"/></g>'; }
+function drawNS(sel){ const on=k=>sel==='all'||sel===k; let s='<rect width="300" height="400" fill="#fbfcfe"/>'+body('#f3e2d6')+'<g transform="translate(0 14)">';
+  const nv=on('nerves')?'#e8a400':'#d8c3a8', nw=on('nerves')?2.6:1.4;
+  const N=[ 'M150 110 L210 118 L226 214','M150 110 L90 118 L74 214','M150 150 L196 160','M150 150 L104 160','M150 200 L190 206','M150 200 L110 206','M150 228 L170 300 L176 362','M150 228 L130 300 L124 362','M210 118 L232 200','M90 118 L68 200','M150 240 L186 330','M150 240 L114 330'];
+  N.forEach(d=>s+='<path d="'+d+'" stroke="'+nv+'" stroke-width="'+nw+'" fill="none" stroke-linecap="round"/>');
+  s+='<rect x="146" y="76" width="8" height="160" rx="4" fill="'+(on('cord')?'#e0533d':'#e8b6a8')+'"/>';
+  s+='<ellipse cx="150" cy="40" rx="22" ry="20" fill="'+(on('brain')?'#e86aa6':'#f0c6d8')+'"/><path d="M134 34 q8 -8 16 0 q8 -8 16 0 M136 44 q7 -6 14 0 q7 -6 14 0" stroke="#fff" stroke-width="1.5" fill="none"/>';
+  if(on('brain')) s+='<text x="182" y="30" font-size="12" fill="#b0306a">الدماغ</text>';
+  if(on('cord')) s+='<text x="158" y="132" font-size="12" fill="#b03322">الحبل الشوكي</text>';
+  if(on('nerves')) s+='<text x="236" y="190" font-size="12" fill="#9a6b00">الأعصاب</text>';
+  $('#ns').innerHTML=s+'</g>'; }
+const NS={brain:['الجهاز العصبي المركزي','<b>الدماغ:</b> العضو المتحكّم في أنشطة الجسم كافّة، والمسؤول عن إدراك المعلومات ومعالجتها، وإصدار الأوامر للاستجابة لها. تحميه عظام الجمجمة.'],
+ cord:['الجهاز العصبي المركزي','<b>الحبل الشوكي:</b> جزء من الجهاز العصبي المركزي، تتفرّع منه أعصاب تصل إلى أجزاء مختلفة من الجسم. يمرّ داخل العمود الفقري الذي يحميه.'],
+ nerves:['الجهاز العصبي الطرفي','<b>الأعصاب:</b> تراكيب دقيقة مسؤولة عن نقل الإشارات (المعلومات) بين الجهاز العصبي المركزي والأعضاء المختلفة.'],
+ all:['المركزي + الطرفي','يتكوّن الجهاز العصبي من جزأين: <b>المركزي</b> (الدماغ والحبل الشوكي)، و<b>الطرفي</b> (الأعصاب). <br>⭐ <b>الشبه</b> بين الدماغ والحبل الشوكي: كلاهما يكوّن الجهاز العصبي المركزي. <b>الاختلاف:</b> الدماغ يتحكّم في أنشطة الجسم وهو المسؤول عن إدراك المعلومات ومعالجتها وإصدار الأوامر، أمّا الحبل الشوكي فتتفرّع منه أعصاب تصل إلى أجزاء الجسم (دليل المعلم).']};
+chips('#nsPick',v=>{ drawNS(v); $('#nsPart').textContent=NS[v][0]; $('#nsTxt').innerHTML=NS[v][1]; }); drawNS('');
+LX.sorter('#nsSort',{title:'صنّف الأجزاء الآتية إلى قسمَي الجهاز العصبي:',bins:[{id:'c',label:'🧠 الجهاز العصبي المركزي',color:'#c0306a'},{id:'p',label:'〰 الجهاز العصبي الطرفي',color:'#9a6b00'}],
+ items:[{t:'الدماغ',bin:'c'},{t:'الحبل الشوكي',bin:'c'},{t:'أعصاب الذراع',bin:'p'},{t:'أعصاب الساق',bin:'p'},{t:'العصب السمعي',bin:'p'},{t:'أعصاب الجلد',bin:'p'}],why:'المركزي: الدماغ والحبل الشوكي فقط. وكلّ الأعصاب التي تنقل المعلومات منهما وإليهما طرفية.'});
+LX.quiz('#chk1',[{q:'ما أهمّية الجهاز العصبي؟',o:['يضبط عمل أجهزة الجسم جميعها، ويتحكّم في وظائف أعضاء كلٍّ منها','ينقل الأكسجين إلى خلايا الجسم','يهضم الطعام ويحوّله إلى موادّ بسيطة','يُفرز الهرمونات في الدم مباشرة'],a:0,lvl:1,why:'يضبط الجهاز العصبي عمل أجهزة الجسم جميعها، ويتحكّم في وظائف أعضاء كلٍّ منها (دليل المعلم).'},
+ {q:'ما الفرق بين الحبل الشوكي والأعصاب؟',o:['الحبل الشوكي جزء من الجهاز العصبي المركزي، والأعصاب جزء من الطرفي','كلاهما من الجهاز العصبي المركزي','الأعصاب جزء من الدماغ','الحبل الشوكي جزء من الجهاز العصبي الطرفي'],a:0,lvl:2,why:'الحبل الشوكي جزء من الجهاز العصبي المركزي تتفرّع منه أعصاب، أمّا الأعصاب فهي جزء من الجهاز العصبي الطرفي، وهي تراكيب دقيقة تنقل الإشارات بين الجهاز العصبي المركزي والأعضاء المختلفة (دليل المعلم).'}]);
+
+/* ---------- neuron ---------- */
+let myelin=1, firing=false;
+function drawNeu(px){ let s='<rect width="440" height="200" fill="#fbfcfe"/>';
+  for(let i=0;i<7;i++){ const a=-1.2+i*0.4; const x2=70-Math.cos(a)*50, y2=100+Math.sin(a)*55; s+='<path d="M70 100 L'+x2.toFixed(0)+' '+y2.toFixed(0)+' l-12 '+(i%2?8:-8)+'" stroke="#e0a07a" stroke-width="4" fill="none" stroke-linecap="round"/>'; }
+  s+='<circle cx="70" cy="100" r="24" fill="#f2b48e" stroke="#d98a60" stroke-width="2"/><circle cx="70" cy="100" r="9" fill="#9b5ab3"/>';
+  s+='<rect x="92" y="96" width="270" height="8" rx="4" fill="#e0a07a"/>';
+  if(myelin){ for(let x=100;x<350;x+=42) s+='<rect x="'+x+'" y="89" width="36" height="22" rx="10" fill="#f6d9a8" stroke="#e2b46a"/>'; }
+  for(let i=0;i<5;i++){ const a=-0.8+i*0.4; s+='<path d="M362 100 L'+(362+Math.cos(a)*48).toFixed(0)+' '+(100+Math.sin(a)*48).toFixed(0)+'" stroke="#e0a07a" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="'+(362+Math.cos(a)*50).toFixed(0)+'" cy="'+(100+Math.sin(a)*50).toFixed(0)+'" r="4" fill="#d98a60"/>'; }
+  s+='<text x="30" y="30" font-size="12" fill="#555">زوائد شجيرية</text><text x="70" y="185" font-size="12" fill="#555" text-anchor="middle">جسم الخليّة</text><text x="190" y="80" font-size="12" fill="#555">المحور'+(myelin?' (مغلّف بالميلين)':'')+'</text><text x="350" y="170" font-size="12" fill="#555">النهايات</text>';
+  s+='<path d="M150 135 L290 135" stroke="#2f6fd6" stroke-width="2" marker-end="url(#ah)"/><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2f6fd6"/></marker></defs><text x="190" y="152" font-size="11" fill="#2f6fd6">اتّجاه انتقال السيال</text>';
+  if(px!=null) s+='<circle cx="'+px+'" cy="100" r="9" fill="#ffd400" stroke="#e08a00" stroke-width="2"><animate attributeName="r" values="7;11;7" dur="0.3s" repeatCount="indefinite"/></circle>';
+  $('#neu').innerHTML=s; }
+function nRead(){ const v=myelin?100:1; $('#nSpd').innerHTML='<bdi>'+v+' m/s</bdi>'+(myelin?' (تقريبًا)':''); $('#nT').innerHTML='<bdi>'+(1/v).toFixed(2)+' s</bdi>'; }
+chips('#myl',v=>{ myelin=+v; drawNeu(); nRead(); }); drawNeu(); nRead();
+$('#fire').onclick=()=>{ if(firing) return; firing=true; const pts=[]; if(myelin){ pts.push(40,70); for(let x=97;x<360;x+=42) pts.push(x); pts.push(362,400); } else { for(let x=40;x<=400;x+=4) pts.push(x); }
+  let i=0; const iv=setInterval(()=>{ drawNeu(pts[i]); i++; if(i>=pts.length){ clearInterval(iv); setTimeout(()=>{drawNeu(); firing=false;},300); } }, myelin?130:45); };
+LX.quiz('#neuQ',[{q:'وحدة التركيب الأساسية للجهاز العصبي هي:',o:['العصبون','الحبل الشوكي','الدماغ','العصب'],a:0,lvl:1,why:'تُعدّ الخليّة العصبية (العصبون) وحدة التركيب الأساسية للجهاز العصبي، وتشكّل معًا الأنسجة العصبية.'},
+ {q:'أتتبّع مسار سيال عصبي يحمل أمرًا من الدماغ إلى عضلة اللسان:',o:['من الدماغ ← عبر العصبونات من عصبون إلى آخر ← عضلة اللسان لتنفيذ الأمر','من عضلة اللسان ← الدماغ','من الدماغ ← الدم ← عضلة اللسان','ينتقل السيال في الاتّجاهين معًا'],a:0,lvl:2,why:'من الدماغ من عصبون إلى آخر وصولًا إلى عضلة اللسان لتنفيذ الأمر (دليل المعلم). والسيال ينتقل باتّجاه واحد.'},
+ {q:'⭐ طول عصب من الحبل الشوكي إلى إصبع القدم <bdi>1.2 m</bdi>، وسرعة السيال فيه <bdi>60 m/s</bdi>. كم يستغرق السيال ليصل؟',o:['<bdi>0.02 s</bdi>','<bdi>72 s</bdi>','<bdi>0.2 s</bdi>','<bdi>50 s</bdi>'],a:0,lvl:3,why:'الزمن = المسافة ÷ السرعة = <bdi>1.2 ÷ 60 = 0.02 s</bdi>، أي 20 جزءًا من الألف من الثانية.'}]);
+
+/* ---------- ruler reaction ---------- */
+const PXCM=11, R0=20; let rState='idle', rT0=0, rTimer=0, rRAF=0, trials=[];
+function drawRul(dropCm){ let s='<rect width="160" height="380" fill="#fbfcfe"/>'; const y0=R0+dropCm*PXCM;
+  s+='<rect x="60" y="'+y0+'" width="40" height="'+(30*PXCM)+'" fill="#ffe08a" stroke="#c99a00"/>';
+  for(let c=0;c<=30;c++){ const y=y0+(30-c)*PXCM; s+='<line x1="60" y1="'+y+'" x2="'+(c%5?70:78)+'" y2="'+y+'" stroke="#7a5b00"/>'; if(c%5===0) s+='<text x="82" y="'+(y+4)+'" font-size="10" fill="#7a5b00">'+c+'</text>'; }
+  const hy=R0+30*PXCM+4; s+='<path d="M30 '+hy+' q20 -10 28 0 M130 '+hy+' q-20 -10 -28 0" stroke="#c98b6b" stroke-width="10" fill="none" stroke-linecap="round"/><text x="10" y="'+(hy+28)+'" font-size="11" fill="#555">أصابعك عند الصفر</text>';
+  $('#rul').innerHTML=s; }
+drawRul(0);
+function rList(){ $('#rT').innerHTML=trials.length?trials.map((t,i)=>'<tr><td>'+(i+1)+'</td><td>'+(t.d===null?'سقطت!':'<bdi>'+f1(t.d)+'</bdi>')+'</td><td>'+(t.d===null?'—':'<bdi>'+t.t.toFixed(3)+'</bdi>')+'</td></tr>').join(''):'<tr><td colspan="3">لا توجد محاولات بعد</td></tr>';
+  const ok=trials.filter(t=>t.d!==null); $('#rAvg').innerHTML=ok.length?'<bdi>'+(ok.reduce((a,t)=>a+t.t,0)/ok.length).toFixed(3)+' s</bdi> (من '+ok.length+' محاولات)':'—'; }
+$('#rReady').onclick=()=>{ if(rState!=='idle') return; drawRul(0); rState='wait'; $('#rCatch').disabled=false; $('#rReady').disabled=true; clearTimeout(rTimer);
+  rTimer=setTimeout(()=>{ rState='fall'; rT0=performance.now(); (function fall(){ if(rState!=='fall') return; const t=(performance.now()-rT0)/1000; const d=0.5*9.8*t*t*100; if(d>30){ rState='idle'; drawRul(34); trials.push({d:null}); rList(); $('#rCatch').disabled=true; $('#rReady').disabled=false; LX.toast('سقطت المسطرة! زمن استجابتك أطول من <bdi>0.25 s</bdi>'); return; } drawRul(d); rRAF=requestAnimationFrame(fall); })(); }, 1200+Math.random()*2500); };
+function rCatch(){ if(rState==='wait'){ clearTimeout(rTimer); rState='idle'; $('#rCatch').disabled=true; $('#rReady').disabled=false; LX.toast('ضغطت قبل أن تسقط المسطرة! انتظر حتى تراها تتحرّك.'); return; }
+  if(rState!=='fall') return; cancelAnimationFrame(rRAF); const t=(performance.now()-rT0)/1000; const d=0.5*9.8*t*t*100; rState='idle'; drawRul(d); trials.push({d,t}); if(trials.length>8) trials.shift(); rList(); $('#rCatch').disabled=true; $('#rReady').disabled=false; }
+$('#rCatch').onclick=rCatch; addEventListener('keydown',e=>{ if(e.code==='Space'&&rState!=='idle'){ e.preventDefault(); rCatch(); } });
+LX.quiz('#rulQ',[{q:'⭐ أمسك طالب المسطرة بعد أن سقطت <bdi>20 cm</bdi>. باستخدام <bdi>t = √(2d ÷ g)</bdi>، كم زمن استجابته تقريبًا؟',o:['<bdi>0.20 s</bdi>','<bdi>2.0 s</bdi>','<bdi>0.04 s</bdi>','<bdi>20 s</bdi>'],a:0,lvl:3,why:'<bdi>t = √(2 × 0.20 ÷ 9.8) = √0.0408 ≈ 0.20 s</bdi>. انتبه: نحوّل <bdi>20 cm</bdi> إلى <bdi>0.20 m</bdi> أوّلًا.'},
+ {q:'⭐ أيّ الأجزاء الآتية <b>لا</b> يشترك في هذه الاستجابة؟',o:['الغدّة الدرقية','العين (المستقبلات الضوئية)','الدماغ','عضلات الأصابع الهيكلية'],a:0,lvl:2,why:'تنتقل الإشارة: العين ← العصب البصري ← الدماغ (يقرّر) ← الحبل الشوكي والأعصاب ← عضلات الأصابع. استجابة عصبية سريعة لا تحتاج إلى هرمونات.'},
+ {q:'⭐ لماذا يكرّر العلماء القياس عدّة مرّات ويأخذون المتوسّط؟',o:['لأن زمن الاستجابة يتغيّر قليلًا من محاولة إلى أخرى، فالمتوسّط أدقّ','لأن المحاولة الأولى دائمًا صحيحة','لأن المسطرة تتغيّر','لا داعي لذلك'],a:0,lvl:2,why:'تتأثّر كل محاولة بالانتباه والتوقّع والصدفة؛ لذا يقلّل المتوسّط من أثر الأخطاء العشوائية.'}]);
+
+/* ---------- flavour lab ---------- */
+const FOOD={apple:['موادّ حلوة وحمضية + موادّ عطرية','حلو وحامض قليلًا','نكهة التفّاح العطرية الواضحة','حلو وحامض قليلًا فقط؛ يصعب تمييزه عن البصل النيء أو البطاطا!'],
+ onion:['موادّ حلوة قليلًا + مركّبات كبريتية لاذعة','حلو قليلًا ومُرّ','نكهة البصل اللاذعة المميّزة','حلو قليلًا فقط؛ قد تخلطه بالتفّاح!'],
+ coffee:['موادّ مُرّة + مئات المركّبات العطرية','مُرّ','نكهة القهوة الغنية','مُرّ فقط؛ تختفي «القهوة» تقريبًا'],
+ lemon:['حمض الستريك + موادّ عطرية','حامض جدًّا','نكهة الليمون المنعشة','حامض جدًّا؛ الحموضة ما زالت واضحة لأنها تُدرك باللسان'],
+ choc:['سكّر + موادّ مُرّة + موادّ عطرية','حلو ومُرّ قليلًا','نكهة الكاكاو الغنية','حلو ومُرّ قليلًا فقط؛ كأنه سكّر بلا طعم شوكولاتة']};
+let fd='apple', ns='open';
+function flav(){ const F=FOOD[fd]; $('#fS').textContent=F[0]; $('#fR').innerHTML=ns==='open'?'براعم التذوّق + مستقبلات الشمّ':'براعم التذوّق فقط <span class="pill r">الشمّ معطّل</span>'; $('#fB').innerHTML=ns==='open'?F[2]+' ('+F[1]+')':F[3]; }
+chips('#food',v=>{fd=v;flav();}); chips('#nose',v=>{ns=v;flav();}); flav();
+LX.open('#chk2',[{q:'أوضّح كيفية حدوث عملية الشمّ.',lvl:1,a:'تذوب الموادّ الكيميائية التي أستنشقها في مخاط الأنف، فتصل إلى مستقبلاتها، وترتبط بها ليتكوّن سيال عصبي ينتقل إلى الدماغ لإدراك الروائح وتمييزها من بعضها بعضًا (دليل المعلم).'}]);
+LX.quiz('#chk2',[{q:'ما الفرق بين مستقبلات التذوّق ومستقبلات الشمّ؟',o:['مستقبلات التذوّق تستجيب للموادّ الكيميائية في الأطعمة الذائبة في اللعاب، ومستقبلات الشمّ تستجيب للموادّ الكيميائية الذائبة في مخاط الأنف','الأولى تستجيب للضوء والثانية للصوت','لا فرق بينهما','مستقبلات الشمّ في اللسان'],a:0,lvl:2,why:'كلاهما يستجيب لمنبّهات كيميائية؛ مستقبلات التذوّق لموادّ الأطعمة الذائبة في اللعاب، ومستقبلات الشمّ لموادّ تذوب في مخاط الأنف (دليل المعلم).'},
+ {q:'⭐ فقد مريض بالزكام القدرة على تمييز نكهة التفّاح من البصل، لكنه ما زال يُميّز طعم الليمون الحامض. التفسير الأدقّ:',o:['النكهة تعتمد على الشمّ والتذوّق معًا، أمّا الحموضة فتُدركها براعم التذوّق وحدها','الزكام يُتلف براعم التذوّق','الليمون له رائحة أقوى','الدماغ لا يستقبل سيالات من اللسان'],a:0,lvl:3,why:'التمييز بين التفّاح والبصل يعتمد أساسًا على الروائح (الشمّ)، أمّا «الحامض» فمذاق أساسي تُدركه براعم التذوّق.'}]);
+
+/* ---------- ear ---------- */
+const EAR=[['الصيوان','الأذن الخارجية: يُجمّع الصيوان الموجات الصوتية.',20,70],['القناة السمعية','الأذن الخارجية: تنقل الموجات الصوتية عبر القناة السمعية إلى طبلة الأذن.',70,170],['غشاء الطبلة','يهتزّ غشاء الطبلة بالموجات الصوتية، وينقل اهتزازه إلى العظيمات.',170,190],['العظيمات الثلاث (المطرقة والسندان والركاب)','الأذن الوسطى: تضخيم الموجات الصوتية من خلال العظيمات الثلاث، ونقلها إلى الأذن الداخلية.',190,250],['القوقعة','الأذن الداخلية: استقبال الموجات الصوتية من خلال المستقبلات الصوتية الموجودة في القوقعة، وتحويلها إلى سيالات عصبية.',255,335],['العصب السمعي','ينقل العصب السمعي السيالات العصبية إلى الدماغ.',335,430],['الدماغ','يُدرك الدماغ الصوت ويفسّره.',430,510]];
+let earI=-1;
+function drawEar(wx){ let s='<rect width="520" height="230" fill="#fbfcfe"/>';
+  if(earI>=0){ const e=EAR[earI]; s+='<rect x="'+e[2]+'" y="20" width="'+(e[3]-e[2])+'" height="170" rx="10" fill="#fff4d6" stroke="#e0a400" stroke-dasharray="5 4"/>'; }
+  s+='<path d="M60 40 q-45 10 -40 75 q5 65 50 75 q-15 -40 -8 -75 q8 -40 -2 -75z" fill="#f2b48e" stroke="#d98a60" stroke-width="2"/>';
+  s+='<rect x="60" y="100" width="112" height="30" fill="#f8d2bb" stroke="#d98a60"/>';
+  s+='<rect x="172" y="88" width="6" height="54" rx="3" fill="#e86a6a"/>';
+  s+='<path d="M178 112 l18 -12 l10 6 l14 -4 l16 8 l12 -2" stroke="#c9a36a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="196" cy="100" r="6" fill="#d8b47a"/><circle cx="220" cy="104" r="5" fill="#d8b47a"/><path d="M236 108 l14 -4 v18 l-14 -4z" fill="#d8b47a"/>';
+  s+='<path d="M296 116 m-28 0 a28 28 0 1 1 56 0 a22 22 0 1 1 -44 0 a16 16 0 1 1 32 0 a10 10 0 1 1 -20 0 a5 5 0 1 1 10 0" fill="none" stroke="#c9a33a" stroke-width="7"/>';
+  s+='<path d="M322 104 q40 -20 108 -10" stroke="#e0a400" stroke-width="5" fill="none"/>';
+  s+='<path d="M440 80 q30 -40 62 -10 q16 30 -8 52 q-30 16 -54 -4 q-12 -18 0 -38z" fill="#f0c6d8" stroke="#c0306a"/>';
+  [['الصيوان',40,210],['القناة السمعية',116,210],['الطبلة',175,165],['العظيمات',218,78],['القوقعة',296,170],['العصب السمعي',380,84],['الدماغ',472,140]].forEach(t=>s+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="11" text-anchor="middle" fill="#444">'+t[0]+'</text>');
+  s+='<text x="110" y="20" font-size="11" text-anchor="middle" fill="#2f6fd6">الأذن الخارجية (1)</text><text x="215" y="20" font-size="11" text-anchor="middle" fill="#2f6fd6">الوسطى (2)</text><text x="300" y="20" font-size="11" text-anchor="middle" fill="#2f6fd6">الداخلية (3)</text>';
+  if(wx!=null){ for(let k=0;k<3;k++) s+='<path d="M'+(wx-k*10)+' 98 q8 17 0 34" stroke="#2f6fd6" stroke-width="3" fill="none" opacity="'+(1-k*0.3)+'"/>'; }
+  $('#ear').innerHTML=s; }
+function earShow(){ const e=EAR[earI]; $('#earPart').textContent=(earI+1)+' / '+EAR.length+': '+e[0]; $('#earTxt').innerHTML=e[1]; drawEar((e[2]+e[3])/2); }
+$('#earNext').onclick=()=>{ earI=Math.min(EAR.length-1,earI+1); earShow(); }; $('#earPrev').onclick=()=>{ earI=Math.max(0,earI-1); earShow(); };
+$('#earPlay').onclick=()=>{ let x=0; earI=-1; const iv=setInterval(()=>{ x+=6; drawEar(x); if(x>=500){ clearInterval(iv); drawEar(); } },25); };
+drawEar();
+LX.quiz('#earQ',[{q:'الجزء الذي يحوّل الموجات الصوتية إلى سيالات عصبية:',o:['المستقبلات الصوتية في القوقعة','غشاء الطبلة','الصيوان','العظيمات الثلاث'],a:0,lvl:1,why:'الأذن الداخلية: المستقبلات الصوتية في القوقعة تحوّل الموجات إلى سيالات عصبية ينقلها العصب السمعي إلى الدماغ.'},
+ {q:'الترتيب الصحيح لانتقال الصوت:',o:['الصيوان ← القناة السمعية ← الطبلة ← العظيمات ← القوقعة ← العصب السمعي ← الدماغ','الطبلة ← الصيوان ← القوقعة ← العظيمات ← الدماغ','القوقعة ← العظيمات ← الطبلة ← الصيوان','الصيوان ← القوقعة ← الطبلة ← العصب السمعي'],a:0,lvl:2,why:'الأذن الخارجية (تجميع) ← الوسطى (تضخيم) ← الداخلية (تحويل إلى سيالات) ← الدماغ (إدراك وتفسير).'},
+ {q:'⭐ باستخدام أرقام الإثراء: بكم مرّة تقريبًا يزداد ضغط الصوت عند النافذة البيضية مقارنة بغشاء الطبلة؟ (<bdi>55 ÷ 3.2</bdi> ثم × <bdi>1.3</bdi>)',o:['نحو <bdi>22</bdi> مرّة','نحو <bdi>2</bdi> مرّة','نحو <bdi>200</bdi> مرّة','لا يتغيّر'],a:0,lvl:3,why:'<bdi>55 ÷ 3.2 ≈ 17</bdi>، ثم <bdi>17 × 1.3 ≈ 22</bdi>. هذا التضخيم ضروري لأن الصوت ينتقل من الهواء إلى سائل داخل القوقعة، والسائل يقاوم الحركة أكثر من الهواء.'}]);
+
+/* ---------- eye ---------- */
+function eyeUpd(){ const lx=+$('#lx').value, dv=+$('#dist').value; const pd=8-6*(lx/100); const dist=0.25*Math.pow(24,dv/100);
+  $('#lxV').textContent=lx<25?'خافتة (غرفة مظلمة)':(lx<60?'متوسّطة':(lx<85?'قويّة':'قويّة جدًّا (شمس)'));
+  $('#dV').innerHTML=dist<1?Math.round(dist*100)+' cm':f1(dist)+' m';
+  $('#pupV').innerHTML='<bdi>'+f1(pd)+' mm</bdi>'; $('#pupA').innerHTML='<bdi>'+f1((pd/2)*(pd/2),1)+'×</bdi> مقارنة ببؤبؤ قطره <bdi>2 mm</bdi>';
+  const th=Math.max(0,Math.min(1,(1.2-Math.log10(dist*4))/1.4)); $('#lensV').textContent=th>0.6?'أكثر تحدّبًا (سميكة) لرؤية الأجسام القريبة':(th>0.25?'متوسّطة التحدّب':'أقلّ تحدّبًا (رقيقة) لرؤية الأجسام البعيدة');
+  const cx=270,cy=115,R=88; const gap=pd*5; const lrx=9+th*10; const lx0=200;
+  let s='<rect width="440" height="230" fill="'+LX.mix('#2c3442','#fffbe8',lx/100)+'"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#fff" stroke="#c9b9a6" stroke-width="3"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(R-6)+'" fill="none" stroke="#e86a6a" stroke-width="5" stroke-dasharray="2 0" opacity=".6"/>';
+  s+='<path d="M'+(cx-R+10)+' '+(cy-48)+' q-30 48 0 96" fill="#dff1fb" stroke="#7fb6d6" stroke-width="2"/>';
+  s+='<rect x="'+(lx0-12)+'" y="'+(cy-60)+'" width="6" height="'+(60-gap/2)+'" fill="#6b8f3a"/><rect x="'+(lx0-12)+'" y="'+(cy+gap/2)+'" width="6" height="'+(60-gap/2)+'" fill="#6b8f3a"/>';
+  s+='<ellipse cx="'+(lx0+10)+'" cy="'+cy+'" rx="'+lrx+'" ry="36" fill="#cfe6ff" stroke="#5d8fc4" stroke-width="2"/>';
+  s+='<path d="M'+(lx0+10)+' '+(cy-38)+' l0 -18 M'+(lx0+10)+' '+(cy+38)+' l0 18" stroke="#b08a6a" stroke-width="6"/>';
+  s+='<path d="M'+(cx+R-4)+' '+cy+' L430 '+(cy+30)+'" stroke="#e0a400" stroke-width="7"/>';
+  const ry=Math.min(30,gap/2); const op=0.3+0.7*(pd/8);
+  [-ry,0,ry].forEach(o=>{ s+='<path d="M10 '+(cy+o*(dist<1?2.4:1))+' L'+(lx0+10)+' '+(cy+o)+' L'+(cx+R-6)+' '+cy+'" stroke="#ffb000" stroke-width="2" fill="none" opacity="'+op.toFixed(2)+'"/>'; });
+  s+='<circle cx="'+(cx+R-6)+'" cy="'+cy+'" r="4" fill="#e0533d"/>';
+  [['القرنية',lx0-48,cy+82],['القزحية',lx0-42,cy-66],['العدسة',lx0+10,cy+62],['الجسم الهدبي',lx0+48,cy-66],['الشبكية',cx+50,cy-80],['العصب البصري',395,cy+52]].forEach(t=>s+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="11" text-anchor="middle" fill="'+(lx>60?'#333':'#eee')+'">'+t[0]+'</text>');
+  s+='<g transform="translate(40 170)"><circle r="28" fill="#fff"/><circle r="20" fill="#6b8f3a"/><circle r="'+(pd*2.4)+'" fill="#111"/><text y="44" font-size="10" text-anchor="middle" fill="'+(lx>60?'#333':'#eee')+'">من الأمام</text></g>';
+  $('#eye').innerHTML=s; }
+$('#lx').oninput=eyeUpd; $('#dist').oninput=eyeUpd; eyeUpd();
+LX.quiz('#eyeQ',[{q:'خرجتَ من غرفة مظلمة إلى ضوء الشمس. ماذا يحدث للبؤبؤ؟ ولماذا؟',o:['يضيق، لتقليل كمية الضوء الداخلة إلى العين وحماية الشبكية','يتّسع، لإدخال ضوء أكثر','لا يتغيّر','تتغيّر القرنية بدلًا منه'],a:0,lvl:2,why:'تتحكّم القزحية في حجم البؤبؤ: يضيق في الضوء الساطع، ويتّسع في الظلام.'},
+ {q:'⭐ اتّسع البؤبؤ من <bdi>2 mm</bdi> إلى <bdi>8 mm</bdi>. بكم مرّة تزداد مساحته (أي كمية الضوء الداخلة)؟',o:['<bdi>16</bdi> مرّة','<bdi>4</bdi> مرّات','<bdi>8</bdi> مرّات','<bdi>6</bdi> مرّات'],a:0,lvl:3,why:'المساحة تتناسب مع مربّع القطر: <bdi>(8 ÷ 2)² = 4² = 16</bdi>. لذا تكفي القزحية لتعديل الضوء الداخل بمقدار كبير.'},
+ {q:'وظيفة الجسم الهدبي:',o:['يغيّر شكل العدسة','يستقبل الضوء','يحدّد لون العين','ينقل السيالات إلى الدماغ'],a:0,lvl:1,why:'الجسم الهدبي يغيّر شكل العدسة لتجميع ضوء الأجسام القريبة والبعيدة على الشبكية.'}]);
+LX.quiz('#chk3',[{q:'ما الفرق بين القرنية والقزحية؟',o:['القرنية: الجزء الأمامي الشفّاف من العين، والقزحية: قرص عضلي ملوّن','القرنية: قرص ملوّن، والقزحية: الجزء الشفّاف','كلاهما يحوي المستقبلات الضوئية','القزحية هي البؤبؤ نفسه'],a:0,lvl:1,why:'القرنية: الجزء الأمامي الشفّاف للعين. القزحية: قرص عضلي ملوّن (دليل المعلم).'}]);
+
+/* ---------- two-point ---------- */
+const TP={tip:['رأس الإصبع',2.5],lip:['الشفة',5],palm:['راحة اليد',10],arm:['الساعد',38],back:['الظهر',42],calf:['ربلة الساق',47]}; let tpA='tip'; const tpMin={};
+function tpDraw(hit){ const d=+$('#tpD').value; $('#tpV').innerHTML=d+' mm'; const sc=4; let s='<rect width="360" height="220" fill="#fbfcfe"/><rect x="20" y="120" width="320" height="70" rx="18" fill="#f2c7a8"/>';
+  const thr=TP[tpA][1]; const n=Math.max(2,Math.round(300/(thr*sc*0.9)));
+  for(let i=0;i<n && i<80;i++){ const x=30+i*(300/n); s+='<circle cx="'+x.toFixed(1)+'" cy="150" r="'+Math.max(1.2,Math.min(10,thr*sc*0.32)).toFixed(1)+'" fill="#e6a07c" opacity=".55"/>'; }
+  const w=Math.min(300,d*sc); const x1=180-w/2,x2=180+w/2; s+='<path d="M180 20 L'+x1+' '+(hit?118:100)+' M180 20 L'+x2+' '+(hit?118:100)+'" stroke="#55606e" stroke-width="3"/><circle cx="180" cy="20" r="6" fill="#55606e"/>';
+  s+='<text x="180" y="210" font-size="11" text-anchor="middle" fill="#555">'+TP[tpA][0]+' (الدوائر: مناطق المستقبلات، مكبّرة)</text>'; if(w>=300) s+='<text x="180" y="60" font-size="11" text-anchor="middle" fill="#a33">المسافة أكبر من الرسم</text>';
+  $('#tp').innerHTML=s; }
+function tpTab(){ $('#tpT').innerHTML=Object.keys(TP).map(k=>'<tr><td>'+TP[k][0]+'</td><td>'+(tpMin[k]?'<bdi>'+tpMin[k]+' mm</bdi>':'—')+'</td></tr>').join(''); }
+chips('#tpA',v=>{tpA=v; $('#tpR').textContent='—'; tpDraw();}); $('#tpD').oninput=()=>{ $('#tpR').textContent='—'; tpDraw(); };
+$('#tpGo').onclick=()=>{ const d=+$('#tpD').value, thr=TP[tpA][1]; let two; if(d>=thr*1.15) two=true; else if(d<=thr*0.85) two=false; else two=Math.random()<0.5;
+  tpDraw(true); setTimeout(()=>tpDraw(false),500);
+  $('#tpR').innerHTML=two?'<span class="pill g">نقطتين ✌</span>':'<span class="pill y">نقطة واحدة ☝</span>'+(d>thr*0.85&&d<thr*1.15?' <span class="mini">(قريب من الحدّ: جرّب مرّة أخرى)</span>':'');
+  if(two&&(!tpMin[tpA]||d<tpMin[tpA])) tpMin[tpA]=d; tpTab(); };
+tpDraw(); tpTab();
+LX.open('#think1',[{q:'أيّ المستقبلات الحسّية الموجودة في الجلد يستخدمها الكفيف في القراءة بلغة برايل؟ ⭐ ولماذا يقرأ برأس إصبعه لا براحة يده؟',lvl:3,a:'المستقبلات الحسّية التي تستجيب للضغط (دليل المعلم).<br>⭐ المسافة بين نقاط برايل نحو <bdi>2.5 mm</bdi>، وهي قريبة من أصغر مسافة يميّزها رأس الإصبع (نحو <bdi>2 – 3 mm</bdi>) لأن مستقبلات الضغط فيه كثيفة جدًّا؛ أمّا راحة اليد فتحتاج إلى نحو <bdi>10 mm</bdi>، فتختلط النقاط عليها وتبدو نقطة واحدة.'}]);
+
+/* ---------- part1 summary ---------- */
+LX.quiz('#sum1',[{q:'يتكوّن الجهاز العصبي المركزي من:',o:['الدماغ والحبل الشوكي','الأعصاب فقط','الدماغ والأعصاب','الحبل الشوكي والأعصاب'],a:0,lvl:1,why:'المركزي: الدماغ والحبل الشوكي. الطرفي: الأعصاب.'},
+ {q:'منبّه <b>فيزيائي</b> من المنبّهات الآتية:',o:['الصوت','رائحة العطر','ملح الطعام','السكّر'],a:0,lvl:1,why:'قد تكون المنبّهات كيميائية مثل الروائح، أو فيزيائية مثل الصوت (والضوء والضغط والحرارة).'},
+ {q:'المستقبلات الضوئية توجد في:',o:['الشبكية','القرنية','القزحية','العدسة'],a:0,lvl:1,why:'الشبكية: الطبقة الداخلية التي تحوي المستقبلات الضوئية.'},
+ {q:'⭐ شخص أصيب عصبه السمعي بتلف، لكن أذنه الخارجية والوسطى والقوقعة سليمة. ماذا يحدث؟',o:['لا يسمع؛ لأن السيالات لا تصل إلى الدماغ رغم أن القوقعة تكوّنها','يسمع طبيعيًّا؛ لأن القوقعة سليمة','يسمع الأصوات العالية فقط لأن الطبلة سليمة','يرى الأصوات بدلًا من سماعها'],a:0,lvl:3,why:'السمع لا يتمّ في الأذن بل في الدماغ؛ والعصب السمعي هو الطريق الوحيد لوصول السيالات إليه. وهذا مثال على تآزر عضو الحسّ مع الجهاز العصبي.'}]);
+
+/* ================= PART 2 ================= */
+/* ---------- endocrine map ---------- */
+const GL=[['hyp','تحت المهاد',150,40,'جزء من الدماغ يربط الجهاز العصبي بجهاز الغدد الصمّ؛ يتحكّم في إفراز الغدّة النخامية. ⭐ لذا يعدّه العلماء «حلقة الوصل» بين الجهازين.'],
+ ['pit','الغدّة النخامية',150,52,'غدّة صغيرة أسفل الدماغ، تُفرز <b>هرمون النموّ</b>، وهرمونات تنظّم عمل غدد صمّ أخرى؛ لذا تُلقّب «سيّدة الغدد».'],
+ ['thy','الغدّة الدرقية',150,98,'في الرقبة، تُفرز هرمون <b>الثيروكسين</b> الذي ينظّم سرعة العمليات الحيوية (الأيض) في خلايا الجسم.'],
+ ['adr','الغدّة الكظرية',150,186,'فوق الكليتين، تُفرز هرمون <b>الأدرينالين</b> الذي يهيّئ الجسم لمواجهة الخطر: يُسرّع نبض القلب والتنفّس ويرفع سكّر الدم.'],
+ ['pan','البنكرياس',150,212,'يُفرز هرمونَي <b>الإنسولين</b> و<b>الغلوكاغون</b> اللذين ينظّمان سكّر الغلوكوز في الدم. ⭐ وهو أيضًا غدّة ملحقة بالجهاز الهضمي تُفرز عصارة هاضمة عبر قناة؛ فهو غدّة قنوية ولاقنوية معًا.'],
+ ['tes','الخصية (في الذكر)',150,300,'تُفرز هرمون <b>التستوستيرون</b> المسؤول عن الصفات الذكرية. (ستدرسها في الدرس الثالث.)'],
+ ['ova','المبيض (في الأنثى)',150,262,'يُفرز هرمونَي <b>الإستروجين والبروجسترون</b> المسؤولين عن الصفات الأنثوية. (ستدرسه في الدرس الثالث.)']];
+function drawEndo(k){ let s='<rect width="300" height="414" fill="#fbfcfe"/>'+body('#f3e2d6')+'<g transform="translate(0 14)">';
+  GL.forEach(g=>{ const on=g[0]===k; const r=on?11:7; let x=g[2],y=g[3]; if(g[0]==='adr'){ s+='<circle cx="'+(x-18)+'" cy="'+y+'" r="'+r+'" fill="'+(on?'#e0533d':'#c9a9d9')+'"/>'; x+=18; }
+    if(g[0]==='ova'){ s+='<circle cx="'+(x-20)+'" cy="'+y+'" r="'+r+'" fill="'+(on?'#e0533d':'#c9a9d9')+'"/>'; x+=20; }
+    if(g[0]==='tes'){ s+='<circle cx="'+(x-8)+'" cy="'+y+'" r="'+r+'" fill="'+(on?'#e0533d':'#c9a9d9')+'"/>'; x+=8; }
+    s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(on?'#e0533d':'#c9a9d9')+'" stroke="'+(on?'#fff':'none')+'" stroke-width="2"/>'; if(on) s+='<text x="'+(x+18)+'" y="'+(y+4)+'" font-size="12" fill="#b03322">'+g[1]+'</text>'; });
+  $('#endo').innerHTML=s+'</g>'; }
+$('#glPick').innerHTML=GL.map(g=>'<button type="button" data-k="'+g[0]+'">'+g[1]+'</button>').join('');
+$$('#glPick button').forEach(b=>b.onclick=()=>{ $$('#glPick button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); const g=GL.find(x=>x[0]===b.dataset.k); drawEndo(g[0]); $('#glTxt').innerHTML='<b>'+g[1]+':</b> '+g[4]; }); drawEndo('');
+
+/* ---------- target cells ---------- */
+const CELLS=[{x:70,r:'tri',n:'خليّة (1)'},{x:175,r:'sq',n:'خليّة (2)'},{x:280,r:'tri',n:'خليّة (3)'},{x:380,r:'circ',n:'خليّة (4)'}]; let hk='tri', hParts=[], hRAF=0, hResp={};
+function rec(t,x,y,c){ if(t==='tri') return '<path d="M'+(x-5)+' '+(y+4)+' L'+x+' '+(y-5)+' L'+(x+5)+' '+(y+4)+'z" fill="'+c+'"/>'; if(t==='sq') return '<rect x="'+(x-4.5)+'" y="'+(y-4.5)+'" width="9" height="9" fill="'+c+'"/>'; return '<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>'; }
+function drawTgt(){ let s='<rect width="440" height="240" fill="#fbfcfe"/><rect x="0" y="20" width="440" height="50" fill="#f6c7c7"/><text x="220" y="14" font-size="11" text-anchor="middle" fill="#a33">وعاء دموي</text>';
+  CELLS.forEach(c=>{ const on=hResp[c.x]; s+='<ellipse cx="'+c.x+'" cy="170" rx="42" ry="34" fill="'+(on?'#c8f0d8':'#eef2f8')+'" stroke="'+(on?'#1f9d55':'#a9b4c4')+'" stroke-width="2"/><circle cx="'+c.x+'" cy="172" r="10" fill="#9b5ab3" opacity=".7"/>';
+    for(let a=-2.4;a<=-0.7;a+=0.55){ const x=c.x+Math.cos(a)*44, y=170+Math.sin(a)*36; s+=rec(c.r,x,y,'#4a5a70'); }
+    s+='<text x="'+c.x+'" y="222" font-size="11" text-anchor="middle" fill="#444">'+c.n+'</text>'; if(on) s+='<text x="'+c.x+'" y="176" font-size="11" text-anchor="middle" fill="#1f6b3a" font-weight="700">تستجيب ✓</text>'; });
+  hParts.forEach(p=>s+=rec(hk,p.x,p.y,hk==='tri'?'#e0533d':'#2f6fd6'));
+  $('#tgt').innerHTML=s; }
+chips('#hK',v=>{ hk=v; hParts=[]; hResp={}; drawTgt(); $('#hMsg').textContent='كلّ خليّة عليها نوع من المستقبلات (أشكال صغيرة على سطحها).'; });
+$('#hGo').onclick=()=>{ cancelAnimationFrame(hRAF); hResp={}; hParts=[]; for(let i=0;i<16;i++) hParts.push({x:-10-i*22,y:32+Math.random()*28,tx:null});
+  const tgt=CELLS.filter(c=>c.r===hk); let t=0;
+  (function go(){ t++; hParts.forEach((p,i)=>{ if(p.tx===null){ p.x+=3; if(p.x>20+((i*53)%400)&&t>40){ const c=CELLS[i%4]; p.tx=c.x+(Math.random()-.5)*50; p.ty=128; p.c=c; } } else { p.x+=(p.tx-p.x)*0.08; p.y+=(p.ty-p.y)*0.08; if(p.c.r!==hk&&Math.abs(p.y-p.ty)<3){ p.ty=40; p.tx=p.x+80; p.c={r:'x'}; } if(p.c.r===hk&&Math.abs(p.y-p.ty)<3) hResp[p.c.x]=1; } });
+    drawTgt(); if(t<260) hRAF=requestAnimationFrame(go); else { $('#hMsg').innerHTML='وصل الهرمون إلى <b>كل</b> الخلايا عبر الدم، لكن استجابت فقط: <b>'+tgt.map(c=>c.n).join(' و')+'</b>؛ لأن عليها مستقبلات تناسب شكل الهرمون. هذه هي <b>الخلايا الهدف</b>.'; } })(); };
+drawTgt();
+LX.quiz('#chk4',[{q:'لماذا تؤثّر الهرمونات في خلايا معيّنة من الجسم دون الأخرى؟',o:['نتيجة وجود مستقبلات خاصّة بالهرمونات في خلايا دون غيرها، تُسمّى الخلايا الهدف','لأن الهرمونات لا تصل إلّا إلى خلايا قليلة','لأن الهرمونات تنتقل عبر الأعصاب','لأن الخلايا الأخرى ميتة'],a:0,lvl:2,why:'نتيجة وجود مستقبلات خاصّة بالهرمونات في خلايا دون غيرها تُسمّى الخلايا الهدف (دليل المعلم).'},
+ {q:'الغدّة الدرقية والغدّة اللعابية من حيث التصنيف:',o:['الدرقية صمّاء (لاقنوية) تصبّ إفرازها في الدم، واللعابية قنوية','كلتاهما صمّاء','كلتاهما قنوية','الدرقية قنوية، واللعابية صمّاء'],a:0,lvl:2,why:'الغدد القنوية لها قنوات تمرّ منها إفرازاتها (اللعابية)، والغدد الصمّ تصبّ إفرازاتها في الدم مباشرة (الدرقية).'}]);
+LX.open('#kwl',[{q:'<b>مفهوم الغدّة:</b> كنتُ أعتقد ...',lvl:1,a:'<b>الآن أعرف:</b> الغدّة تحوي خلايا متخصّصة بإفراز موادّ كيميائية تؤدّي وظائف محدّدة في الجسم.'},
+ {q:'<b>أنواع الغدد:</b> كنتُ أعتقد ...',lvl:1,a:'<b>الآن أعرف:</b> نوعان: غدد قنوية لها قنوات تمرّ منها إفرازاتها مثل الغدّة اللعابية، وغدد لاقنوية (صمّ) تصبّ إفرازاتها في الدم مباشرة مثل الغدّة الدرقية.'},
+ {q:'<b>مفهوم الهرمون:</b> كنتُ أعتقد ...',lvl:1,a:'<b>الآن أعرف:</b> الهرمونات إفرازات الغدد الصمّ، وهي موادّ كيميائية تنتقل عبر الدم إلى الخلايا الهدف.'},
+ {q:'<b>أهمّية الهرمونات:</b> كنتُ أعتقد ...',lvl:1,a:'<b>الآن أعرف:</b> مسؤولة عن تنظيم وظائف أعضاء في الجسم، والمحافظة على اتّزانه الداخلي.'}]);
+
+/* ---------- glucose regulation ---------- */
+let G=[], I=[], gt=0, meals=[], runs=[], panOK=true, gIv=0;
+function gReset(){ G=[90]; I=[0]; gt=0; meals=[]; runs=[]; clearInterval(gIv); gIv=0; gDraw(); }
+function gStart(){ if(gt>=240) gReset(); if(!gIv) gIv=setInterval(gStep,110); }
+function gStep(){ if(gt>=240){ clearInterval(gIv); gIv=0; return; } for(let k=0;k<2;k++){ const g=G[G.length-1], ins=I[I.length-1]; let inp=0; meals.forEach(m0=>{ const t=gt-m0; if(t>0) inp+=0.27*t*Math.exp(-t/22)*0.95; }); let ex=0; runs.forEach(r0=>{ const t=gt-r0; if(t>0&&t<40) ex+=0.012; });
+  const target=panOK?Math.max(0,(g-88))*0.05:0; const ni=ins+(target-ins)/12; const ng=g+inp-0.004*(g-85)-0.30*ni*(g/100)-ex*(g-40)*0.25; G.push(Math.max(40,ng)); I.push(Math.max(0,ni)); gt++; } gDraw(); }
+function gDraw(){ const X0=46,Y0=220,W=380,H=190, yv=v=>Y0-(v-40)/(300-40)*H, xv=t=>X0+t/240*W; let s='<rect width="440" height="250" fill="#fff"/>';
+  s+='<rect x="'+X0+'" y="'+yv(140)+'" width="'+W+'" height="'+(yv(70)-yv(140))+'" fill="#e6f6ec"/><text x="'+(X0+4)+'" y="'+(yv(140)+12)+'" font-size="10" fill="#1f9d55">المدى الطبيعي</text>';
+  [40,100,160,220,280].forEach(v=>s+='<line x1="'+X0+'" y1="'+yv(v)+'" x2="'+(X0+W)+'" y2="'+yv(v)+'" stroke="#eef1f6"/><text x="'+(X0-4)+'" y="'+(yv(v)+4)+'" font-size="10" text-anchor="end">'+v+'</text>');
+  [0,60,120,180,240].forEach(t=>s+='<text x="'+xv(t)+'" y="'+(Y0+14)+'" font-size="10" text-anchor="middle">'+t+'</text>');
+  s+='<text x="'+(X0+W)+'" y="'+(Y0+28)+'" font-size="10" text-anchor="end">الزمن (دقيقة)</text><text x="6" y="16" font-size="10">سكّر الدم (mg/dL)</text>';
+  s+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+(X0+W)+'" y2="'+Y0+'" stroke="#222"/><line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+(Y0-H)+'" stroke="#222"/>';
+  meals.forEach(m=>s+='<text x="'+xv(m)+'" y="'+(Y0-H+8)+'" font-size="13" text-anchor="middle">🍞</text>'); runs.forEach(m=>s+='<text x="'+xv(m)+'" y="'+(Y0-H+8)+'" font-size="13" text-anchor="middle">🏃</text>');
+  s+='<polyline fill="none" stroke="#7a4fd6" stroke-width="2" stroke-dasharray="4 3" points="'+I.map((v,i)=>xv(i)+','+(Y0-v/6*H*0.5)).join(' ')+'"/>';
+  s+='<polyline fill="none" stroke="#e0533d" stroke-width="3" points="'+G.map((v,i)=>xv(i)+','+yv(Math.min(300,v))).join(' ')+'"/>';
+  s+='<text x="'+(X0+W)+'" y="'+(Y0-H+22)+'" font-size="10" text-anchor="end" fill="#e0533d">— سكّر الدم</text><text x="'+(X0+W)+'" y="'+(Y0-H+36)+'" font-size="10" text-anchor="end" fill="#7a4fd6">- - الإنسولين</text>';
+  $('#glu').innerHTML=s; const g=G[G.length-1]; $('#gV').innerHTML='<bdi>'+Math.round(g)+' mg/dL</bdi> '+(g>180?'<span class="pill r">مرتفع جدًّا</span>':(g>140?'<span class="pill y">مرتفع</span>':(g<70?'<span class="pill r">منخفض</span>':'<span class="pill g">طبيعي</span>'))); $('#gI').textContent=panOK?(I[I.length-1]>0.8?'مرتفع':(I[I.length-1]>0.2?'متوسّط':'قليل')):'لا يوجد'; $('#gT').innerHTML='<bdi>'+gt+'</bdi> دقيقة'+(gt>=240?' (انتهت المحاكاة)':(gIv?'':' (اضغط «تناول وجبة» للبدء)')); }
+$('#gMeal').onclick=()=>{ gStart(); if(gt<230) meals.push(gt); }; $('#gRun').onclick=()=>{ gStart(); if(gt<230) runs.push(gt); }; $('#gReset').onclick=gReset;
+chips('#gPan',v=>{ panOK=v==='ok'; gReset(); }); gReset();
+LX.quiz('#gluQ',[{q:'بعد الوجبة ارتفع سكّر الدم ثم عاد إلى المدى الطبيعي خلال ساعتين تقريبًا. ما الذي أعاده؟',o:['هرمون الإنسولين الذي أفرزه البنكرياس في الدم','الجهاز التنفّسي','العصارة المعدية','الغدّة اللعابية'],a:0,lvl:2,why:'ارتفاع السكّر مثير يجعل البنكرياس يُفرز الإنسولين، فتأخذ الخلايا الهدف (الكبد والعضلات) الغلوكوز من الدم.'},
+ {q:'جرّب «لا يُفرز الإنسولين» ثم تناول وجبة. ماذا تلاحظ؟',o:['يبقى السكّر مرتفعًا مدّة طويلة؛ وهذا ما يحدث في مرض السكّري من النوع الأول','ينخفض السكّر أسرع','لا يتغيّر السكّر بعد الوجبة','يتوقّف الهضم'],a:0,lvl:2,why:'دون إنسولين لا تأخذ الخلايا الغلوكوز بكفاءة فيتراكم في الدم. لذا يحتاج مرضى السكّري من النوع الأول إلى حقن الإنسولين.'},
+ {q:'⭐ لماذا يُنصح مريض السكّري بممارسة الرياضة؟',o:['لأن العضلات النشطة تستهلك الغلوكوز من الدم فينخفض تركيزه','لأن الرياضة تزيد سكّر الدم','لأن الرياضة تُفرز الإنسولين من العضلات','لا علاقة للرياضة بالسكّر'],a:0,lvl:3,why:'تحتاج العضلات في أثناء الرياضة إلى الغلوكوز لإنتاج الطاقة بالتنفّس الخلوي، فتأخذ جزءًا منه من الدم حتى بمساعدة قليلة من الإنسولين. لاحظ ذلك في المحاكاة.'}]);
+LX.sorter('#cmpSort',{title:'صنّف العبارات الآتية:',bins:[{id:'n',label:'⚡ الجهاز العصبي',color:'#2f6fd6'},{id:'e',label:'💧 جهاز الغدد الصمّ',color:'#7a4fd6'}],
+ items:[{t:'رسائله سيالات عصبية',bin:'n'},{t:'رسائله هرمونات في الدم',bin:'e'},{t:'استجابته سريعة جدًّا (أجزاء من الثانية)',bin:'n'},{t:'استجابته أبطأ لكنها تدوم مدّة أطول',bin:'e'},{t:'ينقل رسائله عبر الأعصاب',bin:'n'},{t:'يؤثّر في الخلايا الهدف التي عليها مستقبلات خاصّة',bin:'e'},{t:'سحب اليد عن جسم ساخن',bin:'n'},{t:'تنظيم النموّ على مدى سنوات',bin:'e'}],
+ why:'يتكامل الجهازان: العصبي سريع وقصير الأثر، والغدد الصمّ أبطأ وأطول أثرًا، وكلاهما يضبط وينظّم عمل أجهزة الجسم.'});
+
+/* ---------- exercise ---------- */
+const EX=[['راحة',70,14,70,1],['مشي',100,20,85,3],['جري',150,35,105,8],['مباراة سلّة',175,45,110,11]]; let exL=0, exT0=performance.now();
+function exRead(){ const e=EX[exL]; $('#exH').innerHTML='<bdi>'+e[1]+'</bdi> نبضة/دقيقة'; $('#exB').innerHTML='<bdi>'+e[2]+'</bdi> نَفَسًا/دقيقة'; $('#exQ').innerHTML='<bdi>'+e[1]+' × '+e[3]+' mL ≈ '+f1(e[1]*e[3]/1000)+' L</bdi>'; $('#exO').innerHTML='<bdi>'+e[4]+'×</bdi> حاجتها في الراحة'; }
+(function exLoop(){ const e=EX[exL]; const t=(performance.now()-exT0)/1000; const hb=1+0.12*Math.max(0,Math.sin(t*Math.PI*2*e[1]/60))**8; const br=1+0.1*Math.sin(t*Math.PI*2*e[2]/60);
+  let s='<rect width="440" height="250" fill="#fbfcfe"/>';
+  s+='<g transform="translate(110 120) scale('+br.toFixed(3)+')"><path d="M-8 -70 v40 M-8 -30 q-50 0 -55 60 q0 40 30 40 q25 0 25 -40z M8 -30 q50 0 55 60 q0 40 -30 40 q-25 0 -25 -40z M-8 -30 h16 v-40" fill="#f5b5b5" stroke="#d97070" stroke-width="3"/></g><text x="110" y="232" font-size="12" text-anchor="middle">الرئتان (التنفّس)</text>';
+  s+='<g transform="translate(300 115) scale('+hb.toFixed(3)+')"><path d="M0 40 C-70 -5 -40 -60 0 -25 C40 -60 70 -5 0 40z" fill="#e0533d"/></g><text x="300" y="232" font-size="12" text-anchor="middle">القلب (الدوران)</text>';
+  const fl=(t*e[1]/30)%1; for(let k=0;k<5;k++){ const p=((fl+k/5)%1); s+='<circle cx="'+(150+p*110)+'" cy="'+(70+Math.sin(p*Math.PI)*-20)+'" r="5" fill="#e0533d"/><circle cx="'+(260-p*110)+'" cy="'+(170+Math.sin(p*Math.PI)*20)+'" r="5" fill="#5b7fc4"/>'; }
+  s+='<text x="205" y="42" font-size="10" text-anchor="middle" fill="#e0533d">دم غنيّ بالأكسجين</text><text x="205" y="208" font-size="10" text-anchor="middle" fill="#5b7fc4">دم غنيّ بثاني أكسيد الكربون</text>';
+  $('#ex').innerHTML=s; requestAnimationFrame(exLoop); })();
+chips('#exL',v=>{ exL=+v; exRead(); }); exRead();
+LX.quiz('#exQz',[{q:'لماذا يزداد نبض القلب ومعدّل التنفّس في أثناء الرياضة؟',o:['لأن العضلات تحتاج إلى أكسجين وغلوكوز أكثر لإنتاج الطاقة، وتنتج ثاني أكسيد كربون أكثر','لأن الدم يصبح أثقل','لأن الرئتين تصغران','لأن العضلات تتوقّف عن العمل'],a:0,lvl:2,why:'تُنتج خلايا العضلات الطاقة بالتنفّس الخلوي، فيزيد الجهاز العصبي سرعة القلب والتنفّس لتلبية حاجتها. مثال واضح على التآزر.'},
+ {q:'⭐ نبض قلب سليم <bdi>72</bdi> نبضة/دقيقة، ويضخّ <bdi>70 mL</bdi> في النبضة. كم لترًا يضخّ في الدقيقة تقريبًا؟',o:['<bdi>5 L</bdi>','<bdi>0.5 L</bdi>','<bdi>50 L</bdi>','<bdi>142 L</bdi>'],a:0,lvl:3,why:'<bdi>72 × 70 = 5040 mL ≈ 5 L</bdi> في الدقيقة؛ وهذا يقارب حجم الدم كلّه في جسم الإنسان البالغ! أي إن الدم يدور دورة كاملة في نحو دقيقة واحدة.'}]);
+LX.open('#chk5',[{q:'أوضّح التآزر بين جهازَي التنفّس والدوران.',lvl:2,a:'يوفّر الجهاز التنفّسي الأكسجين لجهاز الدوران الذي ينقله إلى الخلايا، وينقل ثاني أكسيد الكربون إلى الجهاز التنفّسي للتخلّص منه خارج الجسم (دليل المعلم). ويتمّ تبادل الغازات بين الدم والحويصلات الهوائية بالانتشار البسيط عبر الشعيرات الدموية المحيطة بها.'}]);
+LX.quiz('#chk5',[{q:'ما أوجه الشبه والاختلاف بين الشرايين والأوردة؟',o:['يتشابهان في أن كليهما يتفرّع إلى شعيرات دموية، ويختلفان في أن الشرايين تنقل الدم بعيدًا عن القلب والأوردة تنقله إلى القلب','الشرايين تنقل الدم إلى القلب والأوردة بعيدًا عنه','لا يتفرّعان إلى شعيرات','الأوردة جزء من الجهاز التنفّسي'],a:0,lvl:2,why:'إجابة دليل المعلم: يتشابهان في أن كليهما يتفرّع إلى شعيرات دموية أصغر، ويختلفان في أن الشرايين تنقل الدم بعيدًا عن القلب، أمّا الأوردة فتنقل الدم من أعضاء الجسم المختلفة إلى القلب.'},
+ {q:'لماذا تُحاط الحويصلات الهوائية بالشعيرات الدموية؟',o:['لمساعدة الجهاز التنفّسي في أداء وظيفته؛ تبادل الغازات مع الدم','لتقوية الرئتين','لإنتاج خلايا الدم','لا وظيفة لها'],a:0,lvl:2,why:'لمساعدة الجهاز التنفّسي في أداء وظيفته (دليل المعلم): ينتقل الأكسجين من الحويصلات إلى الدم، وثاني أكسيد الكربون من الدم إلى الحويصلات.'}]);
+
+/* ---------- muscles, joints, lever ---------- */
+LX.sorter('#musSort',{title:'صنّف مواقع العضلات الآتية حسب نوعها:',bins:[{id:'s',label:'الملساء (لاإرادية)',color:'#c0306a'},{id:'c',label:'القلبية (لاإرادية)',color:'#e0533d'},{id:'k',label:'الهيكلية (إرادية)',color:'#2f6fd6'}],
+ items:[{t:'جدار الأمعاء',bin:'s'},{t:'جدار الأوعية الدموية',bin:'s'},{t:'جدار المعدة',bin:'s'},{t:'جدار القلب',bin:'c'},{t:'عضلة الذراع',bin:'k'},{t:'عضلات الساق',bin:'k'}],why:'الملساء في الأجزاء الداخلية، والقلبية في القلب فقط، والهيكلية مرتبطة بالعظام وتتحرّك بإرادتنا.'});
+LX.quiz('#chk6',[{q:'أنواع العضلات:',o:['الهيكلية، والملساء، والقلبية','الإرادية والهيكلية فقط','الملساء والقلبية فقط','العظمية والغضروفية'],a:0,lvl:1,why:'العضلات ثلاثة أنواع: الملساء، والقلبية، والهيكلية (دليل المعلم).'}]);
+LX.sorter('#jSort',{title:'صنّف المفاصل الآتية:',bins:[{id:'f',label:'🔒 مفصل ثابت',color:'#55606e'},{id:'m',label:'🔄 مفصل متحرّك',color:'#0e9f8e'}],
+ items:[{t:'بين عظام الجمجمة',bin:'f'},{t:'الركبة',bin:'m'},{t:'المرفق',bin:'m'},{t:'الكتف',bin:'m'},{t:'الورك',bin:'m'}],why:'المفاصل بين عظام الجمجمة ثابتة لحماية الدماغ، أمّا مفاصل الأطراف فمتحرّكة لتسمح بالحركة.'});
+function levUpd(){ const m=+$('#lvS').value, W=m*9.8, F=W*32/4; $('#lvM').innerHTML=m+' kg'; $('#lvW').innerHTML='<bdi>'+f1(W)+' N</bdi>'; $('#lvF').innerHTML='<bdi>'+Math.round(F)+' N</bdi> (أي <bdi>8</bdi> أضعاف الوزن)';
+  const ex=86, y=140, sc=10; let s='<rect width="440" height="240" fill="#fbfcfe"/>';
+  s+='<path d="M'+ex+' '+y+' L'+(ex-10)+' 30" stroke="#e6d3b3" stroke-width="22" stroke-linecap="round"/><text x="'+(ex+8)+'" y="40" font-size="11">العضد</text>';
+  s+='<rect x="'+ex+'" y="'+(y-9)+'" width="'+(34*sc)+'" height="18" rx="9" fill="#e6d3b3"/><text x="'+(ex+150)+'" y="'+(y+32)+'" font-size="11">الساعد</text>';
+  s+='<path d="M'+(ex-6)+' 40 q'+(4*sc+20)+' 40 '+(4*sc+6)+' '+(y-50)+'" stroke="#d9534f" stroke-width="12" fill="none" stroke-linecap="round" opacity=".85"/><text x="'+(ex+44)+'" y="74" font-size="11" fill="#a33">العضلة ذات الرأسين</text>';
+  s+='<circle cx="'+ex+'" cy="'+y+'" r="9" fill="#55606e"/><path d="M'+(ex-12)+' '+(y+22)+' l12 -12 l12 12z" fill="#55606e"/><text x="'+(ex-4)+'" y="'+(y+40)+'" font-size="11" text-anchor="start">نقطة الارتكاز</text><text x="'+(ex-4)+'" y="'+(y+54)+'" font-size="11" text-anchor="start">(مفصل المرفق)</text>';
+  const fl=Math.min(80,20+F/30); s+='<path d="M'+(ex+4*sc)+' '+(y-10)+' v-'+fl+'" stroke="#d9534f" stroke-width="4"/><path d="M'+(ex+4*sc-7)+' '+(y-10-fl+10)+' l7 -12 l7 12z" fill="#d9534f"/><text x="'+(ex+4*sc+10)+'" y="'+(y-fl)+'" font-size="11" fill="#a33">القوّة '+Math.round(F)+' N</text>';
+  const hx=ex+32*sc, wl=Math.min(60,15+W/3); s+='<rect x="'+(hx-16)+'" y="'+(y+9)+'" width="32" height="'+(14+m*1.5)+'" rx="4" fill="#7a8696"/><text x="'+hx+'" y="'+(y+24)+'" font-size="10" text-anchor="middle" fill="#fff">'+m+' kg</text>';
+  s+='<path d="M'+(hx+24)+' '+(y+10)+' v'+wl+'" stroke="#2f6fd6" stroke-width="4"/><path d="M'+(hx+17)+' '+(y+wl)+' l7 12 l7 -12z" fill="#2f6fd6"/><text x="'+(hx-20)+'" y="'+(y+wl+22)+'" text-anchor="middle" font-size="11" fill="#2f6fd6">المقاومة '+f1(W)+' N</text>';
+  s+='<text x="'+(ex+20)+'" y="'+(y-20)+'" font-size="10">4 cm</text><text x="'+(ex+150)+'" y="'+(y-14)+'" font-size="10">32 cm</text>';
+  $('#lev').innerHTML=s; }
+$('#lvS').oninput=levUpd; levUpd();
+LX.open('#think2',[{q:'أفسّر: تعمل العظام والعضلات والمفاصل في الجسم معًا عمل الرافعة.',lvl:3,a:'تتكوّن الرافعة من: ذراع القوّة، وذراع المقاومة، ونقطة ارتكاز (نقاط الارتكاز هي المفاصل)، فمثلًا لرفع جسم ثقيل باليد فإن القوّة تتمثّل في عضلات العضد، ونقطة الارتكاز هي المفصل بين الساعد والعضد، والمقاومة هي الجسم المطلوب رفعه (دليل المعلم).<br>⭐ ولأن العضلة تتّصل قريبًا جدًّا من المفصل (<bdi>4 cm</bdi>) بينما الثقل بعيد (<bdi>32 cm</bdi>)، تبذل العضلة قوّة أكبر من الوزن بنحو <bdi>8</bdi> مرّات، لكنها في المقابل تحرّك اليد مسافة أكبر وبسرعة أكبر بنحو <bdi>8</bdi> مرّات من حركتها هي.'}]);
+LX.quiz('#think2',[{q:'⭐ تحمل طالبة حقيبة كتلتها <bdi>5 kg</bdi> بكفّها والساعد أفقي. باستخدام الأبعاد في المختبر، ما القوّة التي تبذلها العضلة ذات الرأسين تقريبًا؟ (<bdi>g = 9.8 N/kg</bdi>، وأهمل وزن الساعد)',o:['<bdi>392 N</bdi>','<bdi>49 N</bdi>','<bdi>6 N</bdi>','<bdi>160 N</bdi>'],a:0,lvl:3,why:'الوزن <bdi>5 × 9.8 = 49 N</bdi>. القوّة × <bdi>4</bdi> = <bdi>49 × 32</bdi> ← القوّة = <bdi>49 × 8 = 392 N</bdi>.'}]);
+
+/* ---------- digestion ladder ---------- */
+const DIG=['الفم','البلعوم','المريء','المعدة','الأمعاء الدقيقة','الأمعاء الغليظة','المستقيم','فتحة الشرج'], DIGX=['الكبد','البنكرياس']; let dSeq=[], dFirst=true; LX.addTask();
+function dBuild(){ dSeq=[]; $('#digPool').innerHTML=LX.shuffle(DIG.concat(DIGX)).map(t=>'<button type="button">'+t+'</button>').join(''); $$('#digPool button').forEach(b=>b.onclick=()=>{ b.classList.add('used'); dSeq.push(b.textContent); dShow(); }); dShow(); $('#digFb').className='fb'; }
+function dShow(bad){ $('#digSeq').innerHTML=dSeq.length?dSeq.map((t,i)=>'<span'+(bad&&bad[i]?' class="no"':'')+'>'+t+'</span>').join(' ← '):'<span style="background:none;border:none;color:var(--muted);font-weight:400">انقر الأجزاء بالترتيب...</span>'; }
+$('#digRst').onclick=dBuild;
+$('#digChk').onclick=()=>{ if(dSeq.length<DIG.length){ LX.toast('أكمل الترتيب أوّلًا'); return; } const bad=dSeq.map((t,i)=>t!==DIG[i]); dShow(bad); const ok=!bad.some(x=>x)&&dSeq.length===DIG.length; const fb=$('#digFb');
+  if(ok){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز!</b> تبدأ القناة الهضمية بالفم وتنتهي بفتحة الشرج. أمّا <b>الكبد والبنكرياس</b> فغدد ملحقة بالقناة: لا يمرّ بهما الطعام، بل تصبّ عصاراتها في الأمعاء الدقيقة.'; if(dFirst) LX.scored(); }
+  else { fb.className='fb show no'; fb.innerHTML=dSeq.some(t=>DIGX.includes(t))?'<b>انتبه:</b> هل يمرّ الطعام فعلًا بالكبد أو البنكرياس؟ أعد المحاولة.':'<b>الترتيب غير صحيح</b> (الأحمر في غير مكانه). أعد المحاولة.'; } dFirst=false; };
+dBuild();
+LX.quiz('#digQ',[{q:'يُتخلّص من ثاني أكسيد الكربون واليوريا على الترتيب عن طريق:',o:['الرئتين، والكليتين والجلد','الكليتين، والرئتين','المعدة، والأمعاء','القلب، والكبد'],a:0,lvl:2,why:'ثاني أكسيد الكربون عن طريق الرئتين في الجهاز التنفّسي، واليوريا عن طريق جهاز الإخراج المتمثّل في الكليتين والجلد.'},
+ {q:'لماذا يجب التخلّص من الفضلات مثل اليوريا؟',o:['لأنها سامّة للخلايا وقد يؤدّي تراكمها فيها إلى موتها','لأنها تزيد وزن الجسم فقط','لأنها مفيدة للعضلات','لأنها تمنع الهضم'],a:0,lvl:1,why:'تُعدّ هذه الموادّ سامّة للخلايا، قد يؤدّي تراكمها فيها إلى موتها.'},
+ {q:'كيف يتكامل عمل الجهاز الهضمي وجهاز الإخراج؟',o:['عند تنفيذ الخلايا مهامها المختلفة تنتج بعض الفضلات، ومنها اليوريا التي يُتخلّص منها عبر جهاز الإخراج','جهاز الإخراج يهضم الطعام','الجهاز الهضمي ينتج البول','لا يتكاملان'],a:0,lvl:2,why:'إجابة دليل المعلم: عند تنفيذ الخلايا مهامها المختلفة، تنتج بعض الفضلات، ومنها اليوريا التي يُتخلّص منها عبر جهاز الإخراج.'}]);
+LX.quiz('#chk7',[{q:'ما أهمّية الجهاز الهضمي؟',o:['يحوّل الأطعمة التي أتناولها إلى موادّ بسيطة يمكن امتصاصها عبر أغشية الخلايا لتحصل على الطاقة','ينقل الأكسجين إلى الخلايا','يتخلّص من اليوريا','يُفرز الهرمونات فقط'],a:0,lvl:1,why:'يحوّل الأطعمة التي أتناولها إلى موادّ بسيطة يمكن امتصاصها عبر أغشية الخلايا لتحصل على الطاقة (دليل المعلم).'}]);
+
+/* ---------- systems together ---------- */
+const SYS=[['🧠 العصبي','ترى العين السلّة والكرة، ويحسب الدماغ المسافة والقوّة، ويرسل سيالات عصبية إلى العضلات بالترتيب الصحيح.'],['💪 العضلي','تنقبض عضلات الساقين والذراعين الهيكلية لتقفز وتدفع الكرة.'],['🦴 الهيكلي','تعمل العظام والمفاصل عمل الروافع، فتتحوّل انقباضات العضلات إلى حركة.'],['🫁 التنفّسي','يزداد معدّل التنفّس لإدخال أكسجين أكثر والتخلّص من ثاني أكسيد الكربون.'],['❤️ الدوران','يزداد نبض القلب ليضخّ دمًا محمّلًا بالأكسجين والغلوكوز إلى العضلات.'],['🍞 الهضمي','هضم وجبة الإفطار وامتصاصها هو مصدر الغلوكوز الذي تستهلكه العضلات الآن.'],['💧 الغدد الصمّ','تُفرز الغدّة الكظرية الأدرينالين في لحظات الحماس، فيُسرّع القلب والتنفّس، ويرفع سكّر الدم.'],['🚿 الإخراج','يُفرز الجلد العرق لتبريد الجسم، ويتخلّص الجسم من الفضلات الناتجة عن النشاط.']];
+$('#sysP').innerHTML=SYS.map((s,i)=>'<button class="chip" type="button" data-v="'+i+'">'+s[0]+'</button>').join(''); chips('#sysP',v=>{ $('#sysT').innerHTML='<b>'+SYS[v][0]+':</b> '+SYS[v][1]; });
+LX.quiz('#chk8',[{q:'مثال على عضو يؤدّي أكثر من وظيفة في آنٍ واحد:',o:['البنكرياس: غدّة صمّاء تُفرز الإنسولين، وغدّة ملحقة بالجهاز الهضمي','الرئة: تهضم الطعام وتتنفّس','الكلية: تضخّ الدم','العظم: يُفرز الإنسولين'],a:0,lvl:2,why:'البنكرياس والقلب (دليل المعلم): البنكرياس عضو في جهاز الغدد الصمّ وغدّة ملحقة بالجهاز الهضمي، والقلب عضو في جهاز الدوران وجزء من الجهاز العضلي.'},
+ {q:'يُعدّ القلب جزءًا من:',o:['جهاز الدوران والجهاز العضلي معًا','جهاز الدوران فقط','الجهاز العصبي','جهاز الإخراج'],a:0,lvl:2,why:'القلب عضو في جهاز الدوران، وهو جزء من الجهاز العضلي أيضًا (فجداره عضلات قلبية).'}]);
+LX.open('#think3',[{q:'لماذا تتوقّف أجهزة الجسم المختلفة عن العمل إذا توقّفت عضلة القلب عن الانقباض والانبساط؟',lvl:3,a:'لأن انقباض عضلة القلب وانبساطها يؤدّي إلى ضخّ الدم إلى أجزاء الجسم المختلفة لتزويدها بالأكسجين والموادّ الغذائية التي يحتاج إليها كلٌّ منها ليستمرّ في تأدية وظائفه (دليل المعلم).<br>⭐ وأكثر الأعضاء تأثّرًا الدماغ: فقد تبدأ خلاياه بالتلف بعد دقائق قليلة من انقطاع الأكسجين؛ ولهذا يُعدّ الإنعاش القلبي الرئوي السريع منقذًا للحياة.'}]);
+
+/* ---------- worksheet ---------- */
+(function(){ let s='<rect width="440" height="200" fill="#fff"/>';
+  s+='<g transform="translate(320 95)"><path d="M0 60 C-90 0 -50 -70 0 -28 C50 -70 90 0 0 60z" fill="#f3b0a8" stroke="#a04a40" stroke-width="2"/><path d="M-10 -32 v-40 M8 -34 q4 -30 30 -36" stroke="#a04a40" stroke-width="8" fill="none"/></g><text x="320" y="190" font-size="13" text-anchor="middle">(أ)</text>';
+  s+='<g transform="translate(110 100)"><path d="M-6 -80 v40 M-6 -40 q-50 0 -55 60 q0 40 30 40 q25 0 25 -40z M6 -40 q50 0 55 60 q0 40 -30 40 q-25 0 -25 -40z M-6 -40 h12 v-40" fill="#f6c7c7" stroke="#a04a40" stroke-width="2"/><circle cx="40" cy="10" r="12" fill="none" stroke="#a04a40"/><circle cx="34" cy="6" r="3" fill="#e0533d"/><circle cx="44" cy="12" r="3" fill="#e0533d"/></g><text x="110" y="190" font-size="13" text-anchor="middle">(ب)</text>';
+  $('#wsFig').innerHTML=s; })();
+LX.open('#w1',[{q:'1. أحدّد الجهاز الذي ينتمي إليه كلٌّ من الشكلين (أ) و(ب).',lvl:1,a:'(أ) القلب، وينتمي لجهاز الدوران. (ب) الرئة، وتنتمي للجهاز التنفّسي (دليل المعلم).'},
+ {q:'2. أذكر مثالًا على التكامل بين هذين الجهازين.',lvl:2,a:'تعمل الرئتان في الجهاز التنفّسي على تبادل الغازات للحصول على الأكسجين، والتخلّص من ثاني أكسيد الكربون، ويؤدّي القلب دوره في جهاز الدوران، حيث يضخّ الدم المحمّل بالغذاء والأكسجين إلى أجزاء الجسم (دليل المعلم).'},
+ {q:'3. أذكر مثالًا على تكامل الأجهزة جميعها نتيجة تآزر الأعضاء الواردة في الشكلين أعلاه.',lvl:3,a:'عند ممارسة الرياضة، تحتاج العضلات إلى الأكسجين وسكّر الغلوكوز، ويُصدر الجهاز العصبي سيالات عصبية إلى أجهزة الجسم المختلفة، فتؤدّي أعضاء الجهاز الهضمي دورها في هضم الموادّ الغذائية وامتصاصها، وتعمل أعضاء الجهاز التنفّسي، مثل الأنف والرئتين، على تبادل الغازات للحصول على الأكسجين، والتخلّص من ثاني أكسيد الكربون. ويؤدّي جهاز الدوران دوره؛ إذ يضخّ القلب الدم المحمّل بالغذاء والأكسجين إلى أجزاء الجسم المختلفة بما فيها العضلات (دليل المعلم).'}]);
+
+/* ---------- review ---------- */
+LX.open('#r1',[{q:'1. <b>الفكرة الرئيسة:</b> أوضّح: كيف يتكامل عمل الجهاز العصبي وجهاز الغدد الصمّ؟',lvl:2,a:'يتآزر عمل الجهاز العصبي مع جهاز الغدد الصمّ في ضبط تنظيم عمل أعضاء جسم الإنسان وأجهزته معًا في أداء وظائفها (دليل المعلم).<br>⭐ مثال: عند الخطر يرسل الجهاز العصبي سيالات سريعة إلى العضلات، ويُحفّز في الوقت نفسه الغدّة الكظرية لتُفرز الأدرينالين الذي يُبقي القلب سريعًا مدّة أطول.'},
+ {q:'2. <b>أتوقّع:</b> كيف سيتأثّر جسمي إن لم تعمل الغدد الصمّ بصورة طبيعية؟',lvl:3,a:'سيتأثّر سلبًا، وقد يفقد اتّزانه الداخلي نتيجة خلل في تنظيم وظائف الأعضاء فيه؛ لأن إفرازات الغدد الصمّ هي المسؤولة عن ذلك، وحدوث خلل في الغدد الصمّ يعني وجود خلل في إفرازاتها (دليل المعلم). مثال: خلل البنكرياس يسبّب ارتفاع سكّر الدم (السكّري).'}]);
+LX.quiz('#r1',[{q:'3. <b>أقارن</b> بين الغدّة الدرقية والغدّة اللعابية من حيث التصنيف:',o:['الدرقية غدّة صمّاء (لاقنوية)، بينما اللعابية غدّة قنوية','كلتاهما غدد صمّ','الدرقية قنوية واللعابية صمّاء','كلتاهما غدد قنوية'],a:0,lvl:1,why:'الغدّة الدرقية: غدّة صمّاء (لاقنوية)، بينما الغدّة اللعابية غدّة قنوية. <span class="mini">(⭐ في إجابة دليل المعلم كُتبت «العرقية»، والمقصود في السؤال «اللعابية»؛ وكلتاهما على أيّ حال غدد قنوية.)</span>'}]);
+LX.open('#r1',[{q:'4. <b>أفسّر:</b> يُعدّ البنكرياس مثالًا على تكامل عمل أجهزة الجسم.',lvl:2,a:'لأنه يؤدّي أكثر من وظيفة في آنٍ واحد، ويتبع أكثر من جهاز، فهو من الغدد اللاقنوية، وهو في الوقت ذاته من الغدد الملحقة بالجهاز الهضمي (دليل المعلم).'},
+ {q:'5. <b>أستنتج</b> أهمّية وجود شبكة من الشعيرات الدموية تحيط بالحويصلات الهوائية.',lvl:2,a:'تسهّل عملية تبادل الغازات بين الدم والحويصلات الهوائية عبر عملية الانتشار البسيط (دليل المعلم).'},
+ {q:'6. <b>أطرح سؤالًا</b> أربط فيه بين الدماغ والعصبون.',lvl:3,a:'مثال (دليل المعلم): أملأ الفراغ في ما يأتي: يُعدّ ............ وحدة التركيب الرئيسة في الأنسجة العصبية في الدماغ. (الإجابة: العصبون)<br>⭐ مثال آخر أعلى مستوى: «كيف يُدرك الدماغ صورة جسم رغم أن العين لا ترسل إليه إلّا سيالات عصبية عبر العصبونات؟»'}]);
+let pT=0; $('#pGo').onclick=()=>{ clearInterval(pT); let n=30; $('#pClock').innerHTML='<bdi>30</bdi>'; LX.toast('ابدأ العدّ الآن!'); pT=setInterval(()=>{ n--; $('#pClock').innerHTML='<bdi>'+n+'</bdi>'; if(n<=0){ clearInterval(pT); $('#pClock').textContent='انتهى! ⏰'; $('#pN').focus(); } },1000); };
+$('#pCalc').onclick=()=>{ const n=+$('#pN').value; if(!n||n<10||n>120){ LX.toast('اكتب عدد النبضات الذي عددته (بين 10 و 120)'); return; } const r=n*2; $('#pOut').innerHTML='<bdi>'+n+' × 2 = '+r+'</bdi> نبضة في الدقيقة '+(r<60?'<span class="pill y">أقلّ من المعتاد في الراحة (شائع عند الرياضيين)</span>':(r<=100?'<span class="pill g">ضمن المدى المعتاد في الراحة (60 – 100)</span>':'<span class="pill y">أعلى من المعتاد في الراحة؛ هل كنت تتحرّك قبل القياس؟</span>')); };
+LX.quiz('#r7',[{q:'7. عدّ طالب <bdi>34</bdi> نبضة خلال <bdi>30 s</bdi>. معدّل نبضه في الدقيقة:',o:['<bdi>68</bdi> نبضة في الدقيقة','<bdi>34</bdi> نبضة في الدقيقة','<bdi>17</bdi> نبضة في الدقيقة','<bdi>64</bdi> نبضة في الدقيقة'],a:0,lvl:2,why:'الدقيقة = <bdi>60 s</bdi> = <bdi>2 × 30 s</bdi>، إذن المعدّل = <bdi>34 × 2 = 68</bdi> نبضة في الدقيقة (دليل المعلم).'}]);
+LX.open('#r8',[{q:'8. <b>التفكير الناقد:</b> أحلّل تآزر عمل مجموعة من الأجهزة والمعدّات الطبّية خلال عملية جراحية.',lvl:3,a:'ستتنوّع الإجابات، أتقبّلها جميعًا، مثل: يتكامل عمل الأجهزة والأدوات والمعدّات الطبّية خلال عملية جراحية؛ بحيث يكون لكلٍّ منها مهمّة محدّدة تسهم في إنجاح العملية، ويعمل الطبيب الجرّاح في العملية عمل الدماغ في الجسم؛ إذ ينظّم عمل كلٍّ منها (دليل المعلم).<br>⭐ مثلًا: جهاز التخدير (يعمل كالجهاز العصبي حين يوقف الإحساس بالألم)، وجهاز التنفّس الصناعي (كالجهاز التنفّسي)، وجهاز مراقبة النبض والضغط (كالمستقبلات الحسّية التي تنقل المعلومات)، وأكياس الدم والمحاليل (كجهاز الدوران)؛ وكلّها تحت «قيادة» الجرّاح وفريقه.'}]);
+LX.quiz('#appQ',[{q:'⭐ إذا كان في الدماغ نحو <bdi>86</bdi> مليار عصبون، وكان كلّ عصبون يتّصل في المتوسّط بنحو <bdi>1000</bdi> عصبون آخر، فكم وصلة (تقريبًا) في الدماغ؟',o:['<bdi>86</bdi> تريليون وصلة (<bdi>86 × 10¹²</bdi>)','<bdi>86</bdi> مليار وصلة','<bdi>1086</bdi> وصلة','<bdi>86000</bdi> وصلة'],a:0,lvl:3,why:'<bdi>86 × 10⁹ × 10³ = 86 × 10¹²</bdi> أي نحو <bdi>86</bdi> تريليون وصلة؛ وهذه الشبكة الهائلة هي أساس قدرات الدماغ في التعلّم والتذكّر.'}]);
+
+LX.init();
+</script>
+</body>
+</html>
