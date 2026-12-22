@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 3: التكاثر والنمو | علوم الثامن ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
+
+/* أزرار الانتقال بين الدروس: التالي أخضر، السابق رمادي مزرق */
+.nextnav a.next{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.nextnav a.next small{color:#e3f6eb}
+.nextnav a.prev{background:#5f7d95;border-color:#5f7d95;color:#fff}
+.nextnav a.prev small{color:#e6edf3}
+.nextnav a.next:hover{background:#178246}.nextnav a.prev:hover{background:#4e6a80}
+
+/* 🏆 تحدّي النخبة */
+.ech{margin:26px 0 18px;border-radius:18px;padding:18px 18px 16px;background:linear-gradient(160deg,#fff7dc 0%,#ffeebe 55%,#ffe39a 100%);border:2px solid #d4a017;box-shadow:0 8px 26px rgba(168,111,0,.18)}
+.ech-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ech-h .cup{font-size:34px;line-height:1}
+.ech-h b{display:block;font-size:21px;color:#7a5200}
+.ech-h small{display:block;color:#7a6331;font-size:14px;line-height:1.6}
+.ech-q{background:#fffdf6;border:1px solid #edd690;border-radius:12px;padding:10px 14px}
+.ech-q p{margin:6px 0}.ech-q .qp b{color:#a86f00}
+.ech-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ech-f label{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:#5c4a1e;gap:4px}
+.ech-f .full{grid-column:1/-1}
+.ech-f input,.ech-f select,.ech-f textarea{font:inherit;font-weight:400;border:1.5px solid #e0c56e;border-radius:10px;padding:8px 10px;background:#fff;width:100%}
+.ech-f textarea{min-height:150px;resize:vertical}
+.ech-f input:focus,.ech-f select:focus,.ech-f textarea:focus{outline:none;border-color:#b8860b;box-shadow:0 0 0 3px rgba(212,160,23,.25)}
+.ech{position:relative}.ech-f .hp{position:absolute;top:0;right:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.ech-send{background:#b8860b}.ech-send:hover{background:#946b06}
+.ech-msg{margin-top:10px;font-size:15px}
+.ech-msg.ok{background:var(--ok-soft);color:#14663a;border-radius:10px;padding:8px 12px}
+.ech-msg.no{background:var(--bad-soft);color:#9c2f2f;border-radius:10px;padding:8px 12px}
+.ech-ok{background:#fff;border:2px solid #b8860b;border-radius:12px;padding:10px 14px}.ech-ok .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ech-note{font-size:13px;color:#7a6331;margin-top:8px}
+@media (max-width:560px){.ech-f{grid-template-columns:1fr}.ech-h b{font-size:19px}}
+@media print{.ech-f,.ech-send,.ech-msg{display:none!important}}
+
+.lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+.lab2>*{min-width:0}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mini{font-size:13px;color:var(--muted)}
+.lab{margin:10px 0}
+canvas.cv{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+.hot{cursor:pointer}
+.big{font-size:22px;font-weight:800}
+.zbtn{min-width:44px}
+.mchips .chip b{font-variant-numeric:tabular-nums}
+.ka input,.nin{border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;width:100%;max-width:130px;text-align:center;direction:ltr}
+.nin.ok{border-color:var(--ok);background:var(--ok-soft)}.nin.no{border-color:var(--bad);background:var(--bad-soft)}
+.tally{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center}
+.tally .bar{height:22px;border-radius:8px;background:#eef2f8;overflow:hidden}.tally .bar i{display:block;height:100%;width:0;transition:width .3s}
+.tally .pm{display:flex;gap:6px;align-items:center}
+.figq{max-width:420px;margin:8px auto}
+@media (max-width:560px){#u1T thead{display:none}#u1T tr{display:block;border:1.5px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}#u1T td{display:block;border:0;padding:8px 10px}#u1T td:first-child{font-weight:700;background:#f1f4fa}#u1T select{width:100%}}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم الثامن · الفصل الثاني · الوحدة 5: جسم الإنسان وصحّته</div><div class="ttl">الدرس 3: التكاثر والنمو</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 5 · الدرس الثالث · كتاب الطالب ص 31 إلى 41</div>
+  <h1>التكاثر والنمو <span class="en" style="color:#cfe3ff">Reproduction and Growth</span></h1>
+  <p><b>الفكرة الرئيسة:</b> يُنتج الجهازان التناسليان، الذكري والأنثوي، الجاميتات اللازمة لتكاثر الإنسان، وتؤدّي الهرمونات دورًا مهمًّا في تكاثره ونموّه.</p>
+  <div class="tags"><span class="tag">🧬 الجزء 1: التكاثر</span><span class="tag">🌱 الجزء 2: النموّ، ومراجعة الوحدة، و<bdi>TIMSS</bdi></span><span class="tag">🔬 11 مختبرًا تفاعليًّا</span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-width="4"><path d="M34 8 C34 34 66 34 66 58 S34 78 34 96 M66 8 C66 34 34 34 34 58 S66 78 66 96"/><path d="M37 16 H63 M43 30 H57 M37 50 H63 M37 66 H63 M43 78 H57 M37 90 H63" stroke-width="3"/></g></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: التكاثر<small>الجهازان التناسليان، الجاميتات، الانقسام المنصّف، الإخصاب</small></button><button type="button" data-p="p2">الجزء 2: النموّ والمراجعة<small>مراحل تكوّن الجنين، الهرمونات، التجربة، الاستقصاء، مراجعة الوحدة، <bdi>TIMSS</bdi></small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc"><a href="#a1">التكاثر</a><a href="#a2">الجهاز الذكري</a><a href="#a3">الحيوان المنوي</a><a href="#a4">الجهاز الأنثوي</a><a href="#a5">الانقسام المنصّف</a><a href="#a6">الإخصاب والعدد 46</a><a href="#a7">خلاصة الجزء 1</a></nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>التكاثر <span class="en">Reproduction</span> <span class="book">ص 31</span></h2>
+  <p>تعلّمت أنّ جسم الإنسان يتكوّن من أجهزة متخصّصة مسؤولة عن عمليات حيوية، ويُعدّ <span class="kw">الجهاز التناسلي</span> <span class="en">Reproductive System</span> هو المسؤول عن عملية التكاثر؛ وهو نوعان: <b>الذكري</b> و<b>الأنثوي</b>.</p>
+  <div class="q" id="poll">
+    <div class="qt">🔗 أربط بما أعرفه: كلّ أجهزة الجسم تعمل كي يبقى <b>الفرد</b> حيًّا. فبمَ يختلف الجهاز التناسلي عنها؟</div>
+    <div class="chips"><button class="chip" data-v="a" type="button">يتوقّف الجسم عن العمل من دونه</button><button class="chip" data-v="b" type="button">يحفظ استمرار النوع، لا حياة الفرد نفسه</button><button class="chip" data-v="c" type="button">لا يتأثّر بأيّ جهاز آخر</button></div>
+    <div class="fb" id="pollfb"></div>
+  </div>
+  <h3>نتاجات التعلّم <span class="book">ص 31</span></h3>
+  <ul>
+    <li>أصف تركيب جهازي التناسل الذكري والأنثوي وعمل كلٍّ منهما.</li>
+    <li>أتتبّع مراحل تكوّن الجنين ونموّه.</li>
+    <li>أصف دور الهرمونات في المساعدة على تكاثر الإنسان ونموّه.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> الجهاز التناسلي <span class="en">Reproductive System</span> · الحيوانات المنوية <span class="en">Sperms</span> · الإحليل <span class="en">Urethra</span> · البويضات <span class="en">Eggs</span> · الرحم <span class="en">Uterus</span></p>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>الجهاز التناسلي الذكري <span class="en">Male Reproductive System</span> <span class="book">ص 31 – 32 · الشكل 18</span></h2>
+  <p>يتكوّن الجهاز التناسلي الذكري من أجزاء عدّة. تُنتج <b>الخصية</b> <span class="kw">الحيوانات المنوية</span> <span class="en">Sperms</span>، وهي الجاميتات الذكرية. وتوجد الخصيتان في تركيب خارج تجويف البطن يُسمّى <b>كيس الصفن</b>، إذ تحتاج الحيوانات المنوية لتنمو إلى درجة حرارة أقلّ من درجة حرارة الجسم الطبيعية <bdi>(37 °C)</bdi>.</p>
+  <p>وتنتقل الحيوانات المنوية عند نموّها عبر <b>البربخ</b> لتنضج فيه وتُخزّن إلى أن تصبح قادرة على الحركة، وتنتقل عبر <b>الوعاء الناقل</b> إلى <span class="kw">الإحليل</span> <span class="en">Urethra</span>، وهو قناة ناتجة من التقاء الوعاءين الناقلين واتّصالهما بالقناة البولية الممتدّة من المثانة.</p>
+  <h3>🔬 مختبر 1: أجزاء الجهاز ومسار الجاميتات</h3>
+  <div class="lab2 lab">
+    <svg id="mal" viewBox="0 0 440 400" class="svgbox"></svg>
+    <div>
+      <p class="mini">رسم تخطيطي للأجزاء الداخلية من الأمام. انقر جزءًا على الرسم أو من الأزرار، أو تتبّع المسار كاملًا.</p>
+      <div class="chips" id="malP"></div>
+      <div class="btnrow"><button class="btn sm" id="malGo" type="button">▶ تتبّع مسار الحيوان المنوي</button></div>
+      <div class="note" id="malT">اختر جزءًا لتقرأ وظيفته.</div>
+    </div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 31</span>: ممَّ يتكوّن الجهاز التناسلي الذكري؟</div><div id="chk1"></div></div>
+  <h3>🔬 مختبر 2: لماذا خارج تجويف البطن؟</h3>
+  <p class="mini">غيّر درجة حرارة الوسط الذي تنمو فيه الحيوانات المنوية. (نموذج مبسّط لتوضيح الفكرة، والنسب تقريبية وليست قياسات.)</p>
+  <div class="lab2 lab">
+    <canvas id="tmp" class="cv" width="640" height="300"></canvas>
+    <div>
+      <b>درجة الحرارة: <bdi id="tcV">35.0 °C</bdi></b>
+      <input type="range" class="slider" id="tc" min="330" max="390" step="5" value="350" style="direction:ltr" aria-label="درجة الحرارة">
+      <div class="readout"><div class="m">تنمو نموًّا سليمًا: <b id="tcN">—</b></div></div>
+      <div class="note" id="tcT"></div>
+    </div>
+  </div>
+  <div id="malQ"></div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>تركيب الحيوان المنوي <span class="book">ص 32 · الشكل 19</span></h2>
+  <p>يتكوّن الحيوان المنوي من <b>الرأس</b> و<b>القطعة الوسطى</b> و<b>الذيل</b>. انقر كلّ جزء، ثم اربط بين تركيبه ووظيفته.</p>
+  <h3>🔬 مختبر 3: خليّة بُنيت لتتحرّك</h3>
+  <div class="lab2 lab">
+    <svg id="spm" viewBox="0 0 440 210" class="svgbox"></svg>
+    <div>
+      <div class="chips" id="spmP"><button class="chip" data-v="h" type="button">الرأس</button><button class="chip" data-v="m" type="button">القطعة الوسطى</button><button class="chip" data-v="t" type="button">الذيل</button></div>
+      <div class="note" id="spmT">اختر جزءًا.</div>
+    </div>
+  </div>
+  <div class="elite"><b>⭐ مقارنة الحجم:</b> البويضة من أكبر خلايا جسم الإنسان، وقطرها نحو <bdi>0.1 mm</bdi>، فتكاد تُرى بالعين كنقطة. أمّا رأس الحيوان المنوي فعرضه نحو <bdi>0.003 mm</bdi> فقط. البويضة تحمل الغذاء اللازم لأوّل أيّام النموّ، والحيوان المنوي يحمل المادّة الوراثية ووسيلة الحركة.</div>
+  <div id="spmQ"></div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>الجهاز التناسلي الأنثوي <span class="en">Female Reproductive System</span> <span class="book">ص 32 – 33 · الشكل 20</span></h2>
+  <p>يتكوّن الجهاز التناسلي الأنثوي بصورة رئيسة من <b>مبيضين</b>، و<b>رحم</b> واحد، وأجزاء أخرى، تتآزر معًا في إنتاج الجاميتات الأنثوية، وتوفير التغذية والبيئة المناسبة لنموّ الجنين.</p>
+  <p>يُنتج <b>المبيض</b> <span class="kw">البويضات</span> <span class="en">Eggs</span>، وهي الجاميتات الأنثوية، وتتحرّك البويضة عبر <b>قناة البيض</b> التي تحوي عضلات تنقبض وتنبسط لتدفع البويضة باتّجاه <span class="kw">الرحم</span> <span class="en">Uterus</span>، وهو عضو عضلي قابل للتمدّد، تغذّيه أوعية دموية؛ ما يسمح له باستقبال الجنين، والمحافظة عليه طوال مدّة الحمل.</p>
+  <h3>🔬 مختبر 4: رحلة البويضة</h3>
+  <div class="lab2 lab">
+    <svg id="fem" viewBox="0 0 440 400" class="svgbox"></svg>
+    <div>
+      <p class="mini">انقر جزءًا على الرسم أو من الأزرار، أو حرّك البويضة بنفسك.</p>
+      <div class="chips" id="femP"></div>
+      <b>موقع البويضة:</b>
+      <input type="range" class="slider" id="femR" min="0" max="100" value="0" style="direction:ltr" aria-label="موقع البويضة">
+      <div class="btnrow"><button class="btn sm" id="femGo" type="button">▶ شغّل الرحلة</button></div>
+      <div class="note" id="femT">اختر جزءًا لتقرأ وظيفته.</div>
+    </div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 32</span>: ما وظائف الجهاز التناسلي الأنثوي؟</div><div id="chk2"></div></div>
+  <div id="cmpS"></div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>لماذا أربعة هنا وواحدة هناك؟ <span class="book">أبحث ص 32</span></h2>
+  <p>ينتج من كلّ عملية انقسام منصّف <b>أربعة</b> حيوانات منوية لدى الذكور، في حين ينتج من كلّ عملية انقسام منصّف <b>بويضة واحدة</b> لدى الإناث. ما سبب هذا الاختلاف؟</p>
+  <h3>🔬 مختبر 5: الانقسام المنصّف خطوة خطوة</h3>
+  <p class="mini">رُسمت <bdi>4</bdi> كروموسومات فقط بدلًا من <bdi>46</bdi> كي تستطيع تتبّعها. الأحمر من الأمّ، والأزرق من الأب.</p>
+  <div class="lab">
+    <div class="chips" id="meK"><button class="chip on" data-v="m" type="button">في الخصية</button><button class="chip" data-v="f" type="button">في المبيض</button></div>
+    <svg id="mei" viewBox="0 0 560 230" class="svgbox" style="max-width:720px;margin:0 auto"></svg>
+    <b>المرحلة: <span id="meV"></span></b>
+    <input type="range" class="slider" id="meR" min="0" max="3" step="1" value="0" style="direction:ltr" aria-label="مرحلة الانقسام">
+    <div class="note" id="meT"></div>
+  </div>
+  <div id="meiO"></div>
+  <div id="meiQ"></div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>الإخصاب وسرّ العدد <bdi>46</bdi> <span class="book">ص 33 و35</span></h2>
+  <p>عند الإخصاب تندمج نواة الحيوان المنوي مع نواة البويضة فتتكوّن خليّة واحدة هي <b>الزيجوت</b> (البويضة المخصّبة). وفي كلّ جاميت نصف كمّية المادّة الوراثية: <bdi>23 + 23 = 46</bdi> كروموسومًا.</p>
+  <h3>🔬 مختبر 6: ماذا لو نتجت الجاميتات بالانقسام المتساوي؟</h3>
+  <div class="lab2 lab">
+    <svg id="gen" viewBox="0 0 440 250" class="svgbox"></svg>
+    <div>
+      <b>نوع الانقسام الذي يكوّن الجاميتات:</b>
+      <div class="chips" id="geK"><button class="chip on" data-v="1" type="button">منصّف (الواقع)</button><button class="chip" data-v="2" type="button">متساوٍ (افتراض)</button></div>
+      <b>عدد الأجيال: <bdi id="geV">0</bdi></b>
+      <input type="range" class="slider" id="geR" min="0" max="6" step="1" value="0" style="direction:ltr" aria-label="عدد الأجيال">
+      <div class="note" id="geT"></div>
+    </div>
+  </div>
+  <div id="genQ"></div>
+  <div class="elite"><b>⭐ التوائم:</b> أحيانًا ينفصل الزيجوت الواحد في أيّامه الأولى إلى كتلتين، فينمو <b>توءمان متماثلان</b> من البويضة المخصّبة نفسها ولهما المادّة الوراثية نفسها تقريبًا. وأحيانًا تنضج بويضتان وتُخصَّب كلٌّ منهما بحيوان منوي مختلف، فينمو <b>توءمان غير متماثلين</b>، والتشابه بينهما كالتشابه بين أيّ أخوين.</div>
+</section>
+
+<section class="sec" id="a7">
+  <h2><span class="num">7</span>خلاصة الجزء 1</h2>
+  <div id="p1sort"></div>
+  <div id="p1Q"></div>
+  <div class="btnrow"><button class="btn" id="toP2" type="button">إلى الجزء 2: النموّ والمراجعة ←</button></div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc"><a href="#b1">من خليّة إلى جنين</a><a href="#b2">مراحل تكوّن الجنين</a><a href="#b3">صحّة الأمّ</a><a href="#b4">الهرمونات</a><a href="#b5">تجربة كيف أنمو؟</a><a href="#b6">تطبيق الرياضيات</a><a href="#ws">ورقة العمل</a><a href="#b8">مراجعة الدرس</a><a href="#b9">الإثراء والتوسّع</a><a href="#b10">استقصاء الوحدة</a><a href="#u5">مراجعة الوحدة 5</a><a href="#tm"><bdi>TIMSS</bdi></a></nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>من خليّة واحدة إلى جنين <span class="book">ص 33</span></h2>
+  <p>بعد اندماج نواتي الحيوان المنوي والبويضة، يتكوّن <b>الزيجوت</b> الذي يمرّ في سلسلة من <b>الانقسامات المتساوية المتتالية</b>؛ ليكوّن الجنين الذي ينمو ويتطوّر في الرحم خلال مدّة زمنية تُقدَّر بتسعة شهور تقريبًا.</p>
+  <h3>🔬 مختبر 7: الأيّام الستّة الأولى</h3>
+  <div class="lab2 lab">
+    <svg id="zyg" viewBox="0 0 440 270" class="svgbox"></svg>
+    <div>
+      <b>الزمن بعد الإخصاب: <span id="zyV"></span></b>
+      <input type="range" class="slider" id="zyR" min="0" max="6" step="1" value="0" style="direction:ltr" aria-label="اليوم">
+      <div class="readout"><div class="m">عدد الخلايا: <b id="zyN"></b></div><div class="m">الموقع: <b id="zyP"></b></div></div>
+      <div class="note" id="zyT"></div>
+      <p class="mini">الأزمنة والأعداد تقريبية ⭐.</p>
+    </div>
+  </div>
+  <div id="zygQ"></div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>مراحل تكوّن الجنين <span class="en">Fetal Development Stages</span> <span class="book">ص 33 · الشكل 21</span></h2>
+  <h3>🔬 مختبر 8: تسعة أشهر على شريط واحد</h3>
+  <div class="lab2 lab">
+    <svg id="fet" viewBox="0 0 440 430" class="svgbox"></svg>
+    <div>
+      <b>الشهر: <bdi id="feV">1</bdi></b>
+      <input type="range" class="slider" id="feR" min="1" max="9" step="1" value="1" style="direction:ltr" aria-label="الشهر">
+      <div class="btnrow"><button class="btn sm" id="feGo" type="button">▶ شغّل الأشهر التسعة</button></div>
+      <b>العرض:</b>
+      <div class="chips" id="feK"><button class="chip on" data-v="z" type="button">🔍 مكبّر لرؤية التفاصيل</button><button class="chip" data-v="r" type="button">📏 بالحجم النسبي الحقيقي</button></div>
+      <div class="readout"><div class="m">الكتلة (جدول الكتاب): <b><bdi id="feM"></bdi></b></div><div class="m">الطول التقريبي ⭐: <b><bdi id="feL"></bdi></b></div></div>
+      <div class="note" id="feT"></div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="term" style="border-color:#e8a317"><b>الأشهر الثلاثة الأولى:</b> يبدأ فيها تكوّن أجهزة الجسم جميعها، ويستطيع الجنين في نهايتها تحريك أصابع يديه وقدميه، ويكون معرّضًا للتأثّر بالحالة الصحّية للأمّ في ما يتعلّق بنقص بعض الموادّ الغذائية، أو تناول الأدوية والتدخين.</div>
+    <div class="term" style="border-color:#0e9f8e"><b>الأشهر الثلاثة الثانية:</b> تُسمّى أيضًا بمرحلة النموّ، إذ تتطوّر فيها معظم أجهزة الجسم، ويصبح الجنين قادرًا على الحركة بصورة أكثر وضوحًا، فيتمكّن مثلًا من مصّ أصبعه، وفتح عينيه، وتحريك يديه وقدميه، لكنّ نموّ رئتيه لم يكتمل بعد.</div>
+    <div class="term" style="border-color:#2f6fd6"><b>الأشهر الثلاثة الأخيرة:</b> يزداد معدّل نموّ الجنين ازديادًا ملحوظًا، وخصوصًا نموّ الدماغ لديه، وقد يستجيب لبعض الأصوات الخارجية من خلال الحركة، ونتيجة زيادة الدهون تحت الجلد يتمّ الحفاظ على درجة حرارة جسم الجنين ثابتة عند الولادة، ما يحافظ على حياته.</div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 33</span>: أشرح أهمّية إمكانية تمدّد الرحم.</div><div id="chk3"></div></div>
+  <div id="fetS"></div>
+  <div id="fetQ"></div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>صحّة الأمّ صحّة للجنين <span class="book">ص 33</span></h2>
+  <p>في الأشهر الثلاثة الأولى تتكوّن الأعضاء، ولهذا يكون الجنين فيها أشدّ تأثّرًا بنقص الغذاء، والأدوية التي تُؤخذ دون استشارة الطبيب، والتدخين.</p>
+  <h3>🔬 مختبر 9: أيّ عضو يتكوّن الآن؟ ⭐</h3>
+  <p class="mini">حرّك الأسبوع، وانظر أيّ الأعضاء في فترتها الأكثر حساسية (باللون الداكن). الفترات تقريبية.</p>
+  <div class="lab">
+    <svg id="crt" viewBox="0 0 560 270" class="svgbox" style="max-width:740px;margin:0 auto"></svg>
+    <b>الأسبوع بعد الإخصاب: <bdi id="crV">5</bdi></b>
+    <input type="range" class="slider" id="crR" min="1" max="38" step="1" value="5" style="direction:ltr" aria-label="الأسبوع">
+    <div class="note" id="crT"></div>
+  </div>
+  <div class="flips">
+    <div class="flip"><div class="front">🥦 الغذاء</div><div class="back">غذاء متوازن غنيّ بالحديد والكالسيوم. ويوصي الأطبّاء بحمض الفوليك قبل الحمل وفي بدايته؛ لأنّه يقلّل خطر تشوّهات الدماغ والحبل الشوكي.</div></div>
+    <div class="flip"><div class="front">💊 الأدوية</div><div class="back">بعض الأدوية ينتقل من دم الأمّ إلى الجنين ويؤثّر في أعضائه أثناء تكوّنها؛ لذا لا يُؤخذ أيّ دواء دون استشارة الطبيب.</div></div>
+    <div class="flip"><div class="front">🚭 التدخين</div><div class="back">أوّل أكسيد الكربون في الدخان يقلّل الأكسجين الواصل إلى الجنين، فقد يولد بكتلة أقلّ أو قبل موعده. والتدخين السلبي يضرّ أيضًا.</div></div>
+  </div>
+  <div id="crtQ"></div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>دور الهرمونات في التكاثر والنموّ <span class="book">أبحث ص 33</span></h2>
+  <p>للهرمونات دور مهمّ في المساعدة على تكاثر الإنسان ونموّه. تعلّمت في <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D8%A7%D9%84%D8%B6%D8%A8%D8%B7%20%D9%88%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85.html">الدرس الأوّل</a> أنّها موادّ كيميائية تنقلها الدماء إلى الخلايا الهدف. إليك نقاط بداية لبحثك:</p>
+  <table class="data"><thead><tr><th>الهرمون</th><th>أين يُفرَز؟</th><th>من أهمّ أدواره</th></tr></thead><tbody>
+    <tr><td><b>هرمون النموّ</b></td><td>الغدّة النخامية</td><td>ينشّط نموّ العظام والعضلات.</td></tr>
+    <tr><td><b>الثيروكسين</b></td><td>الغدّة الدرقية</td><td>ينظّم سرعة العمليات الحيوية، وضروري لنموّ الدماغ والجسم.</td></tr>
+    <tr><td><b>التستوستيرون</b></td><td>الخصية</td><td>إنتاج الحيوانات المنوية، وظهور الصفات الجسمية للذكر عند البلوغ كخشونة الصوت.</td></tr>
+    <tr><td><b>الإستروجين</b></td><td>المبيض</td><td>نضج البويضات، وظهور الصفات الجسمية للأنثى عند البلوغ.</td></tr>
+    <tr><td><b>البروجسترون</b></td><td>المبيض، ثم المشيمة</td><td>يهيّئ الرحم لاستقبال الجنين ويحافظ على الحمل.</td></tr></tbody></table>
+  <h3>🔬 مختبر 10: كم أنمو في السنة؟ ⭐</h3>
+  <p class="mini">سرعة النموّ = الزيادة في الطول خلال سنة. المنحنيان متوسّطان تقريبيان، ويختلف توقيت القفزة من شخص إلى آخر اختلافًا طبيعيًّا.</p>
+  <div class="lab">
+    <svg id="vel" viewBox="0 0 560 300" class="svgbox" style="max-width:740px;margin:0 auto"></svg>
+    <b>العمر: <bdi id="veV">13</bdi> سنة</b>
+    <input type="range" class="slider" id="veR" min="1" max="18" step="0.5" value="13" style="direction:ltr" aria-label="العمر">
+    <div class="note" id="veT"></div>
+  </div>
+  <div id="horS"></div>
+  <div id="horQ"></div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">5</span>تجربة الدرس: كيف أنمو؟ <span class="book">ص 34 · كتاب الأنشطة ص 10 – 11</span></h2>
+  <p>هل ينمو رأس الجنين وجذعه بالمعدّل نفسه؟ تقيس بالمسطرة طول الرأس والجذع من الشهر الخامس إلى التاسع، وتحسب النسبة بينهما، وتمثّلها بيانيًّا، ثم تتابع التغيّر حتى سنّ البلوغ.</p>
+  <div class="btnrow"><a class="btn" style="text-decoration:none" href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%83%D9%8A%D9%81%20%D8%A3%D9%86%D9%85%D9%88.html">📏 افتح التجربة</a></div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">6</span>تطبيق الرياضيات <span class="book">ص 35</span></h2>
+  <p><b>أستخدم الأرقام:</b> تنقسم مدّة الحمل لدى المرأة إلى ثلاث مراحل أساسية، تتكوّن كلّ مرحلة منها من ثلاثة أشهر تقريبًا، أستخدم الجدول لأحسب ما يأتي:</p>
+  <table class="data"><thead><tr><th colspan="10">تغيّر كتلة الجنين خلال مدّة الحمل</th></tr></thead><tbody><tr><th>الشهر</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><th>الكتلة التقريبية <bdi>(g)</bdi></th><td>0.02</td><td>2</td><td>26</td><td>150</td><td>460</td><td>640</td><td>1500</td><td>2300</td><td>3200</td></tr></tbody></table>
+  <ul><li>الكتلة التي يكتسبها جسم الجنين في كلّ مرحلة من مراحل نموّه.</li><li>النسبة المئوية للزيادة في كتلة الجنين في كلّ مرحلة من مراحل نموّه.</li></ul>
+  <h3>🔬 مختبر 11: أحسب ثم أمثّل</h3>
+  <div class="lab">
+    <table class="data" id="maT"><thead><tr><th></th><th>المرحلة الأولى</th><th>المرحلة الثانية</th><th>المرحلة الأخيرة</th></tr></thead><tbody></tbody></table>
+    <div class="btnrow"><button class="btn sm" id="maC" type="button">تحقّق</button><button class="btn sm ghost" id="maH" type="button">💡 تلميح</button></div>
+    <div class="fb" id="maF"></div>
+    <div class="chips" id="maK"><button class="chip on" data-v="0" type="button">الكتلة في كلّ شهر</button><button class="chip" data-v="1" type="button">⭐ كم ضعفًا صارت عن الشهر السابق؟</button></div>
+    <svg id="mas" viewBox="0 0 560 270" class="svgbox" style="max-width:740px;margin:0 auto"></svg>
+    <div class="note" id="maN"></div>
+  </div>
+  <div id="masQ"></div>
+</section>
+
+<section class="sec" id="ws">
+  <h2><span class="num">7</span>ورقة العمل (3): التكاثر <span class="book">دليل المعلم · ملحق A6</span></h2>
+  <p>من خلال دراستي للجهاز التناسلي، ومستعينًا بالشكل الآتي، أجيب عن الأسئلة:</p>
+  <div class="grid2 lab"><svg id="wsM" viewBox="0 0 440 400" class="svgbox"></svg><svg id="wsW" viewBox="0 0 440 400" class="svgbox"></svg></div>
+  <p><b>1. أسمّي الأجزاء الرئيسة للجهاز التناسلي الذكري والأنثوي:</b></p>
+  <div class="grid2" id="wsS"></div>
+  <div class="btnrow"><button class="btn sm" id="wsC" type="button">تحقّق</button></div>
+  <div class="fb" id="wsF"></div>
+  <div id="wsO"></div>
+</section>
+
+<section class="sec" id="b8">
+  <h2><span class="num">8</span>مراجعة الدرس <span class="book">ص 35</span></h2>
+  <div id="r1"></div>
+  <h3>أسئلة إضافية</h3>
+  <div id="r2"></div>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="terms">
+    <div class="term"><b>الجهاز التناسلي</b> <span class="en">Reproductive System</span>: الجهاز المسؤول عن عملية التكاثر، وهو نوعان: ذكري وأنثوي.</div>
+    <div class="term"><b>الحيوانات المنوية</b> <span class="en">Sperms</span>: الجاميتات الذكرية التي تُنتجها الخصية.</div>
+    <div class="term"><b>الإحليل</b> <span class="en">Urethra</span>: قناة ناتجة من التقاء الوعاءين الناقلين واتّصالهما بالقناة البولية الممتدّة من المثانة.</div>
+    <div class="term"><b>البويضات</b> <span class="en">Eggs</span>: الجاميتات الأنثوية التي يُنتجها المبيض.</div>
+    <div class="term"><b>الرحم</b> <span class="en">Uterus</span>: عضو عضلي قابل للتمدّد، تغذّيه أوعية دموية، يستقبل الجنين ويحافظ عليه طوال مدّة الحمل.</div>
+  </div>
+</section>
+
+<section class="sec" id="b9">
+  <h2><span class="num">9</span>الإثراء والتوسّع: السيطرة الدماغية <span class="en">Cerebral Dominance</span> <span class="book">ص 36</span></h2>
+  <p>تصف السيطرة الدماغية تولّي أحد نصفي الدماغ: الأيمن أو الأيسر، أو النصفين معًا مسؤولية التحكّم في نمط تفكير الإنسان وسلوكه وتصرّفاته؛ إذ يتعلّم بما ينسجم مع طريقة التفكير في نصف الدماغ المسيطر لديه، فالغالبية العظمى من الناس تتعلّم اعتمادًا على النصف الأيسر المتخصّص في التفكير اللغوي والتحليلي والمنطقي، في حين يمكن تعزيز دور النصف الأيمن الذي يختصّ بالتفكير الإبداعي والناقد، وحلّ المشكلات والاستقصاء في أثناء عملية التعلّم.</p>
+  <div class="note">🔍 <b>أبحث</b> <span class="book">ص 36</span>: أبحث عن تصنيف الأفراد وفقًا لأنماط السيطرة الدماغية لديهم، وأُجري استطلاعًا لزملائي/زميلاتي في الصفّ لتحديد نصف الدماغ المسيطر لديهم، وأنظّم معلوماتي في جدول أقدّمه لمعلّمي/معلّمتي.</div>
+  <h3>📋 أداة الاستطلاع</h3>
+  <p class="mini">اسأل كلّ زميل: «أيّ طريقة تفضّل عندما تتعلّم شيئًا جديدًا؟» وسجّل العدد دون أسماء. (لا تُحفظ الأرقام ولا تُرسَل.)</p>
+  <div class="lab"><div class="tally" id="srv"></div><p id="srvT" class="mini"></p></div>
+  <div class="elite"><b>⭐ ماذا تقول الأبحاث الأحدث؟</b> بعض الوظائف يتركّز فعلًا في جهة أكثر من الأخرى؛ فاللغة عند معظم الناس في النصف الأيسر. لكنّ دراسة نُشرت عام 2013م في مجلّة <span class="en">PLoS ONE</span> فحصت صور أدمغة <bdi>1011</bdi> شخصًا، ولم تجد أنّ الشخص الواحد يستخدم نصفًا كاملًا أكثر من الآخر. فاستطلاعك يقيس <b>ما يفضّله</b> زملاؤك في التعلّم، ولا يقيس أيّ نصف «مسيطر» في أدمغتهم.</div>
+  <div id="domQ"></div>
+</section>
+
+<section class="sec" id="b10">
+  <h2><span class="num">10</span>استقصاء الوحدة: حركة جفن العين <span class="book">ص 37 – 38 · كتاب الأنشطة ص 12 – 15</span></h2>
+  <p>هل حركة الجفون إرادية أم لا إرادية؟ وما أجزاء الجسم التي تُسهم في فتح العين وإغلاقها؟ تَعدّ الرمشات في دقيقة، وتقيس مدّة الصمود دون رمش، وتلقي كرة قطن على شريحة شفّافة خمس مرّات.</p>
+  <div class="btnrow"><a class="btn" style="text-decoration:none" href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1%20%D8%B9%D9%84%D9%85%D9%8A%20-%20%D8%AD%D8%B1%D9%83%D8%A9%20%D8%AC%D9%81%D9%86%20%D8%A7%D9%84%D8%B9%D9%8A%D9%86.html">👁 افتح الاستقصاء</a></div>
+</section>
+
+<section class="sec" id="u5">
+  <h2><span class="num">11</span>مراجعة الوحدة 5 <span class="book">ص 39 – 41</span></h2>
+  <h3>1. أكتب المفهوم المناسب لكلّ جملة</h3>
+  <table class="data" id="u1T"><thead><tr><th>الجملة</th><th>المفهوم</th></tr></thead><tbody></tbody></table>
+  <div class="btnrow"><button class="btn sm" id="u1C" type="button">تحقّق</button></div>
+  <div class="fb" id="u1F"></div>
+  <h3>2. أختار رمز الإجابة الصحيحة</h3>
+  <div id="u2a"></div>
+  <svg id="eye" viewBox="0 0 440 190" class="svgbox figq"></svg>
+  <div id="u2b"></div>
+  <h3>3. المهارات العلمية</h3>
+  <div id="u3a"></div>
+  <p><b>11.</b> يبيّن الجدول الآتي توزيع العظام في جسم إنسان بالغ وعددها <bdi>206</bdi> عظام، اعتمادًا عليه، أجيب عن السؤالين اللذين يأتيان بعده:</p>
+  <table class="data"><thead><tr><th>الجزء</th><th>الأطراف السفلى</th><th>الأطراف العلوية</th><th>الكتف</th><th>العمود الفقري</th><th>الأضلاع وعظمة القصّ</th><th>الحوض</th><th>الجمجمة</th><th>المجموع</th></tr></thead><tbody><tr><th>عدد العظام</th><td>60</td><td>60</td><td>4</td><td>26</td><td>25</td><td>2</td><td>29</td><td>206</td></tr></tbody></table>
+  <div id="u3b"></div>
+</section>
+
+<section class="sec" id="tm">
+  <h2><span class="num">12</span>أسئلة تحاكي الاختبارات الدولية <bdi>TIMSS</bdi> <span class="book">كتاب الأنشطة ص 16 – 18</span></h2>
+  <div id="t1"></div>
+  <table class="data"><thead><tr><th>الجزء</th><th>الزمن الذي يمكث فيه الطعام داخل الجزء <bdi>(h)</bdi></th></tr></thead><tbody><tr><td>المعدة</td><td>4</td></tr><tr><td>الأمعاء الدقيقة</td><td>6</td></tr><tr><td>الأمعاء الغليظة</td><td>24</td></tr></tbody></table>
+  <div id="t2"></div>
+  <svg id="cel" viewBox="0 0 440 250" class="svgbox figq"></svg>
+  <div id="t3"></div>
+  <svg id="stm" viewBox="0 0 440 130" class="svgbox figq"></svg>
+  <div id="t4"></div>
+  <svg id="skl" viewBox="0 0 440 430" class="svgbox figq"></svg>
+  <div id="t5"></div>
+  <table class="data"><thead><tr><th>طريقة فقد الماء</th><th>الجزء</th><th>كمّية الماء المفقود <bdi>(mL/day)</bdi></th></tr></thead><tbody><tr><td>البول</td><td>الكلية</td><td>1500</td></tr><tr><td>الزفير</td><td>الرئة</td><td>350</td></tr><tr><td>البراز</td><td>الأمعاء الغليظة</td><td>150</td></tr><tr><td>العرق</td><td>الجلد</td><td>500</td></tr></tbody></table>
+  <div id="t6"></div>
+
+  <div class="ech" data-key="g8-3" data-grade="الثامن">
+    <div class="ech-q">
+      <p>استعن بمعلومات الدرس وبالحساب والتعليل:</p>
+      <p class="qp"><b>(أ)</b> افترض أنّ جسم المولود يحوي نحو <bdi>2 × 10¹²</bdi> خليّة نتجت كلّها من زيجوت واحد، وأنّ الخلايا كلّها تنقسم معًا في كلّ مرّة. ما أقلّ عدد من الانقسامات المتتالية يلزم للوصول إلى هذا العدد؟ وكم انقسامًا إضافيًّا يلزم للوصول إلى نحو <bdi>3.7 × 10¹³</bdi> خليّة في جسم البالغ؟ اذكر سببًا واحدًا يجعل ما يحدث في الجسم الحقيقي مختلفًا عن هذا الافتراض.</p>
+      <p class="qp"><b>(ب)</b> كتلة الجنين في الأشهر <bdi>2</bdi> و<bdi>3</bdi> و<bdi>8</bdi> و<bdi>9</bdi> هي بالترتيب: <bdi>2 g</bdi> و<bdi>26 g</bdi> و<bdi>2300 g</bdi> و<bdi>3200 g</bdi>. قال طالب: «النموّ أسرع في الشهر الثالث»، وقال آخر: «بل في الشهر التاسع». أثبت بالأرقام أنّ كلًّا منهما محقّ بمعنى مختلف. ثم احسب كتلة الجنين في الشهر التاسع لو استمرّ معدّل التضاعف الذي حدث بين الشهرين الثاني والثالث، وماذا تستنتج؟</p>
+      <p class="qp"><b>(ج)</b> وُلد طفل في الشهر السابع كتلته <bdi>1500 g</bdi>، وآخر في موعده كتلته <bdi>3200 g</bdi>. اعتبر جسميهما كرتين كثافتهما متساوية. كم مرّة تزيد مساحة السطح لكلّ غرام عند الأوّل على الثاني؟ اربط الناتج بما تعرفه عن الدهون تحت الجلد لتفسّر وضع الأوّل في حاضنة دافئة.</p>
+      <p class="qp"><b>(د)</b> يحصل كلّ جاميت على كروموسوم واحد من كلّ زوج من الأزواج الـ<bdi>23</bdi> عشوائيًّا. كم نوعًا مختلفًا من الجاميتات يستطيع شخص واحد أن يُنتج بهذه الطريقة وحدها؟ وما احتمال أن يحصل أخوان غير توءمين على المجموعة نفسها تمامًا من الأبوين؟ ولماذا لا ينطبق هذا الحساب على التوءمين المتماثلين؟</p>
+    </div>
+  </div>
+  <div class="nextnav">
+    <a class="prev" href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B9%D8%A9.html"><small>→ الدرس السابق</small><b>الدرس 2: المناعة</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%83%D9%8A%D9%81%20%D8%A3%D9%86%D9%85%D9%88.html"><small>تجربة الدرس</small><b>كيف أنمو؟</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%203%20-%20%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1%20%D8%B9%D9%84%D9%85%D9%8A%20-%20%D8%AD%D8%B1%D9%83%D8%A9%20%D8%AC%D9%81%D9%86%20%D8%A7%D9%84%D8%B9%D9%8A%D9%86.html"><small>استقصاء الوحدة</small><b>حركة جفن العين</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر العلوم</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='/interactive-lessons/'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+/* مهام إضافية (موازن معادلات، سلّم ترتيب...) تُحسب بالعدّاد */
+LX.addTask=function(){total++;upd();}; LX.scored=function(){got++;upd();};
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+
+/* 🏆 تحدّي النخبة: السؤال بالصفحة، والإجابة بتروح لشيت خاص (الإجابة النموذجية مش موجودة هون أبدًا) */
+LX.echURL='https://script.google.com/macros/s/AKfycby_iQioW9zjI9Vx9KlTgKqRunjJ0JhaPG5vCS72Gj248NyVoiO-IhiGc2QA8srl7mj9zw/exec';
+function ech(){
+  $$('.ech[data-key]').forEach(box=>{ if(box.dataset.ready) return; box.dataset.ready=1;
+    const key=box.dataset.key, g=box.dataset.grade||'';
+    const grades=['السابع','الثامن','التاسع','العاشر'];
+    box.insertAdjacentHTML('afterbegin','<div class="ech-h"><span class="cup">🏆</span><div><b>تحدّي النخبة</b><small>سؤال واحد صعب لطلبة التميّز من معلومات هذا الدرس. فكّر جيدًا واكتب إجابة كاملة مع التعليل والحسابات. الإجابة لا تظهر هنا؛ تصل إلى معلّمك ليراجعها.</small></div></div>');
+    box.insertAdjacentHTML('beforeend','<form class="ech-f" novalidate>'+
+      '<label class="full">إجابتي<textarea name="ans" maxlength="3000" placeholder="اكتب إجابتك هنا بالتفصيل: (أ) ... (ب) ... (ج) ..."></textarea></label>'+
+      '<label class="full">الاسم الثلاثي<input name="nm" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد العمري"></label>'+
+      '<label>الصف<select name="gr">'+grades.map(x=>'<option'+(x===g?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
+      '<label>الشعبة<select name="sc"><option value="">اختر الشعبة</option>'+['أ','ب','ج'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
+      '<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+      '<div class="full ech-ok" hidden></div><div class="full"><button class="btn ech-send" type="submit">أرسل إجابتي</button><div class="ech-msg" aria-live="polite"></div><div class="ech-note">تُرسَل إجابتك مع اسمك وصفّك وشعبتك إلى معلّمك فقط، ولا تظهر لأحد على الموقع.</div></div></form>');
+    const f=$('form',box), msg=$('.ech-msg',box), btn=$('.ech-send',box);
+    const say=(t,ok)=>{msg.className='ech-msg '+(ok?'ok':'no'); msg.textContent=t;};
+    f.addEventListener('input',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.addEventListener('change',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.onsubmit=e=>{ e.preventDefault();
+      const ans=f.ans.value.trim(), sc=f.sc.value, gr=f.gr.value;
+      const nm=f.nm.value.replace(/[\u064B-\u0652\u0640]/g,'').trim().replace(/\s+/g,' ');
+      if(f.web.value) return;
+      if(ans.length<20){ say('اكتب إجابة أكمل قبل الإرسال.'); f.ans.focus(); return; }
+      if(!/^[\u0621-\u064A ]+$/.test(nm)){ say('اكتب اسمك بالحروف العربية فقط، بدون أرقام أو رموز أو حروف إنجليزية.'); f.nm.focus(); return; }
+      const parts=nm.split(' ');
+      if(parts.length<3){ say('اكتب اسمك الثلاثي كاملًا: اسمك، ثم اسم أبيك، ثم اسم العائلة.'); f.nm.focus(); return; }
+      if(parts.some(w=>w.length<2)){ say('كل جزء من الاسم يجب أن يكون حرفين أو أكثر. تأكّد من كتابة اسمك صحيحًا.'); f.nm.focus(); return; }
+      if(!sc){ say('اختر شعبتك من القائمة.'); f.sc.focus(); return; }
+      f.nm.value=nm;
+      if(!f.dataset.ok){ const ok=$('.ech-ok',f);
+        ok.innerHTML='<b>تأكّد من بياناتك قبل الإرسال:</b><div>الاسم: <b class="v1"></b></div><div>الصف: <b class="v2"></b> · الشعبة: <b class="v3"></b></div><div class="btnrow"><button type="button" class="btn sm ech-yes">نعم، بياناتي صحيحة، أرسل</button><button type="button" class="btn sm ghost ech-no">لا، سأعدّلها</button></div>';
+        $('.v1',ok).textContent=nm; $('.v2',ok).textContent=gr; $('.v3',ok).textContent=sc; ok.hidden=false; msg.className='ech-msg'; msg.textContent=''; btn.hidden=true;
+        $('.ech-yes',ok).onclick=()=>{ f.dataset.ok=1; ok.hidden=true; btn.hidden=false; f.requestSubmit?f.requestSubmit():btn.click(); };
+        $('.ech-no',ok).onclick=()=>{ ok.hidden=true; btn.hidden=false; f.nm.focus(); };
+        ok.scrollIntoView({block:'nearest'}); return; }
+      delete f.dataset.ok;
+      let last=0; try{ last=+(sessionStorage.getItem('ech_t_'+key)||0); }catch(_){}
+      if(Date.now()-last<30000){ say('انتظر قليلًا قبل إرسال إجابة أخرى.'); return; }
+      if(navigator.onLine===false){ say('لا يوجد اتصال بالإنترنت. اتصل ثم أعد الإرسال (إجابتك ما زالت مكتوبة).'); return; }
+      btn.disabled=true; btn.textContent='جارٍ الإرسال...';
+      const d={ev:'elite',key:key,title:document.title.split('|')[0].trim(),url:/^https?:/.test(location.protocol)?location.href.split('#')[0]:'',name:nm,grade:gr,section:sc,answer:ans};
+      fetch(LX.echURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+        .then(()=>{ try{sessionStorage.setItem('ech_t_'+key,Date.now());}catch(_){}
+          say('✅ وصلت إجابتك يا '+nm.split(' ')[0]+'. سيراجعها معلّمك. يمكنك تعديلها وإرسالها من جديد، وتُعتمد آخر إجابة.',true);
+          btn.disabled=false; btn.textContent='أرسل إجابة معدّلة'; })
+        .catch(()=>{ say('تعذّر الإرسال. تأكّد من الاتصال بالإنترنت ثم حاول مرة أخرى.'); btn.disabled=false; btn.textContent='أرسل إجابتي'; });
+    };
+  });
+}
+/* رابط لقسم داخل جزء مخفي (مثل ...#b4): افتح الجزء ثم انزل للقسم */
+function deepLink(){ let h=''; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(_){ return; }
+  if(!h||/^p\d$/.test(h)) return; const el=document.getElementById(h); if(!el) return;
+  const p=el.closest('.part'); if(p && !p.classList.contains('on')){ const b=document.querySelector('.parttabs button[data-p="'+p.id+'"]'); if(b) b.click(); }
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),400); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ech); else ech();
+addEventListener('load',deepLink);
+})();
+</script>
+<script>/* رسم الجنين من الجانب (ينظر إلى يمين الرسم). الأصل (0,0) عند الرقبة: الرأس من ‎-h إلى 0، والجذع من 0 إلى t. k = طول الأطراف النسبي */
+function fetus(h,t,k,o){ o=o||{}; const A=o.skin||'#f6a68f', D='#d98370', F='#ec9680', L='#fbb9a6', n=v=>v.toFixed(1), w=t*.17;
+  const limb=(p,c,ww)=>'<path d="'+p+'" fill="none" stroke="'+D+'" stroke-width="'+n(ww+2.4)+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="'+n(ww)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  const leg=(dx,dy)=>'M'+n(.02*t+dx)+' '+n(.86*t)+' L'+n(.02*t+.36*t*k+dx)+' '+n(.86*t-.24*t*k+dy)+' L'+n(.02*t+.40*t*k+dx)+' '+n(.86*t+.20*t*k+dy)+' L'+n(.02*t+.52*t*k+dx)+' '+n(.86*t+.22*t*k+dy);
+  const arm=(dx,dy)=>'M'+n(-.04*t+dx)+' '+n(.17*t)+' L'+n(-.04*t+.17*t*k+dx)+' '+n(.17*t+.27*t*k+dy)+' L'+n(-.04*t+.42*t*k+dx)+' '+n(.17*t+.10*t*k+dy);
+  const X=v=>n(v*h), trunk='M'+X(-.30)+' '+X(-.22)+' C'+n(-.33*t)+' '+n(.05*t)+' '+n(-.40*t)+' '+n(.55*t)+' '+n(-.24*t)+' '+n(.86*t)+' C'+n(-.19*t)+' '+n(1.02*t)+' '+n(.02*t)+' '+n(1.03*t)+' '+n(.12*t)+' '+n(.94*t)+' C'+n(.22*t)+' '+n(.80*t)+' '+n(.21*t)+' '+n(.35*t)+' '+n(.12*t)+' '+n(.10*t)+' L'+X(.16)+' '+X(-.10)+' Z';
+  const head='M'+X(-.27)+' '+X(-.10)+' C'+X(-.36)+' '+X(-.26)+' '+X(-.46)+' '+X(-.42)+' '+X(-.42)+' '+X(-.62)+' C'+X(-.38)+' '+X(-.88)+' '+X(-.16)+' '+X(-1)+' '+X(.06)+' '+X(-1)+' C'+X(.32)+' '+X(-1)+' '+X(.50)+' '+X(-.80)+' '+X(.49)+' '+X(-.56)+' C'+X(.49)+' '+X(-.48)+' '+X(.47)+' '+X(-.44)+' '+X(.48)+' '+X(-.41)+' L'+X(.55)+' '+X(-.31)+' Q'+X(.55)+' '+X(-.27)+' '+X(.49)+' '+X(-.27)+' Q'+X(.54)+' '+X(-.21)+' '+X(.49)+' '+X(-.18)+' Q'+X(.52)+' '+X(-.12)+' '+X(.46)+' '+X(-.10)+' Q'+X(.44)+' '+X(0)+' '+X(.28)+' 0 C'+X(.18)+' 0 '+X(.12)+' '+X(-.05)+' '+X(.10)+' '+X(-.02)+' Z';
+  return '<g>'+limb(leg(.05*t,-.05*t),F,w)+limb(arm(.07*t,-.03*t),F,w*.72)+'<path d="'+trunk+'" fill="'+A+'" stroke="'+D+'" stroke-width="1.4"/><path d="'+head+'" fill="'+A+'" stroke="'+D+'" stroke-width="1.4" stroke-linejoin="round"/><path d="M'+X(-.26)+' '+X(-.16)+' L'+X(.10)+' '+X(-.05)+' L'+n(.08*t)+' '+n(.12*t)+' L'+n(-.2*t)+' '+n(.12*t)+' Z" fill="'+A+'"/>'
+   +'<path d="M'+X(-.06)+' '+X(-.50)+' q'+X(-.09)+' '+X(-.05)+' '+X(-.08)+' '+X(.07)+' q'+X(.02)+' '+X(.11)+' '+X(.09)+' '+X(.05)+'" fill="'+L+'" stroke="'+D+'" stroke-width="1.3"/>'
+   +(o.open?'<ellipse cx="'+X(.35)+'" cy="'+X(-.42)+'" rx="'+X(.03)+'" ry="'+X(.04)+'" fill="#5a2d22"/>':'<path d="M'+X(.29)+' '+X(-.41)+' q'+X(.05)+' '+X(.05)+' '+X(.11)+' '+X(.01)+'" fill="none" stroke="#9a4a3a" stroke-width="1.6" stroke-linecap="round"/>')
+   +limb(leg(0,0),L,w)+limb(arm(0,0),L,w*.76)+'</g>'; }
+/* مضغة الشهر الأوّل: شكل منحنٍ بلا أطراف واضحة */
+function embryo(s){ return '<g transform="scale('+s+')"><path d="M8 -46 C34 -48 44 -24 30 -8 C24 0 12 0 8 4 C2 12 4 26 12 34 C18 40 30 38 32 26 L38 26 C40 44 22 54 6 48 C-22 38 -34 4 -26 -20 C-20 -38 -8 -46 8 -46Z" fill="#f6a68f" stroke="#d98370" stroke-width="1.6"/><circle cx="22" cy="-24" r="3" fill="#8a4a3a"/><ellipse cx="0" cy="4" rx="7" ry="4" transform="rotate(40 0 4)" fill="#fbb9a6" stroke="#d98370"/><path d="M-20 -14 q-4 2 -3 6 M-22 0 q-4 2 -2 6 M-18 14 q-3 3 0 6 M-10 27 q-2 4 2 6" stroke="#d98370" stroke-width="1.6" fill="none"/></g>'; }
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2') showPart('p2');
+$('#toP2').onclick=()=>showPart('p2');
+function chips(sel,cb){ $$(sel+' .chip').forEach(c=>c.onclick=()=>{ $$(sel+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v); }); }
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const seen=(el)=>{ const r=el.getBoundingClientRect(); return r.width>0&&r.bottom>0&&r.top<innerHeight; };
+const small=()=>innerWidth<640;
+const frame=(w,h)=>'<rect width="'+w+'" height="'+h+'" rx="12" fill="#fbfcfe"/>';
+
+/* ---------- poll ---------- */
+$$('#poll .chip').forEach(c=>c.onclick=()=>{ $$('#poll .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); const f=$('#pollfb'), ok=c.dataset.v==='b'; f.className='fb show '+(ok?'ok':'no'); f.innerHTML=ok?'<b>أحسنت.</b> يعيش الفرد من دون أن يتكاثر، لكنّ النوع كلّه لا يستمرّ من دون التكاثر.':(c.dataset.v==='a'?'القلب والرئتان يتوقّف الجسم من دونهما. فهل ينطبق هذا على الجهاز التناسلي؟':'تذكّر الدرس الأوّل: الهرمونات التي تفرزها الغدّة النخامية تنظّم عمل غدد أخرى، منها الخصية والمبيض.'); });
+
+/* ---------- أسماء على الهامش + خطّ يصل للجزء ---------- */
+function tag(k,t,s,y,x2,y2,on){ const w=112, x=s>0?324:4, c=on?'#0b7f72':'#8b97ab'; return '<g class="hot" data-k="'+k+'"><path d="M'+(s>0?x:x+w)+' '+y+' L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="'+(on?2.2:1.2)+'" fill="none"/><circle cx="'+x2+'" cy="'+y2+'" r="3" fill="'+c+'"/><rect x="'+x+'" y="'+(y-15)+'" width="'+w+'" height="30" rx="9" fill="'+(on?'#e8f7f5':'#fff')+'" stroke="'+c+'" stroke-width="'+(on?2:1)+'"/><text x="'+(x+w/2)+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" fill="#14213d">'+t+'</text></g>'; }
+
+/* ---------- الجهاز الذكري: رسم تخطيطي داخلي ---------- */
+const EPI='M178 296 C152 294 146 330 160 360', VAS='M160 360 C138 356 138 300 142 240 C146 160 172 108 196 132 C210 148 214 168 219 184';
+const EPIR='M262 296 C288 294 294 330 280 360', VASR='M280 360 C302 356 302 300 298 240 C294 160 268 108 244 132 C230 148 226 168 221 184';
+const MJ='M178 330 L178 296 C152 294 146 330 160 360 C138 356 138 300 142 240 C146 160 172 108 196 132 C210 148 214 168 220 184 L220 376';
+function drawMale(cur){ const c=(k,a,b)=>cur===k?a:b, tube=(d,w,f,st)=>'<path d="'+d+'" fill="none" stroke="'+st+'" stroke-width="'+(w+2.5)+'" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+f+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+  const sac=x=>'<path d="M'+(x-48)+' 292 C'+(x-56)+' 350 '+(x-34)+' 386 '+x+' 386 C'+(x+30)+' 386 '+(x+38)+' 350 '+(x+32)+' 292" fill="'+c('sac','#ffe2c4','#fdf1ea')+'" stroke="'+c('sac','#d9822b','#e6c3b2')+'" stroke-width="2"/>';
+  const mir=s=>'<g transform="translate(440 0) scale(-1 1)">'+s+'</g>';
+  const vas=c('vas','#2f8fd6','#c994b6'), epi=c('epi','#e0a800','#b9618f'), tes=c('tes','#d6453d','#e7a0b4');
+  const side=''+tube(VAS,6,vas,'#9a5f86')+'<ellipse cx="180" cy="331" rx="20" ry="31" fill="'+tes+'" stroke="#a9506f" stroke-width="2"/>'+tube(EPI,10,epi,'#8a3f6a');
+  return sac(180)+mir(sac(180))+side+mir(side)
+   +'<path d="M220 44 C252 44 262 78 256 108 C250 134 234 146 220 150 C206 146 190 134 184 108 C178 78 188 44 220 44Z" fill="'+c('bla','#f0c94a','#f5e6b8')+'" stroke="#c9a94a" stroke-width="2"/>'
+   +tube('M220 150 L220 376',9,c('ure','#0e9f8e','#e6b7a6'),'#b07a66'); }
+const MAL={tes:{n:'الخصية',p:[1,352,262,338],d:'تُنتج الحيوانات المنوية (الجاميتات الذكرية). وهي أيضًا غدّة صمّاء تفرز هرمون التستوستيرون.'},
+ epi:{n:'البربخ',p:[1,292,290,322],d:'مكان نضج الحيوانات المنوية وتخزينها إلى أن تصبح قادرة على الحركة.'},
+ vas:{n:'الوعاء الناقل',p:[1,200,297,214],d:'قناة تنقل الحيوانات المنوية من البربخ إلى الإحليل. وللجسم وعاءان ناقلان، واحد من كلّ جهة.'},
+ ure:{n:'الإحليل',p:[-1,230,216,236],d:'قناة ناتجة من التقاء الوعاءين الناقلين واتّصالهما بالقناة البولية الممتدّة من المثانة.'},
+ sac:{n:'كيس الصفن',p:[-1,352,138,346],d:'تركيب خارج تجويف البطن توجد فيه الخصيتان، فتبقى حرارتهما أقلّ من <bdi>37 °C</bdi>.'},
+ bla:{n:'المثانة البولية',p:[-1,70,186,88],d:'عضو من الجهاز البولي، وليست من الجهاز التناسلي. رُسمت هنا لأنّ القناة البولية الممتدّة منها تتّصل بالوعاءين الناقلين.'}};
+function mapUI(svg,pick,txt,items,draw,H){ let cur=null, extra=''; const ks=Object.keys(items); $(pick).innerHTML=ks.map(k=>'<button class="chip" data-v="'+k+'" type="button">'+items[k].n+'</button>').join('');
+  const mark=k=>{ if(cur!==k){ cur=k; $$(pick+' .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===k)); paint(); } };
+  const set=k=>{ mark(k); $(txt).innerHTML='<b>'+items[k].n+':</b> '+items[k].d; };
+  function paint(){ $(svg).innerHTML=frame(440,H)+draw(cur)+ks.map(k=>tag(k,items[k].n,...items[k].p,cur===k)).join('')+'<g class="mv">'+extra+'</g>'; $$(svg+' .hot').forEach(g=>g.onclick=()=>api.pick(g.dataset.k)); }
+  const api={pick:set,mark,move:h=>{ extra=h; const g=$(svg+' .mv'); if(g) g.innerHTML=h; }}; $$(pick+' .chip').forEach(c=>c.onclick=()=>api.pick(c.dataset.v)); paint(); return api; }
+function pathPts(d,n){ const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',d); const L=p.getTotalLength(); return Array.from({length:n+1},(_,i)=>{ const q=p.getPointAtLength(L*i/n); return [q.x,q.y]; }); }
+const mPts=pathPts(MJ,200); let mT=0;
+const mMap=mapUI('#mal','#malP','#malT',MAL,drawMale,400), mPick=mMap.pick;
+mMap.pick=k=>{ clearInterval(mT); mMap.move(''); mPick(k); };
+const MSTEP=[[.07,'tes','<b>1. الخصية:</b> تكوّن الحيوان المنوي بالانقسام المنصّف.'],[.22,'epi','<b>2. البربخ:</b> ينضج ويُخزَّن إلى أن يصبح قادرًا على الحركة.'],[.66,'vas','<b>3. الوعاء الناقل:</b> ينتقل عبره نحو الإحليل.'],[1.01,'ure','<b>4. الإحليل:</b> القناة التي يلتقي فيها الوعاءان الناقلان بالقناة البولية.']];
+$('#malGo').onclick=()=>{ clearInterval(mT); let i=0; mT=setInterval(()=>{ const f=i/200, s=MSTEP.find(x=>f<x[0])||MSTEP[3], p=mPts[Math.floor(i)]; mMap.mark(s[1]); mMap.move('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#14213d" stroke="#fff" stroke-width="2.500"/>'); $('#malT').innerHTML=s[2]; i+=s[1]==='epi'||s[1]==='tes'?.4:1; if(i>200){ clearInterval(mT); $('#malT').innerHTML='✅ <b>المسار كاملًا:</b> الخصية ← البربخ ← الوعاء الناقل ← الإحليل.'; } },35); };
+LX.open('#chk1',[{q:'أجيب بجملة.',lvl:1,a:'من الأوعية الناقلة، والإحليل، والبربخ، والخصيتين (دليل المعلم).'}]);
+
+/* ---------- الحرارة ---------- */
+const TC=$('#tmp'), tg=TC.getContext('2d'); let sw=Array.from({length:40},(_,i)=>({x:rnd(30,610),y:rnd(30,270),a:rnd(0,6.28),r:i/40,p:rnd(0,6)}));
+const okFrac=t=>Math.max(.03,.96*Math.exp(-Math.pow((t-34.5)/(t>34.5?1.45:2.2),2)));
+function tcOut(){ const t=+$('#tc').value/10, f=okFrac(t); $('#tcV').textContent=t.toFixed(1)+' °C'; $('#tcN').innerHTML='<bdi>'+Math.round(f*100)+'%</bdi>'; $('#tcT').innerHTML=t>=37?'🌡 عند حرارة الجسم الطبيعية أو أعلى، لا ينمو معظمها نموًّا سليمًا. لذلك تقع الخصيتان في كيس الصفن خارج تجويف البطن.':t>=35.5?'الحرارة أعلى من المناسب قليلًا، فبدأت النسبة تنخفض.':t>=34?'✅ هذا هو المدى المناسب: أقلّ من حرارة الجسم بدرجتين إلى ثلاث درجات تقريبًا ⭐.':'الحرارة أقلّ من المناسب. ⭐ في الجوّ البارد تنقبض عضلات كيس الصفن فتقترب الخصيتان من الجسم الدافئ، وترتخي في الحرّ.'; }
+$('#tc').oninput=tcOut; tcOut();
+function tcDraw(now){ if(seen(TC)){ const t=+$('#tc').value/10, f=okFrac(t), g=tg; g.fillStyle=LX.mix('#e3f0fb','#fde0d6',Math.max(0,Math.min(1,(t-33)/6))); g.fillRect(0,0,640,300);
+   sw.forEach(s=>{ const ok=s.r<f; if(ok){ s.a+=rnd(-.08,.08); s.x+=Math.cos(s.a)*1.5; s.y+=Math.sin(s.a)*1.5; if(s.x<20||s.x>620) s.a=Math.PI-s.a; if(s.y<20||s.y>280) s.a=-s.a; s.x=Math.max(20,Math.min(620,s.x)); s.y=Math.max(20,Math.min(280,s.y)); }
+     g.save(); g.translate(s.x,s.y); g.rotate(s.a); g.strokeStyle=g.fillStyle=ok?'#2f6fd6':'#a9b1bf'; g.lineWidth=2.4; g.beginPath(); g.ellipse(0,0,8,5,0,0,7); g.fill(); g.beginPath(); g.moveTo(-8,0); for(let i=1;i<=8;i++) g.lineTo(-8-i*3.4,ok?Math.sin(i*.9+now/70+s.p)*4:Math.sin(i*.5)*2); g.stroke(); g.restore(); }); } requestAnimationFrame(tcDraw); }
+requestAnimationFrame(tcDraw);
+LX.quiz('#malQ',[{q:'لو لم يعمل البربخ عملًا سليمًا، فأيّ مشكلة تتوقّع؟',o:['حيوانات منوية غير ناضجة لا تقدر على الحركة','لا تتكوّن حيوانات منوية أبدًا','ترتفع حرارة الجسم','يتوقّف إفراز هرمون النموّ'],a:0,lvl:2,why:'التكوّن يحدث في الخصية، أمّا النضج واكتساب القدرة على الحركة ففي البربخ.'},
+ {q:'يُنصح من يعمل ساعات طويلة قرب أفران شديدة الحرارة بأخذ فترات راحة في مكان بارد. ما علاقة ذلك بهذا الدرس؟',o:['الحرارة المرتفعة مدّة طويلة قد تقلّل إنتاج الحيوانات المنوية السليمة','الحرارة تزيد عدد الكروموسومات','الحرارة تغلق الوعاء الناقل','لا علاقة بينهما'],a:0,lvl:3,why:'تحتاج الحيوانات المنوية لتنمو إلى حرارة أقلّ من <bdi>37 °C</bdi>.'}]);
+
+/* ---------- الحيوان المنوي ---------- */
+const SPM={h:'<b>الرأس:</b> يحوي النواة، وفيها نصف كمّية المادّة الوراثية <bdi>(23)</bdi> كروموسومًا. ⭐ وفي مقدّمته إنزيمات تساعد على اختراق غلاف البويضة.',m:'<b>القطعة الوسطى:</b> ⭐ غنيّة بالميتوكندريا التي تحرّر الطاقة اللازمة للحركة.',t:'<b>الذيل:</b> يتحرّك كالسوط فيدفع الخليّة إلى الأمام.'}; let spC='';
+function spmDraw(){ const on=(k,a,b)=>spC===k?a:b, B=(x,y,t,k,x2,y2)=>'<g class="hot" data-k="'+k+'"><path d="M'+x+' '+(y>100?y-15:y+15)+' L'+x2+' '+y2+'" stroke="'+on(k,'#0b7f72','#8b97ab')+'" stroke-width="'+on(k,2.2,1.2)+'"/><rect x="'+(x-58)+'" y="'+(y-15)+'" width="116" height="30" rx="9" fill="'+on(k,'#e8f7f5','#fff')+'" stroke="'+on(k,'#0b7f72','#8b97ab')+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="15" fill="#14213d">'+t+'</text></g>';
+  let mid=''; for(let i=0;i<9;i++) mid+='<path d="M'+(296-i*8)+' 93 l-5 20" stroke="#a63a2e" stroke-width="3.4" stroke-linecap="round"/>';
+  $('#spm').innerHTML=frame(440,210)+'<path d="M222 103 C190 80 170 80 146 103 S100 128 76 103 S38 84 20 100" fill="none" stroke="'+on('t','#0e9f8e','#e08b78')+'" stroke-width="6" stroke-linecap="round"/><rect x="220" y="92" width="86" height="22" rx="10" fill="'+on('m','#ffd28a','#f7c6b6')+'" stroke="#c0604e" stroke-width="2"/>'+mid+'<path d="M304 103 C306 76 336 66 366 74 C396 82 412 94 412 103 C412 112 396 124 366 132 C336 140 306 130 304 103Z" fill="'+on('h','#bfe3dd','#fbd9c6')+'" stroke="#c0604e" stroke-width="2.5"/><ellipse cx="352" cy="103" rx="30" ry="19" fill="#d98a3a" stroke="#a8641f" stroke-width="2"/><path d="M384 82 C400 88 408 97 408 103 C408 109 400 118 384 124" fill="none" stroke="#5fa8d6" stroke-width="5"/>'
+   +B(362,28,'الرأس','h',356,82)+B(262,182,'القطعة الوسطى','m',262,116)+B(110,28,'الذيل','t',128,112); $$('#spm .hot').forEach(g=>g.onclick=()=>spSet(g.dataset.k)); }
+function spSet(k){ spC=k; $$('#spmP .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===k)); $('#spmT').innerHTML=SPM[k]; spmDraw(); }
+$$('#spmP .chip').forEach(c=>c.onclick=()=>spSet(c.dataset.v)); spmDraw();
+LX.quiz('#spmQ',[{q:'فحص مختبري أظهر حيوانات منوية رؤوسها وذيولها طبيعية الشكل، لكنّها لا تتحرّك تقريبًا. أيّ جزء تشكّ فيه أوّلًا؟',o:['القطعة الوسطى','النواة في الرأس','غلاف البويضة','المثانة'],a:0,lvl:3,why:'الذيل سليم الشكل، لكنّه يحتاج إلى طاقة تحرّرها ميتوكندريا القطعة الوسطى ⭐.'}]);
+
+/* ---------- الجهاز الأنثوي ---------- */
+const TUBE='M172 128 C140 92 92 92 74 128 C64 150 70 170 86 184', FJ='M112 206 C96 206 82 196 80 178 C66 158 62 144 74 126 C92 92 140 92 172 128 C188 138 206 146 220 172 L220 196';
+const fPts=pathPts(FJ,100);
+function drawFem(cur){ const c=(k,a,b)=>cur===k?a:b, mir=s=>'<g transform="translate(440 0) scale(-1 1)">'+s+'</g>', tu=c('tub','#0e9f8e','#c9527a');
+  let fim=''; [[-12,14],[-4,19],[5,19],[13,14]].forEach(q=>fim+='<path d="M86 182 q'+(q[0]*.4)+' 8 '+q[0]+' '+q[1]+'" stroke="'+tu+'" stroke-width="5" fill="none" stroke-linecap="round"/>');
+  const side='<path d="M136 212 Q160 200 176 176" stroke="#d98aa6" stroke-width="6" fill="none"/><path d="'+TUBE+'" fill="none" stroke="#8f2f55" stroke-width="19" stroke-linecap="round"/><path d="'+TUBE+'" fill="none" stroke="'+tu+'" stroke-width="15" stroke-linecap="round"/><path d="'+TUBE+'" fill="none" stroke="#f6cbd8" stroke-width="5" stroke-linecap="round"/>'+fim+'<ellipse cx="114" cy="216" rx="25" ry="17" fill="'+c('ova','#e0a800','#e9a6bd')+'" stroke="#a9506f" stroke-width="2"/><circle cx="104" cy="213" r="4.500" fill="#fff6d8" stroke="#c98"/><circle cx="118" cy="221" r="5.500" fill="#fff6d8" stroke="#c98"/><circle cx="125" cy="210" r="3.500" fill="#fff6d8" stroke="#c98"/>';
+  let rid=''; for(let y=306;y<384;y+=13) rid+='<path d="M204 '+y+' q16 7 32 0" stroke="#b5527a" stroke-width="2" fill="none"/>';
+  return side+mir(side)+'<path d="M198 288 L196 390 L244 390 L242 288Z" fill="'+c('vag','#0e9f8e','#e79ab5')+'" stroke="#a03f66" stroke-width="2.500"/>'+rid
+   +'<path d="M162 122 Q220 88 278 122 C288 180 256 222 248 256 L192 256 C184 222 152 180 162 122Z" fill="'+c('ute','#d6453d','#c9527a')+'" stroke="#8f2f55" stroke-width="2.500"/><path d="M192 256 L194 292 Q220 302 246 292 L248 256Z" fill="'+c('cer','#0e9f8e','#a83c62')+'" stroke="#8f2f55" stroke-width="2.500"/><path d="M182 134 Q220 122 258 134 C254 176 230 206 226 252 L225 298 L215 298 L214 252 C210 206 186 176 182 134Z" fill="#f9d3de" stroke="#b5527a" stroke-width="1.500"/>'; }
+const FEM={ova:{n:'المبيض',p:[-1,276,106,230],d:'يُنتج البويضات (الجاميتات الأنثوية). وهو أيضًا غدّة صمّاء تفرز الهرمونات الأنثوية.'},
+ tub:{n:'قناة البيض',p:[-1,40,112,96],d:'تحوي عضلات تنقبض وتنبسط لتدفع البويضة باتّجاه الرحم. ⭐ وتساعدها أهداب دقيقة، وفيها يحدث الإخصاب عادة.'},
+ ute:{n:'الرحم',p:[1,40,252,118],d:'عضو عضلي قابل للتمدّد، تغذّيه أوعية دموية، يستقبل الجنين ويحافظ عليه طوال مدّة الحمل.'},
+ cer:{n:'عنق الرحم',p:[1,276,243,276],d:'الجزء السفلي الضيّق من الرحم، يصل بينه وبين المهبل.'},
+ vag:{n:'المهبل',p:[1,346,240,346],d:'قناة عضلية تمتدّ من عنق الرحم إلى خارج الجسم، يخرج منها الجنين عند الولادة.'}};
+let fT=0; const fMap=mapUI('#fem','#femP','#femT',FEM,drawFem,400), fPick=fMap.pick; fMap.pick=k=>{ clearInterval(fT); fPick(k); };
+function femMove(v){ const p=fPts[v]; let s='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#ffd94a" stroke="#7a5200" stroke-width="2.500"/>'; if(v>12&&v<72){ const q=fPts[Math.max(0,v-6)]; s='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="12" fill="none" stroke="#14213d" stroke-width="2" stroke-dasharray="3 3"/>'+s; } fMap.mark(v<12?'ova':v<72?'tub':'ute'); fMap.move(s); $('#femT').innerHTML=v<12?'<b>المبيض:</b> نضجت بويضة وخرجت منه.':v<72?'<b>قناة البيض:</b> تنقبض عضلات القناة خلف البويضة وتنبسط أمامها، فتدفعها باتّجاه الرحم. البويضة لا تسبح بنفسها.':'<b>الرحم:</b> إذا كانت البويضة قد أُخصبت، يستقبل الرحم الجنين ويغذّيه ويحافظ عليه طوال مدّة الحمل.'; }
+$('#femR').oninput=()=>{ clearInterval(fT); femMove(+$('#femR').value); };
+$('#femGo').onclick=()=>{ clearInterval(fT); let v=0; fT=setInterval(()=>{ $('#femR').value=v; femMove(v); if(++v>100) clearInterval(fT); },70); };
+LX.open('#chk2',[{q:'أجيب بجملة أو جملتين.',lvl:1,a:'إنتاج الجاميتات الأنثوية، وتوفير التغذية والبيئة المناسبة لنموّ الجنين (دليل المعلم).'}]);
+LX.sorter('#cmpS',{title:'<b>أقارن:</b> صنّف كلّ وصف.',bins:[{id:'m',label:'الجهاز الذكري',color:'#2f6fd6'},{id:'f',label:'الجهاز الأنثوي',color:'#c9527a'},{id:'b',label:'كلاهما',color:'#0b7f72'}],items:[{t:'يُنتج جاميتات',bin:'b'},{t:'فيه غدّة تفرز هرمونات',bin:'b'},{t:'جاميتاته تتحرّك بذيل',bin:'m'},{t:'غدده تقع خارج تجويف البطن',bin:'m'},{t:'فيه عضو يتمدّد لاستقبال الجنين',bin:'f'},{t:'عضلات القناة تدفع الجاميت',bin:'f'}],why:'المبيض والخصية متناظران في الوظيفة: كلاهما ينتج الجاميتات والهرمونات.'});
+
+/* ---------- الانقسام المنصّف ---------- */
+let mk='m'; const MEV=['خليّة قبل الانقسام','تضاعف المادّة الوراثية','نهاية المرحلة الأولى','نهاية المرحلة الثانية'];
+const rod=(x,y,h,c)=>'<path d="M'+x+' '+(y-h/2)+' v'+h+'" stroke="'+c+'" stroke-width="5.500" stroke-linecap="round"/>', xx=(x,y,h,c)=>'<path d="M'+(x-5)+' '+(y-h/2)+' Q'+(x+3)+' '+y+' '+(x-5)+' '+(y+h/2)+' M'+(x+5)+' '+(y-h/2)+' Q'+(x-3)+' '+y+' '+(x+5)+' '+(y+h/2)+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>';
+const R='#d6453d', B='#2f6fd6';
+function cel(x,y,r,f,inn,st){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+(st||'#b98a6f')+'" stroke-width="2.500"/>'+inn; }
+function meiD(){ const v=+$('#meR').value, F=mk==='f', f=F?'#fdebc8':'#dfeafc', y=110; let s=frame(560,230); $('#meV').textContent=MEV[v];
+  const lab=(x,t,yy)=>'<text x="'+x+'" y="'+(yy||208)+'" text-anchor="middle" font-size="'+(small()?20:16)+'" fill="#14213d" direction="rtl">'+t+'</text>';
+  if(v===0) s+=cel(280,y,76,f,rod(244,y,46,R)+rod(268,y,46,B)+rod(294,y,26,R)+rod(316,y,26,B))+lab(280,'خليّة واحدة: 46 كروموسومًا',214);
+  if(v===1) s+=cel(280,y,76,f,xx(242,y,46,R)+xx(268,y,46,B)+xx(296,y,26,R)+xx(320,y,26,B))+lab(280,'كلّ كروموسوم صار نسختين متّصلتين',214);
+  if(v===2){ if(F) s+=cel(230,y,72,f,xx(212,y,46,R)+xx(248,y,26,B))+cel(400,y,26,'#eef0f4',xx(393,y,24,B)+xx(409,y,15,R),'#a9b1bf')+lab(230,'خليّة كبيرة (23)',214)+lab(400,'جسم قطبي',172); else s+=cel(180,y,62,f,xx(164,y,46,R)+xx(196,y,26,B))+cel(380,y,62,f,xx(364,y,46,B)+xx(396,y,26,R))+lab(180,'23 كروموسومًا')+lab(380,'23 كروموسومًا'); }
+  if(v===3){ if(F) s+=cel(170,y,72,'#ffe7a8',rod(156,y,46,R)+rod(186,y,26,B),'#b8860b')+[310,390,470].map((x,i)=>cel(x,y,22,'#eef0f4',rod(x-6,y,22,i?B:R)+rod(x+7,y,14,i?R:B),'#c3cad6')).join('')+lab(170,'بويضة واحدة (23)',214)+lab(390,'أجسام قطبية تتحلّل',172); else s+=[80,213,347,480].map((x,i)=>cel(x,y-14,38,f,rod(x-10,y-14,40,i<2?R:B)+rod(x+12,y-14,22,i<2?B:R))+'<path d="M'+x+' '+(y+25)+' q-9 12 0 22 t0 22 t0 14" fill="none" stroke="#5b86c9" stroke-width="4" stroke-linecap="round"/>').join('')+lab(280,'4 حيوانات منوية، في كلّ منها 23',218); }
+  $('#mei').innerHTML=s; $('#meT').innerHTML=[ 'خليّة فيها <bdi>46</bdi> كروموسومًا: نصفها من الأمّ ونصفها من الأب.','قبل أن يبدأ الانقسام المنصّف تتضاعف المادّة الوراثية، كما في الانقسام المتساوي.',F?'ينقسم السيتوبلازم انقسامًا <b>غير متساوٍ</b>: خليّة كبيرة تحتفظ بمعظم السيتوبلازم والغذاء، وخليّة صغيرة جدًّا تُسمّى جسمًا قطبيًّا.':'تتكوّن خليّتان متساويتان في الحجم.',F?'النتيجة <b>بويضة واحدة</b> كبيرة، وأجسام قطبية صغيرة تتحلّل. فالمادّة الوراثية توزّعت بالتساوي، لكنّ الغذاء ذهب كلّه تقريبًا إلى خليّة واحدة. (قد يتحلّل الجسم القطبي الأوّل دون أن ينقسم.)':'النتيجة <b>أربع خلايا</b> متساوية، يصير كلٌّ منها حيوانًا منويًّا.'][v]; }
+$('#meR').oninput=meiD; chips('#meK',v=>{ mk=v; $('#meR').value=0; meiD(); }); meiD(); addEventListener('resize',()=>{ meiD(); });
+LX.open('#meiO',[{q:'أكتب خلاصة بحثي: لماذا ينتج أربعة حيوانات منوية، وبويضة واحدة؟',lvl:3,a:'⭐ لأنّ السيتوبلازم ينقسم بالتساوي في الذكور فتنتج أربع خلايا صغيرة متحرّكة، وينقسم دون تساوٍ في الإناث فتحتفظ خليّة واحدة بمعظم الغذاء وتتحلّل الخلايا الصغيرة (الأجسام القطبية). فالبويضة تحتاج إلى مخزون يكفي الجنين في أيّامه الأولى، أمّا الحيوانات المنوية فتحتاج إلى الخفّة والعدد الكبير.<br>(يترك دليل المعلم الإجابة مفتوحة للبحث.)'}]);
+LX.quiz('#meiQ',[{q:'خضعت <bdi>250</bdi> خليّة في الخصية و<bdi>250</bdi> خليّة في المبيض للانقسام المنصّف كاملًا. كم جاميتًا ينتج من كلٍّ منهما؟',o:['<bdi>1000</bdi> حيوان منوي و<bdi>250</bdi> بويضة','<bdi>250</bdi> و<bdi>1000</bdi>','<bdi>1000</bdi> و<bdi>1000</bdi>','<bdi>500</bdi> و<bdi>250</bdi>'],a:0,lvl:2,why:'<bdi>250 × 4 = 1000</bdi>، و<bdi>250 × 1 = 250</bdi>.'},
+ {q:'كم كروموسومًا في الجسم القطبي الذي يتحلّل في نهاية الانقسام؟',o:['<bdi>23</bdi>','<bdi>0</bdi>','<bdi>46</bdi>','<bdi>92</bdi>'],a:0,lvl:3,why:'المادّة الوراثية تتوزّع بالتساوي حتى لو لم يتوزّع السيتوبلازم بالتساوي.'}]);
+
+/* ---------- الأجيال ---------- */
+let gk=1; function genD(){ const n=+$('#geR').value, S=small()?17:13; $('#geV').textContent=n; const v=i=>gk===1?46:46*Math.pow(2,i), mx=gk===1?92:46*64; let s=frame(440,250);
+  for(let i=0;i<=6;i++){ const x=24+i*58, h=i<=n?Math.max(3,170*v(i)/mx):0; s+='<rect x="'+x+'" y="'+(212-h)+'" width="40" height="'+h+'" rx="5" fill="'+(gk===1?'#0e9f8e':i?'#d6453d':'#0e9f8e')+'"/>'+(i<=n?'<text x="'+(x+20)+'" y="'+(205-h)+'" text-anchor="middle" font-size="'+S+'" fill="#14213d">'+v(i)+'</text>':'')+'<text x="'+(x+20)+'" y="236" text-anchor="middle" font-size="'+S+'" fill="#3d4a66">'+i+'</text>'; }
+  $('#gen').innerHTML=s+'<path d="M16 212 H428" stroke="#8b97ab" stroke-width="1.500"/>'; $('#geT').innerHTML=gk===1?'كلّ جاميت يحمل <bdi>23</bdi>، فيعود العدد إلى <bdi>46</bdi> عند كلّ إخصاب. العدد ثابت مهما زادت الأجيال.':'كلّ جاميت يحمل العدد الكامل، فيتضاعف العدد في كلّ جيل. بعد <bdi>'+n+'</bdi> أجيال: <bdi>46 × 2<sup>'+n+'</sup> = '+v(n)+'</bdi> كروموسومًا، وهذا لا يمكن أن يعيش معه الجنين.'; }
+$('#geR').oninput=genD; chips('#geK',v=>{ gk=+v; if(gk===2&&+$('#geR').value===0) $('#geR').value=3; genD(); }); genD();
+LX.quiz('#genQ',[{q:'خلايا جسم القطّ فيها <bdi>38</bdi> كروموسومًا. كم كروموسومًا في بويضة القطّة، وكم في الزيجوت؟',o:['<bdi>19</bdi> ثم <bdi>38</bdi>','<bdi>38</bdi> ثم <bdi>76</bdi>','<bdi>19</bdi> ثم <bdi>19</bdi>','<bdi>38</bdi> ثم <bdi>38</bdi>'],a:0,lvl:2,why:'الجاميت نصف العدد، والإخصاب يعيده كاملًا.'},
+ {q:'وُلد توءمان، أحدهما ذكر والآخر أنثى. ماذا تستنتج؟',o:['غير متماثلين: بويضتان أُخصبتا بحيوانين منويين','متماثلان: زيجوت واحد انفصل','بويضة واحدة أخصبها حيوانان منويان معًا','لا يمكن أن يحدث ذلك'],a:0,lvl:3,why:'التوءمان المتماثلان من زيجوت واحد لهما المادّة الوراثية نفسها، ومنها كروموسومات الجنس؛ فهما من الجنس نفسه.'}]);
+
+LX.sorter('#p1sort',{title:'<b>صِل كلّ وظيفة بالجزء الذي يؤدّيها:</b>',bins:[{id:'t',label:'الخصية',color:'#d6453d'},{id:'e',label:'البربخ',color:'#a86f00'},{id:'o',label:'المبيض',color:'#c9527a'},{id:'u',label:'الرحم',color:'#6a4fb0'}],items:[{t:'إنتاج الحيوانات المنوية',bin:'t'},{t:'إفراز التستوستيرون',bin:'t'},{t:'نضج الحيوانات المنوية وتخزينها',bin:'e'},{t:'إنتاج البويضات',bin:'o'},{t:'إفراز الإستروجين',bin:'o'},{t:'استقبال الجنين وتغذيته',bin:'u'}],why:'لاحظ أنّ الخصية والمبيض ينتجان الجاميتات والهرمونات معًا.'});
+LX.quiz('#p1Q',[{q:'أيّ ترتيب صحيح لمسار الحيوان المنوي؟',o:['الخصية ← البربخ ← الوعاء الناقل ← الإحليل','البربخ ← الخصية ← الإحليل ← الوعاء الناقل','الخصية ← الوعاء الناقل ← البربخ ← الإحليل','المثانة ← الوعاء الناقل ← البربخ ← الخصية'],a:0,lvl:1,why:'يتكوّن، ثم ينضج ويُخزَّن، ثم ينتقل.'},
+ {q:'انسدّت قناة البيض من جهة واحدة فقط. ما الأثر المتوقّع؟',o:['لا تصل بويضات تلك الجهة إلى الرحم، وقد تصل بويضات الجهة الأخرى','يتوقّف المبيضان عن إنتاج البويضات','يتوقّف الرحم عن التمدّد','لا أثر أبدًا'],a:0,lvl:3,why:'القناة طريق البويضة؛ وللجهاز قناتان ومبيضان.'}]);
+
+/* ================= PART 2 ================= */
+/* ---------- الزيجوت ---------- */
+const ZY=[['لحظة الإخصاب','1','قناة البيض','الزيجوت: خليّة واحدة فيها <bdi>46</bdi> كروموسومًا، وكلّ خلايا الجسم ستنتج منها.'],['اليوم 1','2','قناة البيض','أوّل انقسام متساوٍ يكتمل بعد يوم تقريبًا.'],['اليوم 2','4','قناة البيض','تنقسم الخلايا من جديد، وفي كلّ خليّة <bdi>46</bdi> كروموسومًا.'],['اليوم 3','8','قناة البيض','لاحظ: الكتلة كلّها لم تكبر! الخلايا تصغر مع كلّ انقسام؛ لأنّها تعيش على غذاء البويضة المخزون.'],['اليوم 4','16','تصل إلى الرحم','كرة متراصّة من الخلايا تدخل الرحم.'],['اليوم 5','نحو 100','الرحم','يتكوّن تجويف مملوء بسائل. الكتلة الداخلية ستصير الجنين، والطبقة الخارجية تسهم في تكوين المشيمة.'],['اليوم 6','أكثر من 100','الرحم','تخرج الكتلة من غلافها وتبدأ الانغراس في جدار الرحم الغنيّ بالأوعية الدموية؛ ومن هنا يبدأ وصول الغذاء.']];
+function zyD(){ const v=+$('#zyR').value, z=ZY[v], cx=220, cy=135, R=92; $('#zyV').innerHTML=z[0]; $('#zyN').innerHTML='<bdi>'+z[1]+'</bdi>'; $('#zyP').textContent=z[2]; $('#zyT').innerHTML=z[3];
+  const c=(x,y,r,f)=>'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+(f||'#fbd3b8')+'" stroke="#c98a63" stroke-width="2"/>'+(r>9?'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(r*.3).toFixed(1)+'" fill="#b5653a"/>':''); let s=frame(440,270);
+  if(v===6) s+='<path d="M0 176 Q110 158 150 190 Q220 236 290 190 Q330 158 440 176 V270 H0Z" fill="#e79ab5"/><path d="M20 236 C90 206 130 262 210 246 S330 262 420 224" fill="none" stroke="#c9372f" stroke-width="6"/>'; else s+='<circle cx="220" cy="135" r="'+(R+12)+'" fill="#eaf3fb" stroke="#8fb6d9" stroke-width="7"/>';
+  if(v===0) s+=c(cx,cy,R); if(v===1) s+=c(cx-42,cy,48)+c(cx+42,cy,48);
+  if(v===2) s+=[[-38,-38],[38,-38],[-38,38],[38,38]].map(p=>c(cx+p[0],cy+p[1],40)).join('');
+  if(v===3) s+=[0,1,2,3].map(i=>c(cx+Math.cos(i*1.571)*52,cy+Math.sin(i*1.571)*52,35,'#f3c3a4')).join('')+[0,1,2,3].map(i=>c(cx+Math.cos(i*1.571+.785)*46,cy+Math.sin(i*1.571+.785)*46,33)).join('');
+  if(v===4) s+=Array.from({length:10},(_,i)=>c(cx+Math.cos(i*.628)*64,cy+Math.sin(i*.628)*64,25,'#f3c3a4')).join('')+Array.from({length:5},(_,i)=>c(cx+Math.cos(i*1.257+.3)*31,cy+Math.sin(i*1.257+.3)*31,25)).join('')+c(cx,cy,22);
+  if(v>=5){ const r=v===6?74:86, y=v===6?122:cy; s+='<circle cx="220" cy="'+y+'" r="'+r+'" fill="#e3f0fb"/>'+Array.from({length:30},(_,i)=>c(cx+Math.cos(i*.2094)*r,y+Math.sin(i*.2094)*r,9.5,'#f3c3a4')).join(''); for(let i=0;i<22;i++){ const a=1.571+((i%8)-3.5)*.17, q=r-20-Math.floor(i/8)*15; s+=c(cx+Math.cos(a)*q,y+Math.sin(a)*q,8.5,'#e98f6f'); } }
+  $('#zyg').innerHTML=s; }
+$('#zyR').oninput=zyD; zyD();
+LX.quiz('#zygQ',[{q:'لماذا لم يكبر حجم الكتلة كلّها من اليوم <bdi>1</bdi> إلى اليوم <bdi>4</bdi> مع أنّ عدد الخلايا زاد <bdi>16</bdi> ضعفًا؟',o:['لأنّها تنقسم دون أن يصلها غذاء جديد، فتصغر الخلايا','لأنّ بعض الخلايا يموت دائمًا','لأنّ الانقسام منصّف','لأنّ الكروموسومات تقلّ إلى النصف'],a:0,lvl:3,why:'النموّ يحتاج إلى مادّة وطاقة من الخارج، وهذا يبدأ بعد الانغراس في جدار الرحم.'},
+ {q:'خليّة من جلد الجنين وخليّة من كبده: ما عدد الكروموسومات في كلٍّ منهما؟',o:['<bdi>46</bdi> و<bdi>46</bdi>','<bdi>23</bdi> و<bdi>23</bdi>','<bdi>46</bdi> و<bdi>23</bdi>','يعتمد على عمر الجنين'],a:0,lvl:2,why:'كلتاهما نتجت من الزيجوت بالانقسام <b>المتساوي</b>.'}]);
+
+/* ---------- الجنين ---------- */
+const FM=['0.02','2','26','150','460','640','1500','2300','3200'], FL=[.5,3,9,16,25,30,37,43,50], FH=[0,.5,.43,.37,.33,.31,.29,.27,.25], FTR=[0,.42,.4,.385,.385,.4,.415,.425,.43], FK=[0,.35,.6,.8,.92,1,1,1,1];
+const FX=['<b>الشهر 1:</b> يبدأ تكوّن الأجهزة، ويبدأ القلب الأوّلي بالنبض في نهايته تقريبًا ⭐.','<b>الشهر 2:</b> تظهر بدايات الأطراف وملامح الوجه، والرأس نصف الطول تقريبًا ⭐.','<b>الشهر 3:</b> أجهزة الجسم جميعها بدأ تكوّنها، ويستطيع الجنين تحريك أصابع يديه وقدميه.','<b>الشهر 4:</b> بداية مرحلة النموّ: تتطوّر معظم أجهزة الجسم.','<b>الشهر 5:</b> حركة أكثر وضوحًا، وقد تشعر بها الأمّ ⭐. ويتمكّن من مصّ أصبعه.','<b>الشهر 6:</b> يفتح عينيه ويحرّك يديه وقدميه، لكنّ نموّ رئتيه لم يكتمل بعد.','<b>الشهر 7:</b> يزداد معدّل النموّ ازديادًا ملحوظًا، وقد يستجيب لبعض الأصوات بالحركة.','<b>الشهر 8:</b> نموّ سريع للدماغ، وتزداد الدهون تحت الجلد. ⭐ يستقرّ الرأس إلى أسفل غالبًا.','<b>الشهر 9:</b> اكتمل النموّ تقريبًا. الدهون تحت الجلد تساعده على ثبات حرارته عند الولادة.'];
+let fk='z';
+function feD(){ const m=+$('#feR').value, i=m-1, real=fk==='r', R=real?Math.max(13,150*FL[i]/50):150, cx=220, cy=188, wall=real?22-12*FL[i]/50:15, rx=R+wall, ry=R*1.06+wall; let s=frame(440,430);
+  $('#feV').textContent=m; $('#feM').textContent=FM[i]+' g'; $('#feL').textContent=FL[i]+' cm'; $('#feT').innerHTML=FX[i]+'<br><span class="mini">'+(m<4?'الأشهر الثلاثة الأولى':m<7?'الأشهر الثلاثة الثانية: مرحلة النموّ':'الأشهر الثلاثة الأخيرة')+'</span>';
+  if(real) s+='<ellipse cx="220" cy="188" rx="160" ry="169" fill="none" stroke="#b9c7d8" stroke-width="2" stroke-dasharray="6 6"/><text x="220" y="418" text-anchor="middle" font-size="15" fill="#3d4a66">الخطّ المتقطّع: حجم الرحم في الشهر التاسع</text>';
+  const nb=cy+ry, nw=real?Math.max(12,R*.22):34; s+='<path d="M'+(cx-nw)+' '+(nb-14)+' L'+(cx-nw*.7)+' '+(nb+(real?14:34))+' L'+(cx+nw*.7)+' '+(nb+(real?14:34))+' L'+(cx+nw)+' '+(nb-14)+'Z" fill="#b8436c"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="#d6668b" stroke="#8f2f55" stroke-width="2"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+R+'" ry="'+R*1.06+'" fill="#e6f2fb"/>';
+  const pl=[cx+R*.72,cy-R*.66]; s+='<ellipse cx="'+pl[0]+'" cy="'+pl[1]+'" rx="'+R*.36+'" ry="'+R*.13+'" transform="rotate(47 '+pl[0]+' '+pl[1]+')" fill="#a8324f"/>';
+  if(m===1){ const q=real?.03*1.5:R/50*.55; s+='<path d="M'+pl[0]+' '+pl[1]+' Q'+(cx+R*.75)+' '+(cy+R*.05)+' '+cx+' '+cy+'" stroke="#c98aa0" stroke-width="'+(real?1:8)+'" fill="none"/><g transform="translate('+cx+' '+cy+')">'+embryo(real?.06:q)+'</g>'; }
+  else { const u=.76*R*2/(FH[i]+1.08*FTR[i]), h=FH[i]*u, t=FTR[i]*u, my=(1.08*t-h)/2, mx=.10*t, up=m>=8, sx=up?-1:1, ang=up?172:-14, ox=cx-R*(up?.12:.05), a=ang*Math.PI/180, bx=sx*(.14*t-mx), by=.62*t-my, px=ox+bx*Math.cos(a)-by*Math.sin(a), py=cy+bx*Math.sin(a)+by*Math.cos(a);
+    const cp=up?[cx+R*1.0,cy-R*.05,cx+R*.62,cy+R*.22]:[cx+R*.98,cy-R*.1,cx+R*.72,cy+R*.12]; const cd='M'+pl[0]+' '+pl[1]+' C'+cp.join(' ')+' '+px+' '+py, cw=Math.max(1.5,R*.055);
+    s+='<path d="'+cd+'" fill="none" stroke="#a86a86" stroke-width="'+(cw+2)+'" stroke-linecap="round"/><path d="'+cd+'" fill="none" stroke="#e3b1c4" stroke-width="'+cw+'" stroke-linecap="round"/><g transform="translate('+ox+' '+cy+') rotate('+ang+') scale('+sx+' 1) translate('+(-mx)+' '+(-my)+')">'+fetus(h,t,up?.84:FK[i])+'</g>'; }
+  if(!real){ const T=(x,y,t,x2,y2)=>'<path d="M'+x+' '+(y+5)+' L'+x2+' '+y2+'" stroke="#5b6785" stroke-width="1.300"/><circle cx="'+x2+'" cy="'+y2+'" r="3" fill="#5b6785"/><rect x="'+(x-42)+'" y="'+(y-14)+'" width="84" height="28" rx="8" fill="#fff" stroke="#8b97ab"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" fill="#14213d">'+t+'</text>'; s+=T(390,28,'المشيمة',pl[0]+4,pl[1]+2)+T(50,28,'جدار الرحم',cx-rx*.72,cy-ry*.67)+T(390,400,'عنق الرحم',cx+18,nb+16)+T(50,400,'السائل',cx-R*.62,cy+R*.74); }
+  $('#fet').innerHTML=s; }
+let feT=0; $('#feR').oninput=()=>{ clearInterval(feT); feD(); }; chips('#feK',v=>{ fk=v; feD(); }); feD();
+$('#feGo').onclick=()=>{ clearInterval(feT); $('#feR').value=1; feD(); feT=setInterval(()=>{ const r=$('#feR'); if(+r.value>=9){ clearInterval(feT); return; } r.value=+r.value+1; feD(); },1300); };
+LX.open('#chk3',[{q:'أجيب بجملة.',lvl:2,a:'حتى يتّسع لزيادة حجم الجنين ونموّه خلال شهور الحمل (دليل المعلم).<br>⭐ اختر «بالحجم النسبي الحقيقي» وحرّك الشهر لترى مقدار هذا التمدّد.'}]);
+LX.sorter('#fetS',{title:'<b>ضع كلّ حدث في مرحلته:</b>',bins:[{id:'1',label:'الأشهر 1 – 3',color:'#a86f00'},{id:'2',label:'الأشهر 4 – 6',color:'#0b7f72'},{id:'3',label:'الأشهر 7 – 9',color:'#2f6fd6'}],items:[{t:'بداية تكوّن أجهزة الجسم جميعها',bin:'1'},{t:'أوّل تحريك لأصابع اليدين والقدمين',bin:'1'},{t:'فتح العينين ومصّ الأصبع',bin:'2'},{t:'تتطوّر معظم الأجهزة، والرئتان لم تكتملا',bin:'2'},{t:'زيادة الدهون تحت الجلد',bin:'3'},{t:'الاستجابة لأصوات خارجية بالحركة',bin:'3'}],why:'المراحل متداخلة في الواقع، والتقسيم يساعدنا على المتابعة.'});
+LX.quiz('#fetQ',[{q:'وُلد طفل في الشهر السادس. أيّ مشكلة تتوقّع أن تكون الأخطر عليه أوّلًا؟',o:['صعوبة التنفّس لأنّ رئتيه لم يكتمل نموّهما','عدم تكوّن القلب بعد','عدم وجود أطراف','زيادة الدهون تحت جلده'],a:0,lvl:3,why:'هذا ما يذكره الكتاب عن نهاية المرحلة الثانية؛ لذا يحتاج المولود المبكّر إلى مساعدة على التنفّس وإلى حاضنة دافئة.'}]);
+
+/* ---------- الفترات الحسّاسة ---------- */
+const CR=[['القلب',3,6.5,8],['الجهاز العصبي',3,16,38],['الذراعان والساقان',4,6.5,8],['العينان',4,8,38],['الأذنان',4,9,16],['الأسنان',6.5,8,16]];
+function crD(){ const w=+$('#crR').value, S=small()?18:14, X=v=>20+(v-1)*(370/37), y0=22; $('#crV').textContent=w; let s=frame(560,270); CR.forEach((c,i)=>{ const y=y0+i*36, d=w>=c[1]&&w<=c[2], l=w>c[2]&&w<=c[3]; s+='<rect x="'+X(1)+'" y="'+y+'" width="370" height="24" rx="6" fill="#eef2f8"/><rect x="'+X(c[2])+'" y="'+y+'" width="'+(X(c[3])-X(c[2]))+'" height="24" fill="#f7cf9b"/><rect x="'+X(c[1])+'" y="'+y+'" width="'+(X(c[2])-X(c[1]))+'" height="24" fill="#d6453d"/><text x="548" y="'+(y+18)+'" text-anchor="end" font-size="'+S+'" font-weight="'+(d?800:400)+'" fill="'+(d?'#b3261e':l?'#a86f00':'#14213d')+'">'+c[0]+'</text>'; });
+  s+='<path d="M'+X(w)+' 14 V236" stroke="#14213d" stroke-width="3"/>'; [1,8,12,20,30,38].forEach(v=>s+='<text x="'+X(v)+'" y="258" text-anchor="middle" font-size="'+S+'" fill="#3d4a66">'+v+'</text>'); s+='<text x="548" y="258" text-anchor="end" font-size="'+S+'" fill="#3d4a66">الأسبوع</text>'; $('#crt').innerHTML=s;
+  const hi=CR.filter(c=>w>=c[1]&&w<=c[2]).map(c=>c[0]), lo=CR.filter(c=>w>c[2]&&w<=c[3]).map(c=>c[0]); $('#crT').innerHTML=w<3?'لم يبدأ تكوّن الأعضاء بعد؛ الكتلة تنقسم وتنغرس.':(hi.length?'<b style="color:#b3261e">الأشدّ حساسية الآن:</b> '+hi.join('، ')+'. ':'')+(lo.length?'<b style="color:#a86f00">حساسية أقلّ:</b> '+lo.join('، ')+'. ':'')+(w>=20?'<br>لاحظ أنّ الدماغ يبقى معرّضًا للتأثّر حتى الولادة.':''); }
+$('#crR').oninput=crD; crD(); addEventListener('resize',crD);
+LX.quiz('#crtQ',[{q:'لماذا يُعدّ نقص الغذاء أو تناول دواء ضارّ في الأسبوع الخامس أخطر على <b>شكل</b> الأعضاء منه في الشهر الثامن؟',o:['لأنّ الأعضاء تكون في طور التكوّن في الأسابيع الأولى','لأنّ الجنين أكبر في الأسبوع الخامس','لأنّ الرحم لا يتمدّد في البداية','لأنّ الأمّ لا تأكل في البداية'],a:0,lvl:3,why:'الخلل أثناء البناء يغيّر التركيب نفسه. أمّا لاحقًا فالأثر غالبًا في النموّ والوظيفة، ويبقى الدماغ حسّاسًا طوال الحمل.'}]);
+
+/* ---------- سرعة النموّ ---------- */
+const VB=[16,9,8,7,6.5,6.2,6,5.6,5.3,5,5,5.5,7.2,9.2,6.8,3.4,1.6,.6], VG=[16.5,9,8,7.2,6.6,6.3,6,5.7,5.7,6.2,7.4,8.2,6.4,3.2,1.5,.6,.3,.1];
+const vi=(A,a)=>{ const i=Math.min(16,Math.floor(a)-1), f=a-1-i; return A[i]+(A[i+1]-A[i])*f; };
+function veD(){ const a=+$('#veR').value, S=small()?19:14, X=v=>46+(v-1)*29, Y=v=>250-v*13; $('#veV').textContent=a; let s=frame(560,300); [0,4,8,12,16].forEach(v=>s+='<path d="M46 '+Y(v)+' H540" stroke="#e6ebf3"/><text x="38" y="'+(Y(v)+5)+'" text-anchor="end" font-size="'+S+'" fill="#3d4a66">'+v+'</text>'); [2,4,6,8,10,12,14,16,18].forEach(v=>s+='<text x="'+X(v)+'" y="272" text-anchor="middle" font-size="'+S+'" fill="#3d4a66">'+v+'</text>');
+  [[VG,'#c9527a'],[VB,'#2f6fd6']].forEach(([A,c])=>{ s+='<path d="M'+A.map((v,i)=>X(i+1)+' '+Y(v)).join(' L')+'" fill="none" stroke="'+c+'" stroke-width="3.500" stroke-linejoin="round"/><circle cx="'+X(a)+'" cy="'+Y(vi(A,a))+'" r="6.500" fill="'+c+'" stroke="#fff" stroke-width="2"/>'; });
+  s+='<path d="M'+X(a)+' 40 V250" stroke="#14213d" stroke-width="1.500" stroke-dasharray="4 4"/><text x="293" y="294" text-anchor="middle" font-size="'+S+'" fill="#3d4a66">العمر بالسنوات</text><rect x="330" y="18" width="14" height="14" rx="3" fill="#2f6fd6"/><text x="350" y="31" font-size="'+S+'" fill="#14213d">الذكور</text><rect x="430" y="18" width="14" height="14" rx="3" fill="#c9527a"/><text x="450" y="31" font-size="'+S+'" fill="#14213d">الإناث</text><text x="110" y="31" font-size="'+S+'" fill="#3d4a66">cm / year</text>'; $('#vel').innerHTML=s;
+  $('#veT').innerHTML='المتوسّط التقريبي: الذكور <bdi>'+vi(VB,a).toFixed(1)+' cm</bdi> في السنة، والإناث <bdi>'+vi(VG,a).toFixed(1)+' cm</bdi>. '+(a<4?'نموّ سريع في الطفولة المبكّرة، ينظّمه الغذاء والثيروكسين وهرمون النموّ.':a<10?'نموّ منتظم هادئ، أهمّ منظّماته هرمون النموّ والثيروكسين.':a<=15?'قفزة البلوغ: تتعاون هرمونات الخصية أو المبيض مع هرمون النموّ. تبدأ عند الإناث غالبًا أبكر بنحو سنتين.':'تتباطأ الزيادة في الطول ثم تتوقّف حين تلتحم مناطق النموّ في أطراف العظام.'); }
+$('#veR').oninput=veD; veD(); addEventListener('resize',veD);
+LX.sorter('#horS',{title:'<b>أيّ هرمون يفسّر الحالة؟</b>',bins:[{id:'g',label:'هرمون النموّ',color:'#2f6fd6'},{id:'t',label:'الثيروكسين',color:'#a86f00'},{id:'s',label:'التستوستيرون',color:'#0b7f72'},{id:'p',label:'البروجسترون',color:'#c9527a'}],items:[{t:'قِصَر شديد مع نقص إفراز من الغدّة النخامية',bin:'g'},{t:'بطء عامّ في العمليات الحيوية وخمول',bin:'t'},{t:'خشونة صوت فتى في الرابعة عشرة',bin:'s'},{t:'المحافظة على بطانة الرحم في أثناء الحمل',bin:'p'}],why:'لا تعمل الهرمونات منفردة: نموّك اليوم حصيلة تعاون هرمونات عدّة مع الغذاء والنوم.'});
+LX.quiz('#horQ',[{q:'في صفّ مختلط العمر <bdi>12</bdi> سنة، بعض الطالبات أطول من معظم الطلّاب. ما التفسير الأرجح وفق المنحنيين؟',o:['قفزة النموّ عند الإناث تبدأ أبكر','الإناث أطول من الذكور دائمًا','الذكور لا يفرزون هرمون النموّ','الغذاء وحده هو السبب'],a:0,lvl:3,why:'قمّة المنحنى الأحمر تسبق قمّة الأزرق بنحو سنتين.'}]);
+
+/* ---------- تطبيق الرياضيات ---------- */
+const MA=[[26,614,2560],[.8,19.2,80]]; LX.addTask(); let maF=true;
+$('#maT tbody').innerHTML=['الكتلة المكتسبة <bdi>(g)</bdi>','النسبة من كتلة الشهر التاسع <bdi>(%)</bdi>'].map((t,r)=>'<tr><th>'+t+'</th>'+[0,1,2].map(c=>'<td><input class="nin" inputmode="decimal" data-r="'+r+'" data-c="'+c+'" aria-label="إجابة"></td>').join('')+'</tr>').join('');
+const num=s=>parseFloat(String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').replace('%',''));
+$('#maC').onclick=()=>{ let bad=0, em=0; $$('#maT .nin').forEach(i=>{ const v=num(i.value), a=MA[+i.dataset.r][+i.dataset.c], ok=Math.abs(v-a)<=(+i.dataset.r?.11:1); if(i.value.trim()==='') em++; i.classList.toggle('ok',ok); i.classList.toggle('no',i.value.trim()!==''&&!ok); if(!ok) bad++; }); if(em){ LX.toast('بقي '+em+' خانات فارغة'); return; } const f=$('#maF'); f.className='fb show '+(bad?'no':'ok'); f.innerHTML=bad?'<b>'+bad+' خانات تحتاج إلى مراجعة.</b> استعمل زرّ التلميح.':'<b>ممتاز!</b> تطابق إجاباتك دليل المعلم. لاحظ أنّ <bdi>80%</bdi> من كتلة المولود يكتسبها في الأشهر الثلاثة الأخيرة.'; if(!bad&&maF) LX.scored(); maF=false; };
+$('#maH').onclick=()=>{ const f=$('#maF'); f.className='fb show ok'; f.innerHTML='الكتلة المكتسبة في المرحلة = كتلة نهايتها − كتلة نهاية المرحلة السابقة. مثال: الثانية تبدأ من <bdi>26 g</bdi> وتنتهي عند <bdi>640 g</bdi>.<br>النسبة = الكتلة المكتسبة ÷ <bdi>3200 × 100%</bdi>.'; };
+let mg=0; function masD(){ const M=FM.map(Number), S=small()?18:13, V=mg?M.map((v,i)=>i?v/M[i-1]:0):M, L=v=>mg?Math.log10(Math.max(1,v))/2*190:v/3200*190; let s=frame(560,270); V.forEach((v,i)=>{ const x=24+i*59, h=Math.max(v?2:0,L(v)); s+='<rect x="'+x+'" y="'+(226-h)+'" width="42" height="'+h+'" rx="5" fill="'+['#e8a317','#0e9f8e','#2f6fd6'][Math.floor(i/3)]+'"/>'+(mg&&!i?'':'<text x="'+(x+21)+'" y="'+(219-h)+'" text-anchor="middle" font-size="'+S+'" fill="#14213d">'+(mg?'×'+(v>=10?Math.round(v):v.toFixed(1)):FM[i])+'</text>')+'<text x="'+(x+21)+'" y="250" text-anchor="middle" font-size="'+S+'" fill="#3d4a66">'+(i+1)+'</text>'; }); $('#mas').innerHTML=s+'<path d="M16 226 H548" stroke="#8b97ab" stroke-width="1.500"/>';
+  $('#maN').innerHTML=mg?'⭐ السؤال نفسه بمعنى آخر: كم ضعفًا صارت الكتلة عن الشهر السابق؟ النموّ <b>النسبي</b> أسرع ما يكون في البداية: <bdi>×100</bdi> في الشهر الثاني، و<bdi>×1.4</bdi> فقط في التاسع. (رُسمت الأعمدة بمقياس لوغاريتمي كي تظهر كلّها.)<br>ولو حسبت الزيادة منسوبة إلى <b>بداية</b> المرحلة لكانت: الثانية <bdi>614 ÷ 26 ≈ 2362%</bdi>، والأخيرة <bdi>2560 ÷ 640 = 400%</bdi>. لذا اذكر دائمًا: نسبة <b>من ماذا</b>؟':'الأعمدة: الأصفر المرحلة الأولى، والأخضر الثانية، والأزرق الأخيرة. الزيادة <b>بالغرام</b> أكبر ما تكون في المرحلة الأخيرة.'; }
+chips('#maK',v=>{ mg=+v; masD(); }); masD(); addEventListener('resize',masD);
+LX.quiz('#masQ',[{q:'بين أيّ شهرين متتاليين كانت الزيادة بالغرام أكبر؟',o:['<bdi>8</bdi> و<bdi>9</bdi>: <bdi>900 g</bdi>','<bdi>6</bdi> و<bdi>7</bdi>: <bdi>860 g</bdi>','<bdi>7</bdi> و<bdi>8</bdi>: <bdi>800 g</bdi>','<bdi>4</bdi> و<bdi>5</bdi>: <bdi>310 g</bdi>'],a:0,lvl:2,why:'<bdi>3200 − 2300 = 900 g</bdi>.'},
+ {q:'⭐ كتلة الشهر السادس في الجدول <bdi>640 g</bdi>، والخامس <bdi>460 g</bdi>، والسابع <bdi>1500 g</bdi>. ما الذي يلفت نظر العالِم الناقد هنا؟',o:['الزيادة بين 5 و6 صغيرة على نحو غير منسجم مع ما قبلها وما بعدها، فيتحقّق من مصدر البيانات','البيانات مستحيلة لأنّ الكتلة لا تزيد','لا شيء؛ الزيادة ثابتة كلّ شهر','الكتلة تنقص في الشهر السادس'],a:0,lvl:3,why:'الزيادات: <bdi>310</bdi> ثم <bdi>180</bdi> ثم <bdi>860 g</bdi>. القيم «تقريبية» كما كُتب في الجدول، ومقارنتها بمصدر آخر خطوة علمية سليمة.'}]);
+
+/* ---------- ورقة العمل ---------- */
+function pins(P){ return P.map((p,i)=>'<path d="M'+(p[0]>220?p[0]-15:p[0]+15)+' '+p[1]+' L'+p[2]+' '+p[3]+'" stroke="#14213d" stroke-width="1.800"/><circle cx="'+p[2]+'" cy="'+p[3]+'" r="3" fill="#14213d"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="16" fill="#14213d"/><text x="'+p[0]+'" y="'+(p[1]+7)+'" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">'+(i+1)+'</text>').join(''); }
+$('#wsM').innerHTML=frame(440,400)+drawMale(null)+pins([[390,190,297,208],[60,236,216,236],[390,336,264,336],[390,280,289,314]]);
+$('#wsW').innerHTML=frame(440,400)+drawFem(null)+pins([[60,60,104,98],[60,290,104,226],[390,60,250,120],[390,276,243,276],[390,346,240,346]]);
+const WA=[['الوعاء الناقل','الإحليل','الخصية','البربخ'],['قناة البيض','المبيض','الرحم','عنق الرحم','المهبل']];
+$('#wsS').innerHTML=WA.map((A,g)=>'<div class="term"><b>'+(g?'الأنثوي':'الذكري')+'</b>'+A.map((a,i)=>'<div style="margin-top:6px"><b><bdi>'+(i+1)+'</bdi></b> <select class="pick" data-g="'+g+'" data-i="'+i+'" aria-label="الجزء '+(i+1)+'"><option value="">— اختر —</option>'+A.slice().sort().map(o=>'<option>'+o+'</option>').join('')+'</select></div>').join('')+'</div>').join(''); LX.addTask(); let wsF1=true;
+function chkSel(sel,ans,fb,okT,first){ let bad=0, em=0; $$(sel).forEach(s=>{ const ok=s.value===ans(s); if(!s.value) em++; s.classList.toggle('ok',ok); s.classList.toggle('no',!!s.value&&!ok); if(!ok) bad++; }); if(em){ LX.toast('بقي '+em+' خانات فارغة'); return first; } const f=$(fb); f.className='fb show '+(bad?'no':'ok'); f.innerHTML=bad?'<b>'+bad+' إجابات تحتاج إلى مراجعة</b> (باللون الأحمر).':okT; if(!bad&&first) LX.scored(); return false; }
+$('#wsC').onclick=()=>{ wsF1=chkSel('#wsS select',s=>WA[+s.dataset.g][+s.dataset.i],'#wsF','<b>ممتاز! الأجزاء كلّها صحيحة.</b>',wsF1); };
+LX.open('#wsO',[{q:'2. أحدّد وجه التشابه في وظيفة كلٍّ من: المبيض، الخصية.',lvl:2,a:'كلاهما ينتج الجاميتات (دليل المعلم).<br>⭐ وكلاهما يفرز هرمونات.'},{q:'3. أسمّي كلًّا من الجاميتات الذكرية والأنثوية.',lvl:1,a:'الذكرية: حيوانات منوية. الأنثوية: بويضات (دليل المعلم).'},{q:'4. أحدّد أهمّية الرحم.',lvl:1,a:'توفير التغذية والحماية للجنين (دليل المعلم).'}]);
+
+/* ---------- مراجعة الدرس ---------- */
+LX.open('#r1',[{q:'1. <b>الفكرة الرئيسة:</b> أذكر ماذا تُسمّى كلٌّ من الجاميتات الذكرية والجاميتات الأنثوية اللازمة لتكاثر الإنسان.',lvl:1,a:'الجاميتات الذكرية: الحيوانات المنوية، الجاميتات الأنثوية: البويضات (دليل المعلم).'},
+ {q:'2. <b>أوضّح</b> أجزاء كلٍّ من: الجهاز التناسلي الذكري والجهاز التناسلي الأنثوي.',lvl:1,a:'<b>الذكري:</b> الأوعية الناقلة، والإحليل، والبربخ، والخصيتان. <b>الأنثوي:</b> قناتا البيض، المبيضان، الرحم، عنق الرحم، المهبل (دليل المعلم).'},
+ {q:'3. <b>أحدّد</b> وظيفة كلّ جزء من الأجزاء الآتية: الخصية، الرحم، قناة البيض.',lvl:1,a:'<b>الخصية:</b> إنتاج الجاميتات الذكرية. <b>الرحم:</b> استقبال الجنين والمحافظة عليه طوال فترة الحمل. <b>قناة البيض:</b> تدفع البويضة باتّجاه الرحم (دليل المعلم).'},
+ {q:'4. <b>أفسّر:</b> لماذا تُعدّ الخصية عضوًا مشتركًا بين جهاز الغدد الصمّ والجهاز التناسلي الذكري؟',lvl:3,a:'لأنّها تؤدّي وظيفة في كلٍّ من الجهازين؛ إذ تُعدّ عضوًا في جهاز الغدد الصمّ؛ لأنّها تنتج الهرمونات الذكرية، وتُعدّ عضوًا في الجهاز التناسلي لأنّها تنتج الجاميتات الذكرية (دليل المعلم).'},
+ {q:'5. <b>أفسّر</b> قدرة الجنين على الحفاظ على ثبات درجة حرارة جسمه في الأشهر الثلاثة الأخيرة.',lvl:2,a:'نتيجة زيادة الدهون تحت الجلد (دليل المعلم).<br>⭐ فالدهون عازل يقلّل فقدان الحرارة.'},
+ {q:'6. <b>أتتبّع</b> أهمّ التطوّرات التي تحدث لجسم الجنين خلال مراحل النموّ الثلاث.',lvl:2,a:'<b>الأولى:</b> يبدأ فيها تكوّن أجهزة الجسم. <b>الثانية:</b> تُسمّى مرحلة النموّ، تتطوّر فيها معظم أجهزة الجسم، ويصبح الجنين قادرًا على الحركة بوضوح. <b>الأخيرة:</b> يزداد معدّل النموّ لديه بوضوح، خصوصًا الدماغ (دليل المعلم).'},
+ {q:'7. <b>التفكير الناقد:</b> تُعدّ البويضة والحيوان المنوي جاميتات ناتجة من الانقسام المنصّف. أفسّر أهمّية احتواء كلٍّ منها على نصف كمّية المادّة الوراثية.',lvl:3,a:'لأنّ الانقسام المنصّف يُسبق بعملية تضاعف للمادّة الوراثية، ويتضمّن مرحلتين رئيستين في كلٍّ منهما أربعة أطوار، تنتهي المرحلة الأولى بإنتاج خليّتين في كلٍّ منهما كمّية المادّة الوراثية نفسها الموجودة في الخليّة الأصلية، ثم تدخل كلٌّ منهما في المرحلة الثانية، ما يؤدّي إلى إنتاج أربع خلايا تحوي كلٌّ منها نصف كمّية المادّة الوراثية (دليل المعلم).<br>⭐ هذه الإجابة تشرح <b>كيف</b> صار النصف. أمّا <b>أهمّيته</b>: عند الإخصاب يجتمع النصفان <bdi>23 + 23</bdi> فيعود العدد <bdi>46</bdi>، ويبقى ثابتًا من جيل إلى جيل (المختبر 6).'}]);
+LX.quiz('#r2',[{q:'أيّ العبارات صحيحة عن الانقسامين في هذا الدرس؟',o:['المنصّف يكوّن الجاميتات، والمتساوي يبني الجنين من الزيجوت','المتساوي يكوّن الجاميتات، والمنصّف يبني الجنين','كلاهما يحدث في الرحم','كلاهما ينصّف عدد الكروموسومات'],a:0,lvl:2,why:'لكلّ انقسام غرض: المنصّف للتكاثر، والمتساوي للنموّ.'},
+ {q:'إذا وصلت البويضة المخصّبة إلى رحم بطانته رقيقة قليلة الأوعية الدموية، فماذا تتوقّع؟',o:['يصعب انغراسها وتغذيتها فلا يستمرّ الحمل غالبًا','ينمو الجنين أسرع','تعود إلى المبيض','تنقسم انقسامًا منصّفًا'],a:0,lvl:3,why:'الأوعية الدموية في الرحم مصدر غذاء الجنين وأكسجينه. والبروجسترون يهيّئ البطانة لذلك.'},
+ {q:'نبضات قلب الجنين تُسمع والأمّ نائمة. أيّ الأجهزة تتآزر عند الأمّ لنموّ الجنين؟',o:['التناسلي والدوران والهضمي والتنفّسي والغدد الصمّ','التناسلي فقط','الهيكلي فقط','التناسلي والعضلي فقط'],a:0,lvl:3,why:'الهضمي يوفّر الغذاء، والتنفّسي الأكسجين، والدوران ينقلهما، والغدد الصمّ تنظّم، والتناسلي يحتضن.'}]);
+
+/* ---------- الاستطلاع ---------- */
+const SV=[['🗣 بالكلام والتحليل خطوة خطوة','أيسر','#e8a317'],['🎨 بالرسم والتخيّل والتجريب','أيمن','#2f6fd6'],['⚖ بالطريقتين معًا','النصفان','#0e9f8e']], sv=[0,0,0];
+$('#srv').innerHTML=SV.map((x,i)=>'<div><b>'+x[0]+'</b><div class="mini">في تصنيف الكتاب: '+x[1]+'</div></div><div class="bar"><i style="background:'+x[2]+'"></i></div><div class="pm"><button class="btn sm ghost" type="button" data-i="'+i+'" data-d="-1" aria-label="أنقص">−</button><b>0</b><button class="btn sm" type="button" data-i="'+i+'" data-d="1" aria-label="زد">+</button></div>').join('');
+function svD(){ const t=sv.reduce((a,b)=>a+b,0); $$('#srv .bar i').forEach((b,i)=>b.style.width=(t?sv[i]/t*100:0)+'%'); $$('#srv .pm b').forEach((b,i)=>b.textContent=sv[i]); $('#srvT').innerHTML=t?'عدد المشاركين: <bdi>'+t+'</bdi>. النسب: '+SV.map((x,i)=>x[1]+' <bdi>'+Math.round(sv[i]/t*100)+'%</bdi>').join('، ')+'.':'ابدأ بالضغط على <bdi>+</bdi> لكلّ إجابة.'; }
+$$('#srv button').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; sv[i]=Math.max(0,sv[i]+(+b.dataset.d)); svD(); }); svD();
+LX.quiz('#domQ',[{q:'⭐ أظهر استطلاع أنّ <bdi>70%</bdi> من طلبة الصفّ يفضّلون التعلّم بالرسم. أيّ استنتاج تدعمه هذه البيانات؟',o:['معظم طلبة هذا الصفّ يفضّلون التعلّم بالرسم','النصف الأيمن مسيطر في أدمغة <bdi>70%</bdi> من الناس','النصف الأيسر لا يعمل عند معظم الطلبة','الرسم يغيّر شكل الدماغ'],a:0,lvl:3,why:'الاستطلاع يقيس التفضيل عند عيّنة محدّدة، ولا يقيس نشاط الدماغ ولا يُعمَّم على الناس جميعًا.'}]);
+
+/* ================= مراجعة الوحدة ================= */
+const U1=[['1. وحدة التركيب الأساسية للجهاز العصبي.','العصبون'],['2. الرسائل التي تحمل معلومات تنتقل باتّجاه واحد من عصبون إلى آخر.','السيالات العصبية'],['3. المستقبلات الحسّية التي تستجيب للموادّ الكيميائية المسؤولة عن مذاق الأطعمة.','براعم تذوّق'],['4. الموادّ الكيميائية المسؤولة عن تنظيم وظائف أعضاء في الجسم، والمحافظة على اتّزانه الداخلي.','الهرمونات'],['5. المناعة المسؤولة عن مقاومة الجسم مسبّبات الأمراض المختلفة دون أن يستهدف نوعًا محدّدًا منها.','المناعة الطبيعية'],['6. العضو العضلي القابل للتمدّد الذي تغذّيه أوعية دموية تمهيدًا لاستقبال الجنين والمحافظة عليه طوال مدّة الحمل.','الرحم']];
+const U1O=U1.map(x=>x[1]).concat(['المناعة المكتسبة','الإنزيمات']).sort(); LX.addTask(); let u1F=true;
+$('#u1T tbody').innerHTML=U1.map((x,i)=>'<tr><td style="text-align:start">'+x[0]+'</td><td><select class="pick" data-i="'+i+'" aria-label="المفهوم"><option value="">— اختر —</option>'+U1O.map(o=>'<option>'+o+'</option>').join('')+'</select></td></tr>').join('');
+$('#u1C').onclick=()=>{ u1F=chkSel('#u1T select',s=>U1[+s.dataset.i][1],'#u1F','<b>ممتاز! المفاهيم كلّها صحيحة</b> وفق دليل المعلم.',u1F); };
+const mc=(q,o,a,why,lvl)=>({q,o:o.map((t,i)=>['أ','ب','جـ','د'][i]+') '+t),a,why,lvl:lvl||1,noShuffle:true});
+LX.quiz('#u2a',[mc('1. تُنتَج الخلايا اللمفية في:',['الكبد.','الطحال.','نخاع العظم.','الغدّة الزعترية.'],2,'جـ) نخاع العظم.'),mc('2. يتكوّن الحيوان المنوي ممّا يأتي <u>ما عدا</u>:',['الرأس.','البويضة.','القطعة الوسطى.','الذيل.'],1,'ب) البويضة؛ فهي الجاميت الأنثوي.'),mc('3. الجهاز الذي يتآزر مع الجهاز الهضمي لنقل سكّر الغلوكوز إلى خلايا الجسم، هو:',['التنفّسي.','الدوران.','الإخراجي.','التناسلي.'],1,'ب) الدوران.'),mc('4. خلايا الجسم التي تبتلع مسبّبات الأمراض، هي الخلايا:',['السرطانية.','الأكولة.','القاتلة.','اللمفية.'],1,'ب) الأكولة.'),mc('5. عضو في الجهاز العصبي يتحكّم في أنشطة الجسم كافّة، هو:',['الأعصاب.','الدماغ.','الحبل الشوكي.','العصبون.'],1,'ب) الدماغ.'),mc('6. الجزء الذي توجد فيه المستقبلات الصوتية في الأذن هو:',['الركاب.','القوقعة.','السندان.','الصيوان.'],1,'ب) القوقعة.')]);
+(function(){ const N=(x,y,n,x2,y2)=>'<path d="M'+x+' '+y+' L'+x2+' '+y2+'" stroke="#d6123c" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="14" fill="#14213d"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">'+n+'</text>';
+  let ir=''; for(let i=0;i<24;i++){ const a=i*.2618; ir+='<path d="M'+(110+Math.cos(a)*18)+' '+(100+Math.sin(a)*18)+' L'+(110+Math.cos(a)*36)+' '+(100+Math.sin(a)*36)+'" stroke="#1f7d86" stroke-width="2"/>'; }
+  $('#eye').innerHTML='<rect width="440" height="190" rx="12" fill="#e8f5f4"/><circle cx="110" cy="100" r="66" fill="#fff" stroke="#c9d3e0" stroke-width="2"/><circle cx="110" cy="100" r="38" fill="#58b9c2" stroke="#1f7d86" stroke-width="2"/>'+ir+'<circle cx="110" cy="100" r="17" fill="#14213d"/><circle cx="117" cy="93" r="4" fill="#fff"/><path d="M376 116 L418 136 L410 152 L364 132Z" fill="#f0c98a" stroke="#b98a4a" stroke-width="2"/><circle cx="322" cy="100" r="62" fill="#f4a7b4" stroke="#fff" stroke-width="7"/><circle cx="322" cy="100" r="65.500" fill="none" stroke="#c9d3e0" stroke-width="2"/><path d="M272 62 C246 76 246 124 272 138" fill="#dff1fb" stroke="#8fb6d9" stroke-width="3"/><ellipse cx="280" cy="100" rx="11" ry="25" fill="#cfe6f7" stroke="#6d9cc4" stroke-width="2"/><path d="M270 66 V84 M270 116 V134" stroke="#1f7d86" stroke-width="6"/>'+N(34,166,1,84,122)+N(186,24,2,112,98)+N(232,40,3,254,92)+N(424,86,4,396,132); })();
+LX.quiz('#u2b',[mc('7. الرقم الذي يشير إلى الجزء الذي يتحكّم في كمّية الضوء الداخلة إلى العين هو:',['<bdi>1</bdi>','<bdi>2</bdi>','<bdi>3</bdi>','<bdi>4</bdi>'],1,'ب) <bdi>2</bdi>: البؤبؤ (دليل المعلم).<br>⭐ والقزحية <bdi>(1)</bdi> هي القرص العضلي الذي يوسّع البؤبؤ أو يضيّقه، فالجزءان يعملان معًا. أمّا <bdi>3</bdi> فالقرنية، و<bdi>4</bdi> العصب البصري.'),mc('9. الغدّة الملحقة بالجهاز الهضمي ممّا يأتي، هي:',['المعدة.','الكبد.','الأمعاء الدقيقة.','الفم.'],1,'ب) الكبد.')]);
+LX.open('#u2b',[{q:'8. الجهاز المسؤول عن إنتاج خلايا الدم، هو: أ) العصبي. ب) الهيكلي. جـ) الدوران. د) التنفّسي. <span class="mini">(اكتب اختيارك وسببه)</span>',lvl:3,a:'إجابة دليل المعلم: جـ) الدوران.<br>⭐ <b>انتبه:</b> خلايا الدم <b>تُنتَج</b> في نخاع العظم، كما ورد في الكتاب نفسه (ص 28)، والعظام جزء من الجهاز <b>الهيكلي</b> (ب)، وجهاز الدوران <b>ينقلها</b>. فإذا اخترت «الهيكلي» مع هذا التعليل فإجابتك سليمة علميًّا. ناقشها مع معلّمك.'}]);
+LX.open('#u3a',[{q:'1. <b>أفسّر</b> الاختلاف بين المصطلحات في كلّ مجموعة، وأبيّن كيف يمكنني ربط بعضها ببعض: (براعم التذوّق – اللسان) (الخلايا اللمفية – الدموع) (الخصية – المبيض).',lvl:3,a:'أ) براعم التذوّق مستقبلات حسّية، بينما اللسان عضو من أعضاء الحسّ.<br>ب) الخلايا اللمفية خلايا متخصّصة تؤدّي دورًا في المناعة المكتسبة، بينما الدموع من إفرازات الجسم في المناعة الطبيعية.<br>جـ) الخصية: عضو إنتاج الجاميتات الذكرية في جهاز التناسل الذكري، والمبيض عضو إنتاج الجاميتات الأنثوية في جهاز التناسل الأنثوي (دليل المعلم).<br>⭐ الربط: البراعم توجد على اللسان؛ والخلايا اللمفية والدموع كلتاهما تحمي الجسم؛ والخصية والمبيض ينتجان الجاميتات والهرمونات.'},
+ {q:'2. <b>أصوغ فرضية:</b> لماذا تُعدّ ممارسة الرياضة مهمّة للحفاظ على صحّة الجسم؟',lvl:3,a:'تؤدّي الرياضة إلى زيادة كفاءة عمل الجهاز التنفّسي (دليل المعلم).<br>⭐ وتُقبل فرضيات أخرى قابلة للاختبار، مثل: «إذا مارس الشخص الرياضة بانتظام، انخفض معدّل نبض قلبه عند الراحة».'},
+ {q:'3. <b>أذكر:</b> ما الوظيفة الرئيسة للجهاز التنفّسي؟',lvl:1,a:'تبادل الغازات وتوفير الأكسجين والتخلّص من ثاني أكسيد الكربون (دليل المعلم).'},
+ {q:'4. <b>أفسّر:</b> يُعدّ المبيض عضوًا مشتركًا بين جهازين.',lvl:2,a:'لأنّه يؤدّي وظيفة في كلٍّ من الجهازين؛ إذ يُعدّ عضوًا في جهاز الغدد الصمّ؛ لأنّه ينتج الهرمونات الأنثوية، ويُعدّ عضوًا في الجهاز التناسلي لأنّه ينتج الجاميتات الأنثوية (دليل المعلم).'},
+ {q:'5. <b>أطرح سؤالًا</b> إجابته: جهاز الغدد الصمّ.',lvl:3,a:'تُعدّ الغدّتان الدرقية والنخامية مثالًا على غدد لا قنوية ضمن جهاز يُسمّى ........... (دليل المعلم). وتُقبل أسئلة أخرى صحيحة.'},
+ {q:'6. <b>أحسب</b> النسبة المئوية لطول الأمعاء الغليظة في الجسم إذا كان طول الأمعاء الدقيقة نحو <bdi>(7 m)</bdi>، وطول الأمعاء الكلّي يُقدَّر بـ <bdi>(8.5 m)</bdi>.',lvl:2,a:'طول الغليظة <bdi>= 8.5 − 7 = 1.5 m</bdi>، والنسبة <bdi>= 1.5 ÷ 8.5 × 100% ≈ 17.6%</bdi> (في دليل المعلم <bdi>17.7%</bdi>، والفرق من التقريب).'},
+ {q:'7. <b>أعطي دليلًا</b> على أنّ جسم الإنسان يتخلّص من بعض أنواع الفضلات من خلال الجهاز التنفّسي.',lvl:2,a:'يتخلّص الجسم من ثاني أكسيد الكربون عن طريق الزفير من خلال الرئتين (دليل المعلم).<br>⭐ دليل عملي: النفخ بماصّة في ماء الجير يعكّره.'},
+ {q:'8. <b>أصف</b> التآزر بين أجهزة جسم الإنسان لطفلة تلعب الشطرنج (الصورة ص 41).',lvl:3,a:'يتآزر عمل الدماغ مع العين والمستقبلات الضوئية وعضلات اليد وعظامها (دليل المعلم).'},
+ {q:'9. <b>أتوقّع:</b> كيف سيتأثّر عمل الجهاز العصبي إن توقّف جهاز الدوران عن العمل؟ أعطي أدلّة على تنبّؤاتي.',lvl:3,a:'يمكن أن يؤدّي ذلك إلى توقّف عمل الجهاز العصبي؛ لأنّ جهاز الدوران هو جهاز النقل الذي ينقل الأكسجين والغذاء إلى جميع خلايا الجسم بما فيها خلايا الجهاز العصبي، وعند توقّفه لن تتمكّن خلايا الجهاز العصبي من الحصول على حاجتها من الأكسجين والغذاء اللذين يمكّنان الخلايا من العمل (دليل المعلم).'},
+ {q:'10. <b>أقارن</b> بين الجهاز العصبي المركزي والجهاز العصبي الطرفي من حيث التركيب.',lvl:1,a:'المركزي: الدماغ والحبل الشوكي. الطرفي: الأعصاب (دليل المعلم).'}]);
+LX.open('#u3b',[{q:'أ) <b>أستخدم الأرقام:</b> أحسب نسبة العظام المكوّنة للجمجمة من مجموع العظام في الجسم.',lvl:2,a:'<bdi>29 ÷ 206 × 100% ≈ 14.1%</bdi>.<br>⭐ كُتبت في دليل المعلم <bdi>14.6%</bdi>، والقسمة تعطي <bdi>14.08%</bdi>.'},{q:'ب) <b>أفسّر</b> اختلاف نسب العظام الموزّعة في أجزاء الجسم المختلفة.',lvl:3,a:'يعتمد ذلك على وظيفة هذه العظام في الجزء الذي تكوّنه، فعظام العمود الفقري مسؤولة عن الدعامة مثلًا، أمّا عظام الجمجمة والأضلاع، فهي مسؤولة عن حماية بعض الأعضاء الداخلية، أمّا العظام في الأطراف العلوية والسفلية، فمسؤولة عن الحركة (دليل المعلم).'}]);
+
+/* ================= TIMSS ================= */
+LX.quiz('#t1',[mc('<b>1)</b> 1. أيّ أجهزة الجسم يتخلّص من ثاني أكسيد الكربون؟',['الإخراج.','الهضمي.','التنفّسي.','العصبي.'],2,'جـ) التنفّسي.')]);
+$('#t1').insertAdjacentHTML('beforeend','<p><b>2.</b> اعتمادًا على الجدول الآتي:</p>');
+LX.quiz('#t2',[mc('2. نسبة الزمن الذي يمكث فيه الطعام داخل الأمعاء الدقيقة من إجمالي زمن عملية الهضم:',['<bdi>11.8%</bdi>','<bdi>17.6%</bdi>','<bdi>29.4%</bdi>','<bdi>30.7%</bdi>'],1,'<bdi>6 ÷ (4 + 6 + 24) = 6 ÷ 34 ≈ 17.6%</bdi>.',2)]);
+(function(){ const n=(x,y,t)=>'<circle cx="'+x+'" cy="'+y+'" r="14" fill="#14213d"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">'+t+'</text>'; let s=frame(440,250);
+  s+='<g fill="none" stroke="#8a6fb0" stroke-width="4" stroke-linecap="round"><path d="M60 60 L34 36 M60 60 L30 66 M60 60 L62 26 M60 60 L88 34 M60 60 L40 92 M34 36 l-10 2 M34 36 l2 -11 M88 34 l10 -4 M88 34 l0 -11"/><path d="M62 62 C80 92 96 96 116 112 M116 112 l16 -4 M116 112 l8 14 M116 112 l-6 16" stroke-width="5"/></g><circle cx="60" cy="60" r="15" fill="#b79ad6" stroke="#6d4f99" stroke-width="2"/><circle cx="60" cy="60" r="5" fill="#5a3b85"/>'+n(116,56,1);
+  s+=[0,1,2].map(i=>{ let b=''; for(let k=0;k<9;k++) b+='<path d="M'+(176+k*11)+' '+(36+i*20)+' v14" stroke="#a63a2e" stroke-width="3"/>'; return '<rect x="168" y="'+(34+i*20)+'" width="106" height="18" rx="8" fill="#e58b7f" stroke="#a63a2e" stroke-width="1.500"/>'+b; }).join('')+n(221,112,2);
+  s+='<path d="M352 58 C338 44 326 72 312 58" stroke="#c0604e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M352 58 C338 44 330 72 318 60 S300 50 294 60" stroke="#c0604e" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="366" cy="58" rx="17" ry="11" fill="#f0a48f" stroke="#c0604e" stroke-width="2"/>'+n(344,104,3);
+  s+='<ellipse cx="62" cy="180" rx="30" ry="24" fill="#d6453d" stroke="#9c2f2f" stroke-width="2"/><ellipse cx="62" cy="180" rx="14" ry="9" fill="#b3261e"/>'+n(62,226,4);
+  s+=[0,1,2,3].map(i=>'<rect x="'+(134+i*19)+'" y="150" width="19" height="54" fill="#f7cfc2" stroke="#c98a77" stroke-width="2"/><circle cx="'+(143.5+i*19)+'" cy="188" r="5" fill="#a75a48"/>').join('')+n(172,226,5);
+  s+='<circle cx="272" cy="176" r="32" fill="#fff1c9" stroke="#d9b24a" stroke-width="8"/><circle cx="264" cy="170" r="10" fill="#c98a2e"/>'+n(272,226,6);
+  s+='<path d="M372 142 L380 164 L406 154 L390 176 L414 190 L388 190 L382 214 L368 192 L342 204 L356 182 L332 168 L360 166Z" fill="#a9c9b0" stroke="#5a8f66" stroke-width="2.500" stroke-linejoin="round"/><circle cx="373" cy="178" r="7" fill="#3f6f4a"/>'+n(424,226,7); $('#cel').innerHTML=s; })();
+LX.quiz('#t3',[mc('3. أيّ الخلايا المجاورة تمثّل خليّة عصبية؟',['<bdi>1</bdi>','<bdi>2</bdi>','<bdi>3</bdi>','<bdi>4</bdi>'],0,'أ) <bdi>1</bdi>.'),mc('4. أيّ الخلايا المجاورة تمثّل خليّة عضلية إرادية الحركة؟',['<bdi>1</bdi>','<bdi>2</bdi>','<bdi>5</bdi>','<bdi>6</bdi>'],1,'ب) <bdi>2</bdi>: الخطوط العرضية تميّز العضلات الهيكلية الإرادية.<br>⭐ من هذا الدرس: <bdi>3</bdi> حيوان منوي، و<bdi>6</bdi> بويضة.'),mc('5. المصطلح الذي <u>لا</u> ينتمي إلى مجموعة المفردات المذكورة هو:',['الفم.','البنكرياس.','الأمعاء الغليظة.','المعدة.'],1,'ب) البنكرياس؛ فهو غدّة ملحقة لا يمرّ الطعام فيها.',2),mc('6. المصطلح الذي <u>لا</u> يرتبط بجهاز الغدد الصمّ هو:',['الهرمون.','الخلايا الهدف.','الإنزيم.','الضبط.'],2,'جـ) الإنزيم.',2)]);
+$('#stm').innerHTML=frame(440,130)+[0,1,2,3].map(i=>{ const x=24+i*104, k=[0,12,26,40][i]; return '<g transform="translate('+x+' 12)"><path d="M34 0 C36 16 34 24 48 26 C76 28 82 66 62 '+(88)+' C46 104 20 98 4 92 L8 80 C24 84 34 78 36 64 C36 44 24 32 24 0Z" fill="#f0a48f" stroke="#b5604e" stroke-width="2.500"/><path d="M'+(84-k*.2)+' '+(32+k)+' q8 4 4 14 l5 -3 m-5 3 l-4 -5 M'+(22+k*.1)+' '+(38+k)+' q-8 4 -4 14 l-5 -3 m5 3 l4 -5" fill="none" stroke="#14213d" stroke-width="2.500" stroke-linecap="round"/></g>'; }).join('');
+LX.quiz('#t4',[mc('7. يعبّر الشكل المجاور عن حركة للطعام داخل الجسم، فأيّ أجهزة الجسم تتآزر في هذه الحركة؟',['الهضمي والتنفّسي.','الهضمي والدوران.','الهضمي والإخراج.','الهضمي والعضلي.'],3,'د) الهضمي والعضلي: جدار المعدة عضلات ملساء لا إرادية تنقبض وتنبسط، مثل عضلات قناة البيض في هذا الدرس.',2)]);
+(function(){ const b=(d,w)=>'<path d="'+d+'" stroke="#8b97ab" stroke-width="'+(w+3)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" stroke="#f4f1e6" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>', n=(x,y,t,x2,y2)=>'<path d="M'+x+' '+y+' L'+x2+' '+y2+'" stroke="#14213d" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="15" fill="#14213d"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">'+t+'</text>';
+  const arm=b('M182 92 L166 150',8)+b('M165 154 L156 208',7)+b('M155 212 L150 226 M155 212 L156 230 M155 212 L162 227',3), leg=b('M206 226 L200 306',10)+b('M200 312 L202 388',9)+b('M202 394 L190 402 L200 403',6), mir=s=>'<g transform="translate(440 0) scale(-1 1)">'+s+'</g>';
+  let rib='',sp=''; for(let i=0;i<7;i++){ const w=[20,27,32,34,34,31,25][i], y=94+i*11; rib+='<path d="M220 '+y+' C'+(220-w)+' '+(y-7)+' '+(220-w-6)+' '+(y+9)+' '+(220-w*.5)+' '+(y+13)+' M220 '+y+' C'+(220+w)+' '+(y-7)+' '+(220+w+6)+' '+(y+9)+' '+(220+w*.5)+' '+(y+13)+'" stroke="#8b97ab" stroke-width="5" fill="none"/><path d="M220 '+y+' C'+(220-w)+' '+(y-7)+' '+(220-w-6)+' '+(y+9)+' '+(220-w*.5)+' '+(y+13)+' M220 '+y+' C'+(220+w)+' '+(y-7)+' '+(220+w+6)+' '+(y+9)+' '+(220+w*.5)+' '+(y+13)+'" stroke="#f4f1e6" stroke-width="2.800" fill="none"/>'; }
+  for(let y=70;y<206;y+=8) sp+='<rect x="214" y="'+y+'" width="12" height="6.500" rx="2" fill="#f4f1e6" stroke="#8b97ab" stroke-width="1.200"/>';
+  $('#skl').innerHTML=frame(440,430)+sp+rib+'<rect x="215" y="90" width="10" height="52" rx="4" fill="#f4f1e6" stroke="#8b97ab" stroke-width="1.500"/>'+b('M184 88 L216 86',5)+mir(b('M184 88 L216 86',5))+arm+mir(arm)+'<path d="M220 206 C206 194 186 196 190 216 C194 232 208 230 214 236 L226 236 C232 230 246 232 250 216 C254 196 234 194 220 206Z" fill="#f4f1e6" stroke="#8b97ab" stroke-width="2"/>'+leg+mir(leg)+'<path d="M220 14 C242 14 248 32 244 46 C241 54 236 56 234 66 L206 66 C204 56 199 54 196 46 C192 32 198 14 220 14Z" fill="#f4f1e6" stroke="#8b97ab" stroke-width="2"/><circle cx="211" cy="42" r="5.500" fill="#5b6785"/><circle cx="229" cy="42" r="5.500" fill="#5b6785"/><path d="M220 47 l-3 7 h6Z" fill="#5b6785"/><path d="M210 61 H230 M214 58 v6 M220 58 v6 M226 58 v6" stroke="#5b6785" stroke-width="1.300"/>'+n(110,34,1,198,34)+n(100,122,2,174,122)+n(110,350,3,201,350)+n(330,266,4,238,266)+n(340,106,5,250,117)+n(330,186,6,227,186); })();
+LX.open('#t5',[{q:'<b>2)</b> يمثّل الشكل المجاور نموذجًا للهيكل العظمي في جسم الإنسان، فأيّ أجزائه المشار إليها بالأرقام <bdi>(1 – 6)</bdi> يؤدّي وظيفة الحماية لكلٍّ من: القلب، الدماغ، الرئتين، الحبل الشوكي؟ أفسّر إجابتي.',lvl:2,a:'الدماغ: <bdi>(1)</bdi> الجمجمة. الحبل الشوكي: <bdi>(6)</bdi> العمود الفقري. القلب والرئتان: <bdi>(5)</bdi> القفص الصدري. لأنّ العظام تحيط بهذه الأجزاء.<br>⭐ كُتب في دليل المعلم الرقم <bdi>(2)</bdi> للقلب والرئتين، لكنّ الرقم <bdi>2</bdi> في شكل كتاب الأنشطة يشير إلى عظم العضد، و<bdi>5</bdi> إلى القفص الصدري.'},
+ {q:'<b>3)</b> إذا كان نخاع العظم ينتج مليوني خليّة دم حمراء في الثانية الواحدة، فما عدد خلايا الدم الحمراء التي تُنتَج خلال يوم واحد؟',lvl:2,a:'<bdi>24 × 60 × 60 = 86400 s</bdi>، و<bdi>86400 × 2 = 172800</bdi> مليون خليّة (دليل المعلم)، أي <bdi>1.728 × 10¹¹</bdi>.'},
+ {q:'<b>4)</b> تؤدّي بعض أنواع البكتيريا دورًا مهمًّا في وقاية الجسم من الأمراض. أعطي دليلًا على ذلك.',lvl:3,a:'بعض أنواع البكتيريا التي تعيش بوصفها ساكنًا طبيعيًّا في الجهاز الهضمي مثلًا، تفرز موادّ كيميائية تؤثّر سلبًا في البكتيريا التي تهاجم هذا الجزء من الجسم، فتساعد على الوقاية من الأمراض (دليل المعلم).'}]);
+$('#t5').insertAdjacentHTML('beforeend','<p><b>5)</b> يمثّل الجدول الآتي الطرائق التي يفقد فيها الجسم الماء، اعتمادًا عليه، أجيب عمّا يليه من أسئلة:</p>');
+LX.open('#t6',[{q:'أ – ما النسبة المئوية للماء المفقود من خلال الجهاز التنفّسي؟',lvl:2,a:'المجموع <bdi>1500 + 350 + 150 + 500 = 2500 mL</bdi>، والنسبة <bdi>350 ÷ 2500 = 14%</bdi> (دليل المعلم).'},
+ {q:'ب – كيف يمكن أن يحافظ الجسم على الاتّزان الداخلي إذا كان يفقد ما يعادل <bdi>(2 L)</bdi> من الماء يوميًّا؟',lvl:3,a:'عن طريق تعويض الكمّيات المفقودة بالإكثار من شرب الماء وتناول السوائل (دليل المعلم).<br>⭐ وتُسهم الكلية أيضًا بتقليل ماء البول عند العطش، بأمر من هرمون.'},
+ {q:'جـ – أحوّل المعلومات الواردة في الجدول إلى قطاع دائري. <span class="mini">اكتب زاوية كلّ قطاع.</span>',lvl:3,a:'الزاوية = النسبة × <bdi>360°</bdi>: البول <bdi>60%</bdi> ← <bdi>216°</bdi>، العرق <bdi>20%</bdi> ← <bdi>72°</bdi>، الزفير <bdi>14%</bdi> ← <bdi>50.4°</bdi>، البراز <bdi>6%</bdi> ← <bdi>21.6°</bdi>.<svg id="pie" viewBox="0 0 440 200" class="svgbox figq"></svg>'}]);
+(function(){ let a=-Math.PI/2, s=frame(440,200); [['البول 60%',.6,'#7a73b8'],['العرق 20%',.2,'#9fd3dc'],['الزفير 14%',.14,'#c93f7a'],['البراز 6%',.06,'#f0d76a']].forEach((x,i)=>{ const b=a+x[1]*6.28318, p=q=>(110+Math.cos(q)*84).toFixed(1)+' '+(100+Math.sin(q)*84).toFixed(1); s+='<path d="M110 100 L'+p(a)+' A84 84 0 '+(x[1]>.5?1:0)+' 1 '+p(b)+'Z" fill="'+x[2]+'" stroke="#fff" stroke-width="2"/><rect x="236" y="'+(34+i*36)+'" width="18" height="18" rx="4" fill="'+x[2]+'"/><text x="264" y="'+(49+i*36)+'" font-size="17" fill="#14213d">'+x[0]+'</text>'; a=b; }); $('#pie').innerHTML=s; })();
+LX.init();
+</script>
+</body>
+</html>
