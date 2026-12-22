@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تجربة الدرس: قشرة الموز وجلد الإنسان | علوم الثامن ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
+
+/* أزرار الانتقال بين الدروس: التالي أخضر، السابق رمادي مزرق */
+.nextnav a.next{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.nextnav a.next small{color:#e3f6eb}
+.nextnav a.prev{background:#5f7d95;border-color:#5f7d95;color:#fff}
+.nextnav a.prev small{color:#e6edf3}
+.nextnav a.next:hover{background:#178246}.nextnav a.prev:hover{background:#4e6a80}
+
+/* 🏆 تحدّي النخبة */
+.ech{margin:26px 0 18px;border-radius:18px;padding:18px 18px 16px;background:linear-gradient(160deg,#fff7dc 0%,#ffeebe 55%,#ffe39a 100%);border:2px solid #d4a017;box-shadow:0 8px 26px rgba(168,111,0,.18)}
+.ech-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ech-h .cup{font-size:34px;line-height:1}
+.ech-h b{display:block;font-size:21px;color:#7a5200}
+.ech-h small{display:block;color:#7a6331;font-size:14px;line-height:1.6}
+.ech-q{background:#fffdf6;border:1px solid #edd690;border-radius:12px;padding:10px 14px}
+.ech-q p{margin:6px 0}.ech-q .qp b{color:#a86f00}
+.ech-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ech-f label{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:#5c4a1e;gap:4px}
+.ech-f .full{grid-column:1/-1}
+.ech-f input,.ech-f select,.ech-f textarea{font:inherit;font-weight:400;border:1.5px solid #e0c56e;border-radius:10px;padding:8px 10px;background:#fff;width:100%}
+.ech-f textarea{min-height:150px;resize:vertical}
+.ech-f input:focus,.ech-f select:focus,.ech-f textarea:focus{outline:none;border-color:#b8860b;box-shadow:0 0 0 3px rgba(212,160,23,.25)}
+.ech{position:relative}.ech-f .hp{position:absolute;top:0;right:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.ech-send{background:#b8860b}.ech-send:hover{background:#946b06}
+.ech-msg{margin-top:10px;font-size:15px}
+.ech-msg.ok{background:var(--ok-soft);color:#14663a;border-radius:10px;padding:8px 12px}
+.ech-msg.no{background:var(--bad-soft);color:#9c2f2f;border-radius:10px;padding:8px 12px}
+.ech-ok{background:#fff;border:2px solid #b8860b;border-radius:12px;padding:10px 14px}.ech-ok .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ech-note{font-size:13px;color:#7a6331;margin-top:8px}
+@media (max-width:560px){.ech-f{grid-template-columns:1fr}.ech-h b{font-size:19px}}
+@media print{.ech-f,.ech-send,.ech-msg{display:none!important}}
+
+.labgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+.labgrid>*{min-width:0}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.stepbox{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fff}
+.stepbox p{margin:0 0 6px;font-size:15.5px;line-height:1.7}
+.stepbox.cur{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.15)}
+.stepbox.done{border-color:var(--ok);background:var(--ok-soft)}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+svg{direction:ltr}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mini{font-size:13px;color:var(--muted)}
+.bags{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bag{border:2px solid #b9cbe0;border-radius:14px;background:linear-gradient(#fff,#eef5fc);padding:6px;text-align:center}
+.bag b{display:block;font-size:15px}
+.bag svg{width:100%;display:block}
+.bag small{color:var(--ink2);display:block;line-height:1.6;min-height:3.2em}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.days button{flex:1 1 62px}
+.sticky{position:sticky;top:70px}
+@media (max-width:760px){.sticky{position:static}}
+.cond label{display:block;font-weight:700;margin-top:6px}
+@media (max-width:560px){#obs th,#obs td{font-size:12.5px;padding:5px 2px;line-height:1.5}}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم الثامن · الوحدة 5 · الدرس 2 · تجربة الدرس</div><div class="ttl">قشرة الموز وجلد الإنسان</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">تجربة الدرس · المختبر الافتراضي</div>
+  <h1>قشرة الموز وجلد الإنسان</h1>
+  <p><b>الهدف:</b> أستنتج أهمّية الجلد للإنسان.</p><p style="opacity:.85;font-size:14px">كتاب الطالب ص 29 · كتاب الأنشطة والتمارين ص 8 – 9</p>
+  <div class="tags"><span class="tag">🍌 أربع موزات في أربعة أكياس</span><span class="tag">📅 5 أيّام في دقائق</span><span class="tag">⭐ مختبر حرّ: صمّم تجربتك</span><span class="tag">🖨 تقرير قابل للطباعة</span></div>
+</div></div>
+
+<div class="wrap">
+<nav class="toc"><a href="#s1">التحضير</a><a href="#s2">خطوات العمل</a><a href="#s3">أيّام الملاحظة</a><a href="#s4">التحليل</a><a href="#s5">المختبر الحرّ ⭐</a><a href="#s6">تقريري</a></nav>
+
+<section class="sec" id="s1">
+  <h2><span class="num">1</span>التحضير</h2>
+  <div class="grid2">
+    <div class="term"><b>الموادّ والأدوات:</b> ثمار موز طازج عدد <bdi>(4)</bdi>، موزة متعفّنة، قلم تخطيط، قفافيز، قطن، كحول، ماء، مناديل ورقية، نكاشات أسنان، أكياس بلاستيكية قابلة للغلق عدد <bdi>(4)</bdi>، مسطرة.</div>
+    <div class="term" style="background:#fff8f7;border-color:#f3c2bd"><b style="color:var(--acid)">⚠ إرشادات السلامة:</b><br>– أغسل يديّ جيّدًا بعد انتهاء التجربة.<br>– أتخلّص من الموز بعد انتهاء التجربة بطريقة آمنة.</div>
+  </div>
+  <p><b>ملاحظة:</b> أستعين بالمسطرة لتحديد أطوال الشقوق التي سأُحدثها في قشرة الموز.</p>
+  <div class="q"><div class="qt">🔮 أتوقّع قبل أن أبدأ: أيّ موزة ستتلف أوّلًا؟</div><div class="chips" id="pred"><button class="chip" data-v="1" type="button">1: سليمة</button><button class="chip" data-v="2" type="button">2: عفن على القشرة دون خدش</button><button class="chip" data-v="3" type="button">3: شقّ بنكاشة ملوّثة</button><button class="chip" data-v="4" type="button">4: كحول، ثم شقّ بنكاشة ملوّثة</button></div><div class="mini" id="predT">اختر توقّعك، وسنعود إليه في النهاية.</div></div>
+</section>
+
+<section class="sec" id="s2">
+  <h2><span class="num">2</span>خطوات العمل (1 – 6)</h2>
+  <div class="labgrid lab">
+    <div class="sticky"><div class="bags" id="bags"></div></div>
+    <div><div class="btnrow"><button class="btn sm ghost" id="all" type="button">⏩ جهّز الأكياس الأربعة دفعة واحدة</button><button class="btn sm ghost" id="redo" type="button">↺ من البداية</button></div><div id="steps"></div></div>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <h2><span class="num">3</span>أيّام الملاحظة (الخطوة 7)</h2>
+  <p><b>7. ألاحظ</b> التغيّرات التي تطرأ على الموز في الأكياس مدّة <bdi>5</bdi> أيّام، وأدوّن ملاحظاتي من حيث (اللون، التعفّن، الصلابة).</p>
+  <div class="days" id="days"></div>
+  <div class="btnrow"><button class="btn sm" id="play" type="button">▶ مرّر الأيّام الخمسة</button></div>
+  <div class="bags" id="bags2" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+  <h3>جدول ملاحظاتي <span class="book">كتاب الأنشطة ص 9</span></h3>
+  <div class="chips" id="tabB"><button class="chip" data-v="0" type="button">الموزة 1</button><button class="chip" data-v="1" type="button">الموزة 2</button><button class="chip on" data-v="2" type="button">الموزة 3</button><button class="chip" data-v="3" type="button">الموزة 4</button></div>
+  <table class="data" id="obs"></table>
+  <p class="mini">يُملأ عمود كلّ يوم عندما تفتحه. اللون والصلابة من نتائج دليل المعلم، ووصف التعفّن في الأيّام الأولى نموذج توضيحي؛ وقد تختلف نتائجك الحقيقية بحسب نضج الموز وحرارة المكان.</p>
+</section>
+
+<section class="sec" id="s4">
+  <h2><span class="num">4</span>التحليل والاستنتاج</h2>
+  <div class="note" id="predR" hidden></div>
+  <div id="an"></div>
+  <h3>التشابه بين النموذج والجسم</h3>
+  <div id="ana"></div>
+  <div id="qz"></div>
+</section>
+
+<section class="sec" id="s5">
+  <h2><span class="num">5</span>⭐ المختبر الحرّ: صمّم تجربتك</h2>
+  <p>غيّر ظروف موزتين وقارن بينهما. حاول أن تغيّر <b>عاملًا واحدًا</b> فقط كي تكون المقارنة عادلة. (نموذج مبسّط: «درجة التلف» رقم من <bdi>0</bdi> إلى <bdi>100</bdi> لتوضيح الفكرة.)</p>
+  <div class="grid2"><div class="lab cond" id="cA"></div><div class="lab cond" id="cB"></div></div>
+  <svg id="plot" viewBox="0 0 560 280" class="svgbox" style="max-width:680px;margin:10px auto"></svg>
+  <div class="note" id="fair"></div>
+  <div id="fq"></div>
+</section>
+
+<section class="sec" id="s6">
+  <h2><span class="num">6</span>تقريري</h2>
+  <div class="term" id="report"></div>
+  <h3>أقيّم نفسي <span class="book">دليل المعلم ص 29</span></h3>
+  <div class="chips" id="self"><button class="chip" type="button">تواصلتُ مع زملائي بفاعلية</button><button class="chip" type="button">نفّذتُ الخطوات بدقّة</button><button class="chip" type="button">استنتجتُ أهمّية النظافة الشخصية</button><button class="chip" type="button">دوّنتُ ملاحظات علمية دقيقة</button></div>
+  <p>علامتي: <b id="selfN"><bdi>0 / 4</bdi></b></p>
+  <div class="btnrow"><button class="btn" id="printBtn" type="button">🖨 اطبع التقرير أو احفظه PDF</button></div>
+  <div class="nextnav"><a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B9%D8%A9.html"><small>الدرس</small><b>الدرس 2: المناعة</b></a></div>
+</section>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر العلوم</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='/interactive-lessons/'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+/* مهام إضافية (موازن معادلات، سلّم ترتيب...) تُحسب بالعدّاد */
+LX.addTask=function(){total++;upd();}; LX.scored=function(){got++;upd();};
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+
+/* 🏆 تحدّي النخبة: السؤال بالصفحة، والإجابة بتروح لشيت خاص (الإجابة النموذجية مش موجودة هون أبدًا) */
+LX.echURL='https://script.google.com/macros/s/AKfycby_iQioW9zjI9Vx9KlTgKqRunjJ0JhaPG5vCS72Gj248NyVoiO-IhiGc2QA8srl7mj9zw/exec';
+function ech(){
+  $$('.ech[data-key]').forEach(box=>{ if(box.dataset.ready) return; box.dataset.ready=1;
+    const key=box.dataset.key, g=box.dataset.grade||'';
+    const grades=['السابع','الثامن','التاسع','العاشر'];
+    box.insertAdjacentHTML('afterbegin','<div class="ech-h"><span class="cup">🏆</span><div><b>تحدّي النخبة</b><small>سؤال واحد صعب لطلبة التميّز من معلومات هذا الدرس. فكّر جيدًا واكتب إجابة كاملة مع التعليل والحسابات. الإجابة لا تظهر هنا؛ تصل إلى معلّمك ليراجعها.</small></div></div>');
+    box.insertAdjacentHTML('beforeend','<form class="ech-f" novalidate>'+
+      '<label class="full">إجابتي<textarea name="ans" maxlength="3000" placeholder="اكتب إجابتك هنا بالتفصيل: (أ) ... (ب) ... (ج) ..."></textarea></label>'+
+      '<label class="full">الاسم الثلاثي<input name="nm" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد العمري"></label>'+
+      '<label>الصف<select name="gr">'+grades.map(x=>'<option'+(x===g?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
+      '<label>الشعبة<select name="sc"><option value="">اختر الشعبة</option>'+['أ','ب','ج'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
+      '<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+      '<div class="full ech-ok" hidden></div><div class="full"><button class="btn ech-send" type="submit">أرسل إجابتي</button><div class="ech-msg" aria-live="polite"></div><div class="ech-note">تُرسَل إجابتك مع اسمك وصفّك وشعبتك إلى معلّمك فقط، ولا تظهر لأحد على الموقع.</div></div></form>');
+    const f=$('form',box), msg=$('.ech-msg',box), btn=$('.ech-send',box);
+    const say=(t,ok)=>{msg.className='ech-msg '+(ok?'ok':'no'); msg.textContent=t;};
+    f.addEventListener('input',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.addEventListener('change',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.onsubmit=e=>{ e.preventDefault();
+      const ans=f.ans.value.trim(), sc=f.sc.value, gr=f.gr.value;
+      const nm=f.nm.value.replace(/[\u064B-\u0652\u0640]/g,'').trim().replace(/\s+/g,' ');
+      if(f.web.value) return;
+      if(ans.length<20){ say('اكتب إجابة أكمل قبل الإرسال.'); f.ans.focus(); return; }
+      if(!/^[\u0621-\u064A ]+$/.test(nm)){ say('اكتب اسمك بالحروف العربية فقط، بدون أرقام أو رموز أو حروف إنجليزية.'); f.nm.focus(); return; }
+      const parts=nm.split(' ');
+      if(parts.length<3){ say('اكتب اسمك الثلاثي كاملًا: اسمك، ثم اسم أبيك، ثم اسم العائلة.'); f.nm.focus(); return; }
+      if(parts.some(w=>w.length<2)){ say('كل جزء من الاسم يجب أن يكون حرفين أو أكثر. تأكّد من كتابة اسمك صحيحًا.'); f.nm.focus(); return; }
+      if(!sc){ say('اختر شعبتك من القائمة.'); f.sc.focus(); return; }
+      f.nm.value=nm;
+      if(!f.dataset.ok){ const ok=$('.ech-ok',f);
+        ok.innerHTML='<b>تأكّد من بياناتك قبل الإرسال:</b><div>الاسم: <b class="v1"></b></div><div>الصف: <b class="v2"></b> · الشعبة: <b class="v3"></b></div><div class="btnrow"><button type="button" class="btn sm ech-yes">نعم، بياناتي صحيحة، أرسل</button><button type="button" class="btn sm ghost ech-no">لا، سأعدّلها</button></div>';
+        $('.v1',ok).textContent=nm; $('.v2',ok).textContent=gr; $('.v3',ok).textContent=sc; ok.hidden=false; msg.className='ech-msg'; msg.textContent=''; btn.hidden=true;
+        $('.ech-yes',ok).onclick=()=>{ f.dataset.ok=1; ok.hidden=true; btn.hidden=false; f.requestSubmit?f.requestSubmit():btn.click(); };
+        $('.ech-no',ok).onclick=()=>{ ok.hidden=true; btn.hidden=false; f.nm.focus(); };
+        ok.scrollIntoView({block:'nearest'}); return; }
+      delete f.dataset.ok;
+      let last=0; try{ last=+(sessionStorage.getItem('ech_t_'+key)||0); }catch(_){}
+      if(Date.now()-last<30000){ say('انتظر قليلًا قبل إرسال إجابة أخرى.'); return; }
+      if(navigator.onLine===false){ say('لا يوجد اتصال بالإنترنت. اتصل ثم أعد الإرسال (إجابتك ما زالت مكتوبة).'); return; }
+      btn.disabled=true; btn.textContent='جارٍ الإرسال...';
+      const d={ev:'elite',key:key,title:document.title.split('|')[0].trim(),url:/^https?:/.test(location.protocol)?location.href.split('#')[0]:'',name:nm,grade:gr,section:sc,answer:ans};
+      fetch(LX.echURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+        .then(()=>{ try{sessionStorage.setItem('ech_t_'+key,Date.now());}catch(_){}
+          say('✅ وصلت إجابتك يا '+nm.split(' ')[0]+'. سيراجعها معلّمك. يمكنك تعديلها وإرسالها من جديد، وتُعتمد آخر إجابة.',true);
+          btn.disabled=false; btn.textContent='أرسل إجابة معدّلة'; })
+        .catch(()=>{ say('تعذّر الإرسال. تأكّد من الاتصال بالإنترنت ثم حاول مرة أخرى.'); btn.disabled=false; btn.textContent='أرسل إجابتي'; });
+    };
+  });
+}
+/* رابط لقسم داخل جزء مخفي (مثل ...#b4): افتح الجزء ثم انزل للقسم */
+function deepLink(){ let h=''; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(_){ return; }
+  if(!h||/^p\d$/.test(h)) return; const el=document.getElementById(h); if(!el) return;
+  const p=el.closest('.part'); if(p && !p.classList.contains('on')){ const b=document.querySelector('.parttabs button[data-p="'+p.id+'"]'); if(b) b.click(); }
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),400); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ech); else ech();
+addEventListener('load',deepLink);
+})();
+</script>
+<script>
+const {$,$$}=LX;
+/* ---------- banana drawing: dark 0..1 (لون القشرة), cut (شقوق), rot 0..1 (حول الشقوق), smear, sag ---------- */
+const BODY='M44 28 C44 72 88 104 132 98 C160 94 178 76 186 56 L178 50 C166 62 148 70 128 68 C96 66 72 48 60 22 Z';
+let uid=0;
+function banana(o){ const id='bn'+(uid++), skin=LX.mix('#ffd94a','#5a3a1c',Math.min(1,o.dark)); const cuts=[[84,64,-58],[116,82,-80],[148,81,-108]];
+  let s='<svg viewBox="0 0 230 130" role="img" aria-label="موزة"><defs><clipPath id="'+id+'"><path d="'+BODY+'"/></clipPath></defs>';
+  if(o.sag) s+='<ellipse cx="120" cy="'+(106)+'" rx="'+(40+o.sag*48)+'" ry="'+(4+o.sag*6)+'" fill="#a9773a" opacity="'+(o.sag*.6)+'"/>';
+  s+='<g transform="translate(0 '+(o.sag*7)+')"><path d="'+BODY+'" fill="'+skin+'" stroke="'+LX.mix('#c99a12','#3a2410',Math.min(1,o.dark))+'" stroke-width="2.500" stroke-linejoin="round"/><path d="M44 29 L41 13 L54 10 L60 23 Z" fill="'+LX.mix('#b9a03a','#3a2410',Math.min(1,o.dark))+'"/><path d="M186 57 L191 52 L184 46 L178 51 Z" fill="#4a3418"/><g clip-path="url(#'+id+')"><path d="M52 24 C58 62 96 88 134 84 C156 82 172 68 182 53" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>';
+  if(o.smear) [[70,52],[92,72],[112,80],[136,84],[158,76]].forEach(p=>s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="7" ry="3" fill="#7d8f5a" opacity=".55"/>');
+  if(o.cut) cuts.forEach(c=>{ if(o.rot) s+='<ellipse cx="'+c[0]+'" cy="'+c[1]+'" rx="'+(5+o.rot*22)+'" ry="'+(5+o.rot*20)+'" fill="#3b2412" opacity="'+(.35+.5*o.rot)+'"/>'; });
+  if(o.mold) for(let i=0;i<14*o.mold;i++){ const c=cuts[i%3], a=i*2.4, r=4+(i%5)*3; s+='<circle cx="'+(c[0]+Math.cos(a)*r)+'" cy="'+(c[1]+Math.sin(a)*r*.7)+'" r="'+(2.5+(i%3))+'" fill="'+(i%2?'#dfe6da':'#8fa58a')+'"/>'; }
+  if(o.cut) cuts.forEach(c=>s+='<path transform="translate('+c[0]+' '+c[1]+') rotate('+c[2]+')" d="M-11 0 Q0 -3 11 0 Q0 3 -11 0Z" fill="#fff3cf" stroke="#6b4517" stroke-width="1.500"/>');
+  return s+'</g></g></svg>'; }
+/* ---------- نتائج الدليل ---------- */
+const NAMES=['سليمة، للمقارنة','عفن على القشرة، دون خدش','شقّ بنكاشة ملوّثة','كحول، ثم شقّ بنكاشة ملوّثة'];
+const TG=[['لا تغيّر','لا تغيّر','لا تغيّر','طرية وداكنة','طرية وداكنة'],['لا تغيّر','لا تغيّر','لا تغيّر','طرية وداكنة','طرية وداكنة'],['لون داكن قرب الخدش','منطقة الخدش داكنة وطرية','منطقة الخدش طرية جدًّا','شبه سائلة','متعفّنة'],['لا تغيّر','داكنة قليلًا','داكنة','طرية وداكنة','طرية وداكنة']];
+const COL=[['أصفر','أصفر','أصفر','داكن','داكن'],['أصفر','أصفر','أصفر','داكن','داكن'],['داكن قرب الخدش','داكن عند الخدش','داكن','داكن جدًّا','داكن جدًّا'],['أصفر','داكن قليلًا','داكن','داكن','داكن']];
+const MOL=[['لا يظهر','لا يظهر','لا يظهر','لا يظهر','لا يظهر'],['لا يظهر','لا يظهر','لا يظهر','لا يظهر','لا يظهر'],['لا يظهر','لا يظهر','يبدأ عند الشقوق','واضح عند الشقوق','متعفّنة'],['لا يظهر','لا يظهر','لا يظهر','لا يظهر','لا يظهر']];
+const HRD=[['صلبة','صلبة','صلبة','طرية','طرية'],['صلبة','صلبة','صلبة','طرية','طرية'],['صلبة','طرية عند الخدش','طرية جدًّا عند الخدش','شبه سائلة','شبه سائلة'],['صلبة','صلبة','صلبة','طرية','طرية']];
+const DK=[[0,.03,.06,.1,.45,.6],[0,.03,.06,.1,.45,.6],[0,.12,.28,.48,.75,.92],[0,.04,.16,.34,.5,.62]];
+const RT=[0,.18,.4,.65,.9,1], MD=[0,0,0,.25,.6,1], SG=[0,0,.05,.2,.6,.85];
+function look(b,d){ return b===2?{dark:DK[2][d],cut:1,rot:RT[d],mold:MD[d],sag:SG[d]}:b===3?{dark:DK[3][d],cut:1,rot:RT[d]*.35,sag:d>3?.12:0}:{dark:DK[b][d],smear:b===1,sag:d>3?.12:0}; }
+/* ---------- steps ---------- */
+const STEPS=[['1. أرقّم الأكياس البلاستيكية <bdi>(1، 2، 3، 4)</bdi>.','🖊 رقّم الأكياس'],['2. أغسل الموز الطازج، وأجفّفه جيّدًا مستخدمًا المناديل الورقية.','💧 اغسل وجفّف'],['3. أضع موزة طازجة في الكيس رقم <bdi>(1)</bdi>، وأغلقه جيّدًا.','🍌 ضع الموزة 1'],['4. <b>أجرّب:</b> أُدخل نكاشة أسنان بلطف داخل الموزة المتعفّنة، ثم أُخرجها وأمرّرها بلطف على قشرة موزة طازجة ثانية دون أن أخدشها، وأكرّر ذلك على أجزاء الموزة جميعها، ثم أضعها في الكيس رقم <bdi>(2)</bdi>، وأغلقه جيّدًا.','🖌 مرّر النكاشة على الموزة 2'],['5. <b>أجرّب:</b> أُدخل نكاشة أسنان أخرى بلطف داخل الموزة المتعفّنة، ثم أُخرجها وأُحدث شقًّا في قشرة الموزة الثالثة بطول <bdi>(2 cm)</bdi> دون إدخال النكاشة إلى الموزة نفسها، وأكرّر ذلك على أجزاء الموزة جميعها، ثم أضعها في الكيس رقم <bdi>(3)</bdi>، وأغلقه جيّدًا.','✂ أحدِث شقوقًا في الموزة 3'],['6. <b>أجرّب:</b> أغمس قطنة بالكحول وأمسح الموزة الرابعة من الخارج، ثم أُدخل نكاشة أسنان أخرى بلطف داخل الموزة المتعفّنة، ثم أُخرجها وأُحدث شقًّا في قشرة الموزة بطول <bdi>(2 cm)</bdi> دون إدخال النكاشة إلى الموزة نفسها، وأكرّر ذلك على أجزاء الموزة جميعها، ثم أضعها في الكيس رقم <bdi>(4)</bdi> وأغلقه جيّدًا، ثم أضع الأكياس جميعها في مكان مظلم ودافئ.','🧴 امسح بالكحول ثم أحدِث الشقوق']];
+let done=0, day=0; const visited=new Set();
+const bagHtml=(i,d,full)=>'<div class="bag"><b>'+(done>0?'الكيس '+(i+1):'كيس بلا رقم')+'</b>'+(full?banana(look(i,d)):'<svg viewBox="0 0 230 130"><text x="115" y="72" text-anchor="middle" font-size="18" fill="#8b97ab">فارغ</text></svg>')+'<small>'+(full?(d?TG[i][d-1]:NAMES[i]):'')+'</small></div>';
+function render(){ $('#bags').innerHTML=[0,1,2,3].map(i=>bagHtml(i,0,done>=i+3)).join('');
+  $('#steps').innerHTML=STEPS.map((s,i)=>'<div class="stepbox '+(i<done?'done':i===done?'cur':'')+'"><p>'+(i<done?'✅ ':'')+s[0]+'</p>'+(i===done?'<button class="btn sm" id="stb" type="button">'+s[1]+'</button>':'')+'</div>').join('')+(done>=6?'<div class="note">🎉 الأكياس جاهزة في مكان مظلم ودافئ. <a href="#s3"><b>انتقل إلى أيّام الملاحظة ←</b></a></div>':'');
+  const b=$('#stb'); if(b) b.onclick=()=>{ done++; render(); }; showDay(); }
+$('#all').onclick=()=>{ done=6; render(); }; $('#redo').onclick=()=>{ clearInterval(pt); done=0; day=0; visited.clear(); render(); };
+/* ---------- days: تعمل دائمًا؛ وإن لم يكتمل التجهيز نكمله تلقائيًّا ---------- */
+let pt=0, tab=2;
+$('#days').innerHTML=['البداية','اليوم 1','اليوم 2','اليوم 3','اليوم 4','اليوم 5'].map((t,i)=>'<button class="chip" data-d="'+i+'" type="button">'+t+'</button>').join('');
+function ready(){ if(done<6){ done=6; render(); LX.toast('جهّزنا الأكياس الباقية تلقائيًّا؛ راجع الخطوات 1 – 6 متى شئت',3200); } }
+function go(d){ ready(); day=d; for(let i=1;i<=d;i++) visited.add(i); showDay(); }
+$$('#days button').forEach(b=>b.onclick=()=>{ clearInterval(pt); go(+b.dataset.d); });
+$('#play').onclick=()=>{ clearInterval(pt); go(0); pt=setInterval(()=>{ if(day>=5){ clearInterval(pt); return; } go(day+1); },1100); };
+function showDay(){ $$('#days button').forEach(b=>b.classList.toggle('on',+b.dataset.d===day)); $('#bags2').innerHTML=[0,1,2,3].map(i=>bagHtml(i,day,done>=i+3)).join(''); table(); pr(); report(); }
+function table(){ const c=(A,d)=>visited.has(d)?A[tab][d-1]:'—'; const D=[1,2,3,4,5]; $('#obs').innerHTML='<thead><tr><th>التغيّرات</th>'+['الأوّل','الثاني','الثالث','الرابع','الخامس'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+[['اللون',COL],['التعفّن',MOL],['الصلابة',HRD]].map(r=>'<tr><th>'+r[0]+'</th>'+D.map(d=>'<td>'+c(r[1],d)+'</td>').join('')+'</tr>').join('')+'</tbody>'; }
+$$('#tabB .chip').forEach(b=>b.onclick=()=>{ $$('#tabB .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); tab=+b.dataset.v; table(); });
+/* ---------- prediction ---------- */
+let pred=0; $$('#pred .chip').forEach(b=>b.onclick=()=>{ $$('#pred .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); pred=+b.dataset.v; $('#predT').textContent='سجّلنا توقّعك: الموزة '+pred+'.'; pr(); report(); });
+function pr(){ const e=$('#predR'); if(!pred||!visited.has(5)){ e.hidden=true; return; } e.hidden=false; e.innerHTML=pred===3?'🎯 <b>توقّعك صحيح:</b> الموزة 3 كانت الأكثر تأثّرًا.':'🔎 توقّعتَ الموزة '+pred+'، لكنّ الموزة 3 كانت الأكثر تأثّرًا. ما الذي لم تحسب حسابه؟'; }
+/* ---------- analysis ---------- */
+LX.open('#an',[{q:'1. <b>أقارن</b> بين التغيّرات التي طرأت على الموز خلال الأيّام الخمسة.',lvl:2,a:'نتائج دليل المعلم:<table class="data"><thead><tr><th>اليوم</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>'+['الأوّل','الثاني','الثالث','الرابع','الخامس'].map((t,d)=>'<tr><th>'+t+'</th>'+TG.map(r=>'<td>'+r[d]+'</td>').join('')+'</tr>').join('')+'</tbody></table>'},
+ {q:'2. <b>أفسّر</b> النتائج التي توصّلتُ إليها.',lvl:3,a:'تشابهت التغيّرات التي حصلت للموزة <bdi>(1 و2)</bdi>؛ حيث إنّ الموزة <bdi>(1)</bdi> لم يتمّ تعريضها للتعفّن الموجود في الموزة المتعفّنة، أمّا الموزة <bdi>(2)</bdi> فقد مُسحت قشرتها بالعفن دون خدشها. والموزة <bdi>(4)</bdi> تمّت معالجتها بالكحول ممّا أسهم في تقليل أثر التعفّن الذي تعرّضت له، أمّا الموزة <bdi>(3)</bdi> فقد كانت الأكثر تأثّرًا بالتعفّن؛ لأنّها تعرّضت له دون حماية (دليل المعلم).<br>⭐ اسمرار الموزتين <bdi>1</bdi> و<bdi>2</bdi> في اليومين الأخيرين سببه النضج الطبيعي للموز، لا العدوى.'},
+ {q:'3. <b>أستنتج</b> أهمّية الحفاظ على النظافة الشخصية في الوقاية من الأمراض.',lvl:2,a:'المحافظة على النظافة تساعد في التخلّص من مسبّبات الأمراض ومنعها من دخول الجسم (دليل المعلم).'}]);
+LX.sorter('#ana',{title:'صِل كلّ عنصر من التجربة بما يمثّله في جسم الإنسان:',bins:[{id:'s',label:'الجلد',color:'#a86f00'},{id:'w',label:'الجرح',color:'#d6453d'},{id:'g',label:'مسبّبات المرض',color:'#4d8f3a'},{id:'h',label:'النظافة والتعقيم',color:'#2f6fd6'}],items:[{t:'قشرة الموز السليمة',bin:'s'},{t:'الشقّ في القشرة',bin:'w'},{t:'العفن على النكاشة',bin:'g'},{t:'المسح بالكحول',bin:'h'},{t:'غسل الموز وتجفيفه',bin:'h'}],why:'لكنّ النموذج لا يشبه الجسم في كلّ شيء: الجلد حيّ يلتئم وخلفه خلايا دفاعية، والموزة لا تملك ذلك.'});
+LX.quiz('#qz',[{q:'لماذا وُضعت الموزة <bdi>1</bdi> في التجربة مع أنّنا لم نفعل بها شيئًا؟',o:['لنقارن بها: نعرف التغيّر الذي يحدث طبيعيًّا دون عفن أو شقوق','لأنّ عندنا كيسًا زائدًا','لتنقل العفن إلى غيرها','لتبقى طازجة دائمًا'],a:0,lvl:2,why:'هذه «العيّنة الضابطة». من دونها قد ننسب الاسمرار الطبيعي إلى العفن.'},
+ {q:'أيّ موزتين تثبتان أنّ القشرة السليمة هي التي منعت العفن من الدخول؟',o:['<bdi>2</bdi> و<bdi>3</bdi>: كلتاهما لامست العفن، والفرق هو الشقّ','<bdi>1</bdi> و<bdi>2</bdi>: كلتاهما بلا شقّ','<bdi>1</bdi> و<bdi>4</bdi>','<bdi>3</bdi> و<bdi>4</bdi>'],a:0,lvl:3,why:'العامل الوحيد المختلف بينهما هو سلامة القشرة؛ فالمقارنة عادلة.'},
+ {q:'قال طالب: «ربّما الشقّ وحده، دون عفن، يُتلف الموزة <bdi>3</bdi>». كيف تختبر قوله؟',o:['أضيف موزة خامسة أشقّها بنكاشة نظيفة، وأثبّت بقيّة الظروف','أكرّر الموزة <bdi>3</bdi> كما هي','أضع الموزة <bdi>3</bdi> في الثلّاجة','أزيد طول الشقّ في الموزة <bdi>4</bdi>'],a:0,lvl:3,why:'ملاحظة ذكية: تصميم الكتاب لا يحوي هذه العيّنة. جرّبها في المختبر الحرّ.'}]);
+/* ---------- free lab ---------- */
+const F={A:{cut:2,germ:1,alc:0,temp:25},B:{cut:0,germ:1,alc:0,temp:25}};
+const OPT={cut:['طول الشقّ',[[0,'لا شقّ'],[1,'1 cm'],[2,'2 cm'],[4,'4 cm']]],germ:['النكاشة',[[0,'نظيفة'],[1,'ملوّثة بالعفن']]],alc:['الكحول',[[0,'لا'],[1,'نعم']]],temp:['الحرارة',[[4,'4 °C'],[25,'25 °C'],[35,'35 °C']]]};
+function idx(o,d){ const q={4:.3,25:1,35:1.7}[o.temp]; const ripe=5.5*d*q; const air=o.cut?1.1*o.cut*d*q:0; const inf=o.cut&&o.germ?(5+2.5*o.cut)*d*q*(o.alc?.4:1):0; return Math.min(100,ripe+air+inf); }
+function panel(k){ const e=$('#c'+k); e.innerHTML='<b style="color:'+(k==='A'?'#d6453d':'#2f6fd6')+'">الموزة '+(k==='A'?'أ':'ب')+'</b>'+Object.keys(OPT).map(p=>'<label>'+OPT[p][0]+'</label><div class="chips">'+OPT[p][1].map(v=>'<button type="button" class="chip'+(F[k][p]===v[0]?' on':'')+'" data-p="'+p+'" data-v="'+v[0]+'">'+(/[0-9]/.test(v[1])?'<bdi>'+v[1]+'</bdi>':v[1])+'</button>').join('')+'</div>').join(''); $$('.chip',e).forEach(b=>b.onclick=()=>{ F[k][b.dataset.p]=+b.dataset.v; panel(k); plot(); }); }
+function plot(){ const fs=innerWidth<640?18:14, X=d=>52+d*96, Y=v=>228-v*1.9; let s='<rect width="560" height="280" rx="12" fill="#fff"/>'; [0,25,50,75,100].forEach(v=>s+='<path d="M52 '+Y(v)+' H540" stroke="#e6ebf3"/><text x="44" y="'+(Y(v)+5)+'" text-anchor="end" font-size="'+fs+'" fill="#3d4a66">'+v+'</text>'); for(let d=0;d<=5;d++) s+='<text x="'+X(d)+'" y="248" text-anchor="middle" font-size="'+fs+'" fill="#3d4a66">'+d+'</text>'; s+='<text x="296" y="271" text-anchor="middle" font-size="'+fs+'" fill="#3d4a66">اليوم</text><text x="52" y="24" font-size="'+fs+'" fill="#3d4a66">درجة التلف</text>';
+  [['A','#d6453d',7],['B','#2f6fd6',3.5]].forEach(([k,c,w])=>{ let p=''; for(let d=0;d<=5.001;d+=.1) p+=(p?'L':'M')+X(d).toFixed(1)+' '+Y(idx(F[k],d)).toFixed(1); s+='<path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'; });
+  s+='<rect x="330" y="13" width="14" height="14" rx="3" fill="#d6453d"/><text x="350" y="25" font-size="'+fs+'" fill="#14213d">الموزة أ</text><rect x="440" y="13" width="14" height="14" rx="3" fill="#2f6fd6"/><text x="460" y="25" font-size="'+fs+'" fill="#14213d">الموزة ب</text>'; $('#plot').innerHTML=s;
+  const df=Object.keys(OPT).filter(p=>F.A[p]!==F.B[p]).map(p=>OPT[p][0]), a=Math.round(idx(F.A,5)), b=Math.round(idx(F.B,5));
+  $('#fair').innerHTML=(df.length===1?'✅ <b>مقارنة عادلة:</b> العامل المختلف الوحيد هو «'+df[0]+'».':df.length?'⚠ <b>مقارنة غير عادلة:</b> غيّرتَ '+df.length+' عوامل ('+df.join('، ')+')؛ فلا نعرف أيّها السبب.':'الموزتان متطابقتان. غيّر عاملًا واحدًا.')+' درجة التلف في اليوم الخامس: أ = <bdi>'+a+'</bdi>، ب = <bdi>'+b+'</bdi>.'; }
+panel('A'); panel('B'); plot();
+LX.quiz('#fq',[{q:'لاختبار أثر الكحول فقط، أيّ إعداد صحيح؟',o:['شقّ <bdi>2 cm</bdi> ونكاشة ملوّثة و<bdi>25 °C</bdi> للاثنتين، والكحول لواحدة فقط','الكحول لواحدة، و<bdi>4 °C</bdi> للأخرى','الكحول للاثنتين، وشقّ لواحدة','نكاشة نظيفة لواحدة، وكحول للأخرى'],a:0,lvl:3,why:'نثبّت كلّ العوامل ونغيّر العامل الذي ندرسه وحده.'},
+ {q:'أبطأت الثلّاجة تلف الموزة المشقوقة الملوّثة. هل قتلت البرودة العفن؟',o:['لا؛ أبطأت نموّه غالبًا، فإذا عادت إلى الدفء عاد النموّ','نعم، تقتله كلّه','البرودة لا تؤثّر فيه أبدًا','نعم، لأنّ الشقّ التأم'],a:0,lvl:3,why:'لذلك يفسد الطعام في الثلّاجة أيضًا، لكن ببطء. ⭐ والموز السليم في الثلّاجة قد تسمرّ قشرته بسبب البرد نفسه، وهذا ما لا يُظهره نموذجنا المبسّط.'}]);
+/* ---------- report ---------- */
+function report(){ $('#report').innerHTML='<b>تجربة الدرس: قشرة الموز وجلد الإنسان</b><br>الهدف: أستنتج أهمّية الجلد للإنسان.<br>توقّعي: '+(pred?'الموزة '+pred:'لم أسجّل توقّعًا')+'.<br>'+(visited.has(5)?'<b>حالة الموز في اليوم الخامس:</b><br>'+TG.map((r,i)=>'• الموزة '+(i+1)+' ('+NAMES[i]+'): '+r[4]+'.').join('<br>')+'<br><b>الاستنتاج:</b> القشرة السليمة منعت دخول العفن كما يمنع الجلد السليم دخول مسبّبات الأمراض. وعندما شُقّت القشرة دخل العفن وتلفت الموزة، وقلّل التعقيم بالكحول من أثره. لذا أحافظ على نظافتي، وأغسل الجروح وأعقّمها وأغطّيها.':'مرّر الأيّام الخمسة لتظهر النتائج هنا.'); }
+$$('#self .chip').forEach(b=>b.onclick=()=>{ b.classList.toggle('on'); $('#selfN').innerHTML='<bdi>'+$$('#self .chip.on').length+' / 4</bdi>'; });
+$('#printBtn').onclick=()=>window.print();
+render(); LX.init();
+</script>
+</body>
+</html>

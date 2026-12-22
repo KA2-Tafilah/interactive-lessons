@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 2: المناعة | علوم الثامن ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
+
+/* أزرار الانتقال بين الدروس: التالي أخضر، السابق رمادي مزرق */
+.nextnav a.next{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.nextnav a.next small{color:#e3f6eb}
+.nextnav a.prev{background:#5f7d95;border-color:#5f7d95;color:#fff}
+.nextnav a.prev small{color:#e6edf3}
+.nextnav a.next:hover{background:#178246}.nextnav a.prev:hover{background:#4e6a80}
+
+/* 🏆 تحدّي النخبة */
+.ech{margin:26px 0 18px;border-radius:18px;padding:18px 18px 16px;background:linear-gradient(160deg,#fff7dc 0%,#ffeebe 55%,#ffe39a 100%);border:2px solid #d4a017;box-shadow:0 8px 26px rgba(168,111,0,.18)}
+.ech-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ech-h .cup{font-size:34px;line-height:1}
+.ech-h b{display:block;font-size:21px;color:#7a5200}
+.ech-h small{display:block;color:#7a6331;font-size:14px;line-height:1.6}
+.ech-q{background:#fffdf6;border:1px solid #edd690;border-radius:12px;padding:10px 14px}
+.ech-q p{margin:6px 0}.ech-q .qp b{color:#a86f00}
+.ech-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ech-f label{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:#5c4a1e;gap:4px}
+.ech-f .full{grid-column:1/-1}
+.ech-f input,.ech-f select,.ech-f textarea{font:inherit;font-weight:400;border:1.5px solid #e0c56e;border-radius:10px;padding:8px 10px;background:#fff;width:100%}
+.ech-f textarea{min-height:150px;resize:vertical}
+.ech-f input:focus,.ech-f select:focus,.ech-f textarea:focus{outline:none;border-color:#b8860b;box-shadow:0 0 0 3px rgba(212,160,23,.25)}
+.ech{position:relative}.ech-f .hp{position:absolute;top:0;right:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.ech-send{background:#b8860b}.ech-send:hover{background:#946b06}
+.ech-msg{margin-top:10px;font-size:15px}
+.ech-msg.ok{background:var(--ok-soft);color:#14663a;border-radius:10px;padding:8px 12px}
+.ech-msg.no{background:var(--bad-soft);color:#9c2f2f;border-radius:10px;padding:8px 12px}
+.ech-ok{background:#fff;border:2px solid #b8860b;border-radius:12px;padding:10px 14px}.ech-ok .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ech-note{font-size:13px;color:#7a6331;margin-top:8px}
+@media (max-width:560px){.ech-f{grid-template-columns:1fr}.ech-h b{font-size:19px}}
+@media print{.ech-f,.ech-send,.ech-msg{display:none!important}}
+
+.lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+.lab2>*{min-width:0}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mini{font-size:13px;color:var(--muted)}
+.lab{margin:10px 0}
+canvas.cv{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+.hot{cursor:pointer}
+.big{font-size:22px;font-weight:800}
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.lines>div{border-radius:12px;padding:10px 12px;border:1.5px solid var(--line);background:#fff}
+.lines small{display:block;font-weight:700;color:var(--muted)}
+@media (max-width:640px){.lines{grid-template-columns:1fr}}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:440px;margin:0 auto}
+.cells button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:4px;cursor:pointer;touch-action:manipulation}
+.cells button.hit{border-color:var(--ok);background:var(--ok-soft)}
+.cells button.miss{border-color:var(--bad);background:var(--bad-soft)}
+.cells svg{width:100%;display:block}
+.people{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:380px;margin:0 auto;direction:ltr}
+.people i{aspect-ratio:1/1;border-radius:50%;background:#c9d3e0;display:block;transition:background .25s}
+.people i.v{background:#2f6fd6}.people i.s{background:#d6453d}.people i.x{background:#e8a317}
+.key{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin:8px 0}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-inline-end:5px;vertical-align:middle}
+.ka td:first-child{font-weight:700}
+.ka input{width:100%;min-width:130px;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px}
+@media (max-width:560px){#wsT thead{display:none}#wsT tr{display:block;border:1.5px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}#wsT td{display:block;border:0;padding:8px 10px}#wsT td:first-child{font-weight:700;background:#f1f4fa}#wsT select{width:100%}}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم الثامن · الفصل الثاني · الوحدة 5: جسم الإنسان وصحّته</div><div class="ttl">الدرس 2: المناعة</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 5 · الدرس الثاني · كتاب الطالب ص 25 إلى 30</div>
+  <h1>المناعة <span class="en" style="color:#cfe3ff">Immunity</span></h1>
+  <p><b>الفكرة الرئيسة:</b> يحافظ جهاز المناعة على صحّة الجسم، ويحميه من مسبّبات الأمراض بطرائق مختلفة.</p>
+  <div class="tags"><span class="tag">🛡 الجزء 1: المناعة الطبيعية</span><span class="tag">🎯 الجزء 2: المناعة المكتسبة</span><span class="tag">🔬 10 مختبرات تفاعلية</span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><path d="M50 8 L86 22 V50 Q86 78 50 94 Q14 78 14 50 V22 Z" fill="none" stroke="#fff" stroke-width="5"/><path d="M34 50 l12 13 l22 -28" fill="none" stroke="#fff" stroke-width="6"/></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: المناعة الطبيعية<small>مفهوم المناعة، الجلد، إفرازات الجسم، الخلايا الدفاعية</small></button><button type="button" data-p="p2">الجزء 2: المناعة المكتسبة<small>الخلايا اللمفية، أعضاء المناعة، التجربة، المطاعيم، اختلال المناعة، ورقة العمل، المراجعة</small></button></div>
+
+<!-- ================= PART 1 ================= -->
+<div class="part on" id="p1">
+<nav class="toc"><a href="#a1">مفهوم المناعة</a><a href="#a2">أنواع المناعة</a><a href="#a3">الجلد</a><a href="#a4">إفرازات الجسم</a><a href="#a5">خلايا دفاعية</a><a href="#a6">خلاصة الجزء 1</a></nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>مفهوم المناعة <span class="en">Concept of Immunity</span> <span class="book">ص 25 · الشكل 14</span></h2>
+  <p>توجد مسبّبات الأمراض في كلّ مكان، ويتعرّض لها جسم الإنسان بصورة مستمرّة ومتكرّرة، ومع ذلك فإنّه لا يُصاب دائمًا بالأمراض؛ نتيجة قدرة الجسم على منع دخول هذه المسبّبات من بكتيريا وفيروسات وغيرها، ومقاومتها، والقضاء عليها والتخلّص منها قبل حدوث المرض، في ما يُعرف <span class="kw">بالمناعة</span> <span class="en">Immunity</span>. ويُسمّى الجهاز المسؤول عن حماية الجسم <span class="kw">جهاز المناعة</span> <span class="en">Immune System</span>.</p>
+  <div class="q" id="poll">
+    <div class="qt">🖐 أتأمّل الشكل 14: «تُعدّ المناعة درعًا حاميًا للجسم من مسبّبات الأمراض المختلفة». لمستَ اليوم مقبض باب عليه آلاف الخلايا البكتيرية، ولم تمرض. ما التفسير الأرجح؟</div>
+    <div class="chips"><button class="chip" data-v="a" type="button">لم تصل أيّ بكتيريا إلى جسمي</button><button class="chip" data-v="b" type="button">وصلت، لكنّ جسمي منع دخولها أو قضى عليها قبل حدوث المرض</button><button class="chip" data-v="c" type="button">البكتيريا كلّها غير ضارّة</button></div>
+    <div class="fb" id="pollfb"></div>
+  </div>
+  <h3>نتاجات التعلّم <span class="book">ص 25</span></h3>
+  <ul>
+    <li>أحدّد مكوّنات نظام المناعة في الجسم.</li>
+    <li>أقارن بين مفهوم المناعة الطبيعية والمناعة المكتسبة.</li>
+    <li>أوضّح دور مكوّنات نظام المناعة الطبيعية في حماية الجسم من مسبّبات المرض.</li>
+    <li>أناقش تأثير الإجهاد الجسمي والنفسي في نظام المناعة.</li>
+    <li>أصف دور المناعة المكتسبة في حماية الجسم من مسبّبات المرض.</li>
+    <li>أستقصي لتقديم أدلّة على عمق تأثير اختلال عمل جهاز المناعة في الفرد والمجتمع.</li>
+  </ul>
+  <p><b>المفاهيم والمصطلحات:</b> المناعة <span class="en">Immunity</span> · جهاز المناعة <span class="en">Immune System</span> · المناعة الطبيعية <span class="en">Innate Immunity</span> · المناعة المكتسبة <span class="en">Acquired Immunity</span> · الخلايا اللمفية <span class="en">Lymphocytes</span></p>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>أنواع المناعة <span class="en">Immunity Types</span> <span class="book">ص 26</span></h2>
+  <p>يحمي الجسم نفسه من مسبّبات الأمراض مثل الفيروسات والبكتيريا بطرائق مختلفة؛ إذ يقاومها فيقضي عليها، ويمنع تكاثرها ويحلّلها. وللمناعة نوعان هما: <b>المناعة الطبيعية</b>، و<b>المناعة المكتسبة</b>.</p>
+  <p>يقاوم الجسم مسبّبات الأمراض المختلفة دون أن يستهدف نوعًا محدّدًا منها في ما يُعرف بـ<span class="kw">المناعة الطبيعية</span> <span class="en">Innate Immunity</span>، فتحمي الجسم من خلال منع دخول مسبّبات المرض بوجه عامّ، وإبطاء عملها أو القضاء عليها عند دخولها. وتتضمّن هذه المناعة مجموعة من الحواجز التي تحول دون دخول مسبّبات الأمراض إلى الجسم.</p>
+  <div class="lines">
+    <div style="border-color:#e8a317"><small>الخطّ الأول · طبيعية</small><b>حواجز:</b> الجلد وإفرازات الجسم. تمنع الدخول.</div>
+    <div style="border-color:#0e9f8e"><small>الخطّ الثاني · طبيعية</small><b>خلايا دفاعية:</b> الأكولة والقاتلة. تهاجم ما دخل.</div>
+    <div style="border-color:#2f6fd6"><small>الخطّ الثالث · مكتسبة</small><b>الخلايا اللمفية:</b> مقاومة موجّهة لمسبّب معيّن.</div>
+  </div>
+  <div class="chk"><div class="h">🤔 أفكّر <span class="book">ص 26</span>: لماذا يصف العلماء المناعة الطبيعية بالمناعة غير المتخصّصة؟</div><div id="think1"></div></div>
+  <div class="warn"><b>❌ خطأ شائع</b> <span class="book">دليل المعلم ص 26</span>: يعتقد بعض الطلبة خطأً أنّ المناعة تتمّ من خلال مقاومة خلايا دفاعية داخل الجسم فقط لمسبّبات المرض. والصواب أنّ المناعة تبدأ من مجموعة من الحواجز التي تحول دون دخول مسبّبات المرض إلى الجسم، وفي حال تمكّنت هذه المسبّبات من اختراق الحواجز، تبدأ المقاومة المتخصّصة (المناعة المكتسبة).</div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>الجلد <span class="en">Skin</span> <span class="book">ص 26 · الشكل 15</span></h2>
+  <p>يشكّل الجلد حاجزًا يحول دون دخول مسبّبات الأمراض الجسم. ويُظهر الشكل 15 ملايين الخلايا البكتيرية كما تظهر على طبق مخصّص لزراعة البكتيريا، لعيّنة مأخوذة من سطح جلد باطن اليد عند الإنسان.</p>
+  <div class="grid2">
+    <div class="term"><b>🧱 حاجز ميّت لكنّه قوي:</b> الخلايا الميتة من الجلد تشكّل حاجزًا يمنع دخول مسبّبات الأمراض.</div>
+    <div class="term"><b>💧 العرق:</b> العرق المفرَز من الجلد يسهم أيضًا في تكوين بيئة حمضية (تقريبًا) تقضي على مسبّبات الأمراض.</div>
+  </div>
+  <h3>🔬 مختبر 1: طبق اليد</h3>
+  <p class="mini">ضع راحة يدك على الطبق، ثم مرّر الساعات. قارن بين يد لم تُغسل ويد غُسلت جيّدًا بالماء والصابون.</p>
+  <div class="lab2 lab">
+    <canvas id="dish" class="cv" width="640" height="400"></canvas>
+    <div>
+      <b>زمن الحضانة: <bdi id="dhV">0 h</bdi></b>
+      <input type="range" class="slider" id="dh" min="0" max="48" step="2" value="0" style="direction:ltr" aria-label="زمن الحضانة">
+      <div class="btnrow"><button class="btn sm" id="dGo" type="button">▶ شغّل 48 ساعة</button><button class="btn sm ghost" id="dNew" type="button">↺ طبق جديد</button></div>
+      <div class="readout"><div class="m">مستعمرات اليد غير المغسولة: <b id="d1">0</b></div><div class="m">مستعمرات اليد المغسولة: <b id="d2">0</b></div></div>
+      <p class="mini">كلّ بقعة مرئية (مستعمرة) بدأت من خليّة واحدة أو بضع خلايا، ثم انقسمت حتى صارت ملايين.</p>
+    </div>
+  </div>
+  <h3>🔬 مختبر 2: الجلد السليم والجلد المجروح</h3>
+  <div class="lab2 lab">
+    <canvas id="skin" class="cv" width="640" height="420"></canvas>
+    <div>
+      <b>حالة الجلد:</b>
+      <div class="chips" id="skW"><button class="chip on" data-v="0" type="button">سليم</button><button class="chip" data-v="1" type="button">جرح صغير</button><button class="chip" data-v="2" type="button">جرح كبير</button></div>
+      <b>العرق:</b>
+      <div class="chips" id="skS"><button class="chip on" data-v="1" type="button">موجود (بيئة حمضية)</button><button class="chip" data-v="0" type="button">غير موجود</button></div>
+      <div class="readout"><div class="m">ارتدّت عن الجلد: <b id="skB">0</b></div><div class="m">ماتت بفعل العرق: <b id="skK">0</b></div><div class="m">دخلت الجسم: <b id="skE" style="color:var(--bad)">0</b></div></div>
+      <p class="mini">تتحرّك البكتيريا تلقائيًّا. غيّر الخيارات وراقب العدّادات (تبدأ من الصفر مع كلّ تغيير).</p>
+    </div>
+  </div>
+  <div id="skinQ"></div>
+  <div class="note">🍌 تجربة الدرس <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%82%D8%B4%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%88%D8%B2%20%D9%88%D8%AC%D9%84%D8%AF%20%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86.html"><b>قشرة الموز وجلد الإنسان</b></a> (ص 29) تختبر هذه الفكرة عمليًّا: القشرة للموزة كالجلد للإنسان.</div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>إفرازات الجسم <span class="en">Body Secretions</span> <span class="book">ص 27</span></h2>
+  <p>تحوي إفرازات الجسم المختلفة مثل <b>الدموع واللعاب</b> مركّبات كيميائية تحلّل البكتيريا المسبّبة للمرض فتؤدّي إلى موتها، في حين يمنع <b>المخاط</b> أنواعًا من مسبّبات المرض من الالتصاق بالخلايا، ويساعد <b>السعال والعطاس</b> على إخراج المخاط الذي يحوي هذه المسبّبات إلى خارج الجسم، أمّا <b>حمض الهيدروكلوريك</b> <span class="chem">(HCl)</span> الموجود في المعدة، فيسهم في قتل مسبّبات المرض التي تدخل مع الأطعمة وتحليلها.</p>
+  <h3>🔬 مختبر 3: خريطة الحواجز</h3>
+  <div class="lab2 lab">
+    <svg id="bar" viewBox="0 0 440 470" class="svgbox"></svg>
+    <div>
+      <p class="mini">انقر حاجزًا على الرسم أو من الأزرار.</p>
+      <div class="chips" id="barP"></div>
+      <div class="note" id="barT">اختر حاجزًا لتقرأ دوره.</div>
+    </div>
+  </div>
+  <h3>🔬 مختبر 4: حمض المعدة في مواجهة البكتيريا</h3>
+  <p class="mini">دخل مع الطعام مليون خليّة بكتيرية. غيّر الرقم الهيدروجيني <bdi>pH</bdi> والزمن، وراقب عدد الناجية. (نموذج مبسّط لتوضيح الفكرة، والأرقام تقريبية.)</p>
+  <div class="lab2 lab">
+    <svg id="sto" viewBox="0 0 440 240" class="svgbox"></svg>
+    <div>
+      <b>الرقم الهيدروجيني في المعدة: <bdi id="phV">2.0</bdi></b>
+      <input type="range" class="slider" id="ph" min="15" max="70" value="20" style="direction:ltr" aria-label="الرقم الهيدروجيني">
+      <b>زمن البقاء في المعدة: <bdi id="tmV">30 min</bdi></b>
+      <input type="range" class="slider" id="tm" min="0" max="120" step="5" value="30" style="direction:ltr" aria-label="الزمن">
+      <div class="readout"><div class="m">الناجية من مليون: <b id="svN">—</b></div></div>
+      <div class="note" id="svT"></div>
+    </div>
+  </div>
+  <div id="secQ"></div>
+  <div class="elite"><b>⭐ إثراء: ما المركّب الذي في الدموع واللعاب؟</b> إنزيم اسمه <b>الليزوزيم</b> <span class="en">Lysozyme</span> يكسر جدار الخليّة البكتيرية فتنفجر. وصفه العالم ألكسندر فلمنغ عام 1922م، أي قبل اكتشافه البنسلين بسنوات. ولأنّ الفيروسات لا تملك جدارًا خلويًّا، فالليزوزيم لا يؤثّر فيها بهذه الطريقة.</div>
+  <div class="note">🔎 <b>إضاءة</b> <span class="book">دليل المعلم ص 27</span>: تعيش بكتيريا <span class="en">Escherichia coli</span> بشكل طبيعي في أمعاء الإنسان، إلّا أنّ بضع سلالات خطيرة منها يمكن أن تسبّب المرض، وتدخل إلى الجسم من خلال شرب المياه الملوّثة، وتتسبّب في تقلّصات شديدة في المعدة، وينتج عنها الإسهال والقيء.</div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>خلايا دفاعية <span class="en">Defense Cells</span> <span class="book">ص 27 · الشكل 16</span></h2>
+  <p>توجد أنواع عدّة من الخلايا الدفاعية التي تُعرف بخلايا الدم البيضاء، تقاوم مسبّبات الأمراض بطرائق مختلفة؛ <span class="kw">فالخلايا الأكولة</span> مثلًا تهاجم مسبّبات الأمراض فتبتلعها وتقضي عليها، أمّا <span class="kw">الخلايا القاتلة</span> فيمكنها تمييز الخلايا السرطانية والخلايا المصابة بالفيروسات وقتلها.</p>
+  <h3>🔬 مختبر 5: أنت الخليّة الأكولة <span class="book">الشكل 16/أ</span></h3>
+  <div class="lab2 lab">
+    <canvas id="pha" class="cv hot" width="640" height="420"></canvas>
+    <div>
+      <p>انقر أيّ مكان في اللوحة لتتحرّك الخليّة الأكولة إليه وتبتلع البكتيريا. البكتيريا تنقسم كلّ بضع ثوانٍ، فأسرِع!</p>
+      <div class="btnrow"><button class="btn sm" id="phGo" type="button">▶ ابدأ جولة (30 ثانية)</button></div>
+      <div class="readout"><div class="m">ابتلعتَ: <b id="phE">0</b></div><div class="m">بقي: <b id="phL">0</b></div><div class="m">الزمن: <b><bdi id="phT">30</bdi></b></div></div>
+      <div class="note" id="phM">اضغط «ابدأ جولة».</div>
+    </div>
+  </div>
+  <h3>🔬 مختبر 6: أنت الخليّة القاتلة <span class="book">الشكل 16/ب</span></h3>
+  <div class="lab">
+    <p>افحص الخلايا الاثنتي عشرة: انقر الخلايا <b>المصابة بفيروس</b> والخلايا <b>السرطانية</b> فقط، واترك السليمة. الخطأ هنا مكلف: قتل خليّة سليمة يضرّ الجسم نفسه.</p>
+    <div class="cells" id="kil"></div>
+    <div class="btnrow"><button class="btn sm ghost" id="kNew" type="button">↺ عيّنة جديدة</button></div>
+    <div class="note" id="kM">السليمة: شكل منتظم ونواة واحدة صغيرة. المصابة: تظهر على سطحها نتوءات حمراء (أجزاء من الفيروس). السرطانية: شكل غير منتظم ونواة كبيرة.</div>
+    <p class="mini">⭐ هذا تبسيط بصري: الخليّة القاتلة لا ترى بل «تتحسّس» جزيئات على سطح الخليّة.</p>
+  </div>
+  <h3>🔬 مختبر 7: اقرأ فحص الدم</h3>
+  <div class="lab2 lab">
+    <svg id="wbc" viewBox="0 0 440 150" class="svgbox"></svg>
+    <div>
+      <b>عدد خلايا الدم البيضاء: <bdi id="wbV">7000</bdi></b>
+      <input type="range" class="slider" id="wb" min="1000" max="20000" step="500" value="7000" style="direction:ltr" aria-label="عدد خلايا الدم البيضاء">
+      <div class="note" id="wbT"></div>
+    </div>
+  </div>
+  <div class="chk"><div class="h">🤔 أفكّر <span class="book">ص 27</span>: يُقدَّر عدد خلايا الدم البيضاء عند الإنسان السليم بـ <bdi>(5000 – 10000) / mL</bdi> تقريبًا. وعند إجراء فحص مخبري لتعداد هذه الخلايا في جسم أحدهم، تبيّن أنّ عددها بلغ <bdi>(12000) / mL</bdi>، فكيف يمكن تفسير هذه النتيجة؟</div><div id="think2"></div></div>
+  <div class="elite"><b>⭐ ملاحظة دقيقة عن الوحدة:</b> كُتبت الوحدة في الكتاب <bdi>mL</bdi>، أمّا في تقارير المختبرات فالمدى نفسه (نحو <bdi>5000 – 10000</bdi>) يُقاس لكلّ <b>ميكرولتر</b> <bdi>(µL)</bdi>، أي لكلّ <bdi>1 mm³</bdi> من الدم. وبما أنّ <bdi>1 mL = 1000 µL</bdi>، ففي كلّ ملّيلتر من دمك من <bdi>5</bdi> إلى <bdi>10</bdi> ملايين خليّة بيضاء تقريبًا.</div>
+  <div class="note">🔍 <b>أبحث</b> <span class="book">ص 27</span>: تُعدّ خلايا الدم البيضاء من المكوّنات الرئيسة للدم التي تُصنّف إلى أنواع عدّة. أبحث في مصادر المعرفة المتاحة عن هذه الأنواع، ووظيفة كلٍّ منها، وأنظّم معلوماتي في جدول أعرضه على زملائي/زميلاتي في الصفّ.</div>
+  <div id="wbcQ"></div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 27</span>: ماذا يحدث إذا لم تتمكّن المناعة الطبيعية من القضاء على مسبّبات الأمراض؟</div><div id="chk1"></div></div>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>خلاصة الجزء 1</h2>
+  <h3>كنت أعتقد، والآن أعرف <span class="book">دليل المعلم ص 27</span></h3>
+  <p class="mini">اكتب ما كنت تعتقده وما تعرفه الآن، ثم ناقش زملاءك. (لا تُحفظ الكتابة ولا تُرسَل.)</p>
+  <table class="data ka"><thead><tr><th></th><th>كنت أعتقد</th><th>الآن أعرف</th></tr></thead><tbody id="kaT"></tbody></table>
+  <div id="s1sort"></div>
+  <div class="btnrow"><button class="btn" id="toP2" type="button">إلى الجزء 2: المناعة المكتسبة ←</button></div>
+</section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2">
+<nav class="toc"><a href="#b1">المناعة المكتسبة</a><a href="#b2">أعضاء المناعة</a><a href="#b3">تجربة الدرس</a><a href="#b4">الذاكرة والمطاعيم ⭐</a><a href="#b5">الإجهاد واختلال المناعة</a><a href="#b6">مناعة المجتمع ⭐</a><a href="#ws">ورقة العمل</a><a href="#b8">مراجعة الدرس</a></nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>المناعة المكتسبة <span class="en">Acquired Immunity</span> <span class="book">ص 28</span></h2>
+  <p>إذا تمكّنت مسبّبات الأمراض من اجتياز الحواجز الطبيعية، فإنّ <span class="kw">المناعة المكتسبة</span> <span class="en">Acquired Immunity</span> تقاوم مسبّبات الأمراض، وهي مناعة تنتج من عمل مجموعة من الخلايا والأنسجة والأعضاء تقاوم مسبّبات الأمراض على نحوٍ متخصّص؛ أي تكون المقاومة الناتجة منها موجّهة لمسبّب مرض معيّن، غير أنّها تحتاج إلى وقت أطول من المناعة الطبيعية.</p>
+  <p>وتعتمد المناعة المكتسبة اعتمادًا رئيسًا على <span class="kw">الخلايا اللمفية</span> <span class="en">Lymphocytes</span>، وهي خلايا دم بيضاء تُنتَج في نخاع العظم، شأنها شأن خلايا الدم الحمراء.</p>
+  <h3>🔬 مختبر 8: لكلّ مسبّب خليّة لمفية تناسبه</h3>
+  <p class="mini">على سطح كلّ مسبّب مرض أجزاء مميّزة الشكل، وعلى سطح كلّ خليّة لمفية مستقبلات لها شكل واحد. اختر المسبّب، ثم ابحث عن الخليّة اللمفية المناسبة.</p>
+  <div class="lab2 lab">
+    <svg id="mat" viewBox="0 0 440 230" class="svgbox"></svg>
+    <div>
+      <b>المسبّب:</b><div class="chips" id="maP"><button class="chip on" data-v="0" type="button">المسبّب أ</button><button class="chip" data-v="1" type="button">المسبّب ب</button><button class="chip" data-v="2" type="button">المسبّب ج</button></div>
+      <b>الخليّة اللمفية:</b><div class="chips" id="maL"><button class="chip on" data-v="1" type="button">خليّة 1</button><button class="chip" data-v="2" type="button">خليّة 2</button><button class="chip" data-v="0" type="button">خليّة 3</button></div>
+      <div class="note" id="maT"></div>
+    </div>
+  </div>
+  <div id="acqQ"></div>
+  <div class="chk"><div class="h">💬 أناقش <span class="book">دليل المعلم ص 28</span>: لماذا تحتاج المناعة المكتسبة وقتًا أطول من المناعة الطبيعية في مقاومة مسبّبات الأمراض؟</div><div id="disc1"></div></div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>أجزاء الجسم التي تؤدّي دورًا في المناعة <span class="book">ص 28 · الشكل 17</span></h2>
+  <div class="lab2 lab">
+    <svg id="org" viewBox="0 0 440 470" class="svgbox"></svg>
+    <div>
+      <p class="mini">انقر عضوًا على الرسم أو من الأزرار.</p>
+      <div class="chips" id="orgP"></div>
+      <div class="note" id="orgT">اختر عضوًا.</div>
+      <p class="mini">الدور التفصيلي لكلّ عضو إثراء ⭐؛ المطلوب من الكتاب معرفة الأجزاء ومواقعها. يمين الشخص في الرسم يقع إلى يسارك.</p>
+    </div>
+  </div>
+  <div id="orgQ"></div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 28</span>: ما أهمّية نخاع العظم في جهاز المناعة؟</div><div id="chk2"></div></div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>تجربة الدرس: قشرة الموز وجلد الإنسان <span class="book">ص 29 · كتاب الأنشطة ص 8 – 9</span></h2>
+  <p>أربع موزات في أربعة أكياس، وخمسة أيّام: واحدة سليمة، وواحدة مُسحت بالعفن دون خدش، وواحدة شُقّت قشرتها بنكاشة ملوّثة، وواحدة مُسحت بالكحول قبل ذلك. أيّها يتلف أوّلًا؟ وماذا يخبرنا ذلك عن الجلد؟</p>
+  <div class="btnrow"><a class="btn" style="text-decoration:none" href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%82%D8%B4%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%88%D8%B2%20%D9%88%D8%AC%D9%84%D8%AF%20%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86.html">🍌 افتح التجربة</a></div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>⭐ الذاكرة المناعية والمطاعيم</h2>
+  <p>بعد أن تنتهي المعركة الأولى مع مسبّب مرض، تبقى في الجسم خلايا لمفية تُسمّى <b>خلايا الذاكرة</b>. فإذا عاد المسبّب نفسه، كانت الاستجابة أسرع وأقوى. والمطعوم يصنع هذه الذاكرة <b>دون المرور بالمرض</b>: يعرّف الجسم على المسبّب بصورة مُضعَفة أو بجزء منه.</p>
+  <h3>🔬 مختبر 9: سباق بين المسبّب والأجسام المضادّة</h3>
+  <p class="mini">الأجسام المضادّة: موادّ تنتجها خلايا لمفية وترتبط بالمسبّب. (المنحنيات نموذج توضيحي وليست قياسات.)</p>
+  <div class="lab">
+    <div class="chips" id="reP"><button class="chip on" data-v="first" type="button">أوّل لقاء بالمسبّب</button><button class="chip" data-v="second" type="button">لقاء ثانٍ بالمسبّب نفسه</button><button class="chip" data-v="vac" type="button">أوّل لقاء بعد التطعيم</button><button class="chip" data-v="other" type="button">مطعَّم ضدّ مرض آخر</button></div>
+    <svg id="res" viewBox="0 0 560 290" class="svgbox"></svg>
+    <b>اليوم: <bdi id="reD">0</bdi></b>
+    <input type="range" class="slider" id="reR" min="0" max="21" step="0.5" value="0" style="direction:ltr" aria-label="اليوم">
+    <div class="btnrow"><button class="btn sm" id="reGo" type="button">▶ شغّل 21 يومًا</button></div>
+    <div class="readout"><div class="m">أيّام ظهور الأعراض: <b id="reS">—</b></div></div>
+    <div class="note" id="reT"></div>
+  </div>
+  <div id="resQ"></div>
+</section>
+
+<section class="sec" id="b5">
+  <h2><span class="num">5</span>الإجهاد والغذاء واختلال المناعة <span class="book">ص 25 و28</span></h2>
+  <div class="note" style="background:#f7f1fd;border-color:#e2d3f5">❤️ <b>الربط بالصحّة</b> <span class="book">ص 28</span>: أثبتت تجارب علمية أُجريت على الفئران أنّ زيادة الضغوط النفسية عليها أدّت إلى مهاجمة جهاز المناعة في الجسم خلايا الجسم نفسه عوضًا عن مهاجمة مسبّبات الأمراض.</div>
+  <div class="elite"><b>⭐ دليل من البشر:</b> في دراسة نُشرت عام 1991م في مجلّة <span class="en">New England Journal of Medicine</span>، عُرّض متطوّعون لفيروسات تسبّب الزكام في ظروف مضبوطة، وقيس مستوى الضغط النفسي لديهم قبل ذلك. ظهر الزكام على نحو <bdi>27%</bdi> من أصحاب الضغط الأقلّ، وعلى نحو <bdi>47%</bdi> من أصحاب الضغط الأعلى.
+    <svg id="strs" viewBox="0 0 440 150" class="svgbox" style="max-width:520px"></svg></div>
+  <div id="strQ"></div>
+  <div class="note">🔍 <b>أبحث</b> <span class="book">ص 28</span>: يربط الأطبّاء بين الأنظمة الغذائية المحتوية على كمّيات من الخضراوات والفواكه، وسلامة جهاز المناعة. أبحث في مصادر المعرفة المتاحة عن طبيعة العلاقة بينهما، وأُعدّ تقريرًا أعرضه على زملائي/زميلاتي في الصفّ.</div>
+  <h3>ماذا لو اختلّ جهاز المناعة؟</h3>
+  <p class="mini">اختر نوع الاختلال وانظر أثره في الفرد والمجتمع (النتاج الأخير من نتاجات الدرس).</p>
+  <div class="chips" id="disP"><button class="chip on" data-v="weak" type="button">⬇ ضعيف جدًّا</button><button class="chip" data-v="allergy" type="button">⬆ مبالغ فيه</button><button class="chip" data-v="auto" type="button">🎯 يخطئ الهدف</button></div>
+  <div class="grid2"><div class="term" id="disA"></div><div class="term" id="disB"></div></div>
+  <div id="disQ"></div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">6</span>⭐ مناعة المجتمع</h2>
+  <p>بعض الناس لا يمكن تطعيمهم، كالرضّع أو من عندهم نقص شديد في المناعة. كيف يحميهم من حولهم؟</p>
+  <h3>🔬 مختبر 10: هل ينتشر المرض في المدرسة؟</h3>
+  <div class="lab2 lab">
+    <div><div class="people" id="ppl"></div><div class="key"><span style="--c:#2f6fd6">محميّ</span><span style="--c:#c9d3e0">غير محميّ</span><span style="--c:#d6453d">مصاب الآن</span><span style="--c:#e8a317">أُصيب وتعافى</span></div></div>
+    <div>
+      <b>نسبة المحميّين بالتطعيم: <bdi id="hvV">0%</bdi></b>
+      <input type="range" class="slider" id="hv" min="0" max="98" step="2" value="0" style="direction:ltr" aria-label="نسبة المحميين">
+      <div class="btnrow"><button class="btn sm" id="hGo" type="button">🦠 أدخِل مصابًا واحدًا</button></div>
+      <div class="readout"><div class="m">انتقلت العدوى إلى: <b id="hR">—</b> من غير المحميّين</div></div>
+      <table class="data"><thead><tr><th>المحميّون</th><th>عدد من انتقلت إليهم العدوى</th><th>نسبة الإصابة بين غير المحميّين</th></tr></thead><tbody id="hT"><tr><td colspan="3">جرّب نسبًا مختلفة</td></tr></tbody></table>
+    </div>
+  </div>
+  <div id="herdQ"></div>
+</section>
+
+<section class="sec" id="ws">
+  <h2><span class="num">7</span>ورقة العمل (2): المناعة <span class="book">دليل المعلم · ملحق A4</span></h2>
+  <p>باستخدام الجدول الآتي، أربط بين (الجزء / الخليّة / التركيب / الإفراز) في جهاز المناعة، والدور الذي يؤدّيه للحفاظ على صحّة الجسم وسلامته:</p>
+  <table class="data" id="wsT"><thead><tr><th>الجزء / الخليّة / التركيب / الإفراز</th><th>دوره في المناعة</th></tr></thead><tbody></tbody></table>
+  <div class="btnrow"><button class="btn sm" id="wsC" type="button">تحقّق</button></div>
+  <div class="fb" id="wsF"></div>
+</section>
+
+<section class="sec" id="b8">
+  <h2><span class="num">8</span>مراجعة الدرس <span class="book">ص 30</span></h2>
+  <div id="r1"></div>
+  <h3>أسئلة إضافية</h3>
+  <div id="r2"></div>
+  <div class="note" style="background:#fff5f2;border-color:#f3cfc3"><b>🔬 تطبيق العلوم <span class="book">ص 30</span>:</b> تلجأ الهيئات والمنظّمات الصحّية في مختلف دول العالم إلى تعزيز مناعة الأفراد من خلال تطعيمهم، حماية لهم من خطر الإصابة بالأمراض التي قد تودي بحياتهم، ويُعدّ المطعوم الثلاثي <span class="en">Measles, Mumps, Rubella (MMR)</span> من أهمّ هذه المطاعيم. أبحث في مصادر المعرفة المتاحة عن الأمراض التي يعزّز هذا المطعوم المناعة ضدّها، وأبرز أعراضها، ومضاعفاتها، وأُعدّ عرضًا تقديميًّا أقدّمه لزملائي/زميلاتي في الصفّ.
+    <div class="flips" style="margin-top:8px">
+      <div class="flip"><div class="front">الحصبة <span class="en">Measles</span></div><div class="back">حمّى وسعال وطفح أحمر. من مضاعفاتها التهاب الرئة والتهاب الدماغ.</div></div>
+      <div class="flip"><div class="front">النكاف <span class="en">Mumps</span></div><div class="back">حمّى وتورّم مؤلم في الغدد اللعابية أسفل الأذن. من مضاعفاته التهاب السحايا وضعف السمع.</div></div>
+      <div class="flip"><div class="front">الحصبة الألمانية <span class="en">Rubella</span></div><div class="back">طفح خفيف وحمّى بسيطة غالبًا، لكنّها خطيرة على الجنين إذا أُصيبت بها الأمّ الحامل.</div></div>
+    </div><p class="mini">هذه نقاط بداية فقط؛ ابنِ عرضك من مصادر موثوقة.</p></div>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="terms">
+    <div class="term"><b>المناعة</b> <span class="en">Immunity</span>: قدرة الجسم على منع دخول مسبّبات الأمراض، ومقاومتها، والقضاء عليها والتخلّص منها قبل حدوث المرض.</div>
+    <div class="term"><b>جهاز المناعة</b> <span class="en">Immune System</span>: الجهاز المسؤول عن حماية الجسم من مسبّبات الأمراض.</div>
+    <div class="term"><b>المناعة الطبيعية</b> <span class="en">Innate Immunity</span>: مقاومة الجسم مسبّبات الأمراض المختلفة دون أن يستهدف نوعًا محدّدًا منها.</div>
+    <div class="term"><b>المناعة المكتسبة</b> <span class="en">Acquired Immunity</span>: مناعة تنتج من عمل خلايا وأنسجة وأعضاء تقاوم مسبّبات الأمراض على نحوٍ متخصّص.</div>
+    <div class="term"><b>الخلايا اللمفية</b> <span class="en">Lymphocytes</span>: خلايا دم بيضاء تُنتَج في نخاع العظم، وتعتمد عليها المناعة المكتسبة اعتمادًا رئيسًا.</div>
+  </div>
+
+  <div class="ech" data-key="g8-2" data-grade="الثامن">
+    <div class="ech-q">
+      <p>استعن بمعلومات الدرس وبالحساب والتعليل:</p>
+      <p class="qp"><b>(أ)</b> دخلت <bdi>1000</bdi> خليّة بكتيرية من جرح، وهي تنقسم كلّ <bdi>30 min</bdi>. احسب عددها بعد <bdi>10 h</bdi> إذا لم يقاومها شيء. تحتاج المناعة المكتسبة إلى أيّام عدّة لتعمل أوّل مرّة؛ فماذا تستنتج من رقمك عن أهمّية المناعة الطبيعية؟</p>
+      <p class="qp"><b>(ب)</b> حُقن فأر بمادّة غريبة <bdi>X</bdi> في اليوم <bdi>0</bdi>، فبلغت الأجسام المضادّة لها <bdi>100</bdi> وحدة في اليوم <bdi>14</bdi>. وفي اليوم <bdi>28</bdi> حُقن بالمادّتين <bdi>X</bdi> و<bdi>Y</bdi> معًا، فبلغت الأجسام المضادّة في اليوم <bdi>35</bdi>: ضدّ <bdi>X</bdi> نحو <bdi>10000</bdi> وحدة، وضدّ <bdi>Y</bdi> نحو <bdi>50</bdi> وحدة فقط. أيّ خاصّيتين للمناعة المكتسبة تثبتهما هذه النتائج؟ ولماذا كان حقن <bdi>Y</bdi> ضروريًّا في التجربة؟</p>
+      <p class="qp"><b>(ج)</b> ينقل المصاب بالحصبة العدوى إلى <bdi>15</bdi> شخصًا في المتوسّط إذا كان كلّ من حوله غير محميّ. ويحمي المطعوم بجرعتيه <bdi>97%</bdi> ممّن يتلقّونه. في مدينة تلقّى المطعوم فيها <bdi>90%</bdi> من السكّان، هل ينتشر المرض أم يتوقّف؟ وما أقلّ نسبة تطعيم توقف انتشاره؟</p>
+      <p class="qp"><b>(د)</b> وُلد طفل خلاياه الأكولة سليمة، لكنّ جسمه لا يصنع خلايا لمفية تعمل. هل يستفيد من مطعوم يحوي فيروسًا حيًّا مُضعَفًا؟ وهل هو آمن له؟ وكيف يمكن للمجتمع أن يحميه؟</p>
+    </div>
+  </div>
+  <div class="nextnav">
+    <a class="prev" href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%201%20-%20%D8%A7%D9%84%D8%B6%D8%A8%D8%B7%20%D9%88%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85.html"><small>→ الدرس السابق</small><b>الدرس 1: الضبط والتنظيم</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%202%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%82%D8%B4%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%88%D8%B2%20%D9%88%D8%AC%D9%84%D8%AF%20%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86.html"><small>تجربة الدرس</small><b>قشرة الموز وجلد الإنسان</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر العلوم</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='/interactive-lessons/'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+/* مهام إضافية (موازن معادلات، سلّم ترتيب...) تُحسب بالعدّاد */
+LX.addTask=function(){total++;upd();}; LX.scored=function(){got++;upd();};
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+
+/* 🏆 تحدّي النخبة: السؤال بالصفحة، والإجابة بتروح لشيت خاص (الإجابة النموذجية مش موجودة هون أبدًا) */
+LX.echURL='https://script.google.com/macros/s/AKfycby_iQioW9zjI9Vx9KlTgKqRunjJ0JhaPG5vCS72Gj248NyVoiO-IhiGc2QA8srl7mj9zw/exec';
+function ech(){
+  $$('.ech[data-key]').forEach(box=>{ if(box.dataset.ready) return; box.dataset.ready=1;
+    const key=box.dataset.key, g=box.dataset.grade||'';
+    const grades=['السابع','الثامن','التاسع','العاشر'];
+    box.insertAdjacentHTML('afterbegin','<div class="ech-h"><span class="cup">🏆</span><div><b>تحدّي النخبة</b><small>سؤال واحد صعب لطلبة التميّز من معلومات هذا الدرس. فكّر جيدًا واكتب إجابة كاملة مع التعليل والحسابات. الإجابة لا تظهر هنا؛ تصل إلى معلّمك ليراجعها.</small></div></div>');
+    box.insertAdjacentHTML('beforeend','<form class="ech-f" novalidate>'+
+      '<label class="full">إجابتي<textarea name="ans" maxlength="3000" placeholder="اكتب إجابتك هنا بالتفصيل: (أ) ... (ب) ... (ج) ..."></textarea></label>'+
+      '<label class="full">الاسم الثلاثي<input name="nm" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد العمري"></label>'+
+      '<label>الصف<select name="gr">'+grades.map(x=>'<option'+(x===g?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
+      '<label>الشعبة<select name="sc"><option value="">اختر الشعبة</option>'+['أ','ب','ج'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
+      '<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+      '<div class="full ech-ok" hidden></div><div class="full"><button class="btn ech-send" type="submit">أرسل إجابتي</button><div class="ech-msg" aria-live="polite"></div><div class="ech-note">تُرسَل إجابتك مع اسمك وصفّك وشعبتك إلى معلّمك فقط، ولا تظهر لأحد على الموقع.</div></div></form>');
+    const f=$('form',box), msg=$('.ech-msg',box), btn=$('.ech-send',box);
+    const say=(t,ok)=>{msg.className='ech-msg '+(ok?'ok':'no'); msg.textContent=t;};
+    f.addEventListener('input',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.addEventListener('change',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.onsubmit=e=>{ e.preventDefault();
+      const ans=f.ans.value.trim(), sc=f.sc.value, gr=f.gr.value;
+      const nm=f.nm.value.replace(/[\u064B-\u0652\u0640]/g,'').trim().replace(/\s+/g,' ');
+      if(f.web.value) return;
+      if(ans.length<20){ say('اكتب إجابة أكمل قبل الإرسال.'); f.ans.focus(); return; }
+      if(!/^[\u0621-\u064A ]+$/.test(nm)){ say('اكتب اسمك بالحروف العربية فقط، بدون أرقام أو رموز أو حروف إنجليزية.'); f.nm.focus(); return; }
+      const parts=nm.split(' ');
+      if(parts.length<3){ say('اكتب اسمك الثلاثي كاملًا: اسمك، ثم اسم أبيك، ثم اسم العائلة.'); f.nm.focus(); return; }
+      if(parts.some(w=>w.length<2)){ say('كل جزء من الاسم يجب أن يكون حرفين أو أكثر. تأكّد من كتابة اسمك صحيحًا.'); f.nm.focus(); return; }
+      if(!sc){ say('اختر شعبتك من القائمة.'); f.sc.focus(); return; }
+      f.nm.value=nm;
+      if(!f.dataset.ok){ const ok=$('.ech-ok',f);
+        ok.innerHTML='<b>تأكّد من بياناتك قبل الإرسال:</b><div>الاسم: <b class="v1"></b></div><div>الصف: <b class="v2"></b> · الشعبة: <b class="v3"></b></div><div class="btnrow"><button type="button" class="btn sm ech-yes">نعم، بياناتي صحيحة، أرسل</button><button type="button" class="btn sm ghost ech-no">لا، سأعدّلها</button></div>';
+        $('.v1',ok).textContent=nm; $('.v2',ok).textContent=gr; $('.v3',ok).textContent=sc; ok.hidden=false; msg.className='ech-msg'; msg.textContent=''; btn.hidden=true;
+        $('.ech-yes',ok).onclick=()=>{ f.dataset.ok=1; ok.hidden=true; btn.hidden=false; f.requestSubmit?f.requestSubmit():btn.click(); };
+        $('.ech-no',ok).onclick=()=>{ ok.hidden=true; btn.hidden=false; f.nm.focus(); };
+        ok.scrollIntoView({block:'nearest'}); return; }
+      delete f.dataset.ok;
+      let last=0; try{ last=+(sessionStorage.getItem('ech_t_'+key)||0); }catch(_){}
+      if(Date.now()-last<30000){ say('انتظر قليلًا قبل إرسال إجابة أخرى.'); return; }
+      if(navigator.onLine===false){ say('لا يوجد اتصال بالإنترنت. اتصل ثم أعد الإرسال (إجابتك ما زالت مكتوبة).'); return; }
+      btn.disabled=true; btn.textContent='جارٍ الإرسال...';
+      const d={ev:'elite',key:key,title:document.title.split('|')[0].trim(),url:/^https?:/.test(location.protocol)?location.href.split('#')[0]:'',name:nm,grade:gr,section:sc,answer:ans};
+      fetch(LX.echURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+        .then(()=>{ try{sessionStorage.setItem('ech_t_'+key,Date.now());}catch(_){}
+          say('✅ وصلت إجابتك يا '+nm.split(' ')[0]+'. سيراجعها معلّمك. يمكنك تعديلها وإرسالها من جديد، وتُعتمد آخر إجابة.',true);
+          btn.disabled=false; btn.textContent='أرسل إجابة معدّلة'; })
+        .catch(()=>{ say('تعذّر الإرسال. تأكّد من الاتصال بالإنترنت ثم حاول مرة أخرى.'); btn.disabled=false; btn.textContent='أرسل إجابتي'; });
+    };
+  });
+}
+/* رابط لقسم داخل جزء مخفي (مثل ...#b4): افتح الجزء ثم انزل للقسم */
+function deepLink(){ let h=''; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(_){ return; }
+  if(!h||/^p\d$/.test(h)) return; const el=document.getElementById(h); if(!el) return;
+  const p=el.closest('.part'); if(p && !p.classList.contains('on')){ const b=document.querySelector('.parttabs button[data-p="'+p.id+'"]'); if(b) b.click(); }
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),400); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ech); else ech();
+addEventListener('load',deepLink);
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2') showPart('p2');
+$('#toP2').onclick=()=>showPart('p2');
+function chips(sel,cb){ $$(sel+' .chip').forEach(c=>c.onclick=()=>{ $$(sel+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v); }); }
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const seen=(el)=>{ const r=el.getBoundingClientRect(); return r.width>0&&r.bottom>0&&r.top<innerHeight; };
+
+/* ---------- poll ---------- */
+$$('#poll .chip').forEach(c=>c.onclick=()=>{ $$('#poll .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); const f=$('#pollfb'), ok=c.dataset.v==='b'; f.className='fb show '+(ok?'ok':'no'); f.innerHTML=ok?'<b>أحسنت.</b> هذه هي المناعة: منع الدخول، والمقاومة، والقضاء على المسبّبات قبل حدوث المرض.':(c.dataset.v==='a'?'تذكّر: مسبّبات الأمراض في كلّ مكان، ونتعرّض لها باستمرار. فماذا حدث لها؟':'كثير من البكتيريا غير ضارّ فعلًا، لكنّ بعضها يسبّب المرض. فكيف نجوتَ منه؟'); });
+
+/* ---------- culture dish ---------- */
+const DC=$('#dish'), dg=DC.getContext('2d'); let colA=[], colB=[];
+function handPt(){ /* نقطة عشوائية على شكل كفّ (إحداثيات حول المركز) */
+  const F=[[-58,18,-84,-30],[-34,-30,-42,-98],[-8,-36,-8,-116],[18,-32,26,-104],[42,-20,56,-74]];
+  if(Math.random()<.42){ const a=rnd(0,6.28), r=Math.sqrt(Math.random()); return [-6+Math.cos(a)*r*46, 32+Math.sin(a)*r*50]; }
+  const f=F[Math.floor(Math.random()*5)], t=Math.random(); return [f[0]+(f[2]-f[0])*t+rnd(-9,9), f[1]+(f[3]-f[1])*t+rnd(-6,6)]; }
+function newDish(){ const mk=n=>Array.from({length:n},()=>{ const p=handPt(); return {x:p[0],y:p[1],t0:rnd(8,26),r:rnd(3,6.5),c:['#e9d27a','#f3e6b0','#d9a94e','#f7f2dc'][Math.floor(Math.random()*4)]}; }); colA=mk(170); colB=mk(9); drawDish(); }
+function drawDish(){ const h=+$('#dh').value; $('#dhV').textContent=h+' h'; dg.clearRect(0,0,640,400); dg.fillStyle='#f7f9fd'; dg.fillRect(0,0,640,400);
+  [[165,colA,'يد غير مغسولة'],[475,colB,'يد مغسولة']].forEach(([cx,cs,t])=>{ dg.beginPath(); dg.arc(cx,185,146,0,7); dg.fillStyle='#c8d2de'; dg.fill(); dg.beginPath(); dg.arc(cx,185,138,0,7); dg.fillStyle='#5b4a20'; dg.fill();
+    cs.forEach(c=>{ if(h<=c.t0) return; const k=Math.min(1,(h-c.t0)/20); dg.beginPath(); dg.arc(cx+c.x,200+c.y,Math.max(1,c.r*k),0,7); dg.fillStyle=c.c; dg.fill(); });
+    dg.fillStyle='#14213d'; dg.font='bold 24px "Segoe UI",Tahoma'; dg.textAlign='center'; dg.direction='rtl'; dg.fillText(t,cx,376); });
+  $('#d1').textContent=colA.filter(c=>h>c.t0).length; $('#d2').textContent=colB.filter(c=>h>c.t0).length; }
+$('#dh').oninput=drawDish; let dT=0;
+$('#dGo').onclick=()=>{ clearInterval(dT); $('#dh').value=0; drawDish(); dT=setInterval(()=>{ const s=$('#dh'); s.value=+s.value+2; drawDish(); if(+s.value>=48) clearInterval(dT); },130); };
+$('#dNew').onclick=()=>{ clearInterval(dT); $('#dh').value=0; newDish(); }; newDish();
+
+/* ---------- skin barrier ---------- */
+const SC=$('#skin'), sg=SC.getContext('2d'); let wound=0, sweat=1, bug=[], cB=0, cK=0, cE=0;
+const mkBug=()=>({x:rnd(20,620),y:rnd(15,110),vx:rnd(-1.4,1.4),vy:rnd(.7,1.7),hp:1,in:0});
+function skReset(){ cB=cK=cE=0; bug=Array.from({length:26},mkBug); skOut(); }
+function skOut(){ $('#skB').textContent=cB; $('#skK').textContent=cK; $('#skE').textContent=cE; }
+const gapW=()=>[0,56,150][wound];
+function skDraw(){ const g=sg, gw=gapW(); g.fillStyle='#eaf3fb'; g.fillRect(0,0,640,190);
+  if(sweat){ g.fillStyle='rgba(95,179,209,.35)'; g.fillRect(0,166,320-gw/2,24); g.fillRect(320+gw/2,166,320-gw/2,24); }
+  g.fillStyle='#f6d3bd'; g.fillRect(0,250,640,90); g.fillStyle='#f3b7a4'; g.fillRect(0,340,640,80);
+  g.strokeStyle='#e2ab8d'; g.lineWidth=1.5; for(let r=0;r<3;r++) for(let x=-20+(r%2)*22;x<640;x+=44){ g.beginPath(); g.ellipse(x+22,265+r*28,20,12,0,0,7); g.stroke(); }
+  g.fillStyle='#c9372f'; g.fillRect(0,372,640,26); g.fillStyle='#e8776f'; for(let x=18;x<640;x+=46){ g.beginPath(); g.ellipse(x,385,11,7,0,0,7); g.fill(); }
+  for(let r=0;r<4;r++) for(let x=-30+(r%2)*32;x<640;x+=64){ g.fillStyle=['#d9b08c','#d2a57e','#caa079','#c59871'][r]; g.beginPath(); g.rect(x+1,191+r*15,62,13); g.fill(); }
+  if(gw){ g.fillStyle='#eaf3fb'; g.beginPath(); g.moveTo(320-gw/2,186); g.lineTo(320+gw/2,186); g.lineTo(320+gw*.28,350); g.lineTo(320-gw*.28,350); g.fill(); g.strokeStyle='#c9372f'; g.lineWidth=4; g.beginPath(); g.moveTo(320-gw/2,190); g.lineTo(320-gw*.28,350); g.lineTo(320+gw*.28,350); g.lineTo(320+gw/2,190); g.stroke(); }
+  bug.forEach(b=>{ g.save(); g.globalAlpha=Math.max(.25,b.hp); g.fillStyle=b.in?'#8a1f4d':'#4d8f3a'; g.beginPath(); g.ellipse(b.x,b.y,9,5,Math.atan2(b.vy,b.vx),0,7); g.fill(); g.restore(); });
+  g.font='bold 21px "Segoe UI",Tahoma'; g.direction='rtl'; g.textAlign='right';
+  [['خلايا الجلد الميتة',222],['خلايا الجلد الحيّة',300],['وعاء دموي',391]].forEach(([t,y])=>{ const w=g.measureText(t).width; g.fillStyle='rgba(255,255,255,.88)'; g.fillRect(626-w-14,y-19,w+20,27); g.fillStyle='#14213d'; g.fillText(t,626,y+2); }); }
+function skStep(){ const gw=gapW(); bug.forEach((b,i)=>{ b.x+=b.vx; b.y+=b.vy; if(b.x<8||b.x>632) b.vx*=-1; if(b.y<8) b.vy=Math.abs(b.vy);
+    const inGap=gw&&Math.abs(b.x-320)<gw/2-6;
+    if(!b.in){ if(b.y>184){ if(inGap) b.in=1; else { b.vy=-Math.abs(b.vy); b.y=183; cB++; } } else if(sweat&&b.y>166&&!inGap){ b.hp-=.035; if(b.hp<=0){ cK++; bug[i]=mkBug(); } } }
+    else { const half=gw/2-(gw*.22)*Math.min(1,(b.y-186)/164)-7; if(b.y<350&&Math.abs(b.x-320)>half){ b.vx*=-1; b.x=320+Math.sign(b.x-320)*half; } b.vy=Math.abs(b.vy); if(b.y>378){ cE++; bug[i]=mkBug(); } } }); }
+let fr=0; function skLoop(){ if(seen(SC)){ skStep(); skDraw(); if(++fr%6===0) skOut(); } requestAnimationFrame(skLoop); }
+chips('#skW',v=>{ wound=+v; skReset(); }); chips('#skS',v=>{ sweat=+v; skReset(); }); skReset(); skDraw(); skLoop();
+LX.quiz('#skinQ',[{q:'في المختبر 2، أيّ تغيير جعل البكتيريا تصل إلى الدم؟',o:['وجود الجرح','وجود العرق','زيادة طبقات الخلايا الميتة','حركة البكتيريا'],a:0,lvl:1,why:'الجلد السليم يمنع الدخول حتى من دون عرق. الجرح يفتح طريقًا عبر الحاجز؛ لذا نغسل الجروح ونعقّمها ونغطّيها.'},
+ {q:'الحروق الواسعة من أخطر الإصابات، ويُعزل المصاب بها في غرفة معقّمة. ما السبب المناعي؟',o:['فقد الجسم مساحة كبيرة من حاجزه الأوّل فصار الدخول سهلًا على مسبّبات المرض','لأنّ الحروق معدية','لأنّ الحرارة تقتل خلايا الدم كلّها','لأنّ العرق يزداد'],a:0,lvl:3,why:'خسارة الجلد تعني خسارة الحاجز والعرق الحمضي معًا، فتصبح العدوى من أكبر الأخطار.'},
+ {q:'في طبق اليد: انقسمت خليّة واحدة كلّ <bdi>30 min</bdi>. كم خليّة تصبح بعد <bdi>5 h</bdi>؟',o:['<bdi>1024</bdi>','<bdi>10</bdi>','<bdi>20</bdi>','<bdi>512</bdi>'],a:0,lvl:3,why:'في <bdi>5 h</bdi> عشرة انقسامات، والعدد <bdi>2¹⁰ = 1024</bdi>. وبعد <bdi>10 h</bdi> يتجاوز المليون؛ لذا تظهر بقعة نراها بالعين.'}]);
+
+/* ---------- figure: torso ---------- */
+const HALF='M0 86 L13 86 C13 104 15 110 24 114 C44 120 60 121 67 134 C73 146 74 170 77 192 C79 216 86 246 90 274 C93 288 96 298 94 312 C92 324 82 324 79 312 C77 298 75 288 72 276 C67 250 60 222 56 190 C54 180 52 174 50 168 C49 194 42 212 42 230 C42 250 53 266 55 292 C57 330 52 384 47 462 L15 462 C16 416 11 362 3 322 L0 320 Z';
+const FIG='<g fill="#f3e2d6"><ellipse cx="194" cy="58" rx="5" ry="9"/><ellipse cx="246" cy="58" rx="5" ry="9"/><path d="M220 18 C240 18 247 36 246 56 C245 76 234 92 220 94 C206 92 195 76 194 56 C193 36 200 18 220 18 Z"/><g transform="translate(220 0)"><path d="'+HALF+'"/></g><g transform="translate(220 0) scale(-1 1)"><path d="'+HALF+'"/></g><rect x="218" y="86" width="4" height="235"/></g>';
+/* tag: كتابة على الهامش + خط يصل للعضو. s=1 يمين الرسم، s=-1 يساره */
+function tag(k,t,s,y,x2,y2,on){ const w=118, x=s>0?318:4; const c=on?'#0b7f72':'#8b97ab'; return '<g class="hot" data-k="'+k+'"><path d="M'+(s>0?x:x+w)+' '+y+' L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="'+(on?2:1)+'" fill="none"/><circle cx="'+x2+'" cy="'+y2+'" r="2.6" fill="'+c+'"/><rect x="'+x+'" y="'+(y-15)+'" width="'+w+'" height="30" rx="9" fill="'+(on?'#e8f7f5':'#fff')+'" stroke="'+c+'" stroke-width="'+(on?2:1)+'"/><text x="'+(x+w/2)+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" fill="#14213d">'+t+'</text></g>'; }
+function mapUI(svg,pick,txt,items,draw){ let cur=null; const ks=Object.keys(items); $(pick).innerHTML=ks.map(k=>'<button class="chip" data-v="'+k+'" type="button">'+items[k].n+'</button>').join('');
+  const set=k=>{ cur=k; $$(pick+' .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===k)); $(txt).innerHTML='<b>'+items[k].n+':</b> '+items[k].d; paint(); };
+  function paint(){ $(svg).innerHTML='<rect width="440" height="470" rx="12" fill="#fbfcfe"/>'+FIG+draw(cur)+ks.map(k=>tag(k,items[k].n,...items[k].p,cur===k)).join(''); $$(svg+' .hot').forEach(g=>g.onclick=()=>set(g.dataset.k)); }
+  $$(pick+' .chip').forEach(c=>c.onclick=()=>set(c.dataset.v)); paint(); }
+const LUNGS='<path d="M212 132 C196 134 184 160 182 196 C181 206 190 206 200 201 C208 198 212 196 212 190 Z"/><path d="M228 132 C244 134 256 160 258 196 C259 206 250 206 240 201 C232 198 229 192 228 184 Z"/>';
+const STOM='M226 204 C228 212 232 210 240 210 C254 212 256 232 244 244 C234 253 220 250 212 244 L215 237 C224 240 230 236 230 228 C230 220 222 216 221 204 Z';
+const FACE='<circle cx="210" cy="54" r="3" fill="#14213d"/><circle cx="230" cy="54" r="3" fill="#14213d"/><path d="M220 58 L217 67 L222 67" stroke="#b98a6f" stroke-width="1.6" fill="none"/><path d="M211 77 Q220 83 229 77" stroke="#b0483f" stroke-width="2.4" fill="none"/>';
+const BAR={tears:{n:'الدموع',p:[1,44,233,54],d:'تحوي مركّبات كيميائية تحلّل البكتيريا المسبّبة للمرض فتؤدّي إلى موتها، وتغسل سطح العين.'},
+ saliva:{n:'اللعاب',p:[-1,82,212,79],d:'يحوي مركّبات كيميائية تحلّل البكتيريا المسبّبة للمرض الداخلة من الفم فتؤدّي إلى موتها.'},
+ mucus:{n:'المخاط',p:[1,122,221,112],d:'يمنع أنواعًا من مسبّبات المرض من الالتصاق بالخلايا في الأنف والممرّات التنفّسية. ⭐ وتدفعه أهداب دقيقة إلى أعلى بعيدًا عن الرئتين.'},
+ cough:{n:'السعال والعطاس',p:[-1,150,196,160],d:'يساعدان على إخراج المخاط الذي يحوي مسبّبات المرض إلى خارج الجسم. لذا نغطّي الفم والأنف عند العطاس كي لا تصل المسبّبات إلى غيرنا.'},
+ hcl:{n:'حمض المعدة',p:[1,226,244,226],d:'حمض الهيدروكلوريك <span class="chem">(HCl)</span> يسهم في قتل مسبّبات المرض التي تدخل مع الأطعمة وتحليلها.'},
+ skin:{n:'الجلد والعرق',p:[-1,262,134,262],d:'الخلايا الميتة من الجلد حاجز يمنع الدخول، والعرق يسهم في تكوين بيئة حمضية (تقريبًا) تقضي على مسبّبات الأمراض.'}};
+mapUI('#bar','#barP','#barT',BAR,cur=>{ const o=(k,a,b)=>cur===k?a:b; return FACE+'<g fill="'+o('cough','#ee9a90','#f2c9c2')+'">'+LUNGS+'</g><path d="M220 96 V126 M220 126 L207 146 M220 126 L233 146" stroke="'+o('mucus','#5a9e2f','#b9c7d8')+'" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="'+STOM+'" fill="'+o('hcl','#e0a800','#eccfa0')+'"/>'+(cur==='tears'?'<path d="M210 59 q-4 7 0 9 q4 -2 0 -9 M230 59 q-4 7 0 9 q4 -2 0 -9" fill="#2f9fd6"/>':'')+(cur==='saliva'?'<path d="M213 80 Q220 84 227 80 Q226 88 220 88 Q214 88 213 80" fill="#5fb3d1"/>':'')+(cur==='skin'?[[136,236],[131,262],[128,286],[308,250],[312,284],[188,360],[252,360],[182,120],[258,120]].map(p=>'<path d="M'+p[0]+' '+(p[1]-6)+' q-5 8 0 11 q5 -3 0 -11" fill="#2f9fd6"/>').join(''):''); });
+
+/* ---------- stomach acid ---------- */
+function stomach(){ const p=+$('#ph').value/10, t=+$('#tm').value; $('#phV').textContent=p.toFixed(1); $('#tmV').textContent=t+' min';
+  const rate=.32*Math.pow(10,-(p-2)*.62); let n=1e6*Math.pow(10,-rate*t); if(n<1) n=0; $('#svN').innerHTML='<bdi>'+Math.round(n)+'</bdi>';
+  const c=LX.mix('#f0b429','#dfe9c8',Math.min(1,(p-1.5)/5)); let s='<rect width="440" height="240" rx="12" fill="#fbfcfe"/><path d="M196 8 L196 44 C188 66 130 62 112 104 C92 156 128 214 208 216 C290 218 352 190 392 196 L394 166 C350 158 316 166 300 148 C284 126 330 96 296 62 C276 44 244 60 236 40 L236 8 Z" fill="#f2b9a8" stroke="#d98b78" stroke-width="3"/><path d="M122 124 C116 164 146 202 208 203 C270 204 300 190 316 176 C292 166 282 146 286 124 Z" fill="'+c+'" opacity=".9"/>';
+  const k=n?Math.max(1,Math.round(30*Math.log10(n+1)/6)):0; for(let i=0;i<30;i++){ const x=138+(i%10)*13.5+(i%3)*3, y=138+Math.floor(i/10)*20+(i%4)*2; s+='<ellipse cx="'+x+'" cy="'+y+'" rx="5.5" ry="3" transform="rotate('+(i*37%180)+' '+x+' '+y+')" fill="'+(i<k?'#4d8f3a':'#fff')+'" opacity="'+(i<k?1:.35)+'"/>'; }
+  $('#sto').innerHTML=s; $('#svT').innerHTML=p<=3?(n<100?'✅ المعدة الطبيعية <bdi>(pH ≈ 1.5 – 3.5)</bdi> تقضي على معظم البكتيريا خلال مدّة قصيرة.':'الحمض قوي، لكنّ الزمن ما زال قصيرًا. زِد الزمن.'):(p>=5?'⚠ الوسط قريب من المتعادل: معظم البكتيريا تنجو وتصل إلى الأمعاء.':'الحمض أضعف من المعتاد، فالقضاء على البكتيريا أبطأ.'); }
+$('#ph').oninput=$('#tm').oninput=stomach; stomach();
+LX.quiz('#secQ',[{q:'رتّب الحاجز مع آليّته: أيّ زوج <b>غير</b> صحيح؟',o:['المخاط ← يذيب جدار البكتيريا بحمض قوي','الدموع ← مركّبات تحلّل البكتيريا','السعال ← يخرج المخاط وما فيه','<bdi>HCl</bdi> ← يقتل ما يدخل مع الطعام'],a:0,lvl:2,why:'المخاط يمنع أنواعًا من مسبّبات المرض من الالتصاق بالخلايا؛ أمّا الحمض القوي فموجود في المعدة.'},
+ {q:'تناول طالب طعامًا ملوّثًا، ثم مرض رغم أنّ حمض معدته طبيعي. أيّ التفسيرات ممكن علميًّا؟',o:['كان عدد البكتيريا كبيرًا جدًّا، أو كانت من نوع يقاوم الحمض','حمض المعدة لا يؤثّر في البكتيريا أبدًا','البكتيريا لا تدخل مع الطعام','المناعة تعمل في الدم فقط'],a:0,lvl:3,why:'الحاجز يقلّل العدد ولا يضمن الصفر. في المختبر 4، بقاء خليّة واحدة من مليون قد يعني عشر خلايا من عشرة ملايين.'}]);
+
+/* ---------- phagocyte game ---------- */
+const PC=$('#pha'), pg=PC.getContext('2d'); let ph={x:320,y:210,tx:320,ty:210,r:44,f:0}, bac=[], eat=0, tl=0, run=false, lastT=0, nextDiv=0;
+const mkB=(x,y)=>({x:x===undefined?rnd(30,610):x,y:y===undefined?rnd(30,390):y,a:rnd(0,6.28)});
+function phStat(){ $('#phE').textContent=eat; $('#phL').textContent=bac.length; $('#phT').textContent=Math.max(0,Math.ceil(tl)); }
+function phDraw(now){ const g=pg; g.fillStyle='#fdeeee'; g.fillRect(0,0,640,420); g.strokeStyle='#f7d5d5'; g.lineWidth=10; for(let i=0;i<5;i++){ g.beginPath(); g.moveTo(0,40+i*90); g.bezierCurveTo(200,i*90,420,100+i*90,640,30+i*90); g.stroke(); }
+  bac.forEach(b=>{ g.save(); g.translate(b.x,b.y); g.rotate(b.a); g.fillStyle='#4d8f3a'; g.beginPath(); g.ellipse(0,0,13,7,0,0,7); g.fill(); g.restore(); });
+  g.beginPath(); for(let i=0;i<=40;i++){ const a=i/40*6.283, r=ph.r+Math.sin(a*5+now/300)*4+Math.sin(a*3-now/420)*4; g[i?'lineTo':'moveTo'](ph.x+Math.cos(a)*r,ph.y+Math.sin(a)*r); } g.fillStyle='rgba(214,190,224,.92)'; g.fill(); g.strokeStyle='#9a6fc0'; g.lineWidth=3; g.stroke();
+  g.fillStyle='#7a4a9e'; g.beginPath(); g.ellipse(ph.x-6,ph.y-4,17,13,.4,0,7); g.fill(); }
+function phEnd(m){ run=false; $('#phGo').textContent='↺ جولة جديدة'; $('#phM').innerHTML=m; }
+function phLoop(now){ const dt=Math.min(.05,(now-lastT)/1000); lastT=now;
+  if(run||seen(PC)){ const dx=ph.tx-ph.x, dy=ph.ty-ph.y, d=Math.hypot(dx,dy), v=330*dt; if(d>2){ ph.x+=dx/d*Math.min(d,v); ph.y+=dy/d*Math.min(d,v); }
+    bac.forEach(b=>{ b.a+=rnd(-.15,.15); b.x+=Math.cos(b.a)*32*dt; b.y+=Math.sin(b.a)*32*dt; b.x=Math.max(16,Math.min(624,b.x)); b.y=Math.max(16,Math.min(404,b.y)); });
+    if(run){ const n=bac.length; bac=bac.filter(b=>Math.hypot(b.x-ph.x,b.y-ph.y)>ph.r+2); eat+=n-bac.length; tl-=dt; if(now>nextDiv){ nextDiv=now+6000; bac=bac.concat(bac.slice(0,50).map(b=>mkB(b.x+12,b.y+8))); }
+      phStat(); if(!bac.length) phEnd('🎉 <b>قضيتَ عليها كلّها!</b> هذا ما يحدث في معظم الإصابات الصغيرة: تنتهي قبل أن تشعر بالمرض.'); else if(tl<=0) phEnd('⏱ انتهى الوقت وبقيت <b>'+bac.length+'</b> بكتيريا تتكاثر. في الجسم تُستدعى خلايا أكولة أكثر، وإن لم تكفِ تبدأ <b>المناعة المكتسبة</b>.'); }
+    phDraw(now); } requestAnimationFrame(phLoop); }
+PC.addEventListener('pointerdown',e=>{ const r=PC.getBoundingClientRect(); ph.tx=(e.clientX-r.left)*640/r.width; ph.ty=(e.clientY-r.top)*420/r.height; if(!run) $('#phM').textContent='الخليّة تتحرّك. اضغط «ابدأ جولة» ليبدأ العدّ.'; });
+$('#phGo').onclick=()=>{ bac=Array.from({length:10},()=>mkB()); eat=0; tl=30; run=true; nextDiv=performance.now()+6000; $('#phM').textContent='انقر قرب البكتيريا لتبتلعها.'; phStat(); };
+bac=Array.from({length:10},()=>mkB()); phDraw(0); phStat(); $('#phT').textContent=30; requestAnimationFrame(phLoop);
+
+/* ---------- killer cell ---------- */
+LX.addTask(); let kDone=false, kSet=[], kMiss=0, kHit=0;
+function cellSvg(t,i){ let s='<svg viewBox="0 0 100 100">';
+  if(t==='c'){ s+='<path d="M22 30 Q34 8 54 18 Q80 8 84 36 Q98 56 80 74 Q66 96 44 84 Q14 88 16 60 Q4 44 22 30Z" fill="#f2d27a" stroke="#b98a1c" stroke-width="3"/><path d="M34 36 Q50 22 66 36 Q76 54 62 66 Q44 74 34 62 Q26 48 34 36Z" fill="#8a5a10"/>'; }
+  else { s+='<circle cx="50" cy="50" r="34" fill="#f7cfc2" stroke="#d58f7c" stroke-width="3"/><circle cx="50" cy="50" r="11" fill="#a75a48"/>'; if(t==='v') for(let a=0;a<10;a++){ const r=a*.628+i; s+='<circle cx="'+(50+Math.cos(r)*38)+'" cy="'+(50+Math.sin(r)*38)+'" r="5" fill="#d6123c"/>'; } }
+  return s+'</svg>'; }
+function kNew(){ kSet=LX.shuffle(['v','v','v','c','c','n','n','n','n','n','n','n']); kMiss=kHit=0; $('#kil').innerHTML=''; kSet.forEach((t,i)=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','خليّة '+(i+1)); b.innerHTML=cellSvg(t,i); b.onclick=()=>{ if(b.className) return; if(t==='n'){ b.className='miss'; kMiss++; } else { b.className='hit'; kHit++; } const left=5-kHit;
+    $('#kM').innerHTML=(t==='n'?'❌ هذه خليّة سليمة! ':'✅ '+(t==='v'?'خليّة مصابة بفيروس: قتلها يوقف تكاثر الفيروس داخلها. ':'خليّة سرطانية: قتلها يمنعها من الانقسام دون توقّف. '))+(left?'بقي '+left+'.':'<b>انتهيت.</b> الأخطاء: '+kMiss+'.'+(kMiss?' حين يهاجم جهاز المناعة خلايا سليمة تظهر أمراض المناعة الذاتية (انظر الجزء 2).':' دقّة كاملة!'));
+    if(!left&&!kDone){ kDone=true; if(!kMiss) LX.scored(); } }; $('#kil').appendChild(b); }); }
+kNew(); $('#kNew').onclick=()=>{ kNew(); $('#kM').textContent='عيّنة جديدة. انقر المصابة والسرطانية فقط.'; };
+
+/* ---------- WBC ---------- */
+function wbc(){ const v=+$('#wb').value; $('#wbV').textContent=v; const X=n=>30+(n/20000)*380; $('#wbc').innerHTML='<rect width="440" height="150" rx="12" fill="#fbfcfe"/><rect x="'+X(0)+'" y="62" width="'+(X(5000)-X(0))+'" height="26" fill="#f6c9a4"/><rect x="'+X(5000)+'" y="62" width="'+(X(10000)-X(5000))+'" height="26" fill="#8fd3ad"/><rect x="'+X(10000)+'" y="62" width="'+(X(20000)-X(10000))+'" height="26" fill="#f2a7a1"/>'+[0,5000,10000,15000,20000].map(n=>'<text x="'+X(n)+'" y="108" text-anchor="middle" font-size="13" fill="#3d4a66">'+n+'</text>').join('')+'<text x="'+X(2500)+'" y="134" text-anchor="middle" font-size="14" fill="#a05a14">منخفض</text><text x="'+X(7500)+'" y="134" text-anchor="middle" font-size="14" fill="#14693a">طبيعي</text><text x="'+X(15000)+'" y="134" text-anchor="middle" font-size="14" fill="#9b2c2c">مرتفع</text><path d="M'+X(v)+' 60 l-9 -17 h18 Z" fill="#14213d"/><text x="'+X(v)+'" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#14213d">'+v+'</text>';
+  $('#wbT').innerHTML=v<5000?'أقلّ من المدى الطبيعي: قد يكون الجسم أقلّ قدرة على مقاومة مسبّبات الأمراض. يحتاج الأمر إلى طبيب لمعرفة السبب.':v<=10000?'ضمن المدى الطبيعي عند الإنسان السليم.':'أعلى من المدى الطبيعي: يعني غالبًا أنّ مسبّبات أمراض تهاجم خلايا الجسم، وأنّ خلايا الدم البيضاء تقاومها. ⭐ وقد تكون هناك أسباب أخرى يحدّدها الطبيب.'; }
+$('#wb').oninput=wbc; wbc();
+LX.open('#think1',[{q:'اكتب تفسيرك.',a:'لأنّها تمنع دخول مسبّبات الأمراض عمومًا دون تخصّص (دليل المعلم).<br>⭐ فالجلد مثلًا يصدّ البكتيريا والفيروسات والفطريات بالطريقة نفسها.'}]);
+LX.open('#think2',[{q:'اكتب تفسيرك.',a:'تقاوم خلايا الدم البيضاء مسبّبات الأمراض المختلفة، وزيادة عددها عن المعدّل الطبيعي يعني أنّ هناك مسبّبات أمراض تهاجم خلايا الجسم، وتقوم خلايا الدم البيضاء بمقاومتها (دليل المعلم).'}]);
+LX.open('#chk1',[{q:'أجيب بجملة أو جملتين.',lvl:2,a:'تتمّ مقاومتها من خلال المناعة المكتسبة (دليل المعلم).'}]);
+LX.quiz('#wbcQ',[{q:'⭐ في تقرير دم: عدد الخلايا البيضاء <bdi>8000 / µL</bdi>، ونسبة الخلايا اللمفية منها <bdi>30%</bdi>. كم خليّة لمفية في كلّ ميكرولتر؟',o:['<bdi>2400</bdi>','<bdi>240</bdi>','<bdi>5600</bdi>','<bdi>8030</bdi>'],a:0,lvl:2,why:'<bdi>8000 × 0.30 = 2400</bdi>.'},
+ {q:'⭐ شخصان عدد خلاياهما البيضاء <bdi>12000</bdi>: الأوّل عنده حمّى والتهاب في الحلق، والثاني أنهى سباقًا شاقًّا قبل دقائق. ماذا تستنتج؟',o:['الرقم وحده لا يكفي للتشخيص؛ يُقرأ مع الأعراض والظروف','كلاهما مصاب بالعدوى حتمًا','الفحص خاطئ في الحالتين','المناعة معدومة عند الاثنين'],a:0,lvl:3,why:'يرتفع العدد مؤقّتًا بعد الجهد الشديد أيضًا. البيانات دليل يُفسَّر في سياقه.'}]);
+$('#kaT').innerHTML=['ماهية إفرازات الجسم','أهمّية الدموع واللعاب والمخاط وHCl','أنواع الخلايا الدفاعية','دور كلٍّ من: خلايا الدم البيضاء، والخلايا الأكولة، والخلايا القاتلة'].map(t=>'<tr><td>'+t+'</td><td><input aria-label="كنت أعتقد"></td><td><input aria-label="الآن أعرف"></td></tr>').join('');
+LX.sorter('#s1sort',{title:'<b>صنّف مكوّنات المناعة الطبيعية:</b>',bins:[{id:'b',label:'حاجز يمنع الدخول',color:'#a86f00'},{id:'s',label:'إفراز يحلّل أو يقتل',color:'#2f6fd6'},{id:'c',label:'خليّة تهاجم ما دخل',color:'#0b7f72'}],items:[{t:'خلايا الجلد الميتة',bin:'b'},{t:'الدموع',bin:'s'},{t:'اللعاب',bin:'s'},{t:'حمض <bdi>HCl</bdi>',bin:'s'},{t:'الخليّة الأكولة',bin:'c'},{t:'الخليّة القاتلة',bin:'c'}],why:'أمّا المخاط فيمنع الالتصاق بالخلايا، والعرق يكوّن بيئة حمضية على سطح الجلد؛ فكلّ منهما يجمع بين الإفراز والحماية.'});
+
+/* ---------- PART 2: receptor match ---------- */
+let mp=0, ml=1; const mOk=new Set(); LX.addTask(); let mDone=false;
+function knob(k,x,y,col,hole){ /* شكل بارز (على المسبّب) أو تجويف مطابق (على الخليّة) */ const c=hole?'#eef4ff':col, st=hole?'#2f6fd6':'none', w=hole?2:0;
+  if(k===0) return '<path d="M'+x+' '+(y-14)+' L'+(x+24)+' '+y+' L'+x+' '+(y+14)+' Z" fill="'+c+'" stroke="'+st+'" stroke-width="'+w+'"/>';
+  if(k===1) return '<rect x="'+x+'" y="'+(y-12)+'" width="22" height="24" fill="'+c+'" stroke="'+st+'" stroke-width="'+w+'"/>';
+  return '<path d="M'+x+' '+(y-14)+' A22 14 0 0 1 '+x+' '+(y+14)+' Z" fill="'+c+'" stroke="'+st+'" stroke-width="'+w+'"/>'; }
+function match(){ const ok=mp===ml, col=['#d6453d','#e8a317','#7a4fd6'][mp], dx=ok?0:-46; let s='<rect width="440" height="230" rx="12" fill="#fbfcfe"/>';
+  s+='<rect x="238" y="42" width="150" height="140" rx="46" fill="#cfe0fb" stroke="#2f6fd6" stroke-width="3"/><circle cx="326" cy="112" r="34" fill="#2f6fd6" opacity=".55"/>';
+  [82,112,142].forEach(y=>s+=knob(ml,239,y,'',true));
+  s+='<g transform="translate('+dx+' 0)"><rect x="110" y="62" width="129" height="100" rx="30" fill="'+col+'" opacity=".35"/><rect x="110" y="62" width="129" height="100" rx="30" fill="none" stroke="'+col+'" stroke-width="3"/>'; [82,112,142].forEach(y=>s+=knob(mp,239,y,col,false)); s+='</g>';
+  s+='<text x="'+(172+dx)+'" y="210" text-anchor="middle" font-size="16" fill="#14213d">مسبّب المرض</text><text x="314" y="210" text-anchor="middle" font-size="16" fill="#14213d">خليّة لمفية</text><text x="220" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="'+(ok?'#1f9d55':'#d64545')+'">'+(ok?'تطابق ✓':'لا تطابق ✗')+'</text>'; $('#mat').innerHTML=s;
+  if(ok){ mOk.add(mp); if(mOk.size===3&&!mDone){ mDone=true; LX.scored(); } }
+  $('#maT').innerHTML=ok?'<b>تطابق!</b> تنشط هذه الخليّة اللمفية وتنقسم إلى نسخ كثيرة تقاوم هذا المسبّب تحديدًا. وجدتَ '+mOk.size+' من 3.'+(mOk.size===3?' <b>أحسنت: لكلّ مسبّب خليّة، وهذا معنى «مناعة متخصّصة».</b>':''):'المستقبل لا يناسب شكل الجزء الموجود على المسبّب، فلا تنشط هذه الخليّة. جرّب خليّة أخرى.'; }
+chips('#maP',v=>{ mp=+v; match(); }); chips('#maL',v=>{ ml=+v; match(); }); match();
+LX.quiz('#acqQ',[{q:'ما الذي يميّز المناعة المكتسبة من الطبيعية؟',o:['متخصّصة لمسبّب معيّن، وتحتاج إلى وقت أطول','أسرع، وتقاوم أيّ مسبّب','تعتمد على الجلد والمخاط','تعمل قبل أن يدخل المسبّب الجسم'],a:0,lvl:1,why:'المقاومة الناتجة من المكتسبة موجّهة لمسبّب مرض معيّن، غير أنّها تحتاج إلى وقت أطول.'},
+ {q:'أُصيب طالب بالحصبة وشُفي، ثم أُصيب بالإنفلونزا. لماذا لم تحمه مناعته ضدّ الحصبة؟',o:['لأنّ خلاياه اللمفية المستجيبة للحصبة لا تتعرّف فيروس الإنفلونزا','لأنّ مناعته الطبيعية توقّفت','لأنّ الحصبة أضعفت جلده','لأنّ الإنفلونزا بكتيريا'],a:0,lvl:3,why:'التخصّص نقطة قوّة، لكنّه يعني أنّ كلّ مسبّب جديد يحتاج إلى استجابة جديدة.'}]);
+LX.open('#disc1',[{q:'فكّر في ما رأيته في المختبر 8، ثم اكتب تفسيرك.',a:'ستتنوّع الإجابات (دليل المعلم).<br>⭐ من الإجابات المقبولة: الخلايا اللمفية التي تناسب المسبّب قليلة جدًّا في البداية؛ فيجب أن يلتقي المسبّب بالخليّة المناسبة، ثم تنشط وتنقسم مرّات كثيرة، ثم تنتج ما يقاومه. وهذا يستغرق أيّامًا، أمّا الحواجز والخلايا الأكولة فجاهزة دائمًا.'}]);
+
+/* ---------- organs map ---------- */
+const ORG={ton:{n:'اللوزتان',p:[1,60,227,83],d:'نسيج لمفي في مؤخّرة الفم. ⭐ تلتقطان المسبّبات الداخلة مع الهواء والطعام.'},
+ nod:{n:'العقد اللمفية',p:[-1,112,207,106],d:'عقد صغيرة منتشرة في الجسم، وتكثر في الرقبة والإبط وأعلى الفخذ. ⭐ تمرّ عبرها السوائل فتُحتجز المسبّبات وتنشط الخلايا اللمفية؛ لذا قد تتورّم عقد الرقبة عند التهاب الحلق.'},
+ spl:{n:'الطحال',p:[1,206,262,220],d:'عضو يقع في الجهة اليسرى من الجسم خلف المعدة. ⭐ يصفّي الدم من المسبّبات ومن خلايا الدم الحمراء الهرمة.'},
+ lym:{n:'النسيج اللمفي',p:[1,274,246,272],d:'نسيج مناعي منتشر، منه ما يوجد في جدار الأمعاء. ⭐ يراقب ما يدخل مع الغذاء.'},
+ app:{n:'الزائدة الدودية',p:[-1,288,198,298],d:'تركيب صغير يتّصل ببداية الأمعاء الغليظة في الجهة اليمنى السفلى من البطن. ⭐ تحوي نسيجًا لمفيًّا، ويستطيع الإنسان العيش من دونها.'},
+ mar:{n:'نخاع العظم',p:[-1,392,190,382],d:'نسيج داخل العظام يُنتج خلايا الدم البيضاء، ومنها الخلايا اللمفية، شأنها شأن خلايا الدم الحمراء.'}};
+mapUI('#org','#orgP','#orgT',ORG,cur=>{ const o=(k,a,b)=>cur===k?a:b; const n=o('nod','#1f8f3a','#8fc79a');
+  let s='<path d="M211 76 Q220 71 229 76 Q231 90 220 91 Q209 90 211 76Z" fill="#b8433c"/><ellipse cx="213.500" cy="83" rx="3.200" ry="4.500" fill="'+o('ton','#ffd400','#f2a7a1')+'"/><ellipse cx="226.500" cy="83" rx="3.200" ry="4.500" fill="'+o('ton','#ffd400','#f2a7a1')+'"/><circle cx="210" cy="54" r="3" fill="#14213d"/><circle cx="230" cy="54" r="3" fill="#14213d"/>';
+  s+='<g fill="#f2d5cf">'+LUNGS+'</g><path d="M182 212 C196 200 224 202 232 210 C226 224 204 232 184 238 C178 230 178 220 182 212Z" fill="#dcb8ae"/><path d="'+STOM+'" fill="#eed9b8"/>';
+  s+='<ellipse cx="258" cy="221" rx="7" ry="12" transform="rotate(-20 258 221)" fill="'+o('spl','#8e1f3f','#c98a9c')+'"/>';
+  s+='<path d="M196 296 V262 Q196 252 206 252 H236 Q246 252 246 262 V296 Q246 304 236 306 L224 308" fill="none" stroke="#e7b3a5" stroke-width="10" stroke-linejoin="round"/><path d="M208 266 H234 Q238 271 234 276 H208 Q204 281 208 286 H234 Q237 291 232 295 H212" fill="none" stroke="#eccb86" stroke-width="7" stroke-linecap="round"/>';
+  s+='<g fill="'+o('lym','#d6123c','#c79a3e')+'">'+[[214,266],[228,276],[212,286],[228,295],[246,272],[246,288]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+o('lym',3.4,2)+'"/>').join('')+'</g>';
+  s+='<path d="M197 299 Q190 304 195 311" fill="none" stroke="'+o('app','#d6123c','#d98b78')+'" stroke-width="'+o('app',6,4.5)+'" stroke-linecap="round"/>';
+  const bone=(x,m)=>'<g transform="translate('+x+' 0) scale('+m+' 1)"><path d="M-4 336 L-4 436 Q-10 440 -8 447 Q0 452 8 447 Q10 440 4 436 L4 336 Q10 330 9 324 Q3 318 -3 325 Q-9 323 -8 331 Z" fill="#fbf4e2" stroke="#cdbb93" stroke-width="1.5"/><path d="M0 334 V438" stroke="'+o('mar','#d6123c','#e3a39b')+'" stroke-width="3.500" stroke-linecap="round"/></g>';
+  s+=bone(190,1)+bone(250,-1);
+  s+='<g fill="'+n+'">'+[[207,106],[233,106],[209,114],[231,114],[176,160],[180,168],[264,160],[260,168],[199,322],[204,328],[241,322],[236,328]].map(p=>'<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="'+o('nod',4,3)+'" ry="'+o('nod',3,2.2)+'"/>').join('')+'</g>'; return s; });
+LX.quiz('#orgQ',[{q:'أيّ مجموعة كلّها أجزاء تؤدّي دورًا في المناعة وفق الشكل 17؟',o:['اللوزتان، الطحال، نخاع العظم','الكبد، القلب، الطحال','المعدة، المثانة، اللوزتان','الدماغ، نخاع العظم، البنكرياس'],a:0,lvl:1,why:'الأجزاء هي: اللوزتان، نخاع العظم، العقد اللمفية، الطحال، النسيج اللمفي، الزائدة الدودية.'},
+ {q:'يُدمَّر نخاع العظم أحيانًا في علاج بعض أنواع السرطان. أيّ أثرين تتوقّعهما قبل زراعة نخاع جديد؟',o:['ضعف المناعة ونقص خلايا الدم الحمراء','زيادة المناعة وزيادة خلايا الدم الحمراء','ضعف المناعة فقط، فخلايا الدم الحمراء تُنتَج في الطحال','لا أثر، فالعقد اللمفية تصنع كلّ خلايا الدم'],a:0,lvl:3,why:'النخاع يُنتج خلايا الدم البيضاء والحمراء معًا؛ فيُعزل المريض لحمايته من العدوى وقد يحتاج إلى نقل دم.'}]);
+LX.open('#chk2',[{q:'أجيب بجملة.',lvl:1,a:'ينتج خلايا الدم البيضاء (دليل المعلم).'}]);
+
+/* ---------- response graph ---------- */
+let rs='first'; const RX=d=>50+d*23.3, RY=v=>232-v*180;
+const FS=()=>innerWidth<640?19:14;
+const RM={first:{P:d=>Math.exp(-Math.pow((d-7)/3,2)/2),A:d=>.72/(1+Math.exp(-(d-10)*.8)),t:'لا توجد ذاكرة لهذا المسبّب. يتكاثر أيّامًا قبل أن ترتفع الأجسام المضادّة، فتظهر الأعراض ثم يتغلّب عليه الجسم.'},
+ second:{P:d=>.24*Math.exp(-Math.pow((d-2)/1.3,2)/2),A:d=>.12+.85/(1+Math.exp(-(d-3)*1.5)),t:'خلايا الذاكرة جاهزة: ترتفع الأجسام المضادّة أسرع وأعلى، فيُقضى على المسبّب قبل ظهور الأعراض غالبًا.'},
+ vac:{P:d=>.27*Math.exp(-Math.pow((d-2.2)/1.4,2)/2),A:d=>.1+.8/(1+Math.exp(-(d-3.4)*1.4)),t:'المطعوم صنع خلايا ذاكرة دون مرض، فجاءت الاستجابة شبيهة باللقاء الثاني.'}};
+RM.other={P:RM.first.P,A:RM.first.A,t:'المطعوم متخصّص: لا يحمي إلّا من المسبّب الذي صُنع ضدّه. لذا يشبه المنحنى أوّل لقاء تمامًا.'}; const TH=.38;
+function resp(){ const d=+$('#reR').value, m=RM[rs]; $('#reD').textContent=d; const ln=f=>{ let p=''; for(let x=0;x<=d+.001;x+=.25) p+=(p?'L':'M')+RX(x).toFixed(1)+' '+RY(f(x)).toFixed(1); return p; };
+  let s='<rect width="560" height="290" rx="12" fill="#fff"/><rect x="50" y="40" width="490" height="'+(RY(TH)-40)+'" fill="#fdeaea"/><path d="M50 36 V232 H544" stroke="#6b7690" stroke-width="2" fill="none"/><path d="M50 '+RY(TH)+' H540" stroke="#d64545" stroke-dasharray="6 5"/><text x="536" y="62" text-anchor="end" font-size="'+FS()+'" fill="#9b2c2c">منطقة ظهور الأعراض</text>';
+  for(let i=0;i<=21;i+=3) s+='<text x="'+RX(i)+'" y="252" text-anchor="middle" font-size="'+FS()+'" fill="#3d4a66">'+i+'</text>'; s+='<text x="296" y="280" text-anchor="middle" font-size="'+FS()+'" fill="#3d4a66">الزمن (يوم)</text><text x="54" y="26" font-size="'+FS()+'" fill="#3d4a66">الكمّية</text>';
+  s+='<path d="'+ln(m.P)+'" fill="none" stroke="#d6453d" stroke-width="4" stroke-linecap="round"/><path d="'+ln(m.A)+'" fill="none" stroke="#2f6fd6" stroke-width="4" stroke-linecap="round"/><circle cx="'+RX(d)+'" cy="'+RY(m.P(d))+'" r="6" fill="#d6453d"/><circle cx="'+RX(d)+'" cy="'+RY(m.A(d))+'" r="6" fill="#2f6fd6"/>';
+  s+='<rect x="250" y="12" width="14" height="14" rx="3" fill="#d6453d"/><text x="270" y="24" font-size="'+FS()+'" fill="#14213d">مسبّب المرض</text><rect x="390" y="12" width="14" height="14" rx="3" fill="#2f6fd6"/><text x="410" y="24" font-size="'+FS()+'" fill="#14213d">الأجسام المضادّة</text>'; $('#res').innerHTML=s;
+  let n=0; for(let x=0;x<=d;x+=.5) if(m.P(x)>TH) n+=.5; $('#reS').innerHTML=n?'<bdi>'+n+'</bdi> يومًا تقريبًا':'لا أعراض حتى الآن'; $('#reT').textContent=m.t; }
+let rT=0; $('#reR').oninput=()=>{ clearInterval(rT); resp(); };
+function rPlay(){ clearInterval(rT); $('#reR').value=0; resp(); rT=setInterval(()=>{ const r=$('#reR'); r.value=+r.value+.5; resp(); if(+r.value>=21) clearInterval(rT); },90); }
+$('#reGo').onclick=rPlay; chips('#reP',v=>{ rs=v; rPlay(); }); resp();
+LX.quiz('#resQ',[{q:'ما دور المطعوم في الجسم؟',o:['يدرّب المناعة المكتسبة فتتكوّن خلايا ذاكرة قبل التعرّض للمرض','يقتل كلّ الفيروسات في الجسم فورًا','يقوّي الجلد فلا يدخل شيء','يحلّ محلّ خلايا الدم البيضاء'],a:0,lvl:2,why:'المطعوم لا يقاوم المرض بنفسه؛ بل يجعل الاستجابة عند اللقاء الحقيقي أسرع وأقوى.'},
+ {q:'قارن بين منحنيَي «لقاء ثانٍ» و«مطعَّم ضدّ مرض آخر». أيّ خاصّيتين للمناعة المكتسبة يثبتهما الفرق؟',o:['الذاكرة والتخصّص','السرعة وعدم التخصّص','الحموضة والالتصاق','الابتلاع والتحليل'],a:0,lvl:3,why:'التحسّن عند اللقاء الثاني دليل على الذاكرة، وعدم التحسّن مع مرض آخر دليل على التخصّص.'}]);
+
+/* ---------- stress ---------- */
+$('#strs').innerHTML='<rect width="440" height="150" rx="10" fill="#fffdf6"/><text x="432" y="34" text-anchor="end" font-size="15" fill="#14213d">ضغط نفسي أقلّ</text><rect x="20" y="42" width="'+(27*5.4)+'" height="22" rx="5" fill="#0e9f8e"/><text x="'+(28+27*5.4)+'" y="59" font-size="16" font-weight="700" fill="#0b7f72">27%</text><text x="432" y="98" text-anchor="end" font-size="15" fill="#14213d">ضغط نفسي أعلى</text><rect x="20" y="106" width="'+(47*5.4)+'" height="22" rx="5" fill="#d6453d"/><text x="'+(28+47*5.4)+'" y="123" font-size="16" font-weight="700" fill="#9b2c2c">47%</text>';
+LX.quiz('#strQ',[{q:'لماذا عُرّض جميع المتطوّعين للفيروس بالطريقة نفسها في ظروف مضبوطة؟',o:['ليكون الفرق في الإصابة مرتبطًا بالضغط النفسي لا بفرق التعرّض','ليمرض الجميع','لتقليل عدد المتطوّعين','لأنّ الزكام غير معدٍ'],a:0,lvl:3,why:'هذا ضبط للمتغيّرات. ومع ذلك فالضغط النفسي هنا قيس ولم يُتحكَّم فيه؛ فالدراسة تُظهر ارتباطًا قويًّا.'}]);
+const DIS={weak:['<b>المثال:</b> نقص المناعة، وقد يولد به الإنسان أو ينتج من عدوى أو علاج.<br><b>في الفرد:</b> إصابات متكرّرة وشديدة بأمراض يتغلّب عليها غيره بسهولة.','<b>في المجتمع:</b> يحتاج المصاب إلى أن يحميه من حوله بالنظافة والتطعيم، وتزداد كلفة العلاج والغياب عن الدراسة والعمل.'],
+ allergy:['<b>المثال:</b> الحساسية، وفيها يهاجم الجسم موادّ غير ضارّة كحبوب اللقاح أو بعض الأطعمة.<br><b>في الفرد:</b> عطاس وحكّة، وقد تصل إلى ضيق خطير في التنفّس.','<b>في المجتمع:</b> تكتب المدارس والمصانع مكوّنات الأطعمة، ويُدرَّب الناس على إسعاف نوبة الحساسية الشديدة.'],
+ auto:['<b>المثال:</b> أمراض المناعة الذاتية، مثل السكّري من النوع الأوّل والتصلّب المتعدّد.<br><b>في الفرد:</b> يهاجم جهاز المناعة خلايا الجسم نفسه فتتلف أنسجته، وهذا ما ذكرته تجارب الفئران في «الربط بالصحّة».','<b>في المجتمع:</b> أمراض مزمنة تحتاج إلى علاج ومتابعة طويلة، وإلى دعم المصابين في المدرسة والعمل.']};
+function dis(v){ $('#disA').innerHTML=DIS[v][0]; $('#disB').innerHTML=DIS[v][1]; } chips('#disP',dis); dis('weak');
+LX.sorter('#disQ',{title:'<b>صنّف الحالات بحسب نوع الاختلال:</b>',bins:[{id:'w',label:'⬇ ضعيف',color:'#a86f00'},{id:'g',label:'⬆ مبالغ فيه',color:'#2f6fd6'},{id:'t',label:'🎯 يخطئ الهدف',color:'#d6453d'}],items:[{t:'التهابات رئوية متكرّرة عند طفل لا يُنتج خلايا لمفية',bin:'w'},{t:'عطاس شديد عند استنشاق حبوب اللقاح',bin:'g'},{t:'تدمير خلايا البنكرياس المنتجة للإنسولين',bin:'t'},{t:'تورّم بعد تناول الفول السوداني',bin:'g'},{t:'إتلاف الغلاف الدهني للأعصاب',bin:'t'}],why:'تذكّر الميلين من الدرس الأوّل: إتلافه يحدث في التصلّب المتعدّد.'});
+
+/* ---------- herd ---------- */
+const N=12; let hT=0, runs=[]; const pp=$('#ppl'); pp.innerHTML='<i></i>'.repeat(N*N); let st=[];
+function hFill(){ clearInterval(hT); const k=Math.round(N*N*$('#hv').value/100); st=LX.shuffle(Array.from({length:N*N},(_,i)=>i<k?'v':'')); hPaint(); $('#hvV').textContent=$('#hv').value+'%'; $('#hR').textContent='—'; }
+function hPaint(){ [...pp.children].forEach((e,i)=>e.className=st[i]); }
+function hEnd(p){ clearInterval(hT); const x=st.filter(c=>c==='x').length-1, sus=st.filter(c=>c==='').length+x, pc=sus?Math.round(x/sus*100):0; $('#hR').innerHTML='<bdi>'+pc+'%</bdi>'; runs=runs.filter(r=>r[0]!==p); runs.push([p,x,pc]); runs.sort((a,b)=>a[0]-b[0]); $('#hT').innerHTML=runs.map(r=>'<tr><td><bdi>'+r[0]+'%</bdi></td><td>'+r[1]+'</td><td><bdi>'+r[2]+'%</bdi></td></tr>').join(''); }
+$('#hv').oninput=hFill;
+$('#hGo').onclick=()=>{ hFill(); const p=+$('#hv').value; const free=st.map((c,i)=>c===''?i:-1).filter(i=>i>=0); const mid=free.sort((a,b)=>Math.hypot(a%N-5.5,Math.floor(a/N)-5.5)-Math.hypot(b%N-5.5,Math.floor(b/N)-5.5))[0]; st[mid]='s'; hPaint();
+  hT=setInterval(()=>{ const nx=st.slice(); let act=0; st.forEach((c,i)=>{ if(c!=='s') return; act++; const x=i%N, y=Math.floor(i/N); for(let a=-1;a<2;a++) for(let b=-1;b<2;b++){ const X=x+a, Y=y+b; if((a||b)&&X>=0&&Y>=0&&X<N&&Y<N&&nx[Y*N+X]===''&&Math.random()<.5) nx[Y*N+X]='s'; } nx[i]='x'; }); if(!act) return hEnd(p); st=nx; hPaint(); },260); };
+hFill();
+LX.quiz('#herdQ',[{q:'عند نسبة حماية عالية، نجا كثير من <b>غير المحميّين</b>. لماذا؟',o:['لأنّ المصاب نادرًا ما يجاور شخصًا غير محميّ، فتنقطع سلسلة العدوى','لأنّ المطعوم انتقل إليهم بالهواء','لأنّ الفيروس تحوّل إلى بكتيريا','لأنّ مناعتهم الطبيعية زادت'],a:0,lvl:3,why:'هذه «مناعة المجتمع»: من يتطعّم يحمي نفسه ويحمي من لا يستطيع التطعيم. لكنّها لا تحمي حماية كاملة، فالنتيجة تختلف من محاولة إلى أخرى.'},
+ {q:'كرّر التجربة عند <bdi>60%</bdi> مرّتين. لماذا قد تختلف النتيجة؟',o:['لأنّ توزيع المحميّين وانتقال العدوى فيهما عشوائية؛ لذا نكرّر ونحسب المتوسّط','لأنّ النموذج معطّل','لأنّ عدد الناس يتغيّر','لأنّ التطعيم يزول'],a:0,lvl:3,why:'التكرار أساس الثقة بالنتائج في العلوم.'}]);
+
+/* ---------- worksheet ---------- */
+LX.addTask(); const WS=[['الخلايا الأكولة','تهاجم مسبّبات الأمراض فتبتلعها وتقضي عليها',1],['الدموع واللعاب','تحلّل البكتيريا المسبّبة للمرض فتؤدّي إلى موتها',0],['الخلايا الميتة من الجلد','تشكّل حاجزًا يمنع دخول مسبّبات الأمراض',1],['HCl','يسهم في قتل مسبّبات المرض التي تدخل مع الأطعمة وتحليلها',0],['المخاط','يمنع أنواعًا من مسبّبات المرض من الالتصاق بالخلايا',1],['العرق المفرَز من الجلد','يسهم في تكوين بيئة حمضية (تقريبًا) تقضي على مسبّبات الأمراض',0],['الخلايا القاتلة','تمييز الخلايا السرطانية والخلايا المصابة بالفيروسات وقتلها',1]];
+const sel=(i,l)=>'<select class="pick" data-i="'+i+'" aria-label="اختر"><option value="">اختر...</option>'+LX.shuffle(l).map(t=>'<option>'+t+'</option>').join('')+'</select>';
+const c0=WS.filter(w=>!w[2]).map(w=>w[0]), c1=WS.filter(w=>w[2]).map(w=>w[1]);
+$('#wsT tbody').innerHTML=WS.map((w,i)=>'<tr><td>'+(w[2]?w[0]:sel(i,c0))+'</td><td>'+(w[2]?sel(i,c1):w[1])+'</td></tr>').join(''); let wF=true;
+$('#wsC').onclick=()=>{ let bad=0, em=0; $$('#wsT select').forEach(s=>{ const w=WS[+s.dataset.i], ok=s.value===w[w[2]?1:0]; if(!s.value) em++; s.classList.toggle('ok',ok); s.classList.toggle('no',!!s.value&&!ok); if(!ok) bad++; }); if(em){ LX.toast('بقي '+em+' خانات فارغة'); return; } const f=$('#wsF'); f.className='fb show '+(bad?'no':'ok'); f.innerHTML=bad?'<b>'+bad+' إجابات تحتاج إلى مراجعة</b> (باللون الأحمر).':'<b>ممتاز! الجدول كلّه صحيح</b> وفق إجابات دليل المعلم.'; if(!bad&&wF) LX.scored(); wF=false; };
+
+/* ---------- review ---------- */
+LX.open('#r1',[{q:'1. <b>الفكرة الرئيسة:</b> أُبيّن كيف يُحافظ جهاز المناعة على صحّة الجسم، وحمايته من مُسبّبات الأمراض.',lvl:2,a:'من خلال منع دخول هذه المسبّبات من بكتيريا وفيروسات وغيرها، ومقاومتها، والقضاء عليها والتخلّص منها قبل حدوث المرض من خلال أنواع المناعة الطبيعية والمكتسبة (دليل المعلم).'},
+ {q:'2. <b>أقارن</b> بين المناعة الطبيعية والمناعة المكتسبة من حيث التخصّصية.',lvl:1,a:'المناعة الطبيعية غير متخصّصة، بينما المناعة المكتسبة متخصّصة (دليل المعلم).'},
+ {q:'3. <b>أتوقّع:</b> إذا لم تفرز معدة الإنسان حمض الهيدروكلوريك، فما المشكلات الصحّية التي سيواجهها؟',lvl:3,a:'يسهم حمض الهيدروكلوريك في المعدة في قتل مسبّبات الأمراض التي تدخل مع الأطعمة وتحليلها، وفي حال عدم إفرازه، فإنّ مسبّبات المرض التي تدخل المعدة ستؤدّي إلى إصابة الإنسان بالأمراض التي تسبّبها الفيروسات والبكتيريا وغيرها (دليل المعلم).<br>⭐ ويتأثّر الهضم أيضًا، فالحمض يساعد على هضم البروتينات.'},
+ {q:'4. <b>أستنتج:</b> لماذا يحتاج الجسم إلى مناعة طبيعية ومناعة مكتسبة؟',lvl:3,a:'لحماية نفسه من مسبّبات الأمراض بطرائق متنوّعة، فيقاومها ويقضي عليها ويمنع تكاثرها، ويحلّلها (دليل المعلم).<br>⭐ الطبيعية سريعة لكنّها عامّة، والمكتسبة أبطأ لكنّها موجّهة ولها ذاكرة؛ فكلّ منهما يعوّض نقص الأخرى.'},
+ {q:'5. <b>أتواصل:</b> أتحدّث عن دور كلٍّ ممّا يأتي في مقاومة مسبّبات الأمراض: «المخاط، الخلايا الأكولة، العرق».',lvl:2,a:'<b>المخاط:</b> يمنع أنواعًا من مسبّبات الأمراض من الالتصاق بالخلايا. <b>الخلايا الأكولة:</b> تهاجم مسبّبات المرض وتبتلعها وتقضي عليها. <b>العرق:</b> تكوين بيئة حمضية تقضي على مسبّبات المرض (دليل المعلم).'},
+ {q:'6. <b>التفكير الناقد:</b> كيف يمكن لخليّة بكتيرية أن تخترق خطوط الدفاع في المناعة الطبيعية، وما الخصائص التي تحتاج إليها لذلك؟',lvl:3,a:'من خلال وجود خصائص معيّنة لديها مثل مقاومة الحامضية، فتستطيع البقاء حيّة على الجلد نتيجة وجود العرق، وإذا كانت مقاومتها لها شديدة، فيمكنها البقاء حيّة في المعدة، فضلًا عن أنّ بعض أنواع البكتيريا تفرز سمومًا تدمّر الخلايا المختلفة (دليل المعلم).<br>⭐ مثال حقيقي: بكتيريا <span class="en">Helicobacter pylori</span> تعيش في المعدة لأنّها تنتج مادّة قاعدية تعادل الحمض حولها، وقد تسبّب قرحة المعدة.'}]);
+LX.quiz('#r2',[{q:'جُرح إصبعك واحمرّ موضعه بعد ساعات قليلة. أيّ مكوّن يعمل الآن أوّلًا؟',o:['الخلايا الأكولة','خلايا لمفية متخصّصة جديدة','حمض المعدة','الدموع'],a:0,lvl:2,why:'الخلايا الأكولة من المناعة الطبيعية وتستجيب خلال ساعات، أمّا المكتسبة فتحتاج إلى أيّام عند أوّل لقاء.'},
+ {q:'أيّ ترتيب يصف ما يواجهه مسبّب مرض جديد دخل من جرح؟',o:['تجاوز الجلد ← خلايا أكولة ← خلايا لمفية متخصّصة','خلايا لمفية ← الجلد ← خلايا أكولة','خلايا أكولة ← الدموع ← الجلد','حمض المعدة ← العرق ← نخاع العظم'],a:0,lvl:2,why:'الحاجز أوّلًا، ثم الخلايا الدفاعية غير المتخصّصة، ثم المناعة المكتسبة.'},
+ {q:'مريض عدد خلاياه البيضاء <bdi>7000</bdi> (طبيعي)، لكنّه يُصاب بالأمراض نفسها مرّة بعد مرّة كأنّه يلقاها أوّل مرّة. أيّ وظيفة على الأرجح مختلّة؟',o:['ذاكرة الخلايا اللمفية','حاجز الجلد','إفراز الدموع','عدد خلايا الدم البيضاء'],a:0,lvl:3,why:'العدد طبيعي، لكنّ غياب التحسّن عند اللقاء الثاني يشير إلى خلل في الذاكرة. العدد لا يخبرنا وحده عن جودة العمل.'}]);
+LX.init();
+</script>
+</body>
+</html>
