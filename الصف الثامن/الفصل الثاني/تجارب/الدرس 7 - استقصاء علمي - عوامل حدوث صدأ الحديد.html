@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استقصاء علمي: عوامل حدوث صدأ الحديد | علوم الثامن ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
+
+/* أزرار الانتقال بين الدروس: التالي أخضر، السابق رمادي مزرق */
+.nextnav a.next{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.nextnav a.next small{color:#e3f6eb}
+.nextnav a.prev{background:#5f7d95;border-color:#5f7d95;color:#fff}
+.nextnav a.prev small{color:#e6edf3}
+.nextnav a.next:hover{background:#178246}.nextnav a.prev:hover{background:#4e6a80}
+
+/* 🏆 تحدّي النخبة */
+.ech{margin:26px 0 18px;border-radius:18px;padding:18px 18px 16px;background:linear-gradient(160deg,#fff7dc 0%,#ffeebe 55%,#ffe39a 100%);border:2px solid #d4a017;box-shadow:0 8px 26px rgba(168,111,0,.18)}
+.ech-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ech-h .cup{font-size:34px;line-height:1}
+.ech-h b{display:block;font-size:21px;color:#7a5200}
+.ech-h small{display:block;color:#7a6331;font-size:14px;line-height:1.6}
+.ech-q{background:#fffdf6;border:1px solid #edd690;border-radius:12px;padding:10px 14px}
+.ech-q p{margin:6px 0}.ech-q .qp b{color:#a86f00}
+.ech-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ech-f label{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:#5c4a1e;gap:4px}
+.ech-f .full{grid-column:1/-1}
+.ech-f input,.ech-f select,.ech-f textarea{font:inherit;font-weight:400;border:1.5px solid #e0c56e;border-radius:10px;padding:8px 10px;background:#fff;width:100%}
+.ech-f textarea{min-height:150px;resize:vertical}
+.ech-f input:focus,.ech-f select:focus,.ech-f textarea:focus{outline:none;border-color:#b8860b;box-shadow:0 0 0 3px rgba(212,160,23,.25)}
+.ech{position:relative}.ech-f .hp{position:absolute;top:0;right:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.ech-send{background:#b8860b}.ech-send:hover{background:#946b06}
+.ech-msg{margin-top:10px;font-size:15px}
+.ech-msg.ok{background:var(--ok-soft);color:#14663a;border-radius:10px;padding:8px 12px}
+.ech-msg.no{background:var(--bad-soft);color:#9c2f2f;border-radius:10px;padding:8px 12px}
+.ech-ok{background:#fff;border:2px solid #b8860b;border-radius:12px;padding:10px 14px}.ech-ok .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ech-note{font-size:13px;color:#7a6331;margin-top:8px}
+@media (max-width:560px){.ech-f{grid-template-columns:1fr}.ech-h b{font-size:19px}}
+@media print{.ech-f,.ech-send,.ech-msg{display:none!important}}
+/*CSS*/
+.lab2,.labgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+.lab2>*,.labgrid>*{min-width:0}
+@media (max-width:760px){.lab2,.labgrid{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mini{font-size:13px;color:var(--muted)}
+.lab{margin:10px 0}
+canvas.cv{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+.hot{cursor:pointer}
+.figq{max-width:460px;margin:8px auto}
+.fml{font-size:26px;font-weight:800;color:var(--navy)}
+.stp{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:4px 8px;background:#fff;margin:4px 0}
+.stp button{appearance:none;border:0;border-radius:9px;background:#e8f7f5;color:var(--teal2);font-weight:800;font-size:20px;width:42px;height:38px;cursor:pointer;touch-action:manipulation}
+.stp b{min-width:64px;text-align:center}
+.pt{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;direction:ltr;max-width:460px}
+.pt button{appearance:none;border:1.5px solid var(--line);border-radius:8px;background:#fff;min-height:44px;font-weight:700;cursor:pointer;padding:0;touch-action:manipulation;color:var(--ink)}
+.pt button.m{background:#eaf2fe}.pt button.n{background:#fff6da}.pt button.g{background:#f0eaf8}.pt button.s{background:#e6f5ec}
+.pt button.on{outline:3px solid var(--teal);outline-offset:-1px}
+.stepbox{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fff}
+.stepbox p{margin:0 0 6px;font-size:15.5px;line-height:1.7}
+.stepbox.cur{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.15)}
+.stepbox.done{border-color:var(--ok);background:var(--ok-soft)}
+.icard{appearance:none;border:2px solid #9db7dd;background:#eaf2fe;border-radius:10px;padding:8px 12px;font-weight:700;font-size:18px;cursor:pointer;touch-action:manipulation;color:var(--ink);min-width:58px}
+.icard.neg{border-color:#e2c25c;background:#fff6da}
+.icard.sel{box-shadow:0 0 0 3px rgba(14,159,142,.45);border-color:var(--teal)}
+@media (max-width:560px){#w1T select{font-size:12.5px;padding:3px 0;max-width:74px}#w1T td:first-child select{max-width:104px}table.data th,table.data td{font-size:13.5px;padding:5px 3px}}
+.ce{font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:normal;font-size:1.06em}
+.ce>span{white-space:nowrap}.ce i{font-style:normal;color:#1479c9}.ce sub{font-size:.68em;color:#5b6785;font-weight:400}.ce .ar{padding:0 3px}
+.eqb{display:block;text-align:center;direction:ltr;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;font-size:19px}
+.weq{text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;font-weight:700}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;direction:ltr;justify-content:center;margin:6px 0;font-size:15px}.lg span{display:inline-flex;align-items:center;gap:5px}.lg i{width:15px;height:15px;border-radius:50%;display:inline-block}
+.bq{display:flex;flex-wrap:wrap;gap:8px 8px;align-items:center;direction:ltr;justify-content:center;font-size:18px}.bq .t{display:inline-flex;align-items:center;gap:4px}
+.cof{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;justify-content:center;align-items:center}.cof .stp b{min-width:58px;font-size:17px}
+.sgn{font-size:22px;font-weight:800}
+.ptb{border-collapse:collapse;direction:ltr;margin:8px auto}.ptb td,.ptb th{border:1px solid #9fb0c6;width:46px;height:38px;text-align:center;font-weight:700;font-size:14px;padding:0}.ptb th{background:#fff}.ptb .m{background:#cfeafb}.ptb .n{background:#fff27a}.ptb .s{background:#cbe59a}.ptb .x{border:0;background:none;width:18px}
+@media (max-width:560px){.ptb td,.ptb th{width:33px;height:34px;font-size:12px}.ptb .x{width:6px}.eqb{font-size:17px}.cof .stp button{width:38px}.cof .stp b{min-width:50px}}
+@media (max-width:560px){#ob select,#cp select{appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;font-size:12.5px;padding:7px 0;width:100%;max-width:84px;min-width:0}#ob td,#ob th,#cp td,#cp th{padding:5px 2px}}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم الثامن · الوحدة 7 · استقصاء علمي</div><div class="ttl">عوامل حدوث صدأ الحديد</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+<div class="hero"><div class="wrap">
+  <div class="kicker">استقصاء الوحدة 7 · المختبر الافتراضي</div>
+  <h1>عوامل حدوث صدأ الحديد</h1>
+  <p><b>سؤال الاستقصاء:</b> ما العوامل التي تسبّب صدأ الحديد؟</p><p style="opacity:.85;font-size:14px">كتاب الطالب ص 100 – 101 · كتاب الأنشطة والتمارين ص 37 – 39</p>
+  <div class="tags"><span class="tag">📅 5 أيام في دقيقة</span><span class="tag">🧪 4 أنابيب</span><span class="tag">🔩 مسامير حديد</span><span class="tag">🧠 صمّم تجربتك ⭐</span><span class="tag">🖨 تقرير قابل للطباعة</span></div>
+</div></div>
+<div class="wrap">
+<nav class="toc"><a href="#s1">التحضير والفرضية</a><a href="#s2">المتغيّرات</a><a href="#s3">1 – 6. التجهيز</a><a href="#s4">7 – 8. أيام التجربة</a><a href="#s5">التحليل</a><a href="#s6">صمّم تجربتك ⭐</a><a href="#s7">التواصل وتقريري</a></nav>
+
+<section class="sec" id="s1">
+  <h2><span class="num">1</span>التحضير والفرضية</h2>
+  <div class="grid2">
+    <div class="term"><b>الأهداف:</b><br>– أستكشف العوامل المؤدّية إلى صدأ الحديد.<br>– أحدّد المتغيّرات التابعة والضابطة والمستقلّة.<br>– أدوّن النتائج في جدول.<br>– أحلّل النتائج.</div>
+    <div class="term"><b>الموادّ والأدوات:</b> أنابيب اختبار (4)، مسامير حديد جديدة (4)، ماء مالح، ماء صنبور، ماء مغلي، زيت برافين، حبيبات كلوريد الكالسيوم، حامل أنابيب.<br><b style="color:var(--acid)">⚠ إرشادات السلامة:</b> أحذر عند التعامل مع المسامير والزجاجيّات. أتعامل بحذر مع الموادّ الكيميائية. أغسل يديّ بعد انتهاء العمل.</div>
+  </div>
+  <h3>أصوغ فرضيتي</h3>
+  <div class="q"><p>أتوقّع أنّ الحديد يصدأ عند وجود <select class="pick" id="hy" style="max-width:100%"><option value="">— اختر —</option><option>الماء وحده</option><option>الأكسجين وحده</option><option>الماء والأكسجين معًا</option><option>الملح</option></select></p><p class="mini" id="hyT">الفرضية توقّع قابل للاختبار، والتجربة تؤيّدها أو تنفيها.</p></div>
+  <h3>أختبر فرضيتي</h3>
+  <ol><li>أخطّط لاختبار الفرضية، وأحدّد النتائج التي ستحقّقها.</li><li>أكتب خطوات اختبار الفرضية بدقّة، وأحدّد الموادّ التي أحتاج إليها.</li><li>أنظّم جدولًا لتسجيل ملاحظاتي.</li><li>أستعين بمعلّمي/ معلّمتي للتحقّق من خطوات عملي.</li></ol>
+</section>
+
+<section class="sec" id="s2"><h2><span class="num">2</span>أحدّد المتغيّرات</h2><div id="vs"></div></section>
+
+<section class="sec" id="s3">
+  <h2><span class="num">3</span>التجهيز</h2>
+  <div class="labgrid lab"><svg id="rig" viewBox="0 0 440 370" class="svgbox" style="position:sticky;top:64px"></svg><div id="rigS"></div></div>
+  <h3>لماذا كلّ أنبوب؟</h3><p>حدّد ما يصل إلى المسمار في كلّ أنبوب:</p>
+  <table class="data"><thead><tr><th>الأنبوب</th><th>ماء؟</th><th>أكسجين؟</th></tr></thead><tbody id="wy"></tbody></table>
+  <div class="btnrow"><button class="btn sm" id="wyC" type="button">تحقّق</button></div><div class="fb" id="wyF"></div>
+</section>
+
+<section class="sec" id="s4">
+  <h2><span class="num">4</span>أيام التجربة</h2>
+  <p><b>7. ألاحظ:</b> أترك الأنابيب وأتفحّصها مدّة <bdi>(3 – 5)</bdi> أيام. &nbsp;<b>8. أقارن</b> بين المسامير، وأدوّن ملاحظاتي.</p>
+  <div class="labgrid lab"><svg id="run" viewBox="0 0 440 370" class="svgbox"></svg>
+    <div><p><b>📅 مرّ من الأيام: <bdi id="dV">0</bdi></b></p><div class="btnrow"><button class="btn" id="d1" type="button">🌙 يوم آخر</button><button class="btn ghost" id="dA" type="button">⏩ حتى اليوم 5</button><button class="btn sm ghost" id="d0" type="button">↺ من جديد</button></div><div class="note" id="dT"></div></div></div>
+  <h3>جدول ملاحظاتي (اليوم الخامس)</h3>
+  <table class="data"><thead><tr><th>الأنبوب</th><th>هل صدئ المسمار؟</th></tr></thead><tbody id="ob"></tbody></table>
+  <div class="btnrow"><button class="btn sm" id="obC" type="button">تحقّق من ملاحظاتي</button></div><div class="fb" id="obF"></div>
+</section>
+
+<section class="sec" id="s5">
+  <h2><span class="num">5</span>التحليل والاستنتاج والتطبيق</h2>
+  <div class="note" id="hyR" hidden></div>
+  <div id="an"></div><div id="bq"></div><div id="qz"></div>
+  <div class="elite"><b>⭐ ملاحظات على التجربة:</b> غلي الماء يطرد الأكسجين الذائب فيه، وطبقة الزيت تمنع عودته. وفي الأنبوب <bdi>4</bdi> يفضَّل إغلاق الأنبوب بسدادة؛ وإلّا استمرّ دخول الرطوبة حتى تتشبّع الحبيبات. والملح <b>ليس شرطًا</b> للصدأ، لكنّه يسرّعه لأنّ أيوناته تجعل الماء موصلًا أفضل.</div>
+</section>
+
+<section class="sec" id="s6">
+  <h2><span class="num">6</span>⭐ صمّم تجربتك</h2>
+  <p>اختر ظروف أنبوبين، ثم انتظر 5 أيام. التجربة العادلة تختلف في <b>عامل واحد فقط</b>. أثبت العبارات الأربع:</p>
+  <div class="grid2"><div class="term"><b>الأنبوب (أ)</b><div class="chips" id="gA"></div></div><div class="term"><b>الأنبوب (ب)</b><div class="chips" id="gB"></div></div></div>
+  <div class="labgrid lab"><svg id="de" viewBox="0 0 440 340" class="svgbox"></svg><div><div class="btnrow"><button class="btn" id="deG" type="button">⏩ انتظر 5 أيام</button></div><div class="note" id="deT">اختر الظروف ثم انتظر.</div><div id="deL"></div></div></div>
+</section>
+
+<section class="sec" id="s7">
+  <h2><span class="num">7</span>التواصل وتقريري</h2>
+  <p><b>أقارن</b> توقّعاتي ونتائجي بتوقّعات زملائي/ زميلاتي ونتائجهم. إن اختلفت، نبحث معًا: هل كانت المسامير متماثلة؟ هل غطّى الزيت السطح كلّه؟ هل دخلت رطوبة إلى الأنبوب <bdi>4</bdi>؟</p>
+  <div class="term" id="report"></div>
+  <h3>أقيّم نفسي <span class="book">سلّم التقدير · دليل المعلم ص 101</span></h3>
+  <table class="data"><thead><tr><th>معايير الأداء</th><th>العلامة</th></tr></thead><tbody id="self"></tbody></table>
+  <p>علامتي: <b><bdi id="selfN"></bdi></b></p>
+  <div class="btnrow"><button class="btn" id="printBtn" type="button">🖨 اطبع التقرير أو احفظه PDF</button></div>
+  <div class="nextnav"><a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%207%20-%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A6%D9%8A%D8%A9.html"><small>الدرس</small><b>الدرس 7: التفاعلات الكيميائية</b></a><a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%207%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AA%D9%81%D8%A7%D8%B9%D9%84%20%D8%A7%D9%84%D9%81%D9%84%D8%B2%D8%A7%D8%AA%20%D9%85%D8%B9%20%D8%A7%D9%84%D8%A3%D9%83%D8%B3%D8%AC%D9%8A%D9%86.html"><small>تجربة الدرس</small><b>تفاعل الفلزّات مع الأكسجين</b></a><a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%207%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AA%D9%81%D8%A7%D8%B9%D9%84%20%D8%A7%D9%84%D9%84%D8%A7%D9%81%D9%84%D8%B2%D8%A7%D8%AA%20%D9%85%D8%B9%20%D8%A7%D9%84%D8%A3%D9%83%D8%B3%D8%AC%D9%8A%D9%86.html"><small>تجربة الدرس</small><b>تفاعل اللافلزّات مع الأكسجين</b></a></div>
+</section>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر العلوم</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='/interactive-lessons/'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+/* مهام إضافية (موازن معادلات، سلّم ترتيب...) تُحسب بالعدّاد */
+LX.addTask=function(){total++;upd();}; LX.scored=function(){got++;upd();};
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+
+/* 🏆 تحدّي النخبة: السؤال بالصفحة، والإجابة بتروح لشيت خاص (الإجابة النموذجية مش موجودة هون أبدًا) */
+LX.echURL='https://script.google.com/macros/s/AKfycby_iQioW9zjI9Vx9KlTgKqRunjJ0JhaPG5vCS72Gj248NyVoiO-IhiGc2QA8srl7mj9zw/exec';
+function ech(){
+  $$('.ech[data-key]').forEach(box=>{ if(box.dataset.ready) return; box.dataset.ready=1;
+    const key=box.dataset.key, g=box.dataset.grade||'';
+    const grades=['السابع','الثامن','التاسع','العاشر'];
+    box.insertAdjacentHTML('afterbegin','<div class="ech-h"><span class="cup">🏆</span><div><b>تحدّي النخبة</b><small>سؤال واحد صعب لطلبة التميّز من معلومات هذا الدرس. فكّر جيدًا واكتب إجابة كاملة مع التعليل والحسابات. الإجابة لا تظهر هنا؛ تصل إلى معلّمك ليراجعها.</small></div></div>');
+    box.insertAdjacentHTML('beforeend','<form class="ech-f" novalidate>'+
+      '<label class="full">إجابتي<textarea name="ans" maxlength="3000" placeholder="اكتب إجابتك هنا بالتفصيل: (أ) ... (ب) ... (ج) ..."></textarea></label>'+
+      '<label class="full">الاسم الثلاثي<input name="nm" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد العمري"></label>'+
+      '<label>الصف<select name="gr">'+grades.map(x=>'<option'+(x===g?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
+      '<label>الشعبة<select name="sc"><option value="">اختر الشعبة</option>'+['أ','ب','ج'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
+      '<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+      '<div class="full ech-ok" hidden></div><div class="full"><button class="btn ech-send" type="submit">أرسل إجابتي</button><div class="ech-msg" aria-live="polite"></div><div class="ech-note">تُرسَل إجابتك مع اسمك وصفّك وشعبتك إلى معلّمك فقط، ولا تظهر لأحد على الموقع.</div></div></form>');
+    const f=$('form',box), msg=$('.ech-msg',box), btn=$('.ech-send',box);
+    const say=(t,ok)=>{msg.className='ech-msg '+(ok?'ok':'no'); msg.textContent=t;};
+    f.addEventListener('input',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.addEventListener('change',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.onsubmit=e=>{ e.preventDefault();
+      const ans=f.ans.value.trim(), sc=f.sc.value, gr=f.gr.value;
+      const nm=f.nm.value.replace(/[\u064B-\u0652\u0640]/g,'').trim().replace(/\s+/g,' ');
+      if(f.web.value) return;
+      if(ans.length<20){ say('اكتب إجابة أكمل قبل الإرسال.'); f.ans.focus(); return; }
+      if(!/^[\u0621-\u064A ]+$/.test(nm)){ say('اكتب اسمك بالحروف العربية فقط، بدون أرقام أو رموز أو حروف إنجليزية.'); f.nm.focus(); return; }
+      const parts=nm.split(' ');
+      if(parts.length<3){ say('اكتب اسمك الثلاثي كاملًا: اسمك، ثم اسم أبيك، ثم اسم العائلة.'); f.nm.focus(); return; }
+      if(parts.some(w=>w.length<2)){ say('كل جزء من الاسم يجب أن يكون حرفين أو أكثر. تأكّد من كتابة اسمك صحيحًا.'); f.nm.focus(); return; }
+      if(!sc){ say('اختر شعبتك من القائمة.'); f.sc.focus(); return; }
+      f.nm.value=nm;
+      if(!f.dataset.ok){ const ok=$('.ech-ok',f);
+        ok.innerHTML='<b>تأكّد من بياناتك قبل الإرسال:</b><div>الاسم: <b class="v1"></b></div><div>الصف: <b class="v2"></b> · الشعبة: <b class="v3"></b></div><div class="btnrow"><button type="button" class="btn sm ech-yes">نعم، بياناتي صحيحة، أرسل</button><button type="button" class="btn sm ghost ech-no">لا، سأعدّلها</button></div>';
+        $('.v1',ok).textContent=nm; $('.v2',ok).textContent=gr; $('.v3',ok).textContent=sc; ok.hidden=false; msg.className='ech-msg'; msg.textContent=''; btn.hidden=true;
+        $('.ech-yes',ok).onclick=()=>{ f.dataset.ok=1; ok.hidden=true; btn.hidden=false; f.requestSubmit?f.requestSubmit():btn.click(); };
+        $('.ech-no',ok).onclick=()=>{ ok.hidden=true; btn.hidden=false; f.nm.focus(); };
+        ok.scrollIntoView({block:'nearest'}); return; }
+      delete f.dataset.ok;
+      let last=0; try{ last=+(sessionStorage.getItem('ech_t_'+key)||0); }catch(_){}
+      if(Date.now()-last<30000){ say('انتظر قليلًا قبل إرسال إجابة أخرى.'); return; }
+      if(navigator.onLine===false){ say('لا يوجد اتصال بالإنترنت. اتصل ثم أعد الإرسال (إجابتك ما زالت مكتوبة).'); return; }
+      btn.disabled=true; btn.textContent='جارٍ الإرسال...';
+      const d={ev:'elite',key:key,title:document.title.split('|')[0].trim(),url:/^https?:/.test(location.protocol)?location.href.split('#')[0]:'',name:nm,grade:gr,section:sc,answer:ans};
+      fetch(LX.echURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+        .then(()=>{ try{sessionStorage.setItem('ech_t_'+key,Date.now());}catch(_){}
+          say('✅ وصلت إجابتك يا '+nm.split(' ')[0]+'. سيراجعها معلّمك. يمكنك تعديلها وإرسالها من جديد، وتُعتمد آخر إجابة.',true);
+          btn.disabled=false; btn.textContent='أرسل إجابة معدّلة'; })
+        .catch(()=>{ say('تعذّر الإرسال. تأكّد من الاتصال بالإنترنت ثم حاول مرة أخرى.'); btn.disabled=false; btn.textContent='أرسل إجابتي'; });
+    };
+  });
+}
+/* رابط لقسم داخل جزء مخفي (مثل ...#b4): افتح الجزء ثم انزل للقسم */
+function deepLink(){ let h=''; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(_){ return; }
+  if(!h||/^p\d$/.test(h)) return; const el=document.getElementById(h); if(!el) return;
+  const p=el.closest('.part'); if(p && !p.classList.contains('on')){ const b=document.querySelector('.parttabs button[data-p="'+p.id+'"]'); if(b) b.click(); }
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),400); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ech); else ech();
+addEventListener('load',deepLink);
+})();
+</script>
+<script>/* أدوات مشتركة لدرس الروابط الكيميائية (الوحدة 7) وصفحتَي نشاطه وتجربته */
+const {$,$$}=LX;
+function chips(sel,cb){ $$(sel+' .chip').forEach(c=>c.onclick=()=>{ $$(sel+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v); }); }
+const rnd=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const seen=el=>{ const r=el.getBoundingClientRect(); return r.width>0&&r.bottom>0&&r.top<innerHeight; };
+const frame=(w,h)=>'<rect width="'+w+'" height="'+h+'" rx="12" fill="#fbfcfe"/>';
+const fx=(v,d=1)=>{ let s=(Math.abs(v)<.5*Math.pow(10,-d)?0:v).toFixed(d); if(s.includes('.')) s=s.replace(/\.?0+$/,''); return s.replace('-','−'); };
+const B=t=>'<bdi>'+t+'</bdi>';
+const mc=(q,o,a,why,lvl)=>({q,o,a,why,lvl:lvl||1});
+const say=(id,ok,h)=>{ const f=$(id); f.className='fb show '+(ok?'ok':'no'); f.innerHTML=h; };
+/* نص عربي داخل الرسم: يثبّت اتجاه الصيغ والأرقام */
+const AR=t=>/[ء-ي]/.test(t=String(t))?'\u2067'+t.replace(/\([^)ء-ي]*\)(?![₀-₉])|[+−-]?\d[\d.]*( ?(?:°C|cm|mL|pm|g|V|s)(?![a-zA-Z]))?|\(?[A-Za-z][A-Za-z₀-₉⁺⁻²³()]*/g,m=>'\u2066'+m+'\u2069')+'\u2069':t;
+const T=(x,y,t,o={})=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.s||16)+'" font-weight="'+(o.w||400)+'" fill="'+(o.c||'#14213d')+'"'+(o.x||'')+'>'+AR(t)+'</text>';
+const SUBN=n=>n>1?String(n).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join(''):'';
+const CHG=q=>(Math.abs(q)>1?'⁰¹²³⁴'[Math.abs(q)]:'')+(q>0?'⁺':'⁻');
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* العناصر العشرون الأولى: العدد الذرّي، الاسم */
+const EL={H:[1,'الهيدروجين'],He:[2,'الهيليوم'],Li:[3,'الليثيوم'],Be:[4,'البيريليوم'],B:[5,'البورون'],C:[6,'الكربون'],N:[7,'النيتروجين'],O:[8,'الأكسجين'],F:[9,'الفلور'],Ne:[10,'النيون'],Na:[11,'الصوديوم'],Mg:[12,'المغنيسيوم'],Al:[13,'الألمنيوم'],Si:[14,'السيليكون'],P:[15,'الفسفور'],S:[16,'الكبريت'],Cl:[17,'الكلور'],Ar:[18,'الأرغون'],K:[19,'البوتاسيوم'],Ca:[20,'الكالسيوم']};
+const conf=z=>{ const r=[]; for(const c of [2,8,8,2]){ if(z<=0) break; r.push(Math.min(c,z)); z-=c; } return r; };
+const ECOL={H:'#5aa9e6',C:'#3d4a66',N:'#4a6fd8',O:'#e0574f',F:'#3aa88f',Cl:'#3f9d4e',S:'#c9a227',Li:'#b06ac9',Na:'#8a63c9',K:'#7a4fb5',Mg:'#7c8597',Ca:'#6b7a94',Al:'#8c93a3',Br:'#a8502f'};
+/* موضع الإلكترون i في مستوى k */
+const RK=(k,s)=>(22+12*k)*s;
+function slot(k,i,s){ const r=RK(k,s), d=k?Math.min(.3,5.5*s/r+.02):0, a=k?[-Math.PI/2-d,-d,Math.PI/2-d,Math.PI-d,-Math.PI/2+d,d,Math.PI/2+d,Math.PI+d][i%8]:[-Math.PI/2,Math.PI/2][i]; return [r*Math.cos(a),r*Math.sin(a)]; }
+const dot=(x,y,c='#2f6fd6',r=4)=>'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1"/>';
+/* ذرّة بمستويات الطاقة: cf التوزيع الإلكتروني، o.oc لون إلكترونات التكافؤ، o.fade شفافية المستوى الأخير */
+function shells(cx,cy,s,cf,sym,o={}){ let h='<g transform="translate('+cx+' '+cy+')">'; const er=clamp(3.8*s,3.2,5.5);
+  cf.forEach((n,k)=>{ const last=k===cf.length-1; h+='<circle r="'+RK(k,s)+'" fill="none" stroke="#8b97ab" stroke-width="1.500" opacity="'+(last&&o.fade!==undefined?o.fade:1)+'"/>'; for(let i=0;i<n;i++){ const p=slot(k,i,s); h+=dot(p[0],p[1],last?(o.oc||'#d6453d'):'#5b8fd8',er); } });
+  return h+'<circle r="'+14*s+'" fill="'+(ECOL[sym]||'#6b7a94')+'"/>'+T(0,5*s,sym,{s:14*s,w:700,c:'#fff'})+'</g>'; }
+/* تركيب لويس: رمز ونقاط على الجهات الأربع. n[أعلى، يمين، أسفل، يسار] */
+const DR=[[0,-1],[1,0],[0,1],[-1,0]];
+function lew(x,y,sym,n,o={}){ const R=o.r||24, c=o.c||'#d6453d'; let h=T(x,y+9,sym,{s:o.s||28,w:700,c:o.tc}); n.forEach((k,d)=>{ const [dx,dy]=DR[d], g=6; for(let i=0;i<k;i++){ const f=k===1?0:(i?g:-g); h+=dot(x+dx*R+(dy?f:0),y+dy*R+(dx?f:0),c,4.2); } }); return h; }
+const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+/* الأيونات */
+const ION={Li:['Li',1,'الليثيوم'],Na:['Na',1,'الصوديوم'],K:['K',1,'البوتاسيوم'],NH4:['NH₄',1,'الأمونيوم',1],Mg:['Mg',2,'المغنيسيوم'],Ca:['Ca',2,'الكالسيوم'],Al:['Al',3,'الألمنيوم'],
+ F:['F',-1,'فلوريد'],Cl:['Cl',-1,'كلوريد'],Br:['Br',-1,'بروميد'],OH:['OH',-1,'هيدروكسيد',1],NO3:['NO₃',-1,'نترات',1],HCO3:['HCO₃',-1,'بايكربونات',1],O:['O',-2,'أكسيد'],S:['S',-2,'كبريتيد'],SO4:['SO₄',-2,'كبريتات',1],CO3:['CO₃',-2,'كربونات',1],PO4:['PO₄',-3,'فوسفات',1]};
+const ionS=k=>ION[k][0]+CHG(ION[k][1]);
+const part=(k,n)=>ION[k][3]&&n>1?'('+ION[k][0]+')'+SUBN(n):ION[k][0]+SUBN(n);
+const formula=(c,a,n,m)=>part(c,n)+part(a,m);
+const ratio=(c,a)=>{ const p=ION[c][1], q=-ION[a][1], g=gcd(p,q); return [q/g,p/g]; };
+const cname=(c,a)=>ION[a][2]+' '+ION[c][2];
+const flame=(x,y,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')"><path d="M-18 0 C-24 -22 -6 -26 0 -46 C8 -26 24 -20 18 0Z" fill="#4a90e2" opacity=".85"/><path d="M-8 0 C-10 -12 0 -14 0 -26 C5 -14 10 -10 8 0Z" fill="#cfe6ff"/></g>';
+function bulb(x,y,l,s=1){ const c=LX.mix('#e6eaf1','#ffd84a',clamp(l,0,1)); return '<g transform="translate('+x+' '+y+') scale('+s+')">'+(l>.02?'<circle r="46" cy="-22" fill="#ffd84a" opacity="'+(.42*l).toFixed(2)+'"/><g stroke="#f2b21c" stroke-width="3" stroke-linecap="round" opacity="'+Math.min(1,l*1.2).toFixed(2)+'"><path d="M-36 -22 h-12 M36 -22 h12 M0 -58 v-12 M-26 -48 l-8 -8 M26 -48 l8 -8"/></g>':'')+'<path d="M-10 0 C-10 -10 -22 -12 -22 -26 A22 22 0 1 1 22 -26 C22 -12 10 -10 10 0Z" fill="'+c+'" stroke="#6b7a94" stroke-width="2.500"/><path d="M-6 0 V-18 L-3 -24 L0 -18 L3 -24 L6 -18 V0" fill="none" stroke="'+(l>.02?'#d9661f':'#8b97ab')+'" stroke-width="2"/><rect x="-12" y="0" width="24" height="16" rx="3" fill="#8b97ab"/><path d="M-12 5 H12 M-12 10 H12" stroke="#5b6785" stroke-width="1.500"/></g>'; }
+/* حلقة رسم واحدة: تعمل فقط حين يكون العنصر ظاهرًا */
+const LOOPS=[]; let lpT=0; function loop(el,fn){ LOOPS.push([el,fn]); if(LOOPS.length===1) requestAnimationFrame(function f(t){ const d=Math.min(.05,(t-(lpT||t))/1000); lpT=t; LOOPS.forEach(l=>seen(l[0])&&l[1](d)); requestAnimationFrame(f); }); }
+function tween(ms,f,end){ const t0=performance.now(); let dead=false; (function s(t){ if(dead) return; const k=clamp((t-t0)/ms,0,1); f(k); if(k<1) requestAnimationFrame(s); else end&&end(); })(t0); return ()=>{ dead=true; }; }
+</script>
+<script>/* أدوات مشتركة لدرس التفاعلات الكيميائية (الدرس 7) وصفحات تجاربه: معادلات، نماذج جُزيئات، موازنة، جداول اختيار */
+Object.assign(ECOL,{Fe:'#b0643a',Cu:'#c9803f',I:'#7b3fa6',Zn:'#8fa3b8',H:'#9fc6e6',Si:'#a89c74',P:'#e08a2e'});
+const sub=s=>s.replace(/([A-Za-z)])(\d+)/g,(m,a,n)=>a+[...n].map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join(''));
+/* معادلة نصّية "2H2(g) + O2(g) -> 2H2O(l)" إلى HTML: المعاملات بالأزرق والحالة رمز سفلي */
+const EQ=(s,c)=>'<bdi class="ce'+(c?' '+c:'')+'">'+s.split(' ').map(t=>t==='->'?'<span class="ar">→</span>':t==='+'?'+':'<span>'+t.replace(/^(\d+)(?=[A-Z(])/,'<i>$1</i>').replace(/\((s|l|g|aq)\)$/,'<sub>($1)</sub>').replace(/([A-Za-z)])(\d+)/g,(m,a,n)=>sub(a+n))+'</span>').join(' ')+'</bdi>';
+const eqAll=(r=document)=>$$('[data-e]',r).forEach(x=>{ x.innerHTML=EQ(x.dataset.e); });
+/* عدد الذرّات في صيغة واحدة */
+function atoms(f){ f=f.replace(/^\d+/,'').replace(/\((s|l|g|aq)\)$/,''); const o={}; let m; const add=(p,k)=>{ const R=/([A-Z][a-z]?)(\d*)/g; while(m=R.exec(p)) o[m[1]]=(o[m[1]]||0)+(+m[2]||1)*k; }; f=f.replace(/\(([^)]+)\)(\d*)/g,(_,g,n)=>{ add(g,+n||1); return ''; }); add(f,1); return o; }
+const sides=e=>e.split(' -> ').map(x=>x.split(' + '));
+function tally(e,c){ const [L,R]=sides(e), l={}, r={}; [...L,...R].forEach((t,i)=>{ const a=atoms(t), o=i<L.length?l:r; for(const k in a) o[k]=(o[k]||0)+a[k]*c[i]; }); return {l,r,els:Object.keys(l),ok:Object.keys(l).every(k=>l[k]===r[k])}; }
+/* نماذج الجُزيئات ووحدات الصيغ */
+const ER={H:9,C:13,N:13,O:13,F:12,Cl:16,Br:17,I:18,S:15,Al:15}, er=e=>ER[e]||16;
+const duo=(a,b,d)=>[[a,-d,0],[b,d,0]], tri=(a,b,d)=>[[a,-d,0],[b,0,0],[a,d,0]];
+const SH={H2:duo('H','H',8),O2:duo('O','O',11),N2:duo('N','N',11),Cl2:duo('Cl','Cl',14),Br2:duo('Br','Br',15),I2:duo('I','I',16),HCl:[['H',-15,0],['Cl',4,0]],HBr:[['H',-16,0],['Br',4,0]],CO:duo('C','O',10),NO:duo('N','O',10),
+ H2O:[['H',-13,8],['H',13,8],['O',0,-3]],H2O2:[['H',-21,-10],['H',21,10],['O',-10,0],['O',10,0]],NH3:[['H',-15,6],['H',15,6],['N',0,-3],['H',0,12]],CO2:tri('O','C',20),SO2:[['O',-17,9],['O',17,9],['S',0,-5]],NO2:[['O',-16,9],['O',16,9],['N',0,-4]],SO3:[['O',0,-19],['O',-19,13],['O',19,13],['S',0,2]],
+ CH4:[['H',0,-17],['H',-16,9],['H',16,9],['C',0,0],['H',0,14]],C3H8:[['H',-38,3],['H',-24,-17],['H',-24,19],['H',0,-21],['H',0,17],['H',24,-17],['H',24,19],['H',38,3],['C',-20,0],['C',20,0],['C',0,-3]],
+ NaCl:duo('Na','Cl',15),KCl:duo('K','Cl',15),NaI:duo('Na','I',16),NaBr:duo('Na','Br',15),MgO:duo('Mg','O',14),CaO:duo('Ca','O',14),CuO:duo('Cu','O',14),AlBr3:[['Br',0,-26],['Br',-24,14],['Br',24,14],['Al',0,0]],MgCl2:tri('Cl','Mg',28),FeCl2:tri('Cl','Fe',28),Na2O:tri('Na','O',25),Li2O:tri('Li','O',25),
+ Al2O3:[['O',-40,8],['Al',-20,-5],['O',0,8],['Al',20,-5],['O',40,8]],Fe2O3:[['O',-40,8],['Fe',-20,-5],['O',0,8],['Fe',20,-5],['O',40,8]],KClO3:[['K',38,-10],['O',0,-22],['O',-20,12],['O',20,12],['Cl',0,0]],KOH:[['K',-26,0],['H',15,-10],['O',0,0]],'Mg(OH)2':[['H',-42,-8],['O',-28,0],['H',42,-8],['O',28,0],['Mg',0,0]]};
+const shp=f=>SH[f]||[[f,0,0]];
+function box(f){ const s=shp(f), X=s.map(a=>[a[1]-er(a[0]),a[1]+er(a[0])]).flat(), Y=s.map(a=>[a[2]-er(a[0]),a[2]+er(a[0])]).flat(); return [Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y)]; }
+const atomB=(e,x,y,r,t)=>'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+(ECOL[e]||'#6b7a94')+'" stroke="#fff" stroke-width="1.500"/><circle cx="'+(x-r*.35).toFixed(1)+'" cy="'+(y-r*.35).toFixed(1)+'" r="'+(r*.22).toFixed(1)+'" fill="#fff" opacity=".5"/>'+(t?T(x,y+r*.38,e,{s:Math.max(12,r*.95),w:700,c:e==='H'?'#14213d':'#fff'}):'');
+const mol=(f,x,y,s=1,t)=>shp(f).map(a=>atomB(a[0],x+a[1]*s,y+a[2]*s,er(a[0])*s,t)).join('');
+/* مجموعة جُزيئات داخل مستطيل */
+function pack(f,n,x,y,w,h,mx=1.6,t){ const b=box(f), bw=b[2]-b[0]+7, bh=b[3]-b[1]+7; let best=[0,1]; for(let c=1;c<=Math.min(n,4);c++){ const s=Math.min(mx,w/c/bw,h/Math.ceil(n/c)/bh); if(s>best[0]) best=[s,c]; } const [s,c]=best, r=Math.ceil(n/c); let o=''; for(let i=0;i<n;i++){ const row=Math.floor(i/c), inr=row===r-1?n-row*c:c, cx=x+w/2+((i%c)-(inr-1)/2)*bw*s, cy=y+h/2+(row-(r-1)/2)*bh*s; o+=mol(f,cx-(b[0]+b[2])/2*s,cy-(b[1]+b[3])/2*s,s,t); } return o; }
+const arrow=(x,y,w=34,c='#14213d')=>'<path d="M'+x+' '+y+' h'+(w-10)+'" stroke="'+c+'" stroke-width="4"/><path d="M'+(x+w-12)+' '+(y-8)+' L'+(x+w)+' '+y+' L'+(x+w-12)+' '+(y+8)+'Z" fill="'+c+'"/>';
+/* صورة معادلة كاملة بالنماذج */
+function eqPic(e,c,W=560,H=190,t){ const [L,R]=sides(e), F=[...L,...R].map(x=>x.replace(/\((s|l|g|aq)\)$/,'')), k=F.length, g=26, a=44, cw=(W-16-a-(k-2)*g)/k; let x=8, h=frame(W,H); F.forEach((f,i)=>{ h+=pack(f,c[i],x+2,8,cw-4,H-46,1.5,t)+T(x+cw/2,H-14,(c[i]>1?c[i]+' ':'')+sub(f),{s:19,w:700}); x+=cw; if(i===L.length-1){ h+=arrow(x+5,(H-38)/2+4); x+=a; } else if(i<k-1){ h+=T(x+g/2,(H-38)/2+13,'+',{s:28,w:700}); x+=g; } }); return h; }
+const legend=els=>'<div class="lg">'+els.map(e=>'<span><i style="background:'+(ECOL[e]||'#6b7a94')+'"></i><bdi>'+e+'</bdi></span>').join('')+'</div>';
+/* عدّاد + و− */
+function stepper(id,get,set){ const [m,p]=$$(id+' button'); m.onclick=()=>set(get()-1); p.onclick=()=>set(get()+1); }
+/* قائمة اختيار، وتصحيح مجموعة قوائم */
+const sl=(L,lab,ltr,f=x=>x)=>'<select class="pick"'+(ltr?' dir="ltr"':'')+' aria-label="'+lab+'"><option value="">؟</option>'+L.map(o=>'<option value="'+o+'">'+f(o)+'</option>').join('')+'</select>';
+function grade(sel,ans,fb,ok,no,done){ let first=true; LX.addTask(); return ()=>{ const S=$$(sel+' select'), n=S.filter(s=>!s.value).length; if(n){ LX.toast('بقي '+n+' من الخانات'); return; } let bad=0; S.forEach((s,i)=>{ const g=[].concat(ans[i]).includes(s.value); s.classList.toggle('ok',g); s.classList.toggle('no',!g); if(!g) bad++; }); say(fb,!bad,bad?'<b>'+bad+' من الخانات تحتاج إلى مراجعة</b> (بالأحمر). '+no:'<b>ممتاز!</b> '+ok); if(!bad){ done&&done(); if(first){ first=false; LX.scored(); } } }; }
+/* أسئلة «أزن المعادلة»: معامل لكلّ مادّة */
+function balq(host,L){ host=$(host); L.forEach(q=>{ LX.addTask(); let first=true; const [A,Z]=sides(q.e), F=[...A,...Z], d=document.createElement('div'); d.className='q'; d.innerHTML='<div class="qt"><span class="lvl l2">تطبيق</span>'+q.q+'</div><div class="bq">'+F.map((f,i)=>'<span class="t">'+sl([1,2,3,4,5,6,7,8],'معامل '+f,1)+EQ(f)+'</span>'+(i===A.length-1?'<b>→</b>':i<F.length-1?'<b>+</b>':'')).join('')+'</div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button></div><div class="fb"></div>'; host.appendChild(d); const fb=$('.fb',d);
+  $('button',d).onclick=()=>{ const S=$$('select',d); if(S.some(s=>!s.value)){ LX.toast('اختر المعاملات كلّها، واختر 1 حيث لا يُكتب معامل'); return; } const c=S.map(s=>+s.value), r=tally(q.e,c), g=c.reduce(gcd), ok=r.ok&&g===1; S.forEach(s=>{ s.classList.toggle('ok',ok); s.classList.toggle('no',!ok); }); fb.className='fb show '+(ok?'ok':'no');
+   if(ok){ let i=0; fb.innerHTML='<b>موزونة.</b> '+EQ(q.e.split(' ').map(t=>/^[+\-]/.test(t)?t:(c[i++]>1?c[i-1]:'')+t).join(' '))+(q.n?'<br>'+q.n:''); if(first) LX.scored(); first=false; } else { fb.innerHTML=r.ok?'أعداد الذرّات متساوية، لكنّها ليست <b>أبسط نسبة</b>. اقسم المعاملات كلّها على '+B(g)+'.':'غير موزونة: '+r.els.filter(k=>r.l[k]!==r.r[k]).map(k=>'ذرّات '+B(k)+' قبل السهم '+B(r.l[k])+' وبعده '+B(r.r[k])).join('، ')+'.'; first=false; } }; }); }
+/* رقم شبه عشوائي ثابت بين 0 و1 */
+const hs=(i,k=0)=>{ const v=Math.sin(i*127.1+k*311.7+7)*43758.5453; return v-Math.floor(v); };
+/* تقرير: قائمة تقدير ذاتي n مستويات */
+function rubric(id,out,L,n){ $(id).innerHTML=L.map(s=>'<tr><td style="text-align:start">'+s+'</td><td><div class="chips" style="justify-content:center;flex-wrap:nowrap">'+Array.from({length:n},(_,i)=>'<button type="button" class="chip" data-n="'+(n-i)+'">'+(n-i)+'</button>').join('')+'</div></td></tr>').join(''); $(id).onclick=e=>{ const b=e.target.closest('.chip'); if(!b) return; [...b.parentElement.children].forEach(x=>x.classList.toggle('on',x===b)); $(out).textContent=$$(id+' .on').reduce((a,x)=>a+ +x.dataset.n,0)+' / '+L.length*n; }; $(out).textContent='0 / '+L.length*n; }
+/* نص عربي في الرسم فيه صيغ بين [[ ]]: الصيغة كلّها من اليسار إلى اليمين */
+const TI=(x,y,t,o)=>T(x,y,'',o).replace('></text>','>\u2067'+t.replace(/\[\[(.*?)\]\]/g,'\u2066$1\u2069')+'\u2069</text>');
+/* خطوات تجربة متتابعة: L=[[نص الخطوة، نص الزر، ما لاحظته]]، run(رقم الخطوة، عند الانتهاء) */
+function flow(id,L,run,upd,rs){ let k=0, busy=false; const el=$(id); const F={get k(){ return k; },go(){ if(busy||k>=L.length) return; busy=true; draw(); run(k,()=>{ k++; busy=false; draw(); upd(); }); },reset(){ k=0; busy=false; rs(); draw(); upd(); }};
+  function draw(){ el.innerHTML=L.map((x,i)=>'<div class="stepbox '+(i<k?'done':i===k?'cur':'')+'"><p>'+x[0]+'</p>'+(i<k&&x[2]?'<p class="mini" style="font-size:14.5px;color:#0b6b5f">👁 '+x[2]+'</p>':'')+(i===k?(busy?'<p class="mini">⏳ راقب الرسم...</p>':'<button class="btn sm" type="button" data-go>'+x[1]+'</button>'):'')+'</div>').join('')+'<button class="btn sm ghost" type="button" data-re>↺ أعد من البداية</button>'; const g=$('[data-go]',el); if(g) g.onclick=F.go; $('[data-re]',el).onclick=F.reset; }
+  draw(); return F; }
+const bunsen=(x,y,on,k=1.3)=>'<path d="M'+(x-34)+' '+(y+70)+' L'+(x-22)+' '+(y+54)+' H'+(x+22)+' L'+(x+34)+' '+(y+70)+'Z" fill="#7a8aa5"/><rect x="'+(x-10)+'" y="'+y+'" width="20" height="56" fill="#9aa5b5"/><rect x="'+(x-14)+'" y="'+(y+30)+'" width="28" height="9" fill="#5b6785"/>'+(on?flame(x,y,k):'');
+</script>
+<script>
+/* ---------- أنبوب ---------- */
+/* o: lv ارتفاع السائل، col لونه، oil زيت، gr حبيبات، r صدأ 0-1، n مسمار، half صدأ قرب السطح، st سدادة، pt طلاء */
+const YB=292;
+function tube(x,o){ const w=62, l=x-w/2, top=66, ly=YB-(o.lv||0), id='c'+Math.round(x)+(o.id||''); let h='<clipPath id="'+id+'"><path d="M'+l+' '+top+' H'+(l+w)+' V'+(YB-24)+' Q'+(l+w)+' '+YB+' '+x+' '+YB+' Q'+l+' '+YB+' '+l+' '+(YB-24)+'Z"/></clipPath><g clip-path="url(#'+id+')">'; if(o.lv) h+='<rect x="'+l+'" y="'+ly+'" width="'+w+'" height="'+o.lv+'" fill="'+LX.mix(o.col||'#cbe6f7','#e0b98f',(o.r||0)*.7)+'"/>'; if(o.oil) h+='<rect x="'+l+'" y="'+(ly-o.oil)+'" width="'+w+'" height="'+o.oil+'" fill="#f6df8a"/>'; if(o.gr) for(let i=0;i<o.gr;i++) h+='<circle cx="'+(l+6+(i*11+(Math.floor(i/5)%2)*5)%(w-8))+'" cy="'+(YB-6-Math.floor(i/5)*9)+'" r="6" fill="#fff" stroke="#9fb0c6"/>'; h+='</g>';
+  if(o.n){ const nx=x+2, y0=o.n===1?166:o.n, c=o.pt?'#3f8f5f':'#9aa5b5'; h+='<rect x="'+(nx-12)+'" y="'+y0+'" width="24" height="7" rx="2" fill="'+c+'"/><path d="M'+(nx-5)+' '+(y0+7)+' H'+(nx+5)+' V'+(y0+104)+' L'+nx+' '+(y0+118)+' L'+(nx-5)+' '+(y0+104)+'Z" fill="'+c+'"/>'; if(o.r) for(let i=0;i<46;i++){ if(hs(i,5)>o.r) continue; const near=hs(i,1), yy=o.half?ly-8+near*near*76:y0+8+near*98; h+='<circle cx="'+(nx-5+hs(i,2)*10)+'" cy="'+Math.min(yy,y0+106)+'" r="'+(2+3.2*hs(i,3)*o.r+o.r)+'" fill="'+(i%3?'#a9501c':'#7d3510')+'"/>'; } if(o.r>.3) h+='<ellipse cx="'+x+'" cy="'+(YB-5)+'" rx="'+20*o.r+'" ry="4" fill="#a9501c" opacity=".7"/>'; }
+  if(o.gr) for(let i=0;i<o.gr;i++) if(i%5===2||i%5===3) h+='<circle cx="'+(x-14+(i*13)%30)+'" cy="'+(YB-8-Math.floor(i/5)*9)+'" r="6" fill="#fff" stroke="#9fb0c6"/>';
+  if(o.boil) h+=[0,1,2].map(i=>'<path d="M'+(x-14+i*14)+' '+(ly-6)+' q6 -9 0 -18 t0 -18" stroke="#b7c2d3" stroke-width="3" fill="none"/>').join('');
+  h+='<path d="M'+(l-5)+' '+top+' H'+l+' V'+(YB-24)+' Q'+l+' '+(YB+2)+' '+x+' '+(YB+2)+' Q'+(l+w)+' '+(YB+2)+' '+(l+w)+' '+(YB-24)+' V'+top+' h5" fill="none" stroke="#6b7a94" stroke-width="3.500"/>'; if(o.st) h+='<path d="M'+(x-27)+' 50 H'+(x+27)+' L'+(x+24)+' 82 H'+(x-24)+'Z" fill="#b98a5a" stroke="#7d5a33" stroke-width="2"/>'; return h; }
+const XS=[62,167,272,377], rack='<rect x="10" y="300" width="420" height="12" rx="4" fill="#b99668"/><rect x="10" y="124" width="420" height="9" rx="3" fill="#b99668" opacity=".55"/>', NAM=['ماء صنبور','ماء مغلي وزيت','ماء مالح','كلوريد الكالسيوم'], LV=[66,142,66,0];
+function scene(k,R,f=1){ let h=frame(440,370)+(k>0?rack:''); const y=k===2?166-(1-f)*110:166; if(k>0) XS.forEach((x,i)=>{ const s=i+3, on=k>s||(k===s), q=k===s?f:1, o={n:k>=2?y:0,id:R?'r':'s'}; if(on){ if(i===3) o.gr=Math.round(38*q); else o.lv=LV[i]*(i===1?Math.min(1,q*2):q); if(i===1){ o.oil=clamp(q*2-1,0,1)*66; o.boil=k===s&&q<.9; } } if(i===2&&o.lv) o.col='#bfe3e6'; if(R&&(i===0||i===2)){ o.r=R[i]; o.half=1; } h+=tube(x,o)+T(x,338,i+1,{s:22,w:700}); if(on) h+=T(x,362,NAM[i],{s:i===3?13.5:14.5}); }); else h+=T(220,180,'اضغط «رقّم الأنابيب» لنبدأ',{s:18}); return h; }
+let rk=0; const FL=flow('#rigS',[
+ ['<b>1.</b> أرقّم أنابيب الاختبار من <bdi>1</bdi> إلى <bdi>4</bdi>، وأضعها على الحامل.','🏷 رقّم الأنابيب'],['<b>2.</b> أضع مسمارًا في كلّ أنبوب.','🔩 ضع المسامير'],['<b>3.</b> أضيف إلى الأنبوب <bdi>1</bdi> ماء صنبور حتى يغمر <b>نصف</b> المسمار.','🚰 ماء صنبور'],['<b>4.</b> أضيف إلى الأنبوب <bdi>2</bdi> ماء مغليًّا يغمر المسمار <b>كلّه</b>، ثم زيت البرافين حتى يمتلئ.','♨ ماء مغلي ثم زيت'],['<b>5.</b> أضيف إلى الأنبوب <bdi>3</bdi> ماء مالحًا يغمر <b>نصف</b> المسمار.','🧂 ماء مالح'],['<b>6.</b> أضيف إلى الأنبوب <bdi>4</bdi> حبيبات كلوريد الكالسيوم حتى تغمر <b>نصف</b> المسمار.','⚪ كلوريد الكالسيوم']],
+ (k,end)=>{ if(k===0){ $('#rig').innerHTML=scene(1); end(); } else tween(k===3?2600:1100,p=>{ $('#rig').innerHTML=scene(k+1,0,p); },end); },()=>{ $('#rig').innerHTML=scene(FL.k); run(); report(); },()=>{ D=0; dv=0; });
+/* ---------- الأيام ---------- */
+let D=0, dv=0, dS=null; const RT=[[0,.1,.22,.36,.48,.58],0,[0,.22,.46,.68,.86,1],0];
+const rAt=(i,t)=>{ const a=Math.floor(t), b=Math.min(5,a+1); return RT[i][a]+(RT[i][b]-RT[i][a])*(t-a); };
+function run(){ $('#run').innerHTML=scene(6,{0:rAt(0,dv),2:rAt(2,dv)}); $('#dV').textContent=D; $('#dT').innerHTML=['المسامير كلّها لامعة. اضغط لمرور الأيام.','نقاط بنّية صغيرة في أنبوبين. أيّهما أكثر؟','البقع تتّسع قرب سطح الماء، حيث يلتقي الماء بالهواء.','الأنبوبان <bdi>1</bdi> و<bdi>3</bdi> واضحا الصدأ، والماء بدأ يصفرّ.','المسماران في <bdi>2</bdi> و<bdi>4</bdi> ما زالا لامعين.','انتهت المدّة. دوّن ملاحظاتك في الجدول.'][D]; }
+function day(to){ if(D>=5){ LX.toast('اكتملت الأيام الخمسة. دوّن ملاحظاتك.'); return; } if(dS) dS(); const a=dv; D=to; dS=tween((to-a)*700,p=>{ dv=a+(to-a)*p; run(); },()=>{ dv=to; run(); report(); }); }
+$('#d1').onclick=()=>day(D+1); $('#dA').onclick=()=>day(5); $('#d0').onclick=()=>{ if(dS) dS(); D=0; dv=0; run(); report(); };
+$('#rig').innerHTML=scene(0); run();
+const YN=['نعم','لا'];
+$('#wy').innerHTML=NAM.map((n,i)=>'<tr><td>'+B(i+1)+' '+n+'</td><td>'+sl(YN,'ماء')+'</td><td>'+sl(YN,'أكسجين')+'</td></tr>').join('');
+$('#wyC').onclick=grade('#wy',['نعم','نعم','نعم','لا','نعم','نعم','لا','نعم'],'#wyF','كلّ أنبوب من الأنبوبين <bdi>2</bdi> و<bdi>4</bdi> ينقصه عامل واحد. هكذا نكشف أيّ العوامل ضروري.','تذكّر: الغلي يطرد الأكسجين الذائب والزيت يعزل الهواء، وكلوريد الكالسيوم يمتصّ الرطوبة.');
+$('#ob').innerHTML=NAM.map((n,i)=>'<tr><td>'+B(i+1)+' '+n+'</td><td>'+sl(['صدئ كثيرًا','صدئ','لم يصدأ'],'ملاحظة')+'</td></tr>').join('');
+let obD=false; const obG=grade('#ob',['صدئ','لم يصدأ','صدئ كثيرًا','لم يصدأ'],'#obF','صدئ المسماران في <bdi>1</bdi> و<bdi>3</bdi> فقط، والأكثر صدأً هو مسمار الماء المالح.','قارن بين لون المسامير في الرسم مرّة أخرى.',()=>{ obD=true; report(); });
+$('#obC').onclick=()=>{ if(D<5){ LX.toast('انتظر حتى اليوم الخامس أوّلًا'); return; } obG(); };
+LX.sorter('#vs',{title:'صنّف العوامل في هذه التجربة:',bins:[{id:'i',label:'المستقلّ (أغيّره)',color:'#d6453d'},{id:'d',label:'التابع (ألاحظه)',color:'#2f6fd6'},{id:'c',label:'الضابطة (أثبّتها)',color:'#0b7f72'}],items:[{t:'وجود الماء والأكسجين',bin:'i'},{t:'صدأ الحديد',bin:'d'},{t:'نوع المسامير وحجمها',bin:'c'},{t:'درجة حرارة المكان',bin:'c'},{t:'مدّة التجربة',bin:'c'},{t:'حجم أنابيب الاختبار',bin:'c'}],why:'المتغيّر التابع هو صدأ الحديد، والمستقلّ هو وجود الماء والأكسجين معًا (دليل المعلم).'});
+/* ---------- التحليل ---------- */
+LX.open('#an',[{q:'1. <b>أضبط المتغيّرات:</b> ما المتغيّر المستقلّ وما المتغيّر التابع؟',lvl:1,a:'التابع: صدأ الحديد. المستقلّ: وجود الماء والأكسجين معًا (دليل المعلم).'},{q:'2. <b>أصدر حكمًا:</b> في أيّ الأنابيب صدئ المسمار؟ هل تؤيّد النتائج فرضيتي؟',lvl:2,a:'صدئ المسماران في الأنبوبين <bdi>1</bdi> و<bdi>3</bdi>، ولم يصدأ المسماران في <bdi>2</bdi> و<bdi>4</bdi> (دليل المعلم). فالنتائج تؤيّد أنّ الصدأ يحتاج إلى الماء والأكسجين معًا.'},{q:'3. <b>أستنتج</b> أسباب صدأ بعض المسامير وعدم صدأ بعضها الآخر.',lvl:3,a:'يصدأ الحديد بسبب تفاعله مع الأكسجين والماء. في الأنبوب <bdi>2</bdi> المسمار معزول عن الأكسجين، وفي الأنبوب <bdi>4</bdi> يمتصّ كلوريد الكالسيوم الرطوبة (دليل المعلم).'},{q:'4. <b>أبحث</b> في طرق الحدّ من صدأ الحديد.',lvl:2,a:'الطلاء، والتغطية بالشحم (دليل المعلم).<br>⭐ وأيضًا: الجلفنة، وهي تغطية الحديد بالخارصين الذي يحميه حتى لو خُدش، وصناعة سبيكة الفولاذ المقاوم للصدأ بإضافة الكروم.'},{q:'5. <b>أتوسّع:</b> لو استعملتُ سائلًا غير الماء، هل أحصل على النتائج نفسها؟ أصوغ فرضية وأختبرها.',lvl:3,a:'لا، ستختلف النتائج. مثلًا مع الزيت: الفرضية «تغطية الحديد بالزيت تحميه من الصدأ» (دليل المعلم). ولاختبارها أضع مسمارين متماثلين في الظروف نفسها، أحدهما مغطّى بالزيت.'}]);
+balq('#bq',[{q:'⭐ معادلة الصدأ المبسّطة. أزنها:',e:'Fe(s) + O2(g) -> Fe2O3(s)',n:'الصدأ الحقيقي أكسيد حديد فيه ماء أيضًا، صيغته التقريبية '+B('Fe₂O₃·nH₂O')+'، ولهذا لا يتكوّن بلا ماء.'}]);
+LX.quiz('#qz',[mc('لو نسيتَ طبقة الزيت في الأنبوب <bdi>2</bdi> وتركته أسبوعًا، ماذا تتوقّع؟',['يصدأ المسمار؛ لأنّ أكسجين الهواء يذوب في الماء من جديد','لا يصدأ أبدًا لأنّ الماء مغلي','يذوب المسمار كلّه','يصدأ أسرع من أنبوب الماء المالح'],0,'الغلي طرد الأكسجين مؤقّتًا. الزيت هو الذي يمنع عودته.',3),mc('سفينة غارقة في عمق البحر حيث الأكسجين قليل جدًّا. كيف يكون صدؤها مقارنة بسفينة على الشاطئ؟',['أبطأ؛ لأنّ أحد العاملين الضروريّين قليل','أسرع؛ لأنّ الماء أكثر','متساويًا','لا يعتمد على الأكسجين'],0,'يلزم الماء <b>والأكسجين معًا</b>. نقص أيّ منهما يبطئ الصدأ.',3)]);
+/* ---------- صمّم تجربتك ---------- */
+const FA=[['w','💧 ماء'],['o','🫧 أكسجين'],['s','🧂 ملح'],['p','🎨 طلاء']], CF={A:{w:1,o:1,s:0,p:0},B:{w:1,o:1,s:0,p:0}}, GL=[['w','الماء ضروري للصدأ'],['o','الأكسجين ضروري للصدأ'],['s','الملح يسرّع الصدأ'],['p','الطلاء يحمي الحديد']], got={}; let dg=0, dgS=null, dD=false; LX.addTask();
+const rate=c=>c.w&&c.o&&!c.p?(c.s?1:.58):0, dName=c=>FA.filter(f=>c[f[0]]).map(f=>f[1].split(' ')[1]).join('، ')||'لا شيء';
+function de(){ $('#de').innerHTML=frame(440,340)+[['A',130,'(أ)'],['B',310,'(ب)']].map(z=>{ const c=CF[z[0]]; return tube(z[1],{id:'d',n:166,lv:c.w?66:0,col:c.s?'#bfe3e6':'#cbe6f7',r:rate(c)*dg,half:1,pt:c.p,st:!c.o||!c.w})+(c.s&&!c.w?'<ellipse cx="'+z[1]+'" cy="286" rx="18" ry="5" fill="#fff" stroke="#9fb0c6"/>':'')+(c.o?[0,1].map(i=>mol('O2',z[1]-16+i*30,104+i*26,.62)).join(''):'')+T(z[1],320,z[2],{s:20,w:700}); }).join(''); }
+function deL(){ $('#deL').innerHTML=GL.map(g=>'<p style="margin:4px 0">'+(got[g[0]]?'✅':'⬜')+' '+g[1]+'</p>').join(''); }
+['A','B'].forEach(k=>{ $('#g'+k).innerHTML=FA.map(f=>'<button type="button" class="chip'+(CF[k][f[0]]?' on':'')+'" data-f="'+f[0]+'" aria-pressed="'+!!CF[k][f[0]]+'">'+f[1]+'</button>').join(''); $('#g'+k).onclick=e=>{ const b=e.target.closest('.chip'); if(!b) return; const f=b.dataset.f; CF[k][f]=CF[k][f]?0:1; b.classList.toggle('on',!!CF[k][f]); b.setAttribute('aria-pressed',!!CF[k][f]); if(dgS) dgS(); dg=0; de(); $('#deT').innerHTML='(أ): '+dName(CF.A)+'.<br>(ب): '+dName(CF.B)+'.'; }; });
+$('#deG').onclick=()=>{ if(dgS) dgS(); dgS=tween(1800,p=>{ dg=p; de(); },()=>{ const df=FA.filter(f=>CF.A[f[0]]!==CF.B[f[0]]).map(f=>f[0]), a=rate(CF.A), b=rate(CF.B), q=v=>v===0?'لم يصدأ':v>.9?'صدئ كثيرًا':'صدئ'; let t='(أ) '+q(a)+'، و(ب) '+q(b)+'.<br>';
+  if(!df.length) t+='الأنبوبان متماثلان، فلا نتعلّم من المقارنة شيئًا جديدًا.'; else if(df.length>1) t+='⚠ اختلف الأنبوبان في '+(df.length===2?'عاملين':df.length+' عوامل')+'، فلا نعرف أيّها السبب. <b>غيّر عاملًا واحدًا فقط.</b>'; else if(a===b) t+='غيّرتَ عاملًا واحدًا، وهذا صحيح. لكنّ النتيجة لم تتغيّر لأنّ عاملًا آخر يمنع الصدأ في الأنبوبين. وفّر بقية الظروف.'; else { got[df[0]]=1; t+='🎯 <b>تجربة عادلة.</b> أثبتَّ أنّ: '+GL.find(g=>g[0]===df[0])[1]+'.'; }
+  $('#deT').innerHTML=t; deL(); if(Object.keys(got).length===4&&!dD){ dD=true; LX.scored(); LX.toast('🏆 أثبتَّ العبارات الأربع بتجارب عادلة'); report(); } }); };
+de(); deL();
+/* ---------- التقرير ---------- */
+$('#hy').onchange=()=>{ $('#hyT').textContent=$('#hy').value?'✍ سُجّلت فرضيتك. ستعود إليها في التحليل.':'الفرضية توقّع قابل للاختبار، والتجربة تؤيّدها أو تنفيها.'; report(); };
+function report(){ const h=$('#hy').value, f=D>=5, ok=h==='الماء والأكسجين معًا', e=$('#hyR'); e.hidden=!(h&&f); e.innerHTML='<b>فرضيتي كانت:</b> يصدأ الحديد عند وجود '+h+'. '+(ok?'🎯 النتائج تؤيّدها.':'🔎 النتائج لا تؤيّدها، وهذا ليس فشلًا: '+{'الماء وحده':'في الأنبوب <bdi>2</bdi> ماء ولم يصدأ المسمار.','الأكسجين وحده':'في الأنبوب <bdi>4</bdi> أكسجين ولم يصدأ المسمار.','الملح':'في الأنبوب <bdi>1</bdi> لا ملح مضاف ومع ذلك صدئ المسمار.'}[h]);
+  $('#report').innerHTML='<b>استقصاء علمي: عوامل حدوث صدأ الحديد</b><br>فرضيتي: '+(h?'يصدأ الحديد عند وجود '+h:'لم أسجّل فرضية')+'.<br>المتغيّر المستقلّ: وجود الماء والأكسجين. المتغيّر التابع: صدأ الحديد.<br>'+(f?'بعد 5 أيام: صدئ المسماران في الأنبوبين '+B('1')+' و'+B('3')+'، ولم يصدأ المسماران في '+B('2')+' و'+B('4')+'.<br>جدول الملاحظات: '+(obD?'مكتمل وصحيح':'لم يكتمل بعد')+'.<br><b>الاستنتاج:</b> يصدأ الحديد بوجود الماء والأكسجين معًا، وغياب أحدهما يمنع الصدأ.':'لم تنتهِ أيام التجربة بعد.')+(dD?'<br>⭐ أثبتُّ بتجارب عادلة أثر الماء والأكسجين والملح والطلاء.':''); }
+rubric('#self','#selfN',['تطبيق خطوات التجربة بدقّة.','التواصل مع زملائي/ زميلاتي بإيجابية.','التزام إرشادات السلامة.','تدوين النتائج تدوينًا واضحًا ودقيقًا.','تفسير النتائج بصورة علمية.'],3);
+$('#printBtn').onclick=()=>window.print();
+report(); LX.init();
+</script>
+</body>
+</html>
