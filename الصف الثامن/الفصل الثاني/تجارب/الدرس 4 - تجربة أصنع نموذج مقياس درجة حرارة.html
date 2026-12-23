@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تجربة الدرس: أصنع نموذج مقياس درجة حرارة | علوم الثامن ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
+
+/* أزرار الانتقال بين الدروس: التالي أخضر، السابق رمادي مزرق */
+.nextnav a.next{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.nextnav a.next small{color:#e3f6eb}
+.nextnav a.prev{background:#5f7d95;border-color:#5f7d95;color:#fff}
+.nextnav a.prev small{color:#e6edf3}
+.nextnav a.next:hover{background:#178246}.nextnav a.prev:hover{background:#4e6a80}
+
+/* 🏆 تحدّي النخبة */
+.ech{margin:26px 0 18px;border-radius:18px;padding:18px 18px 16px;background:linear-gradient(160deg,#fff7dc 0%,#ffeebe 55%,#ffe39a 100%);border:2px solid #d4a017;box-shadow:0 8px 26px rgba(168,111,0,.18)}
+.ech-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ech-h .cup{font-size:34px;line-height:1}
+.ech-h b{display:block;font-size:21px;color:#7a5200}
+.ech-h small{display:block;color:#7a6331;font-size:14px;line-height:1.6}
+.ech-q{background:#fffdf6;border:1px solid #edd690;border-radius:12px;padding:10px 14px}
+.ech-q p{margin:6px 0}.ech-q .qp b{color:#a86f00}
+.ech-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ech-f label{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:#5c4a1e;gap:4px}
+.ech-f .full{grid-column:1/-1}
+.ech-f input,.ech-f select,.ech-f textarea{font:inherit;font-weight:400;border:1.5px solid #e0c56e;border-radius:10px;padding:8px 10px;background:#fff;width:100%}
+.ech-f textarea{min-height:150px;resize:vertical}
+.ech-f input:focus,.ech-f select:focus,.ech-f textarea:focus{outline:none;border-color:#b8860b;box-shadow:0 0 0 3px rgba(212,160,23,.25)}
+.ech{position:relative}.ech-f .hp{position:absolute;top:0;right:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.ech-send{background:#b8860b}.ech-send:hover{background:#946b06}
+.ech-msg{margin-top:10px;font-size:15px}
+.ech-msg.ok{background:var(--ok-soft);color:#14663a;border-radius:10px;padding:8px 12px}
+.ech-msg.no{background:var(--bad-soft);color:#9c2f2f;border-radius:10px;padding:8px 12px}
+.ech-ok{background:#fff;border:2px solid #b8860b;border-radius:12px;padding:10px 14px}.ech-ok .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ech-note{font-size:13px;color:#7a6331;margin-top:8px}
+@media (max-width:560px){.ech-f{grid-template-columns:1fr}.ech-h b{font-size:19px}}
+@media print{.ech-f,.ech-send,.ech-msg{display:none!important}}
+
+.labgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+.labgrid>*{min-width:0}
+@media (max-width:760px){.labgrid{grid-template-columns:1fr}}
+.stepbox{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fff}
+.stepbox p{margin:0 0 6px;font-size:15.5px;line-height:1.7}
+.stepbox.cur{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.15)}
+.stepbox.done{border-color:var(--ok);background:var(--ok-soft)}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+svg{direction:ltr}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mini{font-size:13px;color:var(--muted)}
+.nin{border:1.5px solid var(--line);border-radius:8px;padding:6px 4px;width:100%;max-width:92px;text-align:center;direction:ltr}
+.nin.ok{border-color:var(--ok);background:var(--ok-soft)}.nin.no{border-color:var(--bad);background:var(--bad-soft)}
+.drag{cursor:ns-resize;touch-action:none}
+#plot{cursor:crosshair;touch-action:manipulation}
+@media (max-width:560px){table.data th,table.data td{font-size:13px;padding:5px 3px}}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم الثامن · الوحدة 6 · الدرس 4 · تجربة الدرس</div><div class="ttl">أصنع نموذج مقياس درجة حرارة</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">تجربة الدرس · المختبر الافتراضي</div>
+  <h1>أصنع نموذج مقياس درجة حرارة</h1>
+  <p><b>الهدف:</b> أصمّم نموذجًا لمقياس درجة الحرارة.</p><p style="opacity:.85;font-size:14px">كتاب الطالب ص 49 · كتاب الأنشطة والتمارين ص 21 – 22</p>
+  <div class="tags"><span class="tag">⏱ 45 دقيقة</span><span class="tag">🧴 قارورة وماصّة وكحول ملوّن</span><span class="tag">📏 أدرّجه بنفسي</span><span class="tag">⭐ أصمّم مقياسًا أكثر حساسية</span><span class="tag">🖨 تقرير قابل للطباعة</span></div>
+</div></div>
+<div class="wrap">
+<nav class="toc"><a href="#s1">التحضير</a><a href="#s2">1. أصنع النموذج</a><a href="#s3">2 – 4. أجرّب</a><a href="#s4">التحليل</a><a href="#s5">أدرّج المقياس</a><a href="#s6">أطوّر التصميم ⭐</a><a href="#s7">تقريري</a></nav>
+
+<section class="sec" id="s1">
+  <h2><span class="num">1</span>التحضير</h2>
+  <div class="grid2">
+    <div class="term"><b>الموادّ والأدوات:</b> ماصّة بلاستيكية، قارورة شفّافة رفيعة، مسطرة، قلم تخطيط، كحول طبّي، صبغة طعام حمراء، وعاء بلاستيكي، مكعّبات جليد، معجون أطفال، ماء ساخن (لم يصل إلى درجة الغليان).</div>
+    <div class="term" style="background:#fff8f7;border-color:#f3c2bd"><b style="color:var(--acid)">⚠ إرشادات السلامة:</b><br>أحرص على إغلاق قارورة الكحول مباشرة بعد الاستعمال.<br><span class="mini">⭐ والكحول سريع الاشتعال: أبعده عن أيّ لهب أو مصدر شرر، ولا أستخدمه من دون معلّمي.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="s2">
+  <h2><span class="num">2</span>أصنع النموذج</h2>
+  <p><b>1. أصنع نموذج</b> مقياس درجة حرارة متّبعًا الخطوات الآتية:</p>
+  <div class="labgrid lab">
+    <svg id="rig" viewBox="0 0 440 400" class="svgbox"></svg>
+    <div id="steps"></div>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <h2><span class="num">3</span>أجرّب وألاحظ</h2>
+  <p><b>2. ألاحظ</b> ارتفاع الكحول في الماصّة، هذا الارتفاع يدلّ على درجة حرارة الغرفة. وأرسم مقابله «علامة» على الماصّة.<br><b>3. أجرّب:</b> أضع النموذج في وعاء فيه مكعّبات الجليد. وألاحظ ارتفاع الكحول في الماصّة، وأدوّن ملاحظاتي.<br><b>4. أجرّب:</b> أضع المقياس الذي صنعته في كوب فيه ماء ساخن، وألاحظ ارتفاع الكحول في الماصّة، ثم أدوّن ملاحظاتي.</p>
+  <div class="q"><div class="qt">🔮 أتوقّع: ماذا سيحدث لمستوى الكحول في الجليد؟</div><div class="chips" id="pred"><button class="chip" data-v="يرتفع" type="button">يرتفع</button><button class="chip" data-v="ينخفض" type="button">ينخفض</button><button class="chip" data-v="يبقى ثابتًا" type="button">يبقى ثابتًا</button></div></div>
+  <div class="labgrid lab">
+    <svg id="exp" viewBox="0 0 440 400" class="svgbox"></svg>
+    <div>
+      <div class="btnrow" id="envs"><button class="btn sm" data-e="room" type="button">🏠 في الغرفة</button><button class="btn sm" data-e="ice" type="button">🧊 في مكعّبات الجليد</button><button class="btn sm" data-e="hot" type="button">♨ في الماء الساخن</button></div>
+      <div class="readout"><div class="m">ارتفاع الكحول فوق المعجون: <b><bdi id="hV"></bdi></b></div></div>
+      <div class="note" id="eT">اختر أين تضع النموذج.</div>
+      <p class="mini">القيم من نموذج تقريبي. في نموذجك الحقيقي تختلف الأرقام، لكنّ اتّجاه التغيّر واحد.</p>
+    </div>
+  </div>
+  <h3>أدوّن ملاحظاتي</h3>
+  <table class="data"><thead><tr><th>المكان</th><th>ارتفاع الكحول</th><th>ما لاحظته</th></tr></thead><tbody id="obs"></tbody></table>
+</section>
+
+<section class="sec" id="s4">
+  <h2><span class="num">4</span>التحليل والاستنتاج</h2>
+  <div class="note" id="predR" hidden></div>
+  <div id="an"></div>
+  <div id="qz"></div>
+</section>
+
+<section class="sec" id="s5">
+  <h2><span class="num">5</span>أدرّج مقياسي وأستخدمه</h2>
+  <p>أثبّت قطعة كرتون خلف الماصّة، وأضع نموذجي ومقياسًا مدرّجًا في المكان نفسه. أكتب على الكرتون، مقابل سطح الكحول، الرقم الذي يقرؤه المقياس المدرّج، وأكرّر ذلك في أماكن مختلفة.</p>
+  <div class="labgrid lab">
+    <svg id="cal" viewBox="0 0 440 400" class="svgbox"></svg>
+    <div>
+      <div class="chips" id="cE"><button class="chip" data-v="0" type="button">جليد وماء</button><button class="chip" data-v="1" type="button">الغرفة</button><button class="chip" data-v="2" type="button">مكان مشمس</button><button class="chip" data-v="3" type="button">ماء ساخن</button></div>
+      <div class="btnrow"><button class="btn sm" id="mk" type="button">✏ ارسم علامة واكتب الرقم</button><button class="btn sm ghost" id="mkA" type="button">📐 درّجه كاملًا</button></div>
+      <div class="note" id="cT">اختر مكانًا، ثم ارسم العلامة. تحتاج إلى علامتين على الأقلّ لتستطيع القراءة.</div>
+      <p><b>🎯 أستخدمه:</b> وضعنا نموذجك في سائل مجهول (الخطّ الأخضر). اقرأ درجة حرارته من تدريجك.</p>
+      <div class="btnrow" style="align-items:center"><button class="btn sm ghost" id="unk" type="button">🧪 ضعه في السائل المجهول</button><input class="nin" id="uI" inputmode="decimal" aria-label="قراءتي"><bdi>°C</bdi><button class="btn sm" id="uK" type="button">تحقّق</button></div>
+      <div class="fb" id="uF"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s6">
+  <h2><span class="num">6</span>⭐ أطوّر التصميم: مقياس أكثر حساسية</h2>
+  <p>المقياس الحسّاس يتحرّك فيه السائل مسافة كبيرة لتغيّر صغير في درجة الحرارة. غيّر قطر الماصّة، وراقب المدى أيضًا.</p>
+  <div class="labgrid lab">
+    <svg id="des" viewBox="0 0 440 330" class="svgbox"></svg>
+    <div>
+      <b>القطر الداخلي للماصّة: <bdi id="dV"></bdi></b><input type="range" class="slider" id="dS" min="3" max="8" step="1" value="6" style="direction:ltr" aria-label="قطر الماصّة">
+      <b>درجة الحرارة: <bdi id="dT"></bdi></b><input type="range" class="slider" id="dTs" min="0" max="60" step="1" value="25" style="direction:ltr" aria-label="درجة الحرارة">
+      <div class="readout"><div class="m">الحساسية: <b><bdi id="dN"></bdi></b></div><div class="m">أعلى درجة قبل أن يفيض: <b><bdi id="dM"></bdi></b></div></div>
+      <div class="note" id="dF"></div>
+    </div>
+  </div>
+  <div id="dq"></div>
+  <div class="elite"><b>⭐ هل الكحول وحده هو الذي يتمدّد؟</b> القارورة ممتلئة إلى النصف، وفوق الكحول هواء محبوس بإحكام. عند التسخين يتمدّد الهواء أيضًا، بل أكثر من السائل، فيضغط على سطح الكحول ويدفعه في الماصّة. لذلك يتحرّك السائل في النموذج مسافة كبيرة. ولو ملأت القارورة كاملة بالكحول بلا هواء، لاعتمدت على تمدّد السائل وحده كالمقاييس الحقيقية.</div>
+</section>
+
+<section class="sec" id="s7">
+  <h2><span class="num">7</span>تقريري</h2>
+  <div class="term" id="report"></div>
+  <h3>أقيّم نفسي <span class="book">دليل المعلم ص 49</span></h3>
+  <div class="chips" id="self"><button class="chip" type="button">التزمتُ خطوات صنع النموذج</button><button class="chip" type="button">استخدمتُ النموذج بصورة صحيحة في قياس درجة الحرارة</button><button class="chip" type="button">راعيتُ إرشادات السلامة</button></div>
+  <p>علامتي: <b id="selfN"><bdi>0 / 3</bdi></b></p>
+  <div class="btnrow"><button class="btn" id="printBtn" type="button">🖨 اطبع التقرير أو احفظه PDF</button></div>
+
+  <div class="nextnav"><a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AF%D8%B1%D8%AC%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9%20%D9%88%D8%AA%D8%AF%D8%B1%D9%8A%D8%AC%D8%A7%D8%AA%20%D9%82%D9%8A%D8%A7%D8%B3%D9%87%D8%A7.html"><small>الدرس</small><b>الدرس 4: درجة الحرارة وتدريجات قياسها</b></a><a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D9%86%D8%B4%D8%A7%D8%B7%20%D8%A7%D8%B3%D8%AA%D9%83%D8%B4%D8%A7%D9%81%D9%8A%20-%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9%20%D9%88%D8%AF%D8%B1%D8%AC%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9.html"><small>نشاط استكشافي</small><b>الحرارة ودرجة الحرارة</b></a></div>
+</section>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر العلوم</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='/interactive-lessons/'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+/* مهام إضافية (موازن معادلات، سلّم ترتيب...) تُحسب بالعدّاد */
+LX.addTask=function(){total++;upd();}; LX.scored=function(){got++;upd();};
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+
+/* 🏆 تحدّي النخبة: السؤال بالصفحة، والإجابة بتروح لشيت خاص (الإجابة النموذجية مش موجودة هون أبدًا) */
+LX.echURL='https://script.google.com/macros/s/AKfycby_iQioW9zjI9Vx9KlTgKqRunjJ0JhaPG5vCS72Gj248NyVoiO-IhiGc2QA8srl7mj9zw/exec';
+function ech(){
+  $$('.ech[data-key]').forEach(box=>{ if(box.dataset.ready) return; box.dataset.ready=1;
+    const key=box.dataset.key, g=box.dataset.grade||'';
+    const grades=['السابع','الثامن','التاسع','العاشر'];
+    box.insertAdjacentHTML('afterbegin','<div class="ech-h"><span class="cup">🏆</span><div><b>تحدّي النخبة</b><small>سؤال واحد صعب لطلبة التميّز من معلومات هذا الدرس. فكّر جيدًا واكتب إجابة كاملة مع التعليل والحسابات. الإجابة لا تظهر هنا؛ تصل إلى معلّمك ليراجعها.</small></div></div>');
+    box.insertAdjacentHTML('beforeend','<form class="ech-f" novalidate>'+
+      '<label class="full">إجابتي<textarea name="ans" maxlength="3000" placeholder="اكتب إجابتك هنا بالتفصيل: (أ) ... (ب) ... (ج) ..."></textarea></label>'+
+      '<label class="full">الاسم الثلاثي<input name="nm" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد العمري"></label>'+
+      '<label>الصف<select name="gr">'+grades.map(x=>'<option'+(x===g?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
+      '<label>الشعبة<select name="sc"><option value="">اختر الشعبة</option>'+['أ','ب','ج'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
+      '<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+      '<div class="full ech-ok" hidden></div><div class="full"><button class="btn ech-send" type="submit">أرسل إجابتي</button><div class="ech-msg" aria-live="polite"></div><div class="ech-note">تُرسَل إجابتك مع اسمك وصفّك وشعبتك إلى معلّمك فقط، ولا تظهر لأحد على الموقع.</div></div></form>');
+    const f=$('form',box), msg=$('.ech-msg',box), btn=$('.ech-send',box);
+    const say=(t,ok)=>{msg.className='ech-msg '+(ok?'ok':'no'); msg.textContent=t;};
+    f.addEventListener('input',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.addEventListener('change',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.onsubmit=e=>{ e.preventDefault();
+      const ans=f.ans.value.trim(), sc=f.sc.value, gr=f.gr.value;
+      const nm=f.nm.value.replace(/[\u064B-\u0652\u0640]/g,'').trim().replace(/\s+/g,' ');
+      if(f.web.value) return;
+      if(ans.length<20){ say('اكتب إجابة أكمل قبل الإرسال.'); f.ans.focus(); return; }
+      if(!/^[\u0621-\u064A ]+$/.test(nm)){ say('اكتب اسمك بالحروف العربية فقط، بدون أرقام أو رموز أو حروف إنجليزية.'); f.nm.focus(); return; }
+      const parts=nm.split(' ');
+      if(parts.length<3){ say('اكتب اسمك الثلاثي كاملًا: اسمك، ثم اسم أبيك، ثم اسم العائلة.'); f.nm.focus(); return; }
+      if(parts.some(w=>w.length<2)){ say('كل جزء من الاسم يجب أن يكون حرفين أو أكثر. تأكّد من كتابة اسمك صحيحًا.'); f.nm.focus(); return; }
+      if(!sc){ say('اختر شعبتك من القائمة.'); f.sc.focus(); return; }
+      f.nm.value=nm;
+      if(!f.dataset.ok){ const ok=$('.ech-ok',f);
+        ok.innerHTML='<b>تأكّد من بياناتك قبل الإرسال:</b><div>الاسم: <b class="v1"></b></div><div>الصف: <b class="v2"></b> · الشعبة: <b class="v3"></b></div><div class="btnrow"><button type="button" class="btn sm ech-yes">نعم، بياناتي صحيحة، أرسل</button><button type="button" class="btn sm ghost ech-no">لا، سأعدّلها</button></div>';
+        $('.v1',ok).textContent=nm; $('.v2',ok).textContent=gr; $('.v3',ok).textContent=sc; ok.hidden=false; msg.className='ech-msg'; msg.textContent=''; btn.hidden=true;
+        $('.ech-yes',ok).onclick=()=>{ f.dataset.ok=1; ok.hidden=true; btn.hidden=false; f.requestSubmit?f.requestSubmit():btn.click(); };
+        $('.ech-no',ok).onclick=()=>{ ok.hidden=true; btn.hidden=false; f.nm.focus(); };
+        ok.scrollIntoView({block:'nearest'}); return; }
+      delete f.dataset.ok;
+      let last=0; try{ last=+(sessionStorage.getItem('ech_t_'+key)||0); }catch(_){}
+      if(Date.now()-last<30000){ say('انتظر قليلًا قبل إرسال إجابة أخرى.'); return; }
+      if(navigator.onLine===false){ say('لا يوجد اتصال بالإنترنت. اتصل ثم أعد الإرسال (إجابتك ما زالت مكتوبة).'); return; }
+      btn.disabled=true; btn.textContent='جارٍ الإرسال...';
+      const d={ev:'elite',key:key,title:document.title.split('|')[0].trim(),url:/^https?:/.test(location.protocol)?location.href.split('#')[0]:'',name:nm,grade:gr,section:sc,answer:ans};
+      fetch(LX.echURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+        .then(()=>{ try{sessionStorage.setItem('ech_t_'+key,Date.now());}catch(_){}
+          say('✅ وصلت إجابتك يا '+nm.split(' ')[0]+'. سيراجعها معلّمك. يمكنك تعديلها وإرسالها من جديد، وتُعتمد آخر إجابة.',true);
+          btn.disabled=false; btn.textContent='أرسل إجابة معدّلة'; })
+        .catch(()=>{ say('تعذّر الإرسال. تأكّد من الاتصال بالإنترنت ثم حاول مرة أخرى.'); btn.disabled=false; btn.textContent='أرسل إجابتي'; });
+    };
+  });
+}
+/* رابط لقسم داخل جزء مخفي (مثل ...#b4): افتح الجزء ثم انزل للقسم */
+function deepLink(){ let h=''; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(_){ return; }
+  if(!h||/^p\d$/.test(h)) return; const el=document.getElementById(h); if(!el) return;
+  const p=el.closest('.part'); if(p && !p.classList.contains('on')){ const b=document.querySelector('.parttabs button[data-p="'+p.id+'"]'); if(b) b.click(); }
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),400); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ech); else ech();
+addEventListener('load',deepLink);
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function chips(sel,cb){ $$(sel+' .chip').forEach(c=>c.onclick=()=>{ $$(sel+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v); }); }
+const rnd=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const seen=el=>{ const r=el.getBoundingClientRect(); return r.width>0&&r.bottom>0&&r.top<innerHeight; };
+const frame=(w,h)=>'<rect width="'+w+'" height="'+h+'" rx="12" fill="#fbfcfe"/>';
+const num=s=>parseFloat(String(s).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').replace(/[−–]/g,'-'));
+const fx=(v,d=1)=>{ let s=(Math.abs(v)<.5*Math.pow(10,-d)?0:v).toFixed(d); if(s.includes('.')) s=s.replace(/\.?0+$/,''); return s.replace('-','−'); };
+const B=(t)=>'<bdi>'+t+'</bdi>';
+const mc=(q,o,a,why,lvl)=>({q,o,a,why,lvl:lvl||1});
+const say=(id,ok,h)=>{ const f=$(id); f.className='fb show '+(ok?'ok':'no'); f.innerHTML=h; };
+/* نص عربي داخل الرسم: يثبّت اتجاه الأرقام والوحدات */
+const AR=t=>/[ء-ي]/.test(t=String(t))?'\u2067'+t.replace(/\([^)ء-ي]*\)|[−-]?\d[\d.]*( ?°C| ?°F| cm| min)?|°[CF]/g,m=>'\u2066'+m+'\u2069')+'\u2069':t;
+const T=(x,y,t,o={})=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.s||15)+'" font-weight="'+(o.w||400)+'" fill="'+(o.c||'#14213d')+'">'+AR(t)+'</text>';
+const heat=t=>LX.mix('#3b7fd9','#e2483b',clamp(t,0,1));
+/* مقياس حرارة صغير: x مركز الساق، يمتد من y0 (أعلى) إلى y1 (الخزان)، f نسبة الامتلاء */
+function therm(x,y0,y1,f,w=12,c='#d6453d'){ const h=(y1-y0-14)*clamp(f,0,1); return '<rect x="'+(x-w/2)+'" y="'+y0+'" width="'+w+'" height="'+(y1-y0)+'" rx="'+w/2+'" fill="#fff" stroke="#8b97ab" stroke-width="2"/><rect x="'+(x-w/4)+'" y="'+(y1-8-h)+'" width="'+w/2+'" height="'+(h+10)+'" fill="'+c+'"/><circle cx="'+x+'" cy="'+(y1+4)+'" r="'+(w*.85)+'" fill="'+c+'" stroke="#8b97ab" stroke-width="2"/>'; }
+function beaker(x,y,w,h,lv,col){ const top=y+h-lv*h; return '<rect x="'+x+'" y="'+top+'" width="'+w+'" height="'+(lv*h)+'" rx="4" fill="'+col+'" opacity=".75"/><path d="M'+(x-5)+' '+y+' h5 V'+(y+h-6)+' q0 6 6 6 H'+(x+w-6)+' q6 0 6 -6 V'+y+' h5" fill="none" stroke="#6b7a94" stroke-width="2.500"/>'; }
+
+
+/* ارتفاع الكحول فوق المعجون بالسنتيمتر: نموذج خطّي */
+const HT=t=>5+(t-25)*.12, Y=h=>206-h*14;
+function bottle(o){ const x=220; let s=''; const f=o.fill, st=o.straw, clay=o.clay;
+  if(o.card) s+='<rect x="232" y="24" width="86" height="176" rx="4" fill="#ead9bb" stroke="#c4a877" stroke-width="2"/>';
+  s+='<path d="M200 216 H240 V236 C262 248 266 266 266 290 V352 Q266 362 256 362 H184 Q174 362 174 352 V290 C174 266 178 248 200 236Z" fill="#f1f6fc"/>';
+  if(f>0){ const y=362-f*76; s+='<path d="M175.500 '+y+' H264.500 V352 Q264.500 360.500 256 360.500 H184 Q175.500 360.500 175.500 352Z" fill="'+o.col+'" opacity=".85"/>'; }
+  if(st){ const dy=o.sy||0; s+='<g transform="translate(0 '+dy+')"><rect x="214" y="30" width="12" height="310" fill="#fff" opacity=".55"/>'+(clay&&f>=1?'<rect x="215.500" y="'+Y(o.h)+'" width="9" height="'+(338-Y(o.h))+'" fill="'+o.col+'"/>':'')+'<path d="M214 30 V340 M226 30 V340" stroke="#7a8aa5" stroke-width="2"/></g>'; }
+  s+='<path d="M200 216 V236 C178 248 174 266 174 290 V352 Q174 362 184 362 H256 Q266 362 266 352 V290 C266 266 262 248 240 236 V216" fill="none" stroke="#6b7a94" stroke-width="2.500"/>';
+  if(clay) s+='<path d="M192 224 C190 208 204 204 212 206 H228 C236 204 250 208 248 224 C246 232 194 232 192 224Z" fill="#e8c75a" stroke="#b8952c" stroke-width="2"/>';
+  return s; }
+function bath(e){ if(e==='room') return '<rect x="110" y="363" width="220" height="8" rx="3" fill="#b99668"/>'; const ice=e==='ice', sun=e==='sun'; if(sun) return '<rect x="110" y="363" width="220" height="8" rx="3" fill="#b99668"/><circle cx="56" cy="60" r="26" fill="#ffc93c"/><path d="M56 20 V8 M56 100 V112 M16 60 H4 M96 60 H108 M28 32 L19 23 M84 32 L93 23 M28 88 L19 97 M84 88 L93 97" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/>';
+  let s='<path d="M120 288 H320 L308 380 Q306 388 298 388 H142 Q134 388 132 380Z" fill="'+(ice?'#cfe6fb':e==='unk'?'#d9c8f0':'#f8cdbd')+'" opacity=".6" stroke="#5b6785" stroke-width="2.500"/>'; if(ice) [[128,284],[146,304],[136,330],[150,352],[270,286],[284,306],[272,332],[266,354]].forEach(p=>s+='<rect x="'+p[0]+'" y="'+p[1]+'" width="24" height="22" rx="5" fill="#fff" opacity=".9" stroke="#7db8f0" stroke-width="1.800"/>'); if(e==='hot') s+='<path d="M140 278 q-7 -12 0 -22 t0 -22 M160 278 q-7 -12 0 -22 t0 -22 M284 278 q-7 -12 0 -22 t0 -22 M304 278 q-7 -12 0 -22 t0 -22" stroke="#c3ccda" stroke-width="3.500" fill="none" stroke-linecap="round"/>'; return s; }
+const lab=(x,y,t,x2,y2)=>'<path d="M'+x+' '+y+' L'+x2+' '+y2+'" stroke="#5b6785" stroke-width="1.500"/><circle cx="'+x2+'" cy="'+y2+'" r="3" fill="#5b6785"/>'+T(x+(x<x2?-6:6),y+5,t,{a:x<x2?'end':'start'});
+/* ---------- البناء ---------- */
+let k=0, aI=0, st={fill:0,dye:0,straw:false,clay:false,sy:-150}; const colr=()=>LX.mix('#e4ecf5','#d6334a',st.dye);
+function rig(){ $('#rig').innerHTML=frame(440,400)+bath('room')+bottle({fill:st.fill,col:colr(),straw:st.straw,clay:st.clay,h:5,sy:st.sy})+(k>=4?lab(128,Y(4),'كحول',216,Y(4))+lab(312,Y(8),'ماصّة',227,Y(8))+lab(312,216,'معجون أطفال',246,216)+lab(128,310,'قارورة',174,310):''); }
+function anim(key,a,b,cb){ clearInterval(aI); let q=0; aI=setInterval(()=>{ q=Math.min(1,q+.05); st[key]=a+(b-a)*q; rig(); if(q>=1){ clearInterval(aI); cb&&cb(); } },30); }
+const STEPS=[['<b>أجرّب:</b> أصبّ الكحول في القارورة الشفّافة الرفيعة إلى أن يصل ارتفاعه إلى النصف تقريبًا.','🧴 صبّ الكحول وأغلق عبوته',()=>anim('fill',0,1)],['وأضيف قليلًا من صبغة الطعام إلى الكحول.','🔴 أضف الصبغة',()=>{ st.fill=1; anim('dye',0,1); }],['<b>أطبّق:</b> أشكّل المعجون على هيئة قرص أكبر بقليل من فوّهة القارورة، وأمرّر من خلاله الماصّة البلاستيكية.','🥤 مرّر الماصّة',()=>{ st.fill=st.dye=1; st.straw=true; anim('sy',-150,0); }],['<b>أطبّق:</b> أضع الماصّة في منتصف القارورة، دون أن تلامس القاع. وأثبّتها بالمزيد من المعجون بإحكام؛ لأمنع تسرّب الهواء إلى القارورة.','🟡 أحكم الإغلاق بالمعجون',()=>{ clearInterval(aI); st={fill:1,dye:1,straw:true,clay:true,sy:0}; rig(); }]];
+function steps(){ $('#steps').innerHTML=STEPS.map((x,i)=>'<div class="stepbox '+(i<k?'done':i===k?'cur':'')+'"><p>'+x[0]+'</p>'+(i===k?'<button class="btn sm" type="button" id="sb">'+x[1]+'</button>':'')+'</div>').join('')+(k>=4?'<div class="note">🎉 النموذج جاهز، والماصّة لا تلامس القاع، والهواء لا يتسرّب.</div><button class="btn sm ghost" id="s0" type="button">↺ أعد الصنع</button>':'<button class="btn sm ghost" id="sAll" type="button">⏩ اصنعه كاملًا</button>');
+  const b=$('#sb'); if(b) b.onclick=()=>{ const f=STEPS[k][2]; k++; f(); steps(); rig(); report(); }; const a=$('#sAll'); if(a) a.onclick=()=>{ k=4; STEPS[3][2](); steps(); report(); }; const z=$('#s0'); if(z) z.onclick=()=>{ k=0; clearInterval(aI); st={fill:0,dye:0,straw:false,clay:false,sy:-150}; steps(); rig(); }; }
+steps(); rig();
+/* ---------- التجريب ---------- */
+const ENV={room:[25,'الغرفة','هذا الارتفاع يدلّ على درجة حرارة الغرفة. رسمتُ مقابله علامة.'],ice:[0,'مكعّبات الجليد','انخفض الكحول عن علامة الغرفة؛ لأنّه تقلّص.'],hot:[55,'الماء الساخن','ارتفع الكحول فوق علامة الغرفة؛ لأنّه تمدّد.']}; let eT=25, eC='room', eM={}, eI=0;
+function exp(){ let s=frame(440,400)+(eC==='room'?bath('room'):'')+bottle({fill:1,col:'#d6334a',straw:true,clay:true,h:HT(eT)})+(eC!=='room'?bath(eC):''); [['room','الغرفة','#0b7f72'],['ice','الجليد','#2f6fd6'],['hot','الساخن','#c0392b']].forEach(m=>{ if(eM[m[0]]){ const y=Y(HT(ENV[m[0]][0])); s+='<path d="M210 '+y+' H250" stroke="'+m[2]+'" stroke-width="3.500"/>'+T(256,y+5,'علامة '+m[1],{a:'start',c:m[2],w:700}); } }); $('#exp').innerHTML=s; $('#hV').textContent=fx(HT(eT))+' cm'; }
+function obs(){ $('#obs').innerHTML=['room','ice','hot'].map(q=>'<tr><td>'+ENV[q][1]+'</td><td>'+(eM[q]?B(fx(HT(ENV[q][0]))+' cm'):'—')+'</td><td>'+(eM[q]?ENV[q][2]:'—')+'</td></tr>').join(''); report(); }
+$$('#envs [data-e]').forEach(b=>b.onclick=()=>{ const q=b.dataset.e; if(k<4){ k=4; STEPS[3][2](); steps(); LX.toast('أكملنا صنع النموذج لك أوّلًا'); } if(!eM.room&&q!=='room') eM.room=1; eC=q; clearInterval(eI); $('#eT').textContent=q==='room'?'ننتظر حتى يثبت المستوى...':q==='ice'?'ينتقل جزء من طاقة الكحول إلى الجليد...':'تنتقل الحرارة من الماء الساخن إلى الكحول...'; eI=setInterval(()=>{ eT+=(ENV[q][0]-eT)*.07; if(Math.abs(eT-ENV[q][0])<.3){ eT=ENV[q][0]; clearInterval(eI); eM[q]=1; $('#eT').innerHTML='<b>'+ENV[q][1]+':</b> '+ENV[q][2]; obs(); } exp(); },30); }); exp();
+let pred=''; $$('#pred .chip').forEach(b=>b.onclick=()=>{ $$('#pred .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); pred=b.dataset.v; report(); });
+/* ---------- التحليل ---------- */
+LX.open('#an',[{q:'1. <b>أستنتج</b> العلاقة بين ارتفاع الكحول في الماصّة ودرجة حرارة المادّة.',lvl:2,a:'يزداد ارتفاع الكحول في الماصّة بزيادة درجة الحرارة (دليل المعلم). فعند ارتفاع درجة الحرارة يتمدّد الكحول، وعند انخفاضها يتقلّص.'},{q:'2. <b>أفسّر:</b> يُكتب عادة على مقياس درجة الحرارة تدريج يعبّر عن درجة الحرارة بالأرقام، فكيف أستعين بمقياس درجة الحرارة المدرّج لأدرّج المقياس الذي صنعتُه؟',lvl:3,a:'أقيس درجة الحرارة بمقياس درجة الحرارة المدرّج، مثلًا <bdi>(30 °C)</bdi>، ثم ألاحظ ارتفاع الكحول في مقياس الحرارة الذي صنعته، ثم أرسم مقابله علامة وأكتب عندها <bdi>(30 °C)</bdi>. وأكرّر الخطوة نفسها بقياس درجات حرارة مختلفة (دليل المعلم).'}]);
+LX.quiz('#qz',[mc('لماذا يجب أن يُحكم إغلاق الفوّهة بالمعجون؟',['كي لا يتسرّب الهواء، فيُدفع السائل المتمدّد في الماصّة وحدها','كي تبقى الماصّة ملوّنة','كي لا يتجمّد الكحول','كي تلامس الماصّة القاع'],0,'لو كان الإغلاق غير محكم لخرج الهواء من الفوّهة، ولما ارتفع الكحول في الماصّة ارتفاعًا واضحًا.',2),mc('لماذا نستخدم ماء ساخنًا لم يصل إلى درجة الغليان؟',['لأنّ الكحول يغلي عند نحو <bdi>78 °C</bdi>، قبل الماء','لأنّ الجليد يذوب','لأنّ الماء المغلي لا يسخّن','لأنّ الصبغة تختفي'],0,'لو غلى الكحول لاندفع خارج الماصّة. ولهذا السبب نفسه لا يصلح المقياس الكحولي لقياس حرارة الماء المغلي.',3)]);
+/* ---------- التدريج ---------- */
+const CP=[[0,'ice'],[25,'room'],[40,'sun'],[55,'hot']], UN=34; let cC=1, cT=25, cM={}, full=false, un=false, cI=0; LX.addTask(); let uD=false;
+function cal(){ const e=un?'unk':CP[cC][1]; let s=frame(440,400)+(e==='room'||e==='sun'?bath(e):'')+bottle({fill:1,col:'#d6334a',straw:true,clay:true,h:HT(cT),card:true})+(e==='room'||e==='sun'?'':bath(e)); if(full) for(let t=0;t<=60;t+=2){ const M=t%10===0; s+='<path d="M234 '+Y(HT(t))+' h'+(M?20:10)+'" stroke="#14213d" stroke-width="'+(M?2:1)+'"/>'+(M?T(260,Y(HT(t))+5,t,{a:'start',w:700}):''); } else Object.keys(cM).forEach(i=>{ const y=Y(HT(CP[i][0])); s+='<path d="M234 '+y+' h26" stroke="#14213d" stroke-width="2.500"/>'+T(266,y+5,CP[i][0]+' °C',{a:'start',w:700}); });
+  if(un) s+='<path d="M196 '+Y(HT(cT))+' H234" stroke="#1f9d55" stroke-width="3.500"/>'+T(80,350,'سائل مجهول'); else s+=(function(){ const f=cT/100; return '<g>'+therm(388,90,330,f*.9+.05,14)+T(388,74,Math.round(cT)+' °C',{w:700,s:18})+T(386,366,'المقياس المدرّج',{s:14})+'</g>'; })(); $('#cal').innerHTML=s; }
+function cGo(t,cb){ clearInterval(cI); cI=setInterval(()=>{ cT+=(t-cT)*.1; if(Math.abs(cT-t)<.2){ cT=t; clearInterval(cI); cb&&cb(); } cal(); },30); }
+$$('#cE .chip').forEach(b=>b.onclick=()=>{ $$('#cE .chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); un=false; cC=+b.dataset.v; $('#cT').textContent='انتظر حتى يثبت المقياسان، ثم ارسم العلامة.'; cGo(CP[cC][0]); });
+$('#mk').onclick=()=>{ if(un){ LX.toast('اختر مكانًا فيه المقياس المدرّج أوّلًا'); return; } clearInterval(cI); cT=CP[cC][0]; cM[cC]=1; cal(); const n=Object.keys(cM).length; $('#cT').innerHTML='رسمتَ علامة '+B(CP[cC][0]+' °C')+'. '+(n<2?'أضف علامة ثانية في مكان آخر.':'المسافات بين العلامات منتظمة، فيمكنك تقسيمها إلى أجزاء متساوية بالمسطرة، أو اضغط «درّجه كاملًا».'); };
+$('#mkA').onclick=()=>{ cM={0:1,1:1,2:1,3:1}; full=true; cal(); $('#cT').innerHTML='قسّمنا المسافة بين علامتي '+B('0')+' و'+B('55 °C')+' بالتساوي. كلّ قسم صغير درجتان.'; };
+$('#unk').onclick=()=>{ if(Object.keys(cM).length<2){ cM={0:1,1:1,2:1,3:1}; full=true; $('#cT').textContent='درّجنا مقياسك أوّلًا لتستطيع القراءة.'; } un=true; $$('#cE .chip').forEach(x=>x.classList.remove('on')); cGo(UN); };
+$('#uK').onclick=()=>{ const v=num($('#uI').value); if(!un){ LX.toast('ضع النموذج في السائل المجهول أوّلًا'); return; } if(isNaN(v)){ LX.toast('اكتب قراءتك أوّلًا'); return; } const ok=Math.abs(v-UN)<=2; $('#uI').className='nin '+(ok?'ok':'no'); say('#uF',ok,ok?'🎯 درجة حرارة السائل '+B(UN+' °C')+'. المقياس الذي صنعته يعمل!':'ليست دقيقة. '+(full?'عُدّ الأقسام من أقرب رقم، كلّ قسم درجتان.':'اضغط «درّجه كاملًا» لتقرأ بدقّة أكبر.')); if(ok&&!uD){ uD=true; LX.scored(); report(); } }; cal();
+/* ---------- التصميم ---------- */
+function des(){ const d=+$('#dS').value, t=+$('#dTs').value, g=.12*36/d/d, h=5+(t-25)*g, mx=25+7/g, over=h>12, low=h<0, w=d*5, yy=v=>268-v*19; let s=frame(440,330); for(let c=0;c<=12;c++) s+='<path d="M120 '+yy(c)+' h'+(c%2?8:14)+'" stroke="#5b6785" stroke-width="1.500"/>'+(c%2?'':T(112,yy(c)+5,c,{a:'end',s:14})); s+='<path d="M120 '+yy(0)+' V'+yy(12)+'" stroke="#5b6785" stroke-width="2"/>'+T(120,24,'cm');
+  s+='<rect x="'+(220-w/2)+'" y="'+yy(12)+'" width="'+w+'" height="'+(12*19+6)+'" fill="#fff"/><rect x="'+(220-w/2)+'" y="'+yy(clamp(h,0,12))+'" width="'+w+'" height="'+(clamp(h,0,12)*19+6)+'" fill="#d6334a"/><path d="M'+(220-w/2)+' '+yy(12)+' V274 M'+(220+w/2)+' '+yy(12)+' V274" stroke="#7a8aa5" stroke-width="2.500"/><path d="M160 290 C158 268 180 268 200 272 H240 C260 268 282 268 280 290 C276 304 164 304 160 290Z" fill="#e8c75a" stroke="#b8952c" stroke-width="2"/>'; if(over) s+='<circle cx="'+(220+w/2+10)+'" cy="50" r="5" fill="#d6334a"/><circle cx="'+(220-w/2-10)+'" cy="66" r="6" fill="#d6334a"/><circle cx="'+(220+w/2+14)+'" cy="86" r="6" fill="#d6334a"/>'; s+=T(340,150,over?'يفيض!':low?'تحت المعجون':fx(h)+' cm',{w:700,s:18,c:over||low?'#c0392b':'#14213d'})+T(340,176,'عند '+t+' °C'); $('#des').innerHTML=s;
+  $('#dV').textContent=d+' mm'; $('#dT').textContent=t+' °C'; $('#dN').textContent=g.toFixed(2)+' cm/°C'; $('#dM').textContent=fx(mx,0)+' °C'; $('#dF').innerHTML=d<=4?'حسّاس جدًّا: يتحرّك مسافة كبيرة لكلّ درجة، لكنّ مداه قصير.':d>=7?'مداه واسع، لكنّ حركته صغيرة فتصعب القراءة الدقيقة.':'توازن بين الحساسية والمدى. جرّب القيم الطرفية وقارن.'; }
+$('#dS').oninput=$('#dTs').oninput=des; des();
+LX.quiz('#dq',[mc('نصّفتُ قطر الماصّة. كم تصبح حساسية المقياس؟',['أربعة أضعاف','ضعفين','النصف','لا تتغيّر'],0,'حجم الزيادة نفسه يتوزّع على مساحة مقطع أصغر، والمساحة تتناسب مع <b>مربّع</b> القطر، فيصبح الارتفاع أربعة أمثاله.',3),mc('المقياس الطبّي أنبوبه رفيع جدًّا ومداه <bdi>(35 – 42 °C)</bdi> فقط. ما السبب؟',['ليكون حسّاسًا فيُظهر أعشار الدرجة، ولا يحتاج إلى مدى واسع','ليقيس درجة غليان الماء','ليكون أرخص فقط','لأنّ الزئبق لا يتمدّد إلا في هذا المدى'],0,'المصمّم يوازن بين الحساسية والمدى بحسب الغرض، كما فعلتَ هنا.',3)]);
+function report(){ const d=eM.room&&eM.ice&&eM.hot, e=$('#predR'); if(pred&&eM.ice){ e.hidden=false; e.innerHTML=pred==='ينخفض'?'🎯 <b>توقّعك صحيح:</b> انخفض مستوى الكحول في الجليد.':'🔎 توقّعتَ أنّ مستوى الكحول '+pred+' في الجليد، وأظهرت التجربة أنّه ينخفض؛ لأنّ الكحول يتقلّص عندما يبرد.'; }
+  $('#report').innerHTML='<b>تجربة الدرس: أصنع نموذج مقياس درجة حرارة</b><br>الهدف: أصمّم نموذجًا لمقياس درجة الحرارة.<br>'+(k>=4?'✓ صنعتُ النموذج.':'○ لم يكتمل صنع النموذج بعد.')+'<br>'+(d?'الارتفاعات: الغرفة '+B(fx(HT(25))+' cm')+'، الجليد '+B(fx(HT(0))+' cm')+'، الماء الساخن '+B(fx(HT(55))+' cm')+'.<br><b>الاستنتاج:</b> يتمدّد الكحول عندما ترتفع درجة الحرارة فيزداد ارتفاعه في الماصّة، ويتقلّص عندما تنخفض فيقلّ ارتفاعه.':'جرّب النموذج في الأماكن الثلاثة لتكتمل النتائج.')+(uD?'<br>✓ درّجتُ مقياسي، وقستُ به درجة حرارة سائل مجهول: '+B(UN+' °C')+'.':''); }
+obs();
+$$('#self .chip').forEach(b=>b.onclick=()=>{ b.classList.toggle('on'); $('#selfN').innerHTML=B($$('#self .on').length+' / '+$$('#self .chip').length); });
+$('#printBtn').onclick=()=>window.print();
+report(); LX.init();
+</script>
+</body>
+</html>
