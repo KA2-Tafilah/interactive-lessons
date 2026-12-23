@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس 5: الحرارة والمادّة | علوم الثامن ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
+
+/* أزرار الانتقال بين الدروس: التالي أخضر، السابق رمادي مزرق */
+.nextnav a.next{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.nextnav a.next small{color:#e3f6eb}
+.nextnav a.prev{background:#5f7d95;border-color:#5f7d95;color:#fff}
+.nextnav a.prev small{color:#e6edf3}
+.nextnav a.next:hover{background:#178246}.nextnav a.prev:hover{background:#4e6a80}
+
+/* 🏆 تحدّي النخبة */
+.ech{margin:26px 0 18px;border-radius:18px;padding:18px 18px 16px;background:linear-gradient(160deg,#fff7dc 0%,#ffeebe 55%,#ffe39a 100%);border:2px solid #d4a017;box-shadow:0 8px 26px rgba(168,111,0,.18)}
+.ech-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ech-h .cup{font-size:34px;line-height:1}
+.ech-h b{display:block;font-size:21px;color:#7a5200}
+.ech-h small{display:block;color:#7a6331;font-size:14px;line-height:1.6}
+.ech-q{background:#fffdf6;border:1px solid #edd690;border-radius:12px;padding:10px 14px}
+.ech-q p{margin:6px 0}.ech-q .qp b{color:#a86f00}
+.ech-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ech-f label{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:#5c4a1e;gap:4px}
+.ech-f .full{grid-column:1/-1}
+.ech-f input,.ech-f select,.ech-f textarea{font:inherit;font-weight:400;border:1.5px solid #e0c56e;border-radius:10px;padding:8px 10px;background:#fff;width:100%}
+.ech-f textarea{min-height:150px;resize:vertical}
+.ech-f input:focus,.ech-f select:focus,.ech-f textarea:focus{outline:none;border-color:#b8860b;box-shadow:0 0 0 3px rgba(212,160,23,.25)}
+.ech{position:relative}.ech-f .hp{position:absolute;top:0;right:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.ech-send{background:#b8860b}.ech-send:hover{background:#946b06}
+.ech-msg{margin-top:10px;font-size:15px}
+.ech-msg.ok{background:var(--ok-soft);color:#14663a;border-radius:10px;padding:8px 12px}
+.ech-msg.no{background:var(--bad-soft);color:#9c2f2f;border-radius:10px;padding:8px 12px}
+.ech-ok{background:#fff;border:2px solid #b8860b;border-radius:12px;padding:10px 14px}.ech-ok .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ech-note{font-size:13px;color:#7a6331;margin-top:8px}
+@media (max-width:560px){.ech-f{grid-template-columns:1fr}.ech-h b{font-size:19px}}
+@media print{.ech-f,.ech-send,.ech-msg{display:none!important}}
+
+.lab2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+.lab2>*{min-width:0}
+@media (max-width:760px){.lab2{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mini{font-size:13px;color:var(--muted)}
+.lab{margin:10px 0}
+canvas.cv{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+.hot{cursor:pointer}
+.big{font-size:22px;font-weight:800}
+.zbtn{min-width:44px}
+.mchips .chip b{font-variant-numeric:tabular-nums}
+.ka input,.nin{border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;width:100%;max-width:130px;text-align:center;direction:ltr}
+.nin.ok{border-color:var(--ok);background:var(--ok-soft)}.nin.no{border-color:var(--bad);background:var(--bad-soft)}
+.figq{max-width:420px;margin:8px auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rowf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.rowf .nin{width:110px}
+#cam{cursor:crosshair;touch-action:manipulation}
+#cvO .eq .f{white-space:normal}
+.tbtn{font-size:18px;padding:12px 20px}
+
+@media (max-width:560px){table.data select.pick{max-width:150px}}
+bdi.lng{white-space:normal}
+
+#mp{cursor:crosshair;touch-action:manipulation}
+.miss{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0;background:#fff}
+.miss.ok{border-color:var(--ok);background:var(--ok-soft)}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم الثامن · الفصل الثاني · الوحدة 6: الحرارة</div><div class="ttl">الدرس 5: الحرارة والمادّة</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">الوحدة 6 · الدرس الثاني · كتاب الطالب ص 54 إلى 67</div>
+  <h1>الحرارة والمادّة <span class="en" style="color:#cfe3ff">Heat and Matter</span></h1>
+  <p><b>الفكرة الرئيسة:</b> تكتسب المادّة الطاقة الحرارية أو تفقدها، عندما تتحوّل من حالة فيزيائية إلى أخرى.</p>
+  <div class="tags"><span class="tag">🧊 الجزء 1: تغيّرات حالات المادّة</span><span class="tag">📈 الجزء 2: منحنى التسخين ومعدّل التبخّر</span><span class="tag">🔬 11 مختبرًا تفاعليًّا</span><span class="tag">📝 مراجعة الوحدة 6 و<bdi>TIMSS</bdi></span><span class="tag">⭐ إثراء لطلبة التميز</span></div>
+  <svg class="deco" viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-width="4"><path d="M10 86 L26 64 H46 L62 34 H82 L94 14"/><path d="M8 8 V90 H96" stroke-width="3"/></g></svg>
+</div></div>
+
+<div class="wrap">
+<div class="parttabs"><button type="button" class="on" data-p="p1">الجزء 1: تغيّرات حالات المادّة<small>الانصهار والتجمّد، التبخّر والغليان، ضغط البخار، درجة الغليان</small></button><button type="button" data-p="p2">الجزء 2: المنحنى والعوامل<small>منحنى التسخين، ثبات الدرجة، معدّل التبخّر، المباني الخضراء، مراجعة الوحدة</small></button></div>
+
+<div class="part on" id="p1">
+<nav class="toc"><a href="#a1">حالات المادّة</a><a href="#a2">الانصهار والتجمّد</a><a href="#a3">التبخّر</a><a href="#a4">الغليان</a><a href="#a5">أقارن بينهما</a><a href="#a6">خلاصة الجزء 1</a></nav>
+
+<section class="sec" id="a1">
+  <h2><span class="num">1</span>تغيّرات حالات المادّة <span class="en">Changes of States of Matter</span> <span class="book">ص 54</span></h2>
+  <p>درستُ في صفوف سابقة ثلاث حالات للمادّة، وهي: الحالة الصُّلبة، والحالة السائلة، والحالة الغازية، وأنّ المادّة يمكن أن تتحوّل من حالة إلى أخرى. وفي <a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AF%D8%B1%D8%AC%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9%20%D9%88%D8%AA%D8%AF%D8%B1%D9%8A%D8%AC%D8%A7%D8%AA%20%D9%82%D9%8A%D8%A7%D8%B3%D9%87%D8%A7.html">الدرس السابق</a> عرفتُ أنّ درجة الحرارة مقياس لمتوسّط الطاقة الحركية للجُسيمات. فماذا تفعل الطاقة بالجُسيمات عندما تتغيّر الحالة؟</p>
+  <h3>🔬 مختبر 1: أزوّد الجُسيمات بالطاقة</h3>
+  <div class="lab2 lab">
+    <canvas id="pc" class="cv" width="640" height="420"></canvas>
+    <div>
+      <b>الطاقة التي زُوّدت بها المادّة</b>
+      <input type="range" class="slider" id="pS" min="0" max="500" value="40" style="direction:ltr" aria-label="الطاقة">
+      <div class="chips" id="pK"><button class="chip" data-v="40" type="button">صُلب</button><button class="chip" data-v="150" type="button">ينصهر</button><button class="chip" data-v="250" type="button">سائل</button><button class="chip" data-v="350" type="button">يغلي</button><button class="chip" data-v="460" type="button">غاز</button></div>
+      <div class="readout"><div class="m">الحالة: <b id="pN"></b></div></div>
+      <div class="note" id="pT"></div>
+    </div>
+  </div>
+  <h3>🎫 بطاقة الخروج <span class="book">دليل المعلم ص 58</span></h3>
+  <div id="ex1"></div>
+  <h3>نتاجات التعلّم <span class="book">ص 54</span></h3>
+  <ul><li>أميّز بين الانصهار والتجمّد، وبين التبخّر والغليان.</li><li>أقيس عمليًّا درجتي الانصهار والغليان.</li><li>أستقصي العوامل التي تعتمد عليها عملية التبخّر.</li></ul>
+</section>
+
+<section class="sec" id="a2">
+  <h2><span class="num">2</span>الانصهار والتجمّد <span class="en">Melting and Freezing</span> <span class="book">ص 54</span></h2>
+  <p><span class="kw">الانصهار</span> <span class="en">Melting</span> هو تحوّل المادّة من الحالة الصُّلبة إلى الحالة السائلة، أمّا <span class="kw">التجمّد</span> <span class="en">Freezing</span> فهو تحوّل المادّة من الحالة السائلة إلى الحالة الصُّلبة. تنصهر المادّة عندما <b>تكتسب</b> طاقة، وتتجمّد عندما <b>تفقد</b> هذه الطاقة. ويحدث الانصهار والتجمّد للمادّة النقيّة عند درجة حرارة محدّدة، وتكون درجة الانصهار هي نفسها درجة التجمّد؛ فمثلًا درجة تجمّد الماء النقي ودرجة انصهاره <bdi>(0 °C)</bdi>.</p>
+  <h3>🔬 مختبر 2: طريق باتّجاهين</h3>
+  <p>في الكأس <bdi>150 g</bdi> من الجليد و<bdi>150 g</bdi> من الماء عند <bdi>0 °C</bdi>. اسحب إلى اليمين لتزويدها بالطاقة، وإلى اليسار لسحب الطاقة منها، وراقب المقياس.</p>
+  <div class="lab2 lab">
+    <svg id="iw" viewBox="0 0 440 310" class="svgbox"></svg>
+    <div>
+      <b>الطاقة: <bdi id="iwV"></bdi></b>
+      <input type="range" class="slider" id="iwS" min="-80" max="80" step="2" value="0" style="direction:ltr" aria-label="الطاقة المضافة أو المسحوبة">
+      <div class="readout"><div class="m">الجليد: <b><bdi id="iwI"></bdi></b></div><div class="m">الماء: <b><bdi id="iwW"></bdi></b></div><div class="m">الدرجة: <b><bdi id="iwT"></bdi></b></div></div>
+      <div class="note" id="iwN"></div>
+    </div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 54</span></div><div id="ck1"></div></div>
+  <p><b>معلومة إضافية:</b> وجود أملاح ذائبة في الماء يخفض درجة تجمّده، ويرفع درجة غليانه (دليل المعلم). ⭐ لهذا يُرشّ الملح على الطرق في الأيام المثلجة.</p>
+  <h3>🏭 الربط بالصناعة: صهر الفلزّات <span class="book">ص 54</span></h3>
+  <p>يُعدّ انصهار الفلزّات وسيلة مفيدة لإعادة تشكيلها، إذ تُصهر الفلزّات المختلفة في أفران خاصّة، ثم تُمزج معًا بنسب محدّدة لإنتاج السبائك، وتُصبّ في قوالب خاصّة لتبرد وتتحوّل إلى الحالة الصُّلبة.</p>
+  <h3>🔬 مختبر 3: فرن إعادة التدوير</h3>
+  <div class="lab2 lab">
+    <svg id="fu" viewBox="0 0 440 290" class="svgbox"></svg>
+    <div>
+      <b>درجة حرارة الفرن: <bdi id="fuV"></bdi></b>
+      <input type="range" class="slider" id="fuS" min="20" max="1700" step="10" value="20" style="direction:ltr" aria-label="درجة حرارة الفرن">
+      <p><b>🎯 المهمّة:</b> وصلتك خردة اختلط فيها ألمنيوم ونحاس. اضبط الفرن ليسيل الألمنيوم ويبقى النحاس صُلبًا، ثم اضغط «افصل».</p>
+      <div class="btnrow"><button class="btn sm" id="fuG" type="button">🪣 افصل</button></div>
+      <div class="fb" id="fuF"></div>
+    </div>
+  </div>
+  <div id="q2"></div>
+</section>
+
+<section class="sec" id="a3">
+  <h2><span class="num">3</span>التبخّر <span class="en">Evaporation</span> <span class="book">ص 55 · الشكل 7</span></h2>
+  <p>عندما تكتسب جُسيمات السائل طاقة كافية لتتحرّر من السائل، فإنّها تتحوّل من الحالة السائلة إلى الحالة الغازية. وهذا التحوّل له شكلان: أحدهما يُسمّى <span class="kw">التبخّر</span>، والآخر يُسمّى <span class="kw">الغليان</span>.</p>
+  <p>يحدث التبخّر عندما تمتلك جُسيمات السائل <b>القريبة من السطح</b> طاقة حركية تمكّنها من التغلّب على قوى الترابط في ما بينها، فتتحرّر تمامًا، وتصبح حرّة الحركة، وتنطلق إلى خارج سطح السائل على شكل بخار. ولا توجد درجة حرارة محدّدة لتبخّر المادّة، فالماء مثلًا يمكن أن يتبخّر عند درجات الحرارة المختلفة.</p>
+  <h3>🔬 مختبر 4: من يهرب من السطح؟</h3>
+  <div class="lab2 lab">
+    <canvas id="ev" class="cv" width="640" height="440"></canvas>
+    <div>
+      <b>درجة حرارة الماء: <bdi id="evV"></bdi></b>
+      <input type="range" class="slider" id="evS" min="5" max="95" step="5" value="40" style="direction:ltr" aria-label="درجة حرارة الماء">
+      <div class="chips" id="evL"><button class="chip on" data-v="0" type="button">بلا غطاء</button><button class="chip" data-v="1" type="button">مع غطاء محكم</button></div>
+      <div class="readout"><div class="m">هرب من السطح: <b id="evN">0</b></div><div class="m">عاد إلى السائل: <b id="evR">0</b></div><div class="m">بخار فوق السطح: <b id="evG">0</b></div></div>
+      <div class="note" id="evT"></div>
+      <p class="mini">الأحمر أسرع والأزرق أبطأ. نموذج مبسّط: عدد الجُسيمات هنا عشرات، وفي قطرة الماء أعداد هائلة.</p>
+    </div>
+  </div>
+  <div id="o7"></div>
+  <div id="q3"></div>
+  <div class="elite"><b>⭐ إثراء: لماذا يبرّدنا العرق؟</b> الجُسيمات التي تهرب هي <b>الأسرع</b>، فيقلّ متوسّط الطاقة الحركية لما بقي، وتنخفض درجة حرارته. كلّ غرام عرق يتبخّر عن الجلد يأخذ معه نحو <bdi>2400 J</bdi>. لذلك تشعر بالبرد عند خروجك من المسبح.</div>
+</section>
+
+<section class="sec" id="a4">
+  <h2><span class="num">4</span>الغليان <span class="en">Boiling</span> <span class="book">ص 55 · الشكل 8</span></h2>
+  <p>يشكّل البخار المتجمّع فوق سطح السائل ضغطًا يُسمّى <b>ضغط البخار</b>. وباستمرار تزويد السائل بالطاقة يتجمّع قدر كافٍ من البخار فوق سطح السائل، بحيث يصبح ضغط البخار مساويًا للضغط الجوّي، فيصل السائل إلى حالة <b>الغليان</b>؛ وعندئذ فإنّ عددًا كبيرًا من جُسيمات السائل تكون قد امتلكت طاقة حركية كافية للتغلّب على قوى الترابط في ما بينها، فيتشكّل <b>داخل السائل</b> فقّاعات من البخار تصعد إلى سطحه.</p>
+  <p>ويحدث الغليان عند درجة حرارة معيّنة تُسمّى <span class="kw">درجة الغليان</span> <span class="en">Boiling Point</span>، وهي درجة الحرارة التي يتساوى عندها ضغط بخار السائل مع الضغط الجوّي. فمثلًا، عند مستوى سطح البحر تكون درجة غليان الماء <bdi>(100 °C)</bdi>.</p>
+  <h3>🔬 مختبر 5: أين يغلي الماء أوّلًا؟</h3>
+  <div class="chips" id="bpK"><button class="chip" data-v="0" type="button">🌊 سطح البحر</button><button class="chip on" data-v="1" type="button">⛰ الطفيلة</button><button class="chip" data-v="2" type="button">🏖 البحر الميّت</button><button class="chip" data-v="3" type="button">🏔 قمّة إفرست</button><button class="chip" data-v="4" type="button">🍲 طنجرة الضغط</button></div>
+  <div class="lab2 lab">
+    <svg id="bp" viewBox="0 0 440 400" class="svgbox"></svg>
+    <div>
+      <b>درجة حرارة الماء: <bdi id="bpV"></bdi></b>
+      <input type="range" class="slider" id="bpS" min="20" max="125" step="0.5" value="60" style="direction:ltr" aria-label="درجة حرارة الماء">
+      <div class="readout"><div class="m">ضغط البخار: <b><bdi id="bpA"></bdi></b></div><div class="m">الضغط فوق السائل: <b><bdi id="bpB"></bdi></b></div></div>
+      <div class="note" id="bpT"></div>
+      <div class="btnrow"><button class="btn sm ghost" id="bpG" type="button">🔥 سخّنه حتى يغلي</button></div>
+    </div>
+  </div>
+  <table class="data" id="bpL"></table>
+  <div id="o8"></div>
+  <h3>🍲 الربط بالمجتمع: طنجرة الضغط <span class="book">ص 55</span></h3>
+  <p>أبحث في الآلية التي مكّنت الإنسان من الإفادة من ضغط البخار في طهو الطعام، وأعدّ تقريرًا أعرضه على زملائي/ زميلاتي في الصفّ.</p>
+  <div id="soc"></div>
+  <div id="q4"></div>
+</section>
+
+<section class="sec" id="a5">
+  <h2><span class="num">5</span>أقارن: تبخّر أم غليان؟ <span class="book">دليل المعلم ص 55</span></h2>
+  <div id="srt"></div>
+  <table class="data"><thead><tr><th>التبخّر</th><th>الغليان</th></tr></thead><tbody><tr><td>تتحرّر جُسيمات السائل القريبة من السطح.</td><td>يتحرّر عدد كبير من الجُسيمات من جميع أجزاء السائل.</td></tr><tr><td>يحدث عند درجات حرارة مختلفة.</td><td>يحدث عند درجة حرارة معيّنة.</td></tr><tr><td>لا تتكوّن فقاعات داخل السائل.</td><td>يتكوّن فقاعات داخل السائل.</td></tr><tr><td>قد تتغيّر درجة الحرارة.</td><td>لا تتغيّر درجة الحرارة في أثناء الغليان.</td></tr></tbody></table>
+</section>
+
+<section class="sec" id="a6">
+  <h2><span class="num">6</span>خلاصة الجزء 1</h2>
+  <div class="terms">
+    <div class="term"><b>الانصهار:</b> من الصُّلبة إلى السائلة، باكتساب طاقة.</div>
+    <div class="term"><b>التجمّد:</b> من السائلة إلى الصُّلبة، بفقد طاقة، وعند الدرجة نفسها للمادّة النقيّة.</div>
+    <div class="term"><b>التبخّر:</b> هروب جُسيمات من السطح عند درجات حرارة مختلفة.</div>
+    <div class="term"><b>الغليان:</b> تحوّل إلى بخار من جميع أجزاء السائل، عندما يتساوى ضغط بخاره مع الضغط الجوّي.</div>
+  </div>
+  <div id="q6"></div>
+  <div class="btnrow"><button class="btn" id="toP2" type="button">إلى الجزء 2: منحنى التسخين ←</button></div>
+</section>
+</div>
+
+<div class="part" id="p2">
+<nav class="toc"><a href="#b1">منحنى التسخين</a><a href="#b2">درجتا الانصهار والغليان</a><a href="#b3">لماذا تثبت الدرجة؟</a><a href="#b4">معدّل التبخّر</a><a href="#ws">ورقة العمل</a><a href="#b6">مراجعة الدرس</a><a href="#b7">المباني الخضراء</a><a href="#b8">استقصاء الوحدة</a><a href="#u6">مراجعة الوحدة</a><a href="#tm">TIMSS</a><a href="#el">تحدّي النخبة</a></nav>
+
+<section class="sec" id="b1">
+  <h2><span class="num">1</span>منحنى التسخين <span class="en">Heating Curve</span> <span class="book">ص 56 – 57 · الشكل 9</span></h2>
+  <div class="btnrow"><a class="btn" style="text-decoration:none" href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%205%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%85%D9%86%D8%AD%D9%86%D9%89%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AE%D9%8A%D9%86.html">🧪 ابدأ بتجربة الدرس: منحنى التسخين</a></div>
+  <p>يمكن قياس درجتي الانصهار والغليان عن طريق رصد التغيّر في درجة الحرارة لقطعة صُلبة من المادّة في أثناء تسخينها، ثم تمثيل العلاقة بين درجة الحرارة وزمن التسخين بيانيًّا، وهو ما يُعرف <span class="kw">بمنحنى التسخين</span>.</p>
+  <p>يبيّن المنحنى أنّ المادّة تمرّ بمراحل مختلفة في أثناء تسخينها، فتتحوّل من الحالة الصُّلبة إلى الحالة السائلة، ثم إلى الحالة الغازية. ويتّضح من المنحنى أنّ درجة حرارة المادّة <b>تثبت</b> في أثناء الانصهار والغليان، على الرغم من استمرار تزويدها بالطاقة.</p>
+  <h3>🔬 مختبر 6: أمشي على المنحنى</h3>
+  <div class="lab">
+    <svg id="hc" viewBox="0 0 560 360" class="svgbox" style="max-width:780px;margin:0 auto"></svg>
+    <input type="range" class="slider" id="hcS" min="0" max="1000" value="60" style="direction:ltr" aria-label="زمن التسخين">
+    <div class="note" id="hcT"></div>
+  </div>
+  <div id="o9"></div>
+  <p>يهتمّ العلماء بدراسة منحنى التسخين للموادّ المختلفة وتحليله للاستفادة منه في تطبيقات عملية، فمثلًا يمتصّ الماء قدرًا كبيرًا من الطاقة قبل تحوّله إلى بخار؛ لذا فإنّ بخار الماء يحتوي على قدر هائل من الطاقة، تُستخدم في تدوير توربينات المولّدات الكهربائية.</p>
+  <div class="warn"><b>⚠ انتبه من البخار:</b> عندما يتكاثف غرام واحد من البخار على الجلد يُطلق نحو <bdi>2260 J</bdi> قبل أن يبدأ الماء الناتج بالتبريد؛ لذلك حرق البخار أخطر من حرق الماء المغلي.</div>
+  <h3>🔬 مختبر 7: الأنبوب الحراري <span class="book">الربط بالتكنولوجيا · ص 56</span></h3>
+  <p>من أهمّ المشكلات التي تؤدّي إلى تلف الأجهزة الإلكترونية ارتفاع درجة حرارتها؛ لذا تحتوي أجهزة الحاسوب أنظمة تبريد، منها تقنية <b>الأنبوب الحراري</b> الذي ينقل الحرارة من منطقة إلى أخرى بالاعتماد على عمليّتي <b>التبخّر والتكاثف</b> (دليل المعلم).</p>
+  <div class="lab">
+    <canvas id="hp" class="cv" width="640" height="270"></canvas>
+    <div class="chips" id="hpK" style="margin-top:8px"><button class="chip on" data-v="0" type="button">الدورة كاملة</button><button class="chip" data-v="1" type="button">1. تبخّر عند المعالج</button><button class="chip" data-v="2" type="button">2. انتقال البخار</button><button class="chip" data-v="3" type="button">3. تكاثف عند المروحة</button><button class="chip" data-v="4" type="button">4. عودة السائل</button></div>
+    <div class="note" id="hpT"></div>
+  </div>
+  <h3>🔍 أبحث <span class="book">ص 57</span></h3>
+  <div class="grid2"><div class="term"><b>📜 الربط بالتاريخ:</b> كان لاكتشاف الآلة البخارية أثر كبير في تطوّر الصناعة. أبحث عن النشأة التاريخية للآلة البخارية، وكيف أسهمت في تطوّر مجالات الحياة المختلفة.</div><div class="term"><b>🧫 الربط بالتكنولوجيا:</b> أبحث عن مجالات استخدام تقنية التعقيم بالبخار <span class="en">Steam Sterilization</span>، وأعدّ تقريرًا أعرضه على زملائي/ زميلاتي في الصفّ.</div></div>
+  <div id="ab"></div>
+</section>
+
+<section class="sec" id="b2">
+  <h2><span class="num">2</span>درجتا الانصهار والغليان <span class="en">Melting and Boiling Points</span> <span class="book">ص 58</span></h2>
+  <p>تُعدّ درجتا الانصهار والغليان من <b>الخصائص المميّزة للمادّة النقيّة</b>، إذ تمتاز كلّ مادّة نقيّة بدرجة انصهار ودرجة غليان خاصّتين بها. يبيّن الجدول الآتي درجة الانصهار ودرجة الغليان لبعض الموادّ، عند مستوى سطح البحر.</p>
+  <table class="data"><thead><tr><th>المادّة</th><th>درجة الانصهار <bdi>(°C)</bdi></th><th>درجة الغليان <bdi>(°C)</bdi></th></tr></thead><tbody><tr><td>الكحول الإيثيلي</td><td>−114</td><td>78</td></tr><tr><td>الماء النقي</td><td>0</td><td>100</td></tr><tr><td>الزئبق</td><td>−39</td><td>357</td></tr><tr><td>الألمنيوم</td><td>660</td><td>2467</td></tr></tbody></table>
+  <h3>🔬 مختبر 8: أربع موادّ ودرجة واحدة</h3>
+  <div class="lab2 lab">
+    <svg id="fm" viewBox="0 0 440 250" class="svgbox"></svg>
+    <div>
+      <b>درجة الحرارة: <bdi id="fmV"></bdi></b>
+      <input type="range" class="slider" id="fmS" min="0" max="300" value="87" style="direction:ltr" aria-label="درجة الحرارة">
+      <p><b>🎯 جد درجة تحقّق كلّ وصف:</b></p><div id="fmM"></div>
+    </div>
+  </div>
+  <div class="chk"><div class="h">💡 أفكّر <span class="book">ص 58</span></div><div id="th1"></div></div>
+  <div id="q7"></div>
+</section>
+
+<section class="sec" id="b3">
+  <h2><span class="num">3</span>لماذا تثبت درجة الحرارة في أثناء تغيّر الحالة؟ <span class="book">ص 58 · الشكل 10</span></h2>
+  <p>تكون قوى الترابط بين جُسيمات المادّة الصُّلبة كبيرة، وعندما تصل المادّة إلى درجة الانصهار فإنّ الطاقة التي تُزوَّد بها تعمل على <b>إضعاف قوى الترابط</b> بين جُسيماتها، ما يعطيها درجة كافية من حرّية الحركة، فتتحوّل المادّة إلى حالة جديدة هي الحالة السائلة. ولمّا كانت الطاقة تُستغلّ لهذه الغاية، فإنّ درجة الحرارة تبقى ثابتة إلى أن تتحوّل المادّة جميعها إلى الحالة السائلة. ويحدث الأمر نفسه عند تحوّل المادّة من الحالة السائلة إلى الحالة الغازية.</p>
+  <h3>🔬 مختبر 9: أين تذهب الطاقة؟</h3>
+  <div class="lab2 lab">
+    <svg id="en" viewBox="0 0 440 370" class="svgbox"></svg>
+    <div>
+      <b>الطاقة المعطاة لغرام واحد من الجليد عند <bdi>−20 °C</bdi>: <bdi id="enV"></bdi></b>
+      <input type="range" class="slider" id="enS" min="0" max="1000" value="0" style="direction:ltr" aria-label="الطاقة لكل غرام">
+      <div class="readout"><div class="m">الدرجة: <b><bdi id="enT"></bdi></b></div><div class="m">الحالة: <b id="enP"></b></div></div>
+      <div class="note" id="enN"></div>
+      <p class="mini">الخطوط المنقّطة بين جزيئات الماء تمثّل قوى الترابط. المنزلق أسرع في مرحلة الغليان لأنّها تحتاج إلى طاقة كبيرة جدًّا.</p>
+    </div>
+  </div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 58</span></div><div id="ck2"></div></div>
+  <div class="elite"><b>⭐ بالأرقام (من إضاءة دليل المعلم):</b> الطاقة اللازمة لتحويل كيلوغرام واحد من الجليد إلى ماء عند <bdi>0 °C</bdi> هي <bdi>3.3 × 10⁵ J</bdi>، وتُسمّى <b>الحرارة النوعية الكامنة للانصهار</b>. والطاقة اللازمة لتحويل كيلوغرام واحد من الماء إلى بخار عند درجة الغليان هي <bdi>2.26 × 10⁶ J</bdi>، وتُسمّى <b>الحرارة النوعية الكامنة للتصعيد</b>. العلاقة: <bdi>Q = m × L</bdi>.</div>
+  <div id="q8"></div>
+</section>
+
+<section class="sec" id="b4">
+  <h2><span class="num">4</span>العوامل التي تؤثّر في معدّل التبخّر <span class="en">Factors Affecting Rate of Evaporation</span> <span class="book">ص 59</span></h2>
+  <p>يتأثّر معدّل التبخّر بعوامل عدّة منها: <b>درجة الحرارة</b>، و<b>مساحة سطح السائل المعرَّض للتبخّر</b>، و<b>سرعة الرياح</b>، و<b>الرطوبة</b>.</p>
+  <h3>🔬 مختبر 10: حبل الغسيل <span class="book">الربط بالمجتمع</span></h3>
+  <p>يحدث التجفيف التدريجي للملابس المبتلّة بسبب تبخّر الماء، وتكون عملية التجفيف أسرع عند فَرْد الملابس بسبب زيادة مساحة السطح المعرَّض للتبخّر. غيّر عاملًا واحدًا كلّ مرّة وسجّل.</p>
+  <div class="lab2 lab">
+    <svg id="cl" viewBox="0 0 440 310" class="svgbox"></svg>
+    <div>
+      <b>درجة حرارة الجوّ: <bdi id="c1V"></bdi></b><input type="range" class="slider" id="c1" min="5" max="45" step="5" value="25" style="direction:ltr" aria-label="درجة حرارة الجو">
+      <b>سرعة الرياح: <bdi id="c2V"></bdi></b><input type="range" class="slider" id="c2" min="0" max="10" step="1" value="2" style="direction:ltr" aria-label="سرعة الرياح">
+      <b>الرطوبة: <bdi id="c3V"></bdi></b><input type="range" class="slider" id="c3" min="10" max="95" step="5" value="40" style="direction:ltr" aria-label="الرطوبة">
+      <div class="chips" id="c4"><button class="chip on" data-v="1" type="button">مفرود</button><button class="chip" data-v="0" type="button">مطويّ</button></div>
+      <div class="readout"><div class="m">زمن الجفاف: <b id="cT"></b></div></div>
+      <div class="btnrow"><button class="btn sm" id="cL" type="button">📋 سجّل هذه التجربة</button><button class="btn sm ghost" id="cC" type="button">امسح السجلّ</button></div>
+      <p class="mini">الأزمنة من نموذج تقريبي، والمهمّ اتّجاه التغيّر.</p>
+    </div>
+  </div>
+  <table class="data" id="cR"></table>
+  <h3>أكمل جدول العوامل <span class="book">دليل المعلم ص 59</span></h3>
+  <table class="data"><thead><tr><th>عندما يزداد...</th><th>معدّل التبخّر</th><th>التفسير</th></tr></thead><tbody id="faT"></tbody></table>
+  <div class="btnrow"><button class="btn sm" id="faC" type="button">تحقّق</button></div><div class="fb" id="faF"></div>
+  <div class="chk"><div class="h">✔ أتحقّق <span class="book">ص 59</span></div><div id="ck3"></div></div>
+  <div id="q9"></div>
+</section>
+
+<section class="sec" id="ws">
+  <h2><span class="num">5</span>ورقة العمل (2): العوامل المؤثّرة في معدّل التبخّر <span class="book">دليل المعلم A10 – A11</span></h2>
+  <p><b>1.</b> يبيّن الشكل ثلاثة أوعية تحتوي الكمّية نفسها من الماء، وُضعت في المكان نفسه. أيّ الأوعية الثلاثة يكون له أكبر معدّل تبخّر؟</p>
+  <svg id="w1" viewBox="0 0 440 150" class="svgbox figq"></svg>
+  <div id="wq1"></div>
+  <p><b>2.</b> يبيّن الشكل أربعة أوعية تحتوي السائل نفسه. أرتّب الأوعية بحسب معدّل تبخّر السائل من الأكبر إلى الأقلّ، علمًا أنّ مساحة قاعدتها متساوية.</p>
+  <svg id="w2" viewBox="0 0 440 170" class="svgbox figq"></svg>
+  <div id="wq2"></div>
+  <p class="mini">⭐ اعتبرت إجابة الدليل <bdi>A</bdi> و<bdi>B</bdi> متساويين لأنّ سطح السائل فيهما متساوٍ. وفي الواقع تحجز الفوهة الضيّقة في <bdi>B</bdi> بعض البخار، فيكون أبطأ قليلًا.</p>
+  <p><b>3.</b> أجرى طالب تجربة استخدم فيها ثلاثة أوعية تحتوي الكمّية نفسها من الماء، ثم وضعها في ثلاث غرف مختلفة، وقاس التغيّر في حجم الماء مدّة من الزمن. أحدّد لكلّ وعاء المنحنى الذي يناسبه.</p>
+  <svg id="w3" viewBox="0 0 440 330" class="svgbox figq"></svg>
+  <table class="data"><thead><tr><th>المنحنى</th><th>الوعاء</th></tr></thead><tbody id="w3T"></tbody></table>
+  <div class="btnrow"><button class="btn sm" id="w3C" type="button">تحقّق</button></div><div class="fb" id="w3F"></div>
+</section>
+
+<section class="sec" id="b6">
+  <h2><span class="num">6</span>مراجعة الدرس <span class="book">ص 60</span></h2>
+  <div id="r1"></div>
+  <svg id="cup" viewBox="0 0 440 170" class="svgbox figq"></svg>
+  <div id="r2"></div>
+  <h3>🧮 تطبيق الرياضيات <span class="book">ص 60</span></h3>
+  <p>يبيّن الجدول القراءات التي حصل عليها مجموعة من الطلبة، عند رصد التغيّر في درجة حرارة قطعة من الجليد مدّة من الزمن، في أثناء تحوّلها من الحالة الصُّلبة إلى الحالة السائلة، ثم إلى الحالة الغازية.</p>
+  <table class="data"><tbody><tr><th>الزمن <bdi>(min)</bdi></th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td></tr><tr><th>درجة الحرارة <bdi>(°C)</bdi></th><td>−2</td><td>0</td><td>0</td><td>29</td><td>57</td><td>83</td><td>98</td><td>100</td><td>100</td><td>100</td></tr></tbody></table>
+  <p><b>1. أمثّل بيانيًّا</b> العلاقة بين درجة الحرارة وزمن التسخين: انقر موضع كلّ نقطة.</p>
+  <div class="lab"><svg id="mp" viewBox="0 0 560 360" class="svgbox" style="max-width:740px;margin:0 auto"></svg><div class="btnrow"><button class="btn sm ghost" id="mpA" type="button">📍 أكمل النقاط وصِلها</button><button class="btn sm ghost" id="mpC" type="button">↺ امسح</button></div><div class="note" id="mpT"></div></div>
+  <div id="r3"></div>
+  <h3>أسئلة إضافية</h3>
+  <div id="r4"></div>
+  <h3>المفاهيم والمصطلحات</h3>
+  <div class="flips">
+    <div class="flip"><div class="front">الانصهار <span class="en">Melting</span></div><div class="back">تحوّل المادّة من الحالة الصُّلبة إلى الحالة السائلة.</div></div>
+    <div class="flip"><div class="front">التجمّد <span class="en">Freezing</span></div><div class="back">تحوّل المادّة من الحالة السائلة إلى الحالة الصُّلبة.</div></div>
+    <div class="flip"><div class="front">التبخّر <span class="en">Evaporation</span></div><div class="back">تحرّر جُسيمات السائل القريبة من السطح على شكل بخار، عند درجات الحرارة المختلفة.</div></div>
+    <div class="flip"><div class="front">الغليان <span class="en">Boiling</span></div><div class="back">تحوّل السائل إلى غاز عند درجة حرارة محدّدة، مع تكوّن فقاعات بخار داخله.</div></div>
+    <div class="flip"><div class="front">درجة الغليان <span class="en">Boiling Point</span></div><div class="back">درجة الحرارة التي يتساوى عندها ضغط بخار السائل مع الضغط الجوّي.</div></div>
+  </div>
+</section>
+
+<section class="sec" id="b7">
+  <h2><span class="num">7</span>الإثراء والتوسّع: المباني الخضراء <span class="en">Green Buildings</span> <span class="book">ص 61</span></h2>
+  <p>المباني الخضراء هي مبانٍ صديقة للبيئة، يُراعى في تنفيذها الاستخدام الفاعل لموادّ البناء، والتوفير في استخدام المياه والطاقة. ويُعدّ <b>العزل الحراري</b> عاملًا مهمًّا في تصميمها، ويُعرَّف بأنّه استخدام موادّ تقلّل من انتقال الطاقة من داخل المنزل إلى خارجه وبالعكس.</p>
+  <p>للعزل الحراري فوائد عدّة منها: المحافظة على درجة حرارة معتدلة داخل المنزل، والتقليل من استخدام أجهزة التدفئة وأجهزة التكييف، ومن ثمّ التوفير في استهلاك الكهرباء. وتتنوّع موادّ العزل الحراري في أشكالها وخصائصها، وتُستخدم في عزل النوافذ والجدران والأسقف. وفي السنوات الأخيرة توجّهت بحوث العلماء نحو استخدام الموارد المتاحة في البيئة؛ لإنتاج موادّ عزل حراري صديقة للبيئة.</p>
+  <h3>🔬 مختبر 11: أعزل بيتًا في الطفيلة</h3>
+  <div class="lab2 lab">
+    <svg id="gb" viewBox="0 0 440 310" class="svgbox"></svg>
+    <div>
+      <div class="chips" id="gbK"><button class="chip on" data-v="0" type="button">صوف صخري</button><button class="chip" data-v="1" type="button">بوليسترين</button><button class="chip" data-v="2" type="button">ألواح ألياف الخشب</button></div>
+      <b>سُمك العازل: <bdi id="gbV"></bdi></b><input type="range" class="slider" id="gbS" min="0" max="12" step="1" value="0" style="direction:ltr" aria-label="سمك العازل">
+      <div class="readout"><div class="m">ما يتسرّب من الجدران: <b><bdi id="gbW"></bdi></b></div><div class="m">التوفير: <b><bdi id="gbP"></bdi></b></div></div>
+      <div class="note" id="gbT"></div>
+      <p class="mini">حساب تقريبي: جدران مساحتها <bdi>100 m²</bdi>، الداخل <bdi>20 °C</bdi> والخارج <bdi>5 °C</bdi>، بلا نوافذ ولا سقف.</p>
+    </div>
+  </div>
+  <div class="note">🔍 <b>أبحث:</b> عن أبرز موادّ العزل الحراري المتوافرة في الأردنّ، ونسبة البيوت المعزولة حراريًّا فيه. وأصمّم مطويّة لتوعية الناس بأهمّية العزل الحراري. <span class="mini">من المواقع التي يقترحها دليل المعلم: المجلس الأردني للأبنية الخضراء، نقابة المهندسين، وزارة الطاقة.</span></div>
+  <div id="gbO"></div>
+</section>
+
+<section class="sec" id="b8">
+  <h2><span class="num">8</span>استقصاء الوحدة: تبخّر الماء العذب والماء المالح <span class="book">ص 62 – 63 · كتاب الأنشطة ص 25 – 26</span></h2>
+  <p>هل يتبخّر الماء العذب بسرعة أكبر من الماء المالح؟ تصوغ فرضية، وتحدّد المتغيّرات، وتراقب دورقين سبعة أيام، ثم ترسم خطّين وتستنتج.</p>
+  <div class="btnrow"><a class="btn" style="text-decoration:none" href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%205%20-%20%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1%20%D8%B9%D9%84%D9%85%D9%8A%20-%20%D8%AA%D8%A8%D8%AE%D8%B1%20%D8%A7%D9%84%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B9%D8%B0%D8%A8%20%D9%88%D8%A7%D9%84%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D8%AD.html">🧂 افتح الاستقصاء</a></div>
+</section>
+
+<section class="sec" id="u6">
+  <h2><span class="num">9</span>مراجعة الوحدة 6 <span class="book">ص 64 – 67</span></h2>
+  <h3>1. أكتب المفهوم المناسب لكلّ جملة</h3>
+  <table class="data"><thead><tr><th>الجملة</th><th>المفهوم</th></tr></thead><tbody id="u1T"></tbody></table>
+  <div class="btnrow"><button class="btn sm" id="u1C" type="button">تحقّق</button></div><div class="fb" id="u1F"></div>
+  <h3>2. أختار رمز الإجابة الصحيحة</h3>
+  <div id="u2a"></div>
+  <svg id="four" viewBox="0 0 440 150" class="svgbox figq"></svg>
+  <div id="u2b"></div>
+  <h3>3. المهارات العلمية</h3>
+  <div id="u3a"></div>
+  <p><b>2.</b> أتأمّل الشكلين (أ، ب) أدناه، وأجيب عن الأسئلة الآتية:</p>
+  <svg id="hive" viewBox="0 0 440 230" class="svgbox figq"></svg>
+  <div id="u3b"></div>
+  <p class="mini">⭐ في الطبيعة يدفئ النحل خليّته أيضًا برجفة عضلات الطيران، ويرفرف بأجنحته لتهويتها وتبريدها في الحرّ.</p>
+  <p><b>3. أطبّق</b> العلاقات الرياضية لملء الفراغات:</p>
+  <p>أ) درجة انصهار الذهب <bdi>1063 °C</bdi> وتساوي <input class="nin" id="u3x" inputmode="text" aria-label="درجة انصهار الذهب بالفهرنهايت"> <bdi>°F</bdi></p>
+  <p>ب) درجة غليان الأكسجين السائل <bdi>90.15 K</bdi> وتساوي <input class="nin" id="u3y" inputmode="text" aria-label="درجة غليان الأكسجين بالفهرنهايت"> <bdi>°F</bdi></p>
+  <div class="btnrow"><button class="btn sm" id="u3C" type="button">تحقّق</button></div><div class="fb" id="u3F"></div>
+  <p><b>4. أحلّل:</b> يبيّن التمثيل البياني العلاقة بين درجة الحرارة والزمن لعيّنة من مادّة صُلبة سُخّنت بانتظام. معتمدًا على الرسم أدناه، أملأ الفراغات في العبارات الآتية:</p>
+  <svg id="g4" viewBox="0 0 560 350" class="svgbox" style="max-width:640px;margin:8px auto"></svg>
+  <table class="data"><tbody id="u4T"></tbody></table>
+  <div class="btnrow"><button class="btn sm" id="u4C" type="button">تحقّق</button></div><div class="fb" id="u4F"></div>
+  <p><b>5. التفكير الناقد:</b> أجرت مجموعة من الطالبات تجربة على مادّة النفثالين، حيث رصدت الطالبات التغيّر في درجة حرارة عيّنة سائلة من النفثالين في أثناء تبريدها، فحصلن على النتيجة المبيّنة في الرسم البياني الآتي.</p>
+  <svg id="g5" viewBox="0 0 440 270" class="svgbox figq"></svg>
+  <div id="u5"></div>
+  <h3>🧭 أعود إلى جدول التعلّم <span class="book">دليل المعلم ص 67</span></h3>
+  <div id="kwl"></div>
+</section>
+
+<section class="sec" id="tm">
+  <h2><span class="num">10</span>أسئلة تحاكي الاختبارات الدولية <bdi>TIMSS</bdi> <span class="book">كتاب الأنشطة ص 27 – 28</span></h2>
+  <svg id="t1g" viewBox="0 0 440 190" class="svgbox figq"></svg>
+  <div id="t1"></div>
+  <svg id="t2g" viewBox="0 0 440 280" class="svgbox figq"></svg>
+  <div id="t2"></div>
+  <svg id="t3g" viewBox="0 0 440 110" class="svgbox figq"></svg>
+  <div id="t3"></div>
+  <p><b>3)</b> صمّمت طالبة تجربة لاستقصاء خاصيّة العزل الحراري لورق الجرائد. والشكل يوضّح مخطّطًا للتجربة، ثم التمثيل البياني للبيانات التي حصلت عليها.</p>
+  <div class="two"><svg id="t4g" viewBox="0 0 300 300" class="svgbox"></svg><svg id="t5g" viewBox="0 0 300 300" class="svgbox"></svg></div>
+  <div id="t4"></div>
+</section>
+
+<section class="sec" id="el">
+  <h2><span class="num">11</span>تحدّي النخبة والانتقال</h2>
+  <div class="ech" data-key="g8-5" data-grade="الثامن"><div class="ech-q">
+    <p>استخدم الثوابت الآتية في الأجزاء كلّها: لرفع درجة حرارة غرام واحد درجة سلسيوس واحدة يلزم <bdi>2.1 J</bdi> للجليد و<bdi>4.18 J</bdi> للماء. ويلزم <bdi>334 J</bdi> لصهر غرام من الجليد عند <bdi>0 °C</bdi>، و<bdi>2260 J</bdi> لتحويل غرام من الماء إلى بخار عند <bdi>100 °C</bdi>.</p>
+    <p class="qp"><b>(أ)</b> سُخّن <bdi>300 g</bdi> من الجليد عند <bdi>−10 °C</bdi> بمصدر قدرته <bdi>500 W</bdi> (أي يعطي <bdi>500 J</bdi> كلّ ثانية)، يصل <bdi>80%</bdi> منها فقط إلى المادّة. ما حالة المادّة ودرجة حرارتها بعد <bdi>20</bdi> دقيقة؟ وكم غرامًا بقي في الدورق؟ ارسم منحنى التسخين واكتب على محور الزمن لحظة بداية كلّ مرحلة.</p>
+    <p class="qp"><b>(ب)</b> وُضع <bdi>200 g</bdi> من الجليد عند <bdi>0 °C</bdi> في <bdi>250 g</bdi> من الماء عند <bdi>40 °C</bdi> داخل وعاء معزول تمامًا. حسب طالب الدرجة النهائية فوجدها أقلّ من الصفر! أين الخطأ في تفكيره؟ وما الدرجة النهائية ومكوّنات الوعاء فعلًا؟</p>
+    <p class="qp"><b>(ج)</b> قارن بالأرقام بين الطاقة التي يعطيها للجلد <bdi>10 g</bdi> من بخار الماء عند <bdi>100 °C</bdi> والطاقة التي يعطيها <bdi>10 g</bdi> من الماء عند <bdi>100 °C</bdi>، إذا انتهى كلاهما ماءً عند <bdi>37 °C</bdi>. ثم فسّر الفرق مستخدمًا قوى الترابط بين الجُسيمات.</p>
+    <p class="qp"><b>(د)</b> وُضع <bdi>100 g</bdi> من الماء عند <bdi>20 °C</bdi> في وعاء معزول، ثم سُحب الهواء والبخار منه باستمرار. فأخذ الماء يغلي وهو بارد، ثم تجمّد! فسّر الأمرين، واحسب تقريبًا كتلة الجليد المتكوّن في النهاية، علمًا أنّ تحوّل غرام من الماء إلى بخار عند هذه الدرجات المنخفضة يحتاج إلى نحو <bdi>2500 J</bdi>.</p>
+  </div></div>
+  <div class="nextnav">
+    <a class="prev" href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%204%20-%20%D8%AF%D8%B1%D8%AC%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9%20%D9%88%D8%AA%D8%AF%D8%B1%D9%8A%D8%AC%D8%A7%D8%AA%20%D9%82%D9%8A%D8%A7%D8%B3%D9%87%D8%A7.html"><small>→ الدرس السابق</small><b>الدرس 4: درجة الحرارة وتدريجات قياسها</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%205%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%85%D9%86%D8%AD%D9%86%D9%89%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AE%D9%8A%D9%86.html"><small>تجربة الدرس</small><b>منحنى التسخين</b></a>
+    <a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%205%20-%20%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1%20%D8%B9%D9%84%D9%85%D9%8A%20-%20%D8%AA%D8%A8%D8%AE%D8%B1%20%D8%A7%D9%84%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B9%D8%B0%D8%A8%20%D9%88%D8%A7%D9%84%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D8%AD.html"><small>استقصاء الوحدة</small><b>تبخّر الماء العذب والماء المالح</b></a>
+  </div>
+</section>
+</div>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر العلوم</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='/interactive-lessons/'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+/* مهام إضافية (موازن معادلات، سلّم ترتيب...) تُحسب بالعدّاد */
+LX.addTask=function(){total++;upd();}; LX.scored=function(){got++;upd();};
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+
+/* 🏆 تحدّي النخبة: السؤال بالصفحة، والإجابة بتروح لشيت خاص (الإجابة النموذجية مش موجودة هون أبدًا) */
+LX.echURL='https://script.google.com/macros/s/AKfycby_iQioW9zjI9Vx9KlTgKqRunjJ0JhaPG5vCS72Gj248NyVoiO-IhiGc2QA8srl7mj9zw/exec';
+function ech(){
+  $$('.ech[data-key]').forEach(box=>{ if(box.dataset.ready) return; box.dataset.ready=1;
+    const key=box.dataset.key, g=box.dataset.grade||'';
+    const grades=['السابع','الثامن','التاسع','العاشر'];
+    box.insertAdjacentHTML('afterbegin','<div class="ech-h"><span class="cup">🏆</span><div><b>تحدّي النخبة</b><small>سؤال واحد صعب لطلبة التميّز من معلومات هذا الدرس. فكّر جيدًا واكتب إجابة كاملة مع التعليل والحسابات. الإجابة لا تظهر هنا؛ تصل إلى معلّمك ليراجعها.</small></div></div>');
+    box.insertAdjacentHTML('beforeend','<form class="ech-f" novalidate>'+
+      '<label class="full">إجابتي<textarea name="ans" maxlength="3000" placeholder="اكتب إجابتك هنا بالتفصيل: (أ) ... (ب) ... (ج) ..."></textarea></label>'+
+      '<label class="full">الاسم الثلاثي<input name="nm" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد العمري"></label>'+
+      '<label>الصف<select name="gr">'+grades.map(x=>'<option'+(x===g?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
+      '<label>الشعبة<select name="sc"><option value="">اختر الشعبة</option>'+['أ','ب','ج'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
+      '<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+      '<div class="full ech-ok" hidden></div><div class="full"><button class="btn ech-send" type="submit">أرسل إجابتي</button><div class="ech-msg" aria-live="polite"></div><div class="ech-note">تُرسَل إجابتك مع اسمك وصفّك وشعبتك إلى معلّمك فقط، ولا تظهر لأحد على الموقع.</div></div></form>');
+    const f=$('form',box), msg=$('.ech-msg',box), btn=$('.ech-send',box);
+    const say=(t,ok)=>{msg.className='ech-msg '+(ok?'ok':'no'); msg.textContent=t;};
+    f.addEventListener('input',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.addEventListener('change',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.onsubmit=e=>{ e.preventDefault();
+      const ans=f.ans.value.trim(), sc=f.sc.value, gr=f.gr.value;
+      const nm=f.nm.value.replace(/[\u064B-\u0652\u0640]/g,'').trim().replace(/\s+/g,' ');
+      if(f.web.value) return;
+      if(ans.length<20){ say('اكتب إجابة أكمل قبل الإرسال.'); f.ans.focus(); return; }
+      if(!/^[\u0621-\u064A ]+$/.test(nm)){ say('اكتب اسمك بالحروف العربية فقط، بدون أرقام أو رموز أو حروف إنجليزية.'); f.nm.focus(); return; }
+      const parts=nm.split(' ');
+      if(parts.length<3){ say('اكتب اسمك الثلاثي كاملًا: اسمك، ثم اسم أبيك، ثم اسم العائلة.'); f.nm.focus(); return; }
+      if(parts.some(w=>w.length<2)){ say('كل جزء من الاسم يجب أن يكون حرفين أو أكثر. تأكّد من كتابة اسمك صحيحًا.'); f.nm.focus(); return; }
+      if(!sc){ say('اختر شعبتك من القائمة.'); f.sc.focus(); return; }
+      f.nm.value=nm;
+      if(!f.dataset.ok){ const ok=$('.ech-ok',f);
+        ok.innerHTML='<b>تأكّد من بياناتك قبل الإرسال:</b><div>الاسم: <b class="v1"></b></div><div>الصف: <b class="v2"></b> · الشعبة: <b class="v3"></b></div><div class="btnrow"><button type="button" class="btn sm ech-yes">نعم، بياناتي صحيحة، أرسل</button><button type="button" class="btn sm ghost ech-no">لا، سأعدّلها</button></div>';
+        $('.v1',ok).textContent=nm; $('.v2',ok).textContent=gr; $('.v3',ok).textContent=sc; ok.hidden=false; msg.className='ech-msg'; msg.textContent=''; btn.hidden=true;
+        $('.ech-yes',ok).onclick=()=>{ f.dataset.ok=1; ok.hidden=true; btn.hidden=false; f.requestSubmit?f.requestSubmit():btn.click(); };
+        $('.ech-no',ok).onclick=()=>{ ok.hidden=true; btn.hidden=false; f.nm.focus(); };
+        ok.scrollIntoView({block:'nearest'}); return; }
+      delete f.dataset.ok;
+      let last=0; try{ last=+(sessionStorage.getItem('ech_t_'+key)||0); }catch(_){}
+      if(Date.now()-last<30000){ say('انتظر قليلًا قبل إرسال إجابة أخرى.'); return; }
+      if(navigator.onLine===false){ say('لا يوجد اتصال بالإنترنت. اتصل ثم أعد الإرسال (إجابتك ما زالت مكتوبة).'); return; }
+      btn.disabled=true; btn.textContent='جارٍ الإرسال...';
+      const d={ev:'elite',key:key,title:document.title.split('|')[0].trim(),url:/^https?:/.test(location.protocol)?location.href.split('#')[0]:'',name:nm,grade:gr,section:sc,answer:ans};
+      fetch(LX.echURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+        .then(()=>{ try{sessionStorage.setItem('ech_t_'+key,Date.now());}catch(_){}
+          say('✅ وصلت إجابتك يا '+nm.split(' ')[0]+'. سيراجعها معلّمك. يمكنك تعديلها وإرسالها من جديد، وتُعتمد آخر إجابة.',true);
+          btn.disabled=false; btn.textContent='أرسل إجابة معدّلة'; })
+        .catch(()=>{ say('تعذّر الإرسال. تأكّد من الاتصال بالإنترنت ثم حاول مرة أخرى.'); btn.disabled=false; btn.textContent='أرسل إجابتي'; });
+    };
+  });
+}
+/* رابط لقسم داخل جزء مخفي (مثل ...#b4): افتح الجزء ثم انزل للقسم */
+function deepLink(){ let h=''; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(_){ return; }
+  if(!h||/^p\d$/.test(h)) return; const el=document.getElementById(h); if(!el) return;
+  const p=el.closest('.part'); if(p && !p.classList.contains('on')){ const b=document.querySelector('.parttabs button[data-p="'+p.id+'"]'); if(b) b.click(); }
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),400); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ech); else ech();
+addEventListener('load',deepLink);
+})();
+</script>
+<script>
+const {$,$$}=LX;
+function chips(sel,cb){ $$(sel+' .chip').forEach(c=>c.onclick=()=>{ $$(sel+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v); }); }
+const rnd=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const seen=el=>{ const r=el.getBoundingClientRect(); return r.width>0&&r.bottom>0&&r.top<innerHeight; };
+const frame=(w,h)=>'<rect width="'+w+'" height="'+h+'" rx="12" fill="#fbfcfe"/>';
+const num=s=>parseFloat(String(s).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').replace(/[−–]/g,'-'));
+const fx=(v,d=1)=>{ let s=(Math.abs(v)<.5*Math.pow(10,-d)?0:v).toFixed(d); if(s.includes('.')) s=s.replace(/\.?0+$/,''); return s.replace('-','−'); };
+/* رقم شبه عشوائي ثابت بين 0 و1 */
+const hs=(i,k=0)=>{ const v=Math.sin(i*127.1+k*311.7+7)*43758.5453; return v-Math.floor(v); };
+const B=(t)=>'<bdi>'+t+'</bdi>';
+const mc=(q,o,a,why,lvl)=>({q,o,a,why,lvl:lvl||1});
+const say=(id,ok,h)=>{ const f=$(id); f.className='fb show '+(ok?'ok':'no'); f.innerHTML=h; };
+/* نص عربي داخل الرسم: يثبّت اتجاه الأرقام والوحدات */
+const AR=t=>/[ء-ي]/.test(t=String(t))?'\u2067'+t.replace(/\([^)ء-ي]*\)|[−-]?\d[\d.]*(?::\d+)?( ?(?:°C|°F|cm|min|mL|kPa|kg|kJ|day|g|W|m|%)(?![a-zA-Z]))?|°[CF]/g,m=>'\u2066'+m+'\u2069')+'\u2069':t;
+const T=(x,y,t,o={})=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.s||15)+'" font-weight="'+(o.w||400)+'" fill="'+(o.c||'#14213d')+'">'+AR(t)+'</text>';
+const heat=t=>LX.mix('#3b7fd9','#e2483b',clamp(t,0,1));
+/* مقياس حرارة صغير: x مركز الساق، يمتد من y0 (أعلى) إلى y1 (الخزان)، f نسبة الامتلاء */
+function therm(x,y0,y1,f,w=12,c='#d6453d'){ const h=(y1-y0-14)*clamp(f,0,1); return '<rect x="'+(x-w/2)+'" y="'+y0+'" width="'+w+'" height="'+(y1-y0)+'" rx="'+w/2+'" fill="#fff" stroke="#8b97ab" stroke-width="2"/><rect x="'+(x-w/4)+'" y="'+(y1-8-h)+'" width="'+w/2+'" height="'+(h+10)+'" fill="'+c+'"/><circle cx="'+x+'" cy="'+(y1+4)+'" r="'+(w*.85)+'" fill="'+c+'" stroke="#8b97ab" stroke-width="2"/>'; }
+function beaker(x,y,w,h,lv,col){ const top=y+h-lv*h; return '<rect x="'+x+'" y="'+top+'" width="'+w+'" height="'+(lv*h)+'" rx="4" fill="'+col+'" opacity=".75"/><path d="M'+(x-5)+' '+y+' h5 V'+(y+h-6)+' q0 6 6 6 H'+(x+w-6)+' q6 0 6 -6 V'+y+' h5" fill="none" stroke="#6b7a94" stroke-width="2.500"/>'; }
+
+
+const flame=(x,y,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')"><path d="M-18 0 C-24 -22 -6 -26 0 -46 C8 -26 24 -20 18 0Z" fill="#ff9d2e"/><path d="M-8 0 C-10 -12 0 -14 0 -26 C5 -14 10 -10 8 0Z" fill="#ffe27a"/></g>';
+const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+
+function showPart(id){ $$('.part').forEach(p=>p.classList.toggle('on',p.id===id)); $$('.parttabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id)); window.scrollTo({top:$('.parttabs').offsetTop-70,behavior:'smooth'}); history.replaceState(null,'','#'+id); }
+$$('.parttabs button').forEach(b=>b.onclick=()=>showPart(b.dataset.p));
+if(location.hash==='#p2') showPart('p2');
+$('#toP2').onclick=()=>showPart('p2');
+const F='"Segoe UI",Tahoma', minus=v=>String(v).replace('-','−');
+/* قوائم اختيار تُصحَّح معًا */
+const pick=(ops,lab)=>'<select class="pick" aria-label="'+(lab||'اختر')+'"><option value="">— اختر —</option>'+ops.map(o=>'<option>'+o+'</option>').join('')+'</select>';
+function picks(root,btn,fb,ans,good,bad){ let done=false; LX.addTask(); $(btn).onclick=()=>{ const S=$$(root+' select'); if(S.some(s=>!s.value)){ LX.toast('أكمل الاختيارات كلّها أوّلًا'); return; } let n=0; S.forEach((s,i)=>{ const ok=[].concat(ans[i]).includes(s.value); s.classList.toggle('ok',ok); s.classList.toggle('no',!ok); if(!ok) n++; }); say(fb,!n,n?B(n)+' في غير مكانها (بالأحمر). '+(bad||''):good); if(!n&&!done){ done=true; LX.scored(); } }; }
+
+/* ---------- مختبر 1: الجسيمات ---------- */
+const PC=$('#pc'), pg=PC.getContext('2d'), PN=70; const PP=Array.from({length:PN},(_,i)=>{ const c=i%10, r=Math.floor(i/10), hx=320+(c-4.5)*30+(r%2?15:0)-7, hy=396-r*27; return {hx,hy,x:hx,y:hy,vx:rnd(-1,1),vy:rnd(-1,1),o:0}; });
+PP.slice().sort((a,b)=>a.hy-b.hy||Math.abs(b.hx-320)-Math.abs(a.hx-320)).forEach((p,i)=>p.o=i/PN);
+const PX=[['صُلبة','الجُسيمات متراصّة، وتتحرّك حركة اهتزازية حول مواضع اتّزانها. كلّما زادت الطاقة زاد الاهتزاز.'],['صُلبة + سائلة','الطاقة تُضعف قوى الترابط: جُسيمات تغادر مواضعها واحدًا بعد الآخر. درجة الحرارة ثابتة.'],['سائلة','الجُسيمات قريبة بعضها من بعض، وتتحرّك بحرّية أكبر من الحالة الصُّلبة.'],['سائلة + غازية','جُسيمات تتغلّب على قوى الترابط وتنطلق بعيدًا. درجة الحرارة ثابتة من جديد.'],['غازية','الجُسيمات بعيدة بعضها عن بعض، وتتحرّك بحرّية وبسرعات كبيرة.']];
+function pOut(){ const s=+$('#pS').value/100, k=Math.min(4,Math.floor(s)); $('#pN').textContent=PX[k][0]; $('#pT').innerHTML=PX[k][1]; $$('#pK .chip').forEach((c,i)=>c.classList.toggle('on',i===k)); }
+$('#pS').oninput=pOut; $$('#pK .chip').forEach(c=>c.onclick=()=>{ $('#pS').value=c.dataset.v; pOut(); }); pOut();
+function pDraw(dt){ const s=+$('#pS').value/100, g=pg, t=performance.now()/1000, heatv=s<1?s:s<2?1:s<3?1+(s-2):s<4?2:2+(s-4)*1.5; g.fillStyle='#fbfcfe'; g.fillRect(0,0,640,420); g.strokeStyle='#6b7a94'; g.lineWidth=4; g.strokeRect(8,8,624,404); g.lineWidth=1;
+  PP.forEach((p,i)=>{ const free=s>=2||(s>1&&p.o<s-1), gas=s>=4||(s>3&&p.o<s-3); if(!free){ const A=1+heatv*3.2; p.x+=(p.hx+Math.sin(t*17+i*2.1)*A-p.x)*.35; p.y+=(p.hy+Math.cos(t*19+i*1.7)*A-p.y)*.35; return; } const V=gas?150+heatv*70:46+heatv*26; p.vx+=rnd(-1,1)*dt*6; p.vy+=rnd(-1,1)*dt*6; const n=Math.hypot(p.vx,p.vy)||1; p.vx/=n; p.vy/=n; p.x+=p.vx*V*dt; p.y+=p.vy*V*dt; if(!gas){ const lim=300+hs(i,1)*50; p.y+=70*dt; if(p.y<lim) p.y+=(lim-p.y)*Math.min(1,dt*2.5); } if(p.x<20){p.x=20;p.vx=Math.abs(p.vx);} if(p.x>620){p.x=620;p.vx=-Math.abs(p.vx);} if(p.y<20){p.y=20;p.vy=Math.abs(p.vy);} if(p.y>400){p.y=400;p.vy=-Math.abs(p.vy);} });
+  for(let i=0;i<PN;i++) for(let j=i+1;j<PN;j++){ const a=PP[i],b=PP[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy); if(d<25&&d>.01){ const f=(25-d)/d*.35; a.x-=dx*f; a.y-=dy*f; b.x+=dx*f; b.y+=dy*f; } if(d<36&&s<4){ g.strokeStyle='rgba(91,103,133,'+(s<2?.55:.22)+')'; g.beginPath(); g.moveTo(a.x,a.y); g.lineTo(b.x,b.y); g.stroke(); } }
+  PP.forEach(p=>{ g.beginPath(); g.arc(p.x,p.y,11,0,6.3); g.fillStyle=heat(heatv/3.6); g.fill(); g.strokeStyle='rgba(20,33,61,.35)'; g.stroke(); }); }
+LX.open('#ex1',[{q:'أوضّح الفرق بين حركة جُسيمات المادّة في الحالات الثلاث.',lvl:2,a:'<b>الحالة الصُّلبة:</b> الجُسيمات متراصّة، تتحرّك حركة اهتزازية حول موضع اتّزانها.<br><b>الحالة السائلة:</b> الجُسيمات قريبة من بعضها، تتحرّك بحرّية أكبر من الحالة الصُّلبة.<br><b>الحالة الغازية:</b> الجُسيمات بعيدة عن بعضها، تتحرّك بحرّية وبسرعات كبيرة (دليل المعلم).'}]);
+
+/* ---------- مختبر 2: جليد وماء ---------- */
+function iw(){ const q=+$('#iwS').value, ice=clamp(150-q*1000/334,0,300), T0=ice<=0?(q-50.1)*1000/(300*4.18):ice>=300?(q+50.1)*1000/(300*2.1):0, f=ice/300; let s=frame(440,310)+beaker(60,70,190,200,.78,f>=1?'#e4f1fc':'#9fd0f5'); const n=Math.round(f*15); for(let i=0;i<n;i++){ const c=i%5, r=Math.floor(i/5); s+='<rect x="'+(68+c*35)+'" y="'+(f>=1?228-r*46:118+r*34)+'" width="31" height="28" rx="5" fill="#fff" stroke="#7db8f0" stroke-width="2" transform="rotate('+((i*31)%16-8)+' '+(83+c*35)+' '+(f>=1?242-r*46:132+r*34)+')"/>'; }
+  s+=therm(300,40,240,clamp((T0+50)/80,.03,1),14)+T(330,60,fx(T0)+' °C',{a:'start',w:700,s:20,c:T0===0?'#0b7f72':'#14213d'})+'<path d="M290 '+(233-186*.625)+' H270" stroke="#0b7f72" stroke-width="3"/>'+T(264,238-186*.625,'0',{a:'end',w:700,c:'#0b7f72'});
+  if(q>0) s+=flame(155,304,.6)+T(330,290,'طاقة تدخل',{c:'#d6453d',w:700}); if(q<0) s+=T(330,290,'طاقة تخرج',{c:'#2f6fd6',w:700}); $('#iw').innerHTML=s; $('#iwV').textContent=(q>0?'+':'')+fx(q)+' kJ'; $('#iwI').textContent=fx(ice,0)+' g'; $('#iwW').textContent=fx(300-ice,0)+' g'; $('#iwT').textContent=fx(T0)+' °C';
+  $('#iwN').innerHTML=q===0?'خليط من الجليد والماء عند '+B('0 °C')+'. ماذا تتوقّع للمقياس عندما تزوّده بالطاقة؟':ice<=0?'انصهر الجليد <b>كلّه</b>، والآن فقط بدأت الدرجة ترتفع.':ice>=300?'تجمّد الماء <b>كلّه</b>، والآن فقط بدأت الدرجة تنخفض تحت الصفر.':q>0?'<b>انصهار:</b> الجليد يقلّ، والمقياس ثابت عند '+B('0 °C')+'.':'<b>تجمّد:</b> الجليد يزداد، والمقياس ثابت عند الدرجة نفسها '+B('0 °C')+'. درجة الانصهار هي درجة التجمّد.'; }
+$('#iwS').oninput=iw; iw();
+LX.open('#ck1',[{q:'أوضّح ما الفرق بين الانصهار والتجمّد؟ وما العلاقة بين درجة الانصهار ودرجة التجمّد للمادّة الواحدة؟',lvl:2,a:'الانصهار هو تحوّل المادّة من الحالة الصُّلبة إلى الحالة السائلة. أمّا التجمّد فهو تحوّل المادّة من الحالة السائلة إلى الحالة الصُّلبة. وتكون درجة الانصهار للمادّة النقيّة مساوية لدرجة التجمّد للمادّة نفسها (دليل المعلم).'}]);
+
+/* ---------- مختبر 3: الفرن ---------- */
+const MT=[['قصدير',232,'#c3cbd6'],['رصاص',327,'#8d97a8'],['ألمنيوم',660,'#d5dbe3'],['نحاس',1085,'#cf7a45'],['حديد',1538,'#7b8089']];
+function fu(){ const t=+$('#fuS').value; let s='<rect width="440" height="290" rx="12" fill="'+LX.mix('#f4f6fb','#ffd9a8',clamp(t/1700,0,1))+'"/>'; MT.forEach((m,i)=>{ const x=46+i*87, l=t>=m[1], gl=clamp((t-450)/1000,0,1), c=LX.mix(m[2],'#ff8a1f',gl*.75); s+='<path d="M'+(x-32)+' 130 L'+(x-24)+' 204 Q'+(x-22)+' 212 '+(x-14)+' 212 H'+(x+14)+' Q'+(x+22)+' 212 '+(x+24)+' 204 L'+(x+32)+' 130Z" fill="#8c5a45" stroke="#5b3a2c" stroke-width="2"/>'+(l?'<path d="M'+(x-28)+' 152 q14 -6 28 0 t28 0 L'+(x+21)+' 202 H'+(x-21)+'Z" fill="'+c+'"/>':'<g fill="'+c+'" stroke="#4a5468" stroke-width="1.500"><rect x="'+(x-20)+'" y="172" width="40" height="30" rx="3"/><rect x="'+(x-15)+'" y="142" width="30" height="28" rx="3" transform="rotate(-8 '+x+' 156)"/></g>')+T(x,238,m[0],{w:700,s:16})+T(x,260,m[1]+' °C',{s:14})+T(x,112,l?'سائل':'صُلب',{w:700,s:15,c:l?'#c0392b':'#3d4a66'}); }); s+=T(220,42,'الفرن: '+t+' °C',{w:700,s:20})+T(220,280,'درجات الانصهار',{s:13}); $('#fu').innerHTML=s; $('#fuV').textContent=t+' °C'; }
+let fuD=false; LX.addTask(); $('#fuS').oninput=()=>{ $('#fuF').className='fb'; fu(); }; fu();
+$('#fuG').onclick=()=>{ const t=+$('#fuS').value, ok=t>=660&&t<1085; say('#fuF',ok,ok?'🎯 سال الألمنيوم وانسكب، وبقي النحاس صُلبًا. فصلت مادّتين نقيّتين بالاعتماد على اختلاف درجتي الانصهار.':t<660?'لم ينصهر الألمنيوم بعد. ارفع الدرجة.':'انصهر الاثنان واختلطا! أصبح لديك سبيكة. اخفض الدرجة.'); if(ok&&!fuD){ fuD=true; LX.scored(); } };
+LX.quiz('#q2',[mc('سال القصدير في وعاء، فتركته يبرد. عند أيّ درجة يبدأ بالتجمّد؟',['<bdi>232 °C</bdi>','<bdi>0 °C</bdi>','<bdi>100 °C</bdi>','درجة حرارة الغرفة'],0,'درجة التجمّد هي نفسها درجة الانصهار للمادّة النقيّة.',2),mc('تركتُ كأسًا فيها جليد وماء في غرفة حرارتها <bdi>25 °C</bdi>. بعد ربع ساعة ما زال فيها جليد. ما قراءة المقياس بعد التحريك؟',['<bdi>0 °C</bdi> تقريبًا','<bdi>25 °C</bdi>','<bdi>12.5 °C</bdi>','أقلّ من <bdi>−5 °C</bdi>'],0,'ما دام الجليد والماء موجودين معًا، تذهب الطاقة القادمة من الغرفة إلى صهر الجليد، لا إلى رفع الدرجة.',3)]);
+
+/* ---------- مختبر 4: التبخّر ---------- */
+const EC=$('#ev'), eg=EC.getContext('2d'); let EL=[], EG=[], eN=0, eR=0, eA=0, eLid=0;
+const gau=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
+EL=Array.from({length:84},(_,i)=>({hx:46+(i%14)*42+(Math.floor(i/14)%2?12:-8),hy:262+Math.floor(i/14)*29,p:rnd(0,6.3),k:Math.abs(gau())}));
+const pv=T=>Math.pow(10,T<=100?8.07131-1730.63/(233.426+T):8.14019-1810.94/(244.485+T))*.133322;
+function evOut(){ const t=+$('#evS').value; $('#evV').textContent=t+' °C'; $('#evT').innerHTML=eLid?'الغطاء يحبس البخار. بعد مدّة يعود من الجُسيمات بقدر ما يهرب، فيثبت مقدار البخار: هذا هو أصل <b>ضغط البخار</b>. ارفع الدرجة وراقب عدد جُسيمات البخار يزداد.':t<=20?'حتى الماء البارد يتبخّر، لكن ببطء: قليل من الجُسيمات يمتلك طاقة كافية.':t<65?'الجُسيمات القريبة من السطح والسريعة وحدها تتغلّب على قوى الترابط.':'عدد الجُسيمات القادرة على الهرب كبير الآن، لكنّه ما زال تبخّرًا: من السطح فقط، وبلا فقاعات.'; }
+function evCnt(){ $('#evN').textContent=eN; $('#evR').textContent=eR; $('#evG').textContent=EG.length; }
+$('#evS').oninput=()=>{ eN=eR=0; evCnt(); evOut(); }; chips('#evL',v=>{ eLid=+v; eN=eR=0; EG=[]; evCnt(); evOut(); }); evOut();
+function evDraw(dt){ const g=eg, T0=+$('#evS').value, tt=performance.now()/1000, sp=Math.sqrt((T0+273)/300); g.fillStyle='#fbfcfe'; g.fillRect(0,0,640,440); g.fillStyle='#d8ecfb'; g.fillRect(20,246,600,184);
+  eA+=dt*(.35+pv(T0)/9); while(eA>1){ eA--; const top=EL.filter((_,i)=>i<14), p=top[Math.floor(Math.random()*14)]; const a=rnd(-2.3,-.85); EG.push({x:p.hx,y:p.hy-14,vx:Math.cos(a)*120*sp,vy:Math.sin(a)*120*sp}); p.k=Math.abs(gau())*.6; p.hot=0; eN++; evCnt(); }
+  EL.forEach((p,i)=>{ if(Math.random()<dt*.8) p.k=Math.abs(gau())*sp; const A=4+p.k*4; const x=p.hx+Math.sin(tt*(3+p.k*2)+p.p)*A, y=p.hy+Math.cos(tt*(3.4+p.k*2)+p.p*2)*A*.8; g.beginPath(); g.arc(x,y,11,0,6.3); g.fillStyle=heat((p.k-.1)/2.6+(T0-40)/300); g.fill(); });
+  EG=EG.filter(p=>{ p.x+=p.vx*dt; p.y+=p.vy*dt; if(p.x<32||p.x>608){ p.vx*=-1; p.x=clamp(p.x,32,608); } const top=eLid?46:-20; if(p.y<top){ if(!eLid) return false; p.y=top; p.vy=Math.abs(p.vy); } if(p.y>250&&p.vy>0){ eR++; evCnt(); return false; } g.beginPath(); g.arc(p.x,p.y,11,0,6.3); g.fillStyle='#e2483b'; g.fill(); g.strokeStyle='#e8a317'; g.lineWidth=2; g.beginPath(); g.moveTo(p.x,p.y); g.lineTo(p.x+p.vx*.2,p.y+p.vy*.2); g.stroke(); return true; }); if(!eLid) $('#evG').textContent=EG.length;
+  g.strokeStyle='#6b7a94'; g.lineWidth=5; g.beginPath(); g.moveTo(18,30); g.lineTo(18,432); g.lineTo(622,432); g.lineTo(622,30); g.stroke(); if(eLid){ g.fillStyle='#5b6785'; g.fillRect(6,18,628,16); } g.lineWidth=1; }
+LX.open('#o7',[{q:'ماذا تمثّل الدوائر في الشكل <bdi>(7)</bdi>؟ وما الذي يجعل هذه الجُسيمات تغادر سطح السائل؟ وهل توجد درجة محدّدة لتبخّر السائل؟',lvl:2,a:'تمثّل جُسيمات السائل القريبة من سطح السائل. وتغادر عندما تمتلك طاقة حركية تمكّنها من التغلّب على قوى الترابط في ما بينها فتصبح حرّة. ولا توجد درجة محدّدة، يمكن أن يحدث التبخّر عند درجات الحرارة المختلفة (دليل المعلم).'}]);
+LX.quiz('#q3',[mc('بقعة ماء على الأرض في يوم بارد حرارته <bdi>10 °C</bdi> اختفت بعد ساعات. ما الذي حدث؟',['تبخّر الماء؛ فبعض جُسيمات السطح تمتلك طاقة كافية حتى في البرد','غلى الماء ببطء','تجمّد الماء ثم انصهر','لا يمكن أن يتبخّر الماء عند <bdi>10 °C</bdi>'],0,'التبخّر يحدث عند درجات الحرارة المختلفة.',1),mc('⭐ في قارورة مغلقة نصفها ماء، ثبت مستوى الماء ولم ينقص. هل توقّف التبخّر؟',['لا، لكنّ عدد العائد إلى السائل يساوي عدد الهارب منه','نعم، الغطاء يوقف حركة الجُسيمات','نعم، لأنّ الماء بارد','لا، لكنّ الهواء يتحوّل إلى ماء'],0,'جرّبها في المختبر مع الغطاء: العدّادان يستمرّان بالازدياد معًا.',3)]);
+
+/* ---------- مختبر 5: الغليان والضغط ---------- */
+const atm=h=>101.325*Math.pow(1-2.25577e-5*h,5.25588), PL=[['سطح البحر',atm(0)],['الطفيلة، نحو 1000 m',atm(1000)],['البحر الميّت، −430 m',atm(-430)],['قمّة إفرست، 8849 m',atm(8849)],['طنجرة الضغط',202.65]]; let bi=1, bI=0, bL={};
+const bpt=P=>{ let a=20,b=140; for(let i=0;i<40;i++){ const m=(a+b)/2; pv(m)<P?a=m:b=m; } return a; };
+function bpD(){ const P=PL[bi][1], bp=bpt(P); let t=+$('#bpS').value; const over=t>=bp-.05; if(over) t=bp; const p=pv(t), X=v=>214+(v-20)*1.92, Y=v=>300-v*1.12; let s=frame(440,400);
+  s+=beaker(26,150,130,150,.7,over?'#8fc6f0':'#b5dbf6'); if(over){ for(let i=0;i<14;i++){ const u=((performance.now()/900)+hs(i,1))%1; s+='<circle cx="'+(40+hs(i,2)*102)+'" cy="'+(290-u*92)+'" r="'+(3+u*6)+'" fill="#fff" stroke="#6fb2e4"/>'; } s+='<path d="M62 142 q-8 -14 0 -26 t0 -24 M92 142 q8 -14 0 -26 t0 -24 M120 142 q-8 -14 0 -26 t0 -24" stroke="#b9c6d8" stroke-width="4" fill="none" stroke-linecap="round"/>'; } if(bi===4) s+='<rect x="14" y="128" width="154" height="16" rx="6" fill="#5b6785"/><rect x="82" y="110" width="18" height="20" rx="4" fill="#2b3550"/>'; s+=flame(91,366,.9)+therm(182,150,290,clamp(t/125,0,1),12);
+  for(let v=0;v<=200;v+=50) s+='<path d="M214 '+Y(v)+' H424" stroke="#e6ebf3"/>'+T(210,Y(v)-4,v,{a:'end',s:12}); for(let v=20;v<=120;v+=20) s+='<path d="M'+X(v)+' 64 V300" stroke="#eef1f7"/>'+T(X(v),318,v,{s:13}); let c=[]; for(let v=20;v<=126;v+=2){ const q=pv(v); if(q<=212) c.push([X(v),Y(q)]); }
+  s+='<polyline points="'+pts(c)+'" fill="none" stroke="#2f6fd6" stroke-width="3"/><path d="M214 '+Y(P)+' H424" stroke="#c0392b" stroke-width="3" stroke-dasharray="7 5"/><circle cx="'+X(t)+'" cy="'+Y(p)+'" r="7" fill="#e8a317" stroke="#14213d"/>'+T(217,Y(P)-8,'الضغط فوق السائل',{a:'start',s:12,c:'#c0392b',w:700})+T(320,340,'درجة الحرارة (°C)',{s:14})+T(216,48,'الضغط (kPa)',{a:'start',s:14})+T(300,374,'المنحنى الأزرق: ضغط البخار',{s:13,c:'#2f6fd6'})+T(91,392,PL[bi][0],{w:700,s:14}); $('#bp').innerHTML=s;
+  $('#bpV').textContent=fx(t)+' °C'; $('#bpA').textContent=fx(p)+' kPa'; $('#bpB').textContent=fx(P)+' kPa'; if(over&&!bL[bi]){ bL[bi]=fx(bp,0); bpTb(); }
+  $('#bpT').innerHTML=over?'♨ <b>يغلي عند نحو '+B(fx(bp,0)+' °C')+'!</b> تساوى ضغط البخار مع الضغط فوق السائل، فتشكّلت الفقاعات داخله. ومهما زدتَ اللهب لن ترتفع الدرجة أكثر.':'ضغط البخار ما زال أقلّ من الضغط فوق السائل، فلا فقاعات. الماء يتبخّر من سطحه فقط.'; return over; }
+function bpTb(){ $('#bpL').innerHTML='<thead><tr><th>المكان</th>'+PL.map(p=>'<th>'+p[0].replace(/(−?\d+ m)/,'<bdi>$1</bdi>')+'</th>').join('')+'</tr></thead><tbody><tr><th>درجة الغليان</th>'+PL.map((_,i)=>'<td>'+(bL[i]?B(bL[i]+' °C'):'؟')+'</td>').join('')+'</tr></tbody>'; }
+chips('#bpK',v=>{ clearInterval(bI); bi=+v; $('#bpS').value=60; bpD(); }); $('#bpS').oninput=()=>{ clearInterval(bI); bpD(); }; $('#bpG').onclick=()=>{ clearInterval(bI); bI=setInterval(()=>{ $('#bpS').value=+$('#bpS').value+1; if(bpD()||+$('#bpS').value>=125) clearInterval(bI); },40); }; bpTb(); bpD();
+LX.open('#o8',[{q:'ماذا يحدث لضغط البخار عند الاستمرار في تسخين السائل؟ وكيف تصف حركة الجُسيمات داخل السائل عندما يصل إلى حالة الغليان؟ <span class="book">الشكل 8</span>',lvl:2,a:'باستمرار تزويد السائل بالطاقة يتجمّع قدر كافٍ من البخار فوق سطح السائل، فيزداد ضغط البخار إلى أن يصبح مساويًا للضغط الجوّي، فيصل السائل إلى حالة الغليان. وعندها عدد كبير من الجُسيمات داخل السائل سيمتلك طاقة حركية كافية للتغلّب على قوى الترابط، فيتشكّل داخله فقاقيع من البخار تصعد إلى سطحه (دليل المعلم).'}]);
+LX.open('#soc',[{q:'كيف تطهو طنجرة الضغط الطعام أسرع؟',lvl:3,a:'الغطاء المحكم يحبس البخار، فيزداد الضغط فوق الماء. ولكي يغلي الماء يجب أن يبلغ ضغط بخاره هذا الضغط الأكبر، فترتفع درجة الغليان إلى نحو <bdi>120 °C</bdi>، وتنضج الأطعمة أسرع. ويطرد صمّام الأمان البخار الزائد.<br>⭐ صنع العالم دنيس بابان أوّل وعاء من هذا النوع عام <bdi>1679</bdi>.<br>⚠ لا يُفتح الغطاء قبل خروج البخار كلّه.'}]);
+LX.quiz('#q4',[mc('لماذا يحتاج طهو العدس في الطفيلة إلى وقت أطول قليلًا من العقبة، في قدر مكشوف؟',['الضغط الجوّي في الطفيلة أقلّ، فيغلي الماء عند درجة أدنى','الماء في الطفيلة لا يغلي','الهواء في العقبة أبرد','العدس مختلف'],0,'الماء المغلي لا تتجاوز حرارته درجة غليانه، وهي في الطفيلة نحو <bdi>97 °C</bdi>.',3),mc('الماء يغلي في القدر. رفعتُ اللهب إلى أقصاه. ماذا يتغيّر؟',['يتبخّر الماء أسرع، ودرجة حرارته ثابتة','ترتفع درجة حرارة الماء','ينضج الطعام في نصف الوقت','تتوقّف الفقاعات'],0,'خفّف النار عند بدء الغليان: توفّر الغاز ولا تخسر شيئًا من الدرجة.',2)]);
+
+/* ---------- المقارنة ---------- */
+LX.sorter('#srt',{title:'صنّف العبارات قبل أن تنظر إلى الجدول:',bins:[{id:'e',label:'التبخّر',color:'#0b7f72'},{id:'b',label:'الغليان',color:'#d6453d'}],items:[{t:'من سطح السائل فقط',bin:'e'},{t:'من جميع أجزاء السائل',bin:'b'},{t:'عند درجات حرارة مختلفة',bin:'e'},{t:'عند درجة حرارة معيّنة',bin:'b'},{t:'تتكوّن فقاعات بخار داخل السائل',bin:'b'},{t:'جفاف الشعر بعد الاستحمام',bin:'e'},{t:'ضغط البخار يساوي الضغط الجوّي',bin:'b'}],why:'كلاهما تحوّل من سائل إلى غاز، ويحتاج إلى طاقة.'});
+LX.quiz('#q6',[mc('أيّ التحوّلات الآتية <b>تفقد</b> فيها المادّة طاقة؟',['التجمّد','الانصهار','التبخّر','الغليان'],0,'في التجمّد تفقد المادّة الطاقة التي اكتسبتها عند الانصهار.',1),mc('الفقاعات الكبيرة داخل ماء يغلي منذ عشر دقائق تتكوّن من:',['بخار ماء','هواء فقط','فراغ','هيدروجين وأكسجين منفصلين'],0,'فقاعات صغيرة من الهواء المذاب تظهر في بداية التسخين، أمّا فقاعات الغليان فبخار ماء.',3)]);
+
+/* ================= الجزء 2 ================= */
+/* ---------- مختبر 6: المنحنى ---------- */
+const HU=[0,170,340,520,760,1000], HTt=[-45,0,0,100,100,150], HNM=['صُلب','صُلب + سائل','سائل','سائل + غاز','غاز'], HC=['#cfe0f7','#dcd3f2','#cdeee6','#fbdcc9','#fbe7b5'];
+function hc(){ const u=+$('#hcS').value, X=v=>96+v*.44, Y=v=>270-(v+45)*1.08; let k=0; while(k<4&&u>=HU[k+1]) k++; const f=(u-HU[k])/(HU[k+1]-HU[k]), t=HTt[k]+(HTt[k+1]-HTt[k])*f; let s=frame(560,360); for(let i=0;i<5;i++) s+='<path d="M'+X(HU[i])+' 270 V'+Y(HTt[i])+' L'+X(HU[i+1])+' '+Y(HTt[i+1])+' V270Z" fill="'+HC[i]+'" opacity="'+(i===k?1:.45)+'"/>'+T(X((HU[i]+HU[i+1])/2),292,HNM[i],{s:i===k?16:14,w:i===k?700:400});
+  s+='<path d="M96 '+Y(0)+' H'+X(340)+' M96 '+Y(100)+' H'+X(760)+'" stroke="#8b97ab" stroke-dasharray="4 4"/>'+T(90,Y(0)+5,'الانصهار',{a:'end',s:14})+T(90,Y(100)+5,'الغليان',{a:'end',s:14})+'<path d="M96 34 V270 H546" stroke="#5b6785" stroke-width="2" fill="none"/>'+T(320,322,'الزمن')+T(100,26,'درجة الحرارة',{a:'start'})+'<polyline points="'+pts(HU.map((v,i)=>[X(v),Y(HTt[i])]))+'" fill="none" stroke="#6a3fa0" stroke-width="4"/>';
+  s+='<circle cx="'+X(u)+'" cy="'+Y(t)+'" r="9" fill="#d6453d" stroke="#fff" stroke-width="2.500"/>'; const cx=k<3?460:190, cy=k<3?200:92, R=52; s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#fff" stroke="#5b6785" stroke-width="2.500"/>';
+  for(let i=0;i<16;i++){ const c=i%4, r=Math.floor(i/4), o=((i*7)%16)/16, lx=cx-27+c*18, ly=cy-27+r*18, qx=cx-33+c*19+(r%2)*8+hs(i,1)*4, qy=cy-10+r*15+hs(i,2)*5, gx=cx+(c-1.5)*26+hs(i,3)*8-4, gy=cy+(r-1.5)*26+hs(i,4)*8-4; let p; if(k===0) p=[lx,ly]; else if(k===1) p=o<f?[qx,qy]:[lx,ly]; else if(k===2) p=[qx,qy]; else if(k===3) p=o<f?[gx,gy]:[qx,qy]; else p=i%2?[gx,gy]:null; if(p){ const d=Math.hypot(p[0]-cx,p[1]-cy); if(d>R-10){ p=[cx+(p[0]-cx)*(R-10)/d,cy+(p[1]-cy)*(R-10)/d]; } s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#9aa5b5" stroke="#5b6785"/>'; } }
+  $('#hc').innerHTML=s; $('#hcT').innerHTML=['<b>المادّة صُلبة:</b> الطاقة تزيد اهتزاز الجُسيمات، فترتفع درجة الحرارة.','<b>انصهار:</b> المادّة صُلبة وسائلة معًا، والدرجة <b>ثابتة</b> حتى ينصهر آخر جزء.','<b>المادّة سائلة:</b> ترتفع درجة الحرارة من جديد حتى درجة الغليان.','<b>غليان:</b> المادّة سائلة وغازية معًا، والدرجة <b>ثابتة</b> رغم استمرار التسخين.','<b>المادّة غازية:</b> تزداد سرعة الجُسيمات، فترتفع درجة الحرارة.'][k]; }
+$('#hcS').oninput=hc; hc();
+LX.open('#o9',[{q:'أصف كيف تتغيّر حالة المادّة في أثناء تسخينها. وأيّ المراحل تثبت فيها درجة الحرارة؟',lvl:2,a:'تتغيّر من الحالة الصُّلبة، ثم (سائلة + صُلبة)، ثم سائلة، ثم (سائلة + غازية)، إلى أن تتحوّل إلى الحالة الغازية. وتثبت درجة الحرارة في أثناء الانصهار وفي أثناء الغليان (دليل المعلم).'}]);
+
+/* ---------- مختبر 7: الأنبوب الحراري ---------- */
+const HP=$('#hp'), hg=HP.getContext('2d'); let hk=0; const HV=Array.from({length:30},(_,i)=>({u:i/30,y:rnd(-22,22)}));
+const HX=['سائل قليل داخل أنبوب نحاسي مغلق يدور بلا توقّف وبلا مضخّة: يتبخّر، ينتقل، يتكاثف، ثم يعود. انقر المراحل.','<b>تبخّر:</b> يمتصّ السائل الحرارة من المعالج الساخن فيتحوّل إلى بخار، ويحمل معه قدرًا كبيرًا من الطاقة.','<b>انتقال:</b> يندفع البخار في وسط الأنبوب نحو الطرف الأبرد.','<b>تكاثف:</b> يفقد البخار طاقته عند المروحة فيعود سائلًا، وتُطرد الحرارة إلى الهواء.','<b>عودة:</b> يرجع السائل عبر بطانة مسامية على جدار الأنبوب إلى المعالج، وتبدأ الدورة من جديد.'];
+chips('#hpK',v=>{ hk=+v; $('#hpT').innerHTML=HX[hk]; }); $('#hpT').innerHTML=HX[0];
+function hpDraw(dt){ const g=hg, t=performance.now()/1000; g.fillStyle='#fbfcfe'; g.fillRect(0,0,640,270); const gr=g.createLinearGradient(40,0,600,0); gr.addColorStop(0,'#e0683c'); gr.addColorStop(.5,'#c98455'); gr.addColorStop(1,'#a98a78'); g.fillStyle=gr; g.beginPath(); g.roundRect(40,60,560,110,40); g.fill(); g.fillStyle='#fff6ee'; g.beginPath(); g.roundRect(54,74,532,82,30); g.fill(); g.fillStyle='rgba(125,184,240,.55)'; g.beginPath(); g.roundRect(54,74,532,13,8); g.roundRect(54,143,532,13,8); g.fill();
+  g.fillStyle='#2b3550'; g.fillRect(70,172,120,34); g.fillStyle='#fff'; g.font='700 17px '+F; g.textAlign='center'; g.fillText('المعالج',130,195); g.strokeStyle='#5b6785'; g.lineWidth=5; for(let i=0;i<7;i++){ g.beginPath(); g.moveTo(470+i*17,172); g.lineTo(470+i*17,212); g.stroke(); } g.fillStyle='#14213d'; g.fillText('مشتّت ومروحة',520,236); g.fillText('ساخن',92,46); g.fillText('أبرد',440,46);
+  const wave=(x,y,c,d)=>{ g.strokeStyle=c; g.lineWidth=4; g.beginPath(); for(let i=0;i<=24;i++){ const yy=y+d*i; g.lineTo(x+Math.sin(i*.6+t*5)*5,yy); } g.stroke(); }; const dim=n=>hk===0||hk===n?1:.13;
+  g.globalAlpha=dim(1); [96,130,164].forEach(x=>wave(x,170,'#ffcf4a',-1.6)); g.globalAlpha=dim(3); [490,520,550].forEach(x=>wave(x,60,'#e2483b',-1.6));
+  HV.forEach(p=>{ p.u=(p.u+dt*.22)%1; const u=p.u; let x,y,a,liq; if(u<.5){ const w=u/.5; x=90+w*460; y=115+p.y*(1-Math.abs(w-.5)*.6); a=w<.18?dim(1):w>.82?dim(3):dim(2); liq=false; } else { const w=(u-.5)/.5; x=550-w*460; y=p.y>0?149:80; a=dim(4); liq=true; } g.globalAlpha=a; g.fillStyle=liq?'#2f6fd6':'#e2483b'; g.beginPath(); g.arc(x,y,liq?5:6.500,0,6.3); g.fill(); }); g.globalAlpha=1; g.lineWidth=1; g.font='15px '+F; g.fillStyle='#e2483b'; g.fillText('● بخار',290,262); g.fillStyle='#2f6fd6'; g.fillText('● سائل',370,262); }
+LX.open('#ab',[{q:'محطّات في تاريخ الآلة البخارية وأثرها:',lvl:2,a:'<b>1679:</b> وعاء بابان الذي يحبس البخار ويرفع ضغطه.<br><b>1712:</b> آلة نيوكومن لضخّ المياه من المناجم.<br><b>1769:</b> براءة اختراع جيمس واط لمكثّف منفصل وفّر كثيرًا من الوقود.<br><b>القرن التاسع عشر:</b> القطارات والسفن البخارية ومصانع النسيج.<br>الآلة البخارية تقنية تعتمد على تحويل الطاقة الحرارية إلى طاقة ميكانيكية، وكان لها أثر كبير في انطلاق الثورة الصناعية (دليل المعلم). واليوم يدير البخار توربينات كثير من محطّات الكهرباء.'},{q:'أين يُستخدم التعقيم بالبخار؟ وكيف يعمل؟',lvl:2,a:'يُستخدم في تعقيم أدوات الجراحة وأوساط المختبرات، ومبدؤه يشبه طنجرة الضغط: بخار تحت ضغط ترتفع حرارته فوق <bdi>100 °C</bdi>، فيتلف بروتينات الجراثيم.<br>من إرشادات المركز الأمريكي لمكافحة الأمراض <span class="en">CDC</span>: ثلاثون دقيقة على الأقلّ عند <bdi>121 °C</bdi>، أو أربع دقائق عند <bdi>132 °C</bdi>، للأدوات المغلّفة وبحسب نوع الجهاز.'}]);
+
+/* ---------- مختبر 8: أربع مواد ---------- */
+const FM=[['كحول إيثيلي',-114,78,'#e7b7d6'],['ماء',0,100,'#8fc6f0'],['زئبق',-39,357,'#9aa5b5'],['ألمنيوم',660,2467,'#c5ccd6']], fst=(m,t)=>t<m[1]?0:t<m[2]?1:2, FT=()=>{ const p=+$('#fmS').value; return p<=150?-150+2*p:Math.round((150+(p-150)*(p-150)*.1089)/5)*5; };
+const MS=[['الزئبق سائل والماء صُلب',t=>fst(FM[2],t)===1&&fst(FM[1],t)===0],['الماء غاز والزئبق سائل والألمنيوم صُلب',t=>fst(FM[1],t)===2&&fst(FM[2],t)===1&&fst(FM[3],t)===0],['الكحول غاز والماء سائل',t=>fst(FM[0],t)===2&&fst(FM[1],t)===1],['الألمنيوم وحده سائل، والبقيّة غازات',t=>fst(FM[3],t)===1]]; let mD=[0,0,0,0], mS=false; LX.addTask();
+$('#fmM').innerHTML=MS.map(m=>'<div class="miss">○ '+m[0]+'</div>').join('');
+function fm(){ const t=FT(); let s=frame(440,250); FM.forEach((m,i)=>{ const x=58+i*108, k=fst(m,t); s+='<path d="M'+(x-40)+' 60 V188 Q'+(x-40)+' 198 '+(x-30)+' 198 H'+(x+30)+' Q'+(x+40)+' 198 '+(x+40)+' 188 V60" fill="none" stroke="#6b7a94" stroke-width="2.500"/>'; if(k===0) s+='<rect x="'+(x-24)+'" y="146" width="48" height="50" rx="5" fill="'+m[3]+'" stroke="#4a5468" stroke-width="2"/><path d="M'+(x-16)+' 158 h18 M'+(x-16)+' 168 h10" stroke="#fff" stroke-width="3" opacity=".8"/>'; if(k===1) s+='<path d="M'+(x-38)+' 138 q19 -7 38 0 t38 0 V188 Q'+(x+38)+' 196 '+(x+30)+' 196 H'+(x-30)+' Q'+(x-38)+' 196 '+(x-38)+' 188Z" fill="'+m[3]+'"/>'; if(k===2) for(let j=0;j<11;j++) s+='<circle cx="'+(x-26+(j%3)*22+hs(j+i*11,1)*9)+'" cy="'+(74+Math.floor(j/3)*32+hs(j+i*11,2)*15)+'" r="6" fill="'+m[3]+'" stroke="#6b7690"/>'; s+=T(x,222,m[0],{w:700,s:15})+T(x,242,['صُلب','سائل','غاز'][k],{s:15,c:['#2f6fd6','#0b7f72','#c0392b'][k],w:700}); }); s+=T(220,36,minus(t)+' °C',{w:700,s:20}); $('#fm').innerHTML=s; $('#fmV').textContent=minus(t)+' °C'; }
+$('#fmS').oninput=()=>{ fm(); const t=FT(); MS.forEach((m,i)=>{ if(!mD[i]&&m[1](t)){ mD[i]=1; const e=$$('#fmM .miss')[i]; e.classList.add('ok'); e.innerHTML='✓ '+m[0]+': مثلًا '+B(minus(t)+' °C'); } }); if(mD.every(x=>x)&&!mS){ mS=true; LX.scored(); LX.toast('أكملت المهمّات الأربع!'); } }; fm();
+LX.open('#th1',[{q:'أيّهما يصلح لقياس درجة غليان الماء: مقياس درجة الحرارة الكحولي أم الزئبقي؟ أفسّر إجابتي، اعتمادًا على البيانات الواردة في الجدول المجاور.',lvl:3,a:'مقياس درجة حرارة الزئبقي؛ لأنّ درجة غليان الزئبق أعلى من درجة غليان الماء (دليل المعلم).<br>⭐ والكحول يغلي عند <bdi>78 °C</bdi>، أي قبل أن يصل الماء إلى الغليان.'}]);
+LX.quiz('#q7',[mc('سائل مجهول شفّاف بدأ يغلي عند <bdi>78 °C</bdi> وثبتت درجته حتى اختفى كلّه، عند مستوى سطح البحر. ما الأرجح؟',['الكحول الإيثيلي','الماء النقي','ماء مالح','الزئبق'],0,'درجة الغليان خاصيّة مميّزة للمادّة النقيّة، ومنها نتعرّف إليها.',2),mc('سائل بدأ يغلي عند <bdi>101 °C</bdi>، ثم ارتفعت درجته ببطء في أثناء الغليان إلى <bdi>104 °C</bdi>. ماذا أستنتج؟',['السائل غير نقي','المقياس معطّل حتمًا','السائل ماء نقي','السائل زئبق'],0,'درجة غليان المادّة النقيّة ثابتة. في المحلول المالح يزداد تركيز الملح كلّما تبخّر الماء، فترتفع درجة الغليان.',3)]);
+
+/* ---------- مختبر 9: أين تذهب الطاقة ---------- */
+function en(){ const u=+$('#enS').value, K=[0,150,400,650,900,1000], Q=[0,42,376,794,3054,3094], TT=[-20,0,0,100,100,120]; let k=0; while(k<4&&u>=K[k+1]) k++; const f=(u-K[k])/(K[k+1]-K[k]), q=Q[k]+(Q[k+1]-Q[k])*f, t=TT[k]+(TT[k+1]-TT[k])*f, ml=k>1?1:k===1?f:0, vp=k>3?1:k===3?f:0; let s=frame(440,370); const cx=140, cy=170, mol=(x,y,a)=>'<g transform="translate('+x+' '+y+') rotate('+a+')"><circle cx="-8" cy="7" r="6" fill="#fff" stroke="#8b97ab"/><circle cx="8" cy="7" r="6" fill="#fff" stroke="#8b97ab"/><circle r="10" fill="#d6453d"/></g>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="122" fill="#f3f9ff" stroke="#5b6785" stroke-width="2.500"/>'; const M=[]; for(let i=0;i<16;i++){ const c=i%4, r=Math.floor(i/4), L=[cx-66+c*44,cy-66+r*44], W=[cx-72+c*41+(r%2)*18+hs(i,1)*8,cy-38+r*35+hs(i,2)*9], G=[cx+(c-1.5)*58+hs(i,3)*24-12,cy+(r-1.5)*58+hs(i,4)*24-12]; const x0=L[0]+(W[0]-L[0])*ml, y0=L[1]+(W[1]-L[1])*ml; let x=x0+(G[0]-x0)*vp, y=y0+(G[1]-y0)*vp; const d=Math.hypot(x-cx,y-cy); if(d>104){ x=cx+(x-cx)*104/d; y=cy+(y-cy)*104/d; } M.push([x,y,(ml+vp)*i*67]); }
+  let br=0; for(let i=0;i<16;i++) for(let j=i+1;j<16;j++){ const d=Math.hypot(M[i][0]-M[j][0],M[i][1]-M[j][1]); if(d<56&&vp<1&&((i*7+j*3)%10)/10>=ml*.35+vp*.65){ br++; s+='<path d="M'+M[i][0]+' '+M[i][1]+' L'+M[j][0]+' '+M[j][1]+'" stroke="#0b7f72" stroke-width="'+(3-ml*1.2-vp)+'" stroke-dasharray="4 4"/>'; } } s+=M.map(m=>mol(m[0],m[1],m[2])).join('');
+  const bar=(x,v,c,l1,l2)=>'<rect x="'+x+'" y="56" width="46" height="220" rx="6" fill="#edf1f7"/><rect x="'+x+'" y="'+(276-220*v)+'" width="46" height="'+220*v+'" rx="6" fill="'+c+'"/>'+T(x+23,300,l1,{s:14,w:700})+T(x+23,320,l2,{s:14}); const ke=clamp((t+20)/140*.8+.15,0,1), pe=clamp((ml*334+vp*2260)/2594,0,1); s+=bar(292,ke,'#d6453d','الطاقة','الحركية')+bar(374,pe,'#0b7f72','إضعاف','الترابط')+T(cx,330,'جزيئات الماء تحت التكبير',{s:14}); $('#en').innerHTML=s;
+  $('#enV').textContent=fx(q,0)+' J'; $('#enT').textContent=fx(t)+' °C'; $('#enP').textContent=['جليد','جليد + ماء','ماء','ماء + بخار','بخار'][k]; $('#enN').innerHTML=k===1||k===3?'العمود الأحمر <b>ثابت</b>: متوسّط الطاقة الحركية لا يتغيّر، فدرجة الحرارة لا تتغيّر. الطاقة كلّها تذهب إلى إضعاف قوى الترابط (العمود الأخضر).':'العمود الأحمر يرتفع: الطاقة تزيد سرعة الجُسيمات، فترتفع درجة الحرارة.'; }
+$('#enS').oninput=en; en();
+LX.open('#ck2',[{q:'أفسّر: لماذا تثبت درجة حرارة المادّة في أثناء الانصهار وفي أثناء الغليان، على الرغم من استمرار تزويدها بالطاقة؟',lvl:2,a:'لأنّ الطاقة التي تُزوَّد بها المادّة تُستخدم لإضعاف قوى الترابط بين الجُزيئات (دليل المعلم).'}]);
+LX.quiz('#q8',[mc('كم جولًا يلزم لصهر <bdi>0.5 kg</bdi> من الجليد عند <bdi>0 °C</bdi>؟',['<bdi>1.65 × 10⁵ J</bdi>','<bdi>6.6 × 10⁵ J</bdi>','<bdi>3.3 × 10⁵ J</bdi>','<bdi>1.13 × 10⁶ J</bdi>'],0,'<bdi class="lng">Q = m × L = 0.5 × 3.3 × 10⁵ = 1.65 × 10⁵ J</bdi>.',3),mc('جليد وماء عند <bdi>0 °C</bdi>، لكلّ منهما الكتلة نفسها. ما الصحيح؟',['متوسّط الطاقة الحركية لجُسيماتهما متساوٍ، لكنّ الماء خزّن طاقة أكبر','جُسيمات الماء أسرع في المتوسّط','جُسيمات الجليد ساكنة','لا فرق بينهما في الطاقة'],0,'الدرجة واحدة، فالمتوسّط واحد. والماء اكتسب طاقة الانصهار ولم تظهر على المقياس، ولذلك سُمّيت «كامنة».',3)]);
+
+/* ---------- مختبر 10: حبل الغسيل ---------- */
+let c4=1, cLg=[]; const cl=()=>{ const t=+$('#c1').value, w=+$('#c2').value, h=+$('#c3').value; return {t,w,h,s:c4,H:2.5*(.35+.15*2)*pv(25)*.6/((.35+.15*w)*pv(t)*(1-h/100)*(c4?1:.35))}; }, hrs=H=>H>=48?'أكثر من يومين':H>=10?fx(H,0)+' ساعة':H>=1?fx(H)+' ساعة':fx(H*60,0)+' دقيقة';
+function clD(){ const o=cl(); $('#c1V').textContent=o.t+' °C'; $('#c2V').textContent=o.w+' m/s'; $('#c3V').textContent=o.h+' %'; $('#cT').textContent=hrs(o.H); const k=o.w*2.2; let s='<rect width="440" height="310" rx="12" fill="'+LX.mix('#dbe9f7','#ffeecb',clamp((o.t-5)/40,0,1))+'"/><circle cx="388" cy="48" r="'+(14+o.t*.4)+'" fill="#ffc93c"/><rect y="282" width="440" height="28" fill="#a9c79a"/><path d="M36 60 V286 M404 78 V286" stroke="#8a6a45" stroke-width="8"/><path d="M36 84 Q220 112 404 92" stroke="#5b6785" stroke-width="3" fill="none"/>';
+  if(o.s) s+='<g transform="rotate('+(-k)+' 210 104)"><path d="M150 104 L110 142 L134 166 L152 150 V246 H268 V150 L286 166 L310 142 L270 104 H236 Q210 128 184 104Z" fill="#5b8fd9" stroke="#2c5aa0" stroke-width="2.500" stroke-linejoin="round"/><path d="M162 96 v16 M258 98 v16" stroke="#e8a317" stroke-width="7" stroke-linecap="round"/></g>'; else s+='<g transform="rotate('+(-k*.4)+' 210 104)"><path d="M172 104 H248 V170 Q210 180 172 170Z" fill="#5b8fd9" stroke="#2c5aa0" stroke-width="2.500"/><path d="M172 126 H248 M172 148 H248" stroke="#2c5aa0" stroke-width="2"/><path d="M186 96 v16 M234 98 v16" stroke="#e8a317" stroke-width="7" stroke-linecap="round"/></g>';
+  const n=clamp(Math.round(9/Math.sqrt(o.H)),0,12); for(let i=0;i<n;i++){ const x=(o.s?140:176)+(i*47)%(o.s?140:70), y=92-(i%3)*22; s+='<path d="M'+x+' '+y+' q-6 -9 0 -18 t0 -14" stroke="#2f6fd6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/>'; } const m=Math.round(o.h/7); for(let i=0;i<m;i++) s+='<circle cx="'+(52+hs(i,1)*340)+'" cy="'+(20+hs(i,2)*250)+'" r="3.500" fill="#2f6fd6" opacity=".45"/>'; for(let i=0;i<Math.min(4,Math.ceil(o.w/2.5));i++) s+='<path d="M'+(398-i*8)+' '+(170+i*26)+' H'+(392-i*8-o.w*7)+' m8 -6 l-8 6 l8 6" stroke="#5b6785" stroke-width="3" fill="none" stroke-linecap="round"/>'; $('#cl').innerHTML=s; }
+['#c1','#c2','#c3'].forEach(i=>$(i).oninput=clD); chips('#c4',v=>{ c4=+v; clD(); });
+function clT(m){ $('#cR').innerHTML=cLg.length?'<thead><tr><th>#</th><th>الحرارة</th><th>الرياح</th><th>الرطوبة</th><th>القميص</th><th>زمن الجفاف</th></tr></thead><tbody>'+cLg.map((o,i)=>'<tr><td>'+(i+1)+'</td><td>'+B(o.t+' °C')+'</td><td>'+B(o.w+' m/s')+'</td><td>'+B(o.h+' %')+'</td><td>'+(o.s?'مفرود':'مطويّ')+'</td><td><b>'+hrs(o.H)+'</b></td></tr>').join('')+'</tbody>':''; }
+$('#cL').onclick=()=>{ const o=cl(), p=cLg[cLg.length-1]; if(cLg.length>=8) cLg.shift(); cLg.push(o); clT(); if(p){ const d=['t','w','h','s'].filter(k=>p[k]!==o[k]).length; LX.toast(d===1?'✅ مقارنة عادلة: غيّرت عاملًا واحدًا فقط':d?'غيّرت '+d+' عوامل معًا، فلن تعرف أيّها السبب':'لم تغيّر شيئًا عن التجربة السابقة'); } }; $('#cC').onclick=()=>{ cLg=[]; clT(); }; clD();
+const FA=[['درجة الحرارة','يزداد','تزداد الطاقة المنقولة إلى السائل، فيزداد عدد الجُسيمات القادرة على التحرّر'],['مساحة سطح السائل','يزداد','التبخّر يحدث على السطح، فتزيد الجُسيمات القادرة على التحرّر'],['سرعة الرياح','يزداد','الهواء السريع يحمل البخار المتجمّع فوق السطح بعيدًا'],['الرطوبة','يقلّ','الهواء يحمل في الأصل كمّية كبيرة من بخار الماء']], FO=[FA[2][2],FA[0][2],FA[3][2],FA[1][2]];
+$('#faT').innerHTML=FA.map(r=>'<tr><th>'+r[0]+'</th><td>'+pick(['يزداد','يقلّ'],r[0])+'</td><td>'+pick(FO,'تفسير '+r[0])+'</td></tr>').join('');
+picks('#faT','#faC','#faF',FA.flatMap(r=>[r[1],r[2]]),'<b>جدولك مكتمل</b>، وهو مطابق لدليل المعلم.','عُد إلى حبل الغسيل وغيّر العامل وحده.');
+LX.open('#ck3',[{q:'أفسّر: لماذا يزداد معدّل التبخّر بزيادة سرعة الرياح؟',lvl:2,a:'لأنّ الهواء السريع سيحمل بخار الماء المتجمّع فوق سطح السائل بعيدًا عن السطح، ما يتيح المجال لتحرّر مزيد من الجُزيئات (دليل المعلم).'}]);
+LX.quiz('#q9',[mc('في أيّ يوم يجفّ الغسيل أسرع؟',['<bdi>30 °C</bdi>، رياح نشطة، رطوبة <bdi>20 %</bdi>','<bdi>30 °C</bdi>، هواء ساكن، رطوبة <bdi>80 %</bdi>','<bdi>10 °C</bdi>، رياح نشطة، رطوبة <bdi>20 %</bdi>','<bdi>10 °C</bdi>، هواء ساكن، رطوبة <bdi>80 %</bdi>'],0,'اجتمعت فيه العوامل الثلاثة التي تزيد معدّل التبخّر.',1),mc('⭐ في مدينة ساحلية رطبة وأخرى صحراوية جافّة، درجة الحرارة <bdi>38 °C</bdi>. أين يشعر الإنسان بالحرّ أكثر؟ ولماذا؟',['في الرطبة؛ لأنّ عرقه يتبخّر ببطء فلا يبرّده جيّدًا','في الجافّة؛ لأنّ العرق يتبخّر بسرعة','الإحساس واحد لأنّ الدرجة واحدة','في الرطبة؛ لأنّ درجة حرارتها الحقيقية أعلى'],0,'تبريد الجسم يعتمد على التبخّر، والرطوبة تقلّل معدّله.',3)]);
+
+/* ---------- ورقة العمل ---------- */
+$('#w1').innerHTML=frame(440,150)+'<g fill="#7db8ec"><path d="M52 50 H98 V116 H52Z"/><path d="M168 88 H262 L240 116 H190Z"/><path d="M323.2 84 A35 35 0 0 0 392.8 84Z"/></g><g fill="none" stroke="#14213d" stroke-width="2.500"><path d="M52 18 V116 H98 V18"/><path d="M168 54 V88 L190 116 H240 L262 88 V54"/><path d="M349 20 V47 A35 35 0 1 0 367 47 V20"/></g>'+T(75,140,'A',{w:700})+T(215,140,'B',{w:700})+T(358,140,'C',{w:700});
+LX.quiz('#wq1',[mc('أكبر معدّل تبخّر في الوعاء:',['<bdi>B</bdi>','<bdi>A</bdi>','<bdi>C</bdi>','الثلاثة متساوية'],0,'لأنّ له أكبر مساحة سطح (دليل المعلم).',1)]);
+$('#w2').innerHTML=frame(440,170)+[60,166,272,378].map((x,i)=>'<path d="M'+(x-36)+' 96 H'+(x+36)+' V130 Q'+(x+36)+' 138 '+(x+28)+' 138 H'+(x-28)+' Q'+(x-36)+' 138 '+(x-36)+' 130Z" fill="#a8cdb6"/><path d="M'+(i===1?(x-18)+' 60 L'+(x-36)+' 88':(x-36)+' 84')+' V130 Q'+(x-36)+' 138 '+(x-28)+' 138 H'+(x+28)+' Q'+(x+36)+' 138 '+(x+36)+' 130 V'+(i===1?'88 L'+(x+18)+' 60':84)+'" fill="none" stroke="#14213d" stroke-width="2.500"/>'+(i===2?'<path d="M'+x+' 28 V46 M'+(x-32)+' 40 L'+(x+32)+' 56 M'+(x-30)+' 56 L'+(x+30)+' 42" stroke="#5b6785" stroke-width="5" stroke-linecap="round"/>'+T(x,20,'مروحة متحرّكة',{s:14}):'')+(i===3?'<path d="M'+(x-44)+' 92 V80 H'+(x+44)+' V92" fill="none" stroke="#5b6785" stroke-width="7"/>'+T(x,66,'غطاء',{s:14}):'')+T(x,160,'ABCD'[i],{w:700})).join('');
+LX.quiz('#wq2',[mc('الترتيب من الأكبر إلى الأقلّ:',['<bdi>C</bdi>، ثم <bdi>A</bdi> و<bdi>B</bdi> متساويان، ثم <bdi>D</bdi>','<bdi>D</bdi>، ثم <bdi>C</bdi>، ثم <bdi>A</bdi> و<bdi>B</bdi>','<bdi>A</bdi>، ثم <bdi>B</bdi>، ثم <bdi>C</bdi>، ثم <bdi>D</bdi>','<bdi>B</bdi>، ثم <bdi>C</bdi>، ثم <bdi>D</bdi>، ثم <bdi>A</bdi>'],0,'الوعاء <bdi>(C)</bdi> له أكبر معدّل تبخّر، ثم الوعاءان <bdi>(A)</bdi> و<bdi>(B)</bdi> متساويان، ثم الوعاء <bdi>(D)</bdi> (دليل المعلم).',2)]);
+$('#w3').innerHTML=frame(440,330)+[[80,96,'A','10 cm','30 °C'],[220,40,'B','4 cm','15 °C'],[350,96,'C','10 cm','15 °C']].map(q=>'<path d="M'+(q[0]-q[1]/2)+' 40 H'+(q[0]+q[1]/2)+' V74 H'+(q[0]-q[1]/2)+'Z" fill="#7db8ec"/><path d="M'+(q[0]-q[1]/2)+' 26 V74 H'+(q[0]+q[1]/2)+' V26" fill="none" stroke="#14213d" stroke-width="2.500"/>'+T(q[0],20,q[2],{w:700,s:17})+T(q[0],98,q[3])+T(q[0],120,'الغرفة '+q[4],{s:14})).join('')+'<path d="M20 77 H420" stroke="#8b97ab" stroke-width="4"/><path d="M90 146 V296 H410" fill="none" stroke="#5b6785" stroke-width="2.500"/>'+[[190,'X','#d6453d'],[275,'Y','#0b7f72'],[375,'Z','#2f6fd6']].map(q=>'<path d="M90 166 L'+q[0]+' 296" stroke="'+q[2]+'" stroke-width="3"/>'+T(98+(q[0]-90)*96/130,262,q[1],{w:700,s:18,c:q[2],a:'start'})).join('')+T(82,171,'200',{a:'end'})+T(82,300,'0',{a:'end'})+T(98,144,'حجم الماء (mL)',{a:'start',s:14})+T(360,320,'الزمن (h)',{s:14});
+$('#w3T').innerHTML=['X','Y','Z'].map(v=>'<tr><td>'+B(v)+'</td><td>'+pick(['A','B','C'],v)+'</td></tr>').join('');
+picks('#w3T','#w3C','#w3F',['A','C','B'],'<b>صحيح:</b> '+B('X')+' للوعاء '+B('A')+' (أدفأ وأوسع)، و'+B('Y')+' للوعاء '+B('C')+' (واسع وبارد)، و'+B('Z')+' للوعاء '+B('B')+' (ضيّق وبارد)، كما في دليل المعلم.','المنحنى الأشدّ انحدارًا يعني تبخّرًا أسرع.');
+
+/* ---------- مراجعة الدرس ---------- */
+LX.open('#r1',[{q:'<b>1. الفكرة الرئيسة:</b> أصف ماذا يحدث لجُسيمات المادّة السائلة عندما تكتسب طاقة.',lvl:2,a:'عندما تكتسب جُسيمات المادّة السائلة طاقة، تضعف قوى الترابط في ما بينها، فإذا كانت هذه الطاقة كافية لتحرّرها من السائل، ستتحوّل المادّة من الحالة السائلة إلى الحالة الغازية، وهذا التحوّل له شكلان: التبخّر والغليان (دليل المعلم).'},{q:'<b>2. أذكر:</b> ما الشرط اللازم توافره كي تصل المادّة إلى درجة الغليان؟',lvl:1,a:'عندما يتساوى ضغط بخار الماء فوق السائل مع الضغط الجوّي (دليل المعلم).'}]);
+$('#cup').innerHTML=frame(440,170)+'<path d="M56 70 H216 C214 116 184 138 136 138 C88 138 58 116 56 70Z" fill="#a9c79a" stroke="#5f7f52" stroke-width="2.500"/><ellipse cx="136" cy="70" rx="80" ry="11" fill="#7a4a2c"/><path d="M214 80 q30 -4 24 16 q-6 16 -34 12" fill="none" stroke="#5f7f52" stroke-width="6"/><path d="M306 70 H366 V138 H306Z" fill="#a9c79a" stroke="#5f7f52" stroke-width="2.500"/><ellipse cx="336" cy="70" rx="30" ry="7" fill="#7a4a2c"/><path d="M306 84 h-18 v32 h18" fill="none" stroke="#5f7f52" stroke-width="6"/>'+[76,96,116,136,156,176,196,320,336,352].map(x=>'<path d="M'+x+' 56 q-7 -10 0 -18 t0 -16" stroke="#6fa3cf" stroke-width="2.500" fill="none" stroke-linecap="round"/>').join('')+T(136,160,'(1)',{w:700})+T(336,160,'(2)',{w:700});
+LX.open('#r2',[{q:'<b>3.</b> بالاعتماد على الشكل: أ) <b>أفسّر:</b> أيّ الكوبين أفضل للمحافظة على القهوة ساخنة مدّة زمنية أطول؟<br>ب) <b>أفسّر:</b> يؤدّي تحريك الهواء فوق سطح الفنجان إلى تبريد القهوة.',lvl:2,a:'أ) الكوب الثاني؛ لأنّ مساحة سطحه أقلّ.<br>ب) تحريك الهواء يؤدّي إلى زيادة سرعة الهواء، الذي يحمل معه البخار المتجمّع فوق السائل بعيدًا عن السطح (دليل المعلم).<br>⭐ والجُسيمات التي تتبخّر هي الأسرع، فيقلّ متوسّط الطاقة الحركية لما بقي فيبرد.'},{q:'<b>4. التفكير الناقد:</b> ما الذي يجعل الماء مناسبًا لإطفاء بعض أنواع الحرائق؟ وكيف يعمل الماء على إطفائها؟',lvl:3,a:'الماء يمتصّ قدرًا كبيرًا من الطاقة قبل أن يتحوّل إلى بخار؛ لذا عند رشّ الماء على منطقة الحريق يمتصّ قدرًا كبيرًا من الطاقة الناتجة من الحريق فيساعد على إطفائه (دليل المعلم).<br>⭐ ⚠ «بعض» الحرائق فقط: لا يُستخدم الماء لحرائق الزيوت والأجهزة الكهربائية.'}]);
+/* رسم تطبيق الرياضيات */
+const MR=[[0,-2],[2,0],[4,0],[6,29],[8,57],[10,83],[12,98],[14,100],[16,100],[18,100]], mX=t=>64+t*25.5, mY=v=>300-(v+10)*2.15; let mP={}, mpS=false; LX.addTask();
+function mp(){ const n=Object.keys(mP).length; let s=frame(560,360); for(let t=0;t<=18;t+=2) s+='<path d="M'+mX(t)+' 40 V300" stroke="#dde3ee"/>'+T(mX(t),320,t,{s:14}); for(let v=0;v<=110;v+=10) s+='<path d="M64 '+mY(v)+' H530" stroke="'+(v%20?'#eef1f7':'#dbe1ec')+'"/>'+(v%20?'':T(56,mY(v)+5,v,{a:'end',s:14})); s+='<path d="M64 36 V300 H536" stroke="#5b6785" stroke-width="2" fill="none"/>'+T(300,346,'الزمن (min)')+T(68,26,'درجة الحرارة (°C)',{a:'start'}); if(n===10) s+='<path d="M64 '+mY(0)+' H530 M64 '+mY(100)+' H530" stroke="#e8a317" stroke-width="2" stroke-dasharray="7 5"/>'+T(526,mY(0)-8,'درجة الانصهار',{a:'end',s:14,c:'#a86f00',w:700})+T(150,mY(100)-8,'درجة الغليان',{s:14,c:'#a86f00',w:700})+'<polyline points="'+pts(MR.map(p=>[mX(p[0]),mY(p[1])]))+'" fill="none" stroke="#6a3fa0" stroke-width="3"/>'; Object.keys(mP).forEach(i=>s+='<circle cx="'+mX(MR[i][0])+'" cy="'+mY(MR[i][1])+'" r="6" fill="#2f6fd6" stroke="#fff" stroke-width="1.500"/>'); $('#mp').innerHTML=s; const i=MR.findIndex((_,j)=>!mP[j]); $('#mpT').innerHTML=n===10?'✅ اكتمل الرسم. حدّد عليه الآن الأجزاء التي تثبت فيها الدرجة.':'النقطة التالية: '+B('('+MR[i][0]+' min , '+minus(MR[i][1])+' °C)'); }
+$('#mp').addEventListener('click',e=>{ const r=$('#mp').getBoundingClientRect(), x=(e.clientX-r.left)/r.width*560, y=(e.clientY-r.top)/r.height*360, i=Math.round((x-64)/51); if(i<0||i>9||mP[i]) return; const v=(300-y)/2.15-10; if(Math.abs(v-MR[i][1])<=6){ mP[i]=1; if(Object.keys(mP).length>=5&&!mpS){ mpS=true; LX.scored(); } mp(); } else LX.toast('عند الدقيقة '+B(MR[i][0])+' الدرجة '+B(minus(MR[i][1])+' °C')+'، ونقرتك عند '+B(fx(v,0)+' °C')); });
+$('#mpA').onclick=()=>{ MR.forEach((_,i)=>mP[i]=1); mp(); }; $('#mpC').onclick=()=>{ mP={}; mp(); }; mp();
+LX.open('#r3',[{q:'<b>2.</b> أحدّد على الرسم درجة الانصهار ودرجة الغليان.<br><b>3. أستنتج</b> من الرسم المدّة أو المدد الزمنية التي تتحوّل فيها المادّة من حالة إلى أخرى.',lvl:2,a:'<b>2.</b> درجة الانصهار <bdi>0 °C</bdi>، ودرجة الغليان <bdi>100 °C</bdi>، كما في رسم دليل المعلم.<br><b>3.</b> الجزآن الأفقيان: بين الدقيقتين <bdi>2</bdi> و<bdi>4</bdi> تقريبًا (انصهار)، ومن الدقيقة <bdi>14</bdi> حتى نهاية القياس (غليان).'}]);
+LX.quiz('#r4',[mc('من الجدول: كم كان معدّل ارتفاع درجة حرارة الماء بين الدقيقتين <bdi>6</bdi> و<bdi>10</bdi>؟',['<bdi>13.5 °C/min</bdi>','<bdi>54 °C/min</bdi>','<bdi>8.3 °C/min</bdi>','<bdi>29 °C/min</bdi>'],0,'<bdi class="lng">(83 − 29) ÷ (10 − 6) = 54 ÷ 4 = 13.5</bdi>.',3),mc('منحنى تسخين مادّة نقيّة فيه جزء أفقي أوّل طويل وجزء أفقي ثانٍ أطول منه بكثير، والمصدر ثابت. ماذا أستنتج؟',['غليان المادّة يحتاج إلى طاقة أكبر من انصهارها','درجة الغليان أكبر من درجة الانصهار بكثير حتمًا','المادّة غير نقيّة','المصدر توقّف مدّة'],0,'طول الجزء الأفقي يدلّ على الطاقة اللازمة لتغيير الحالة، لا على قيمة الدرجة.',3)]);
+
+/* ---------- مختبر 11: العزل ---------- */
+const GM=[['صوف صخري',.04,'#d9b45a'],['بوليسترين',.035,'#f3f3ee'],['ألواح ألياف الخشب',.045,'#a9783f']]; let gk=0;
+function gb(){ const d=+$('#gbS').value, U=1/(.5+d/100/GM[gk][1]), W=U*1500, sv=1-W/3000, th=6+d*1.8; let s='<rect width="440" height="310" rx="12" fill="#cfdcec"/>'; for(let i=0;i<26;i++) s+='<circle cx="'+(hs(i,1)*440)+'" cy="'+(hs(i,2)*268)+'" r="3" fill="#fff"/>'; s+='<rect y="276" width="440" height="34" fill="#eef4fa"/><path d="M80 124 L220 40 L360 124Z" fill="#9b5a45"/><rect x="100" y="124" width="240" height="154" fill="#b9a98f"/><rect x="'+(108)+'" y="124" width="224" height="154" fill="'+GM[gk][2]+'"/><rect x="'+(108+th-6)+'" y="124" width="'+(224-2*(th-6))+'" height="154" fill="#ffe9c2"/><g transform="translate(220 200)"><rect x="-26" y="10" width="52" height="40" rx="5" fill="#5b6785"/>'+flame(0,48,.6)+'</g>'+T(220,166,'20 °C',{w:700,s:20})+T(50,230,'5 °C',{w:700,s:18}); const L=14+W/3000*52, a=(x,dir,y)=>{ const w=5+W/3000*14, x2=x+dir*Math.min(L,66); return '<path d="M'+x+' '+y+' H'+x2+'" stroke="#d6453d" stroke-width="'+w+'"/><path d="M'+x2+' '+(y-w)+' L'+(x2+dir*w)+' '+y+' L'+x2+' '+(y+w)+'Z" fill="#d6453d"/>'; }; s+=a(344,1,160)+a(344,1,234)+a(96,-1,170); $('#gb').innerHTML=s;
+  $('#gbV').textContent=d+' cm'; $('#gbW').textContent=fx(W,0)+' W'; $('#gbP').textContent=fx(sv*100,0)+' %'; $('#gbT').innerHTML=d===0?'جدار حجر وخرسانة بلا عازل: يخرج من الجدران ما يعادل ثلاث مدافئ كهربائية صغيرة تعمل دائمًا!':d<=4?'أوّل سنتيمترات العازل تُحدث أكبر فرق.':d<=8?'توفير كبير. لاحظ أنّ كلّ سنتيمتر إضافي يوفّر أقلّ من الذي قبله.':'الزيادة الآن قليلة الفائدة مقارنة بكلفتها. المهندس يبحث عن السُّمك الأنسب.'; }
+chips('#gbK',v=>{ gk=+v; gb(); }); $('#gbS').oninput=gb; gb();
+LX.open('#gbO',[{q:'ما المقصود بالمباني الخضراء؟ وما أهمّية العزل الحراري؟ وما نقاط بداية بحثي؟',lvl:2,a:'<b>المباني الخضراء</b> مبانٍ صديقة للبيئة يُراعى في تنفيذها استخدام موادّ البناء استخدامًا فاعلًا، والتوفير في استخدام المياه والطاقة. وهي ليست خضراء اللون، إنّما يتوافر فيها مجموعة عناصر تنسجم والبيئة.<br><b>العزل الحراري</b> يقلّل استخدام أجهزة التدفئة والتكييف، فيؤدّي إلى توفير الطاقة (دليل المعلم).<br><b>⭐ نقاط بداية:</b> من الموادّ المستخدمة في البناء: البوليسترين والصوف الصخري والبولي يوريثان. وذكر مقال لخبير طاقة في صحيفة <span class="en">Jordan Times</span> (كانون الأول 2018) أنّ أقلّ من <bdi>30 %</bdi> من الفلل في عمّان، ونحو <bdi>10 – 15 %</bdi> من الشقق، تلتزم كودات العزل الحراري. ابحث عن رقم أحدث.'}]);
+
+/* ---------- مراجعة الوحدة ---------- */
+const U1=[['1. خاصيّة تعبّر عن متوسّط الطاقة الحركية للجُسيمات المكوّنة للمادّة.','درجة الحرارة'],['2. كمّية الطاقة التي تنتقل من الجسم الأسخن إلى الجسم الأقلّ سخونة.','الحرارة'],['3. درجة الحرارة التي تتحوّل عندها المادّة من الحالة الصُّلبة إلى الحالة السائلة.','درجة الانصهار'],['4. تحوّل المادّة من الحالة السائلة إلى الحالة الغازية عند درجة حرارة محدّدة.','الغليان']];
+$('#u1T').innerHTML=U1.map(r=>'<tr><td style="text-align:start">'+r[0]+'</td><td>'+pick(['التبخّر','الحرارة','الغليان','درجة الانصهار','درجة الحرارة','التجمّد'],'المفهوم')+'</td></tr>').join(''); picks('#u1T','#u1C','#u1F',U1.map(r=>r[1]),'<b>ممتاز! المفاهيم كلّها صحيحة</b> وفق دليل المعلم.');
+LX.quiz('#u2a',[mc('1. عند وضع قميص ليجفّ في يوم مشمس، فإنّ القميص يجفّ لأنّ جُزيئات الماء:',['تكتسب طاقة حرارية وتتبخّر','تكتسب طاقة حرارية وتتكاثف','تفقد طاقة حرارية وتتكاثف','تفقد طاقة حرارية وتتبخّر'],0,'الإجابة (جـ) في الكتاب (دليل المعلم).',1)]);
+$('#four').innerHTML=frame(440,150)+'<rect x="16" y="104" width="408" height="9" fill="#e0a868"/>'+[[70,'ل',34,'20 °C'],[170,'ع',34,'50 °C'],[270,'ص',22,'30 °C'],[370,'س',22,'50 °C']].map(q=>'<rect x="'+(q[0]-26)+'" y="'+(102-q[2])+'" width="52" height="'+q[2]+'" fill="#7dc4ee"/><path d="M'+(q[0]-28)+' 40 V102 H'+(q[0]+28)+' V40" fill="none" stroke="#14213d" stroke-width="2.500"/>'+T(q[0],96,q[1],{w:700,s:17})+T(q[0],136,q[3],{w:700})).join('');
+LX.quiz('#u2b',[mc('2. يبيّن الشكل أربعة أوعية فيها ماء. فما الترتيب التنازلي (من الأكبر إلى الأصغر) لمتوسّط الطاقة الحركية لجُزيئات الماء؟',['ع = س، ثم ص، ثم ل','ع، ثم ل، ثم س، ثم ص','ع، ثم س، ثم ص، ثم ل','ع = ص، ثم س = ل'],0,'الإجابة (ب) في الكتاب: ع = س &gt; ص &gt; ل (دليل المعلم). الترتيب يتبع درجة الحرارة، ولا علاقة له بكمّية الماء.',2)]);
+LX.open('#u3a',[{q:'<b>1. أفسّر</b> أثر كلٍّ ممّا يأتي في معدّل تبخّر السائل: أ) انخفاض درجة حرارة الوسط المحيط بالسائل. ب) زيادة رطوبة الهواء المحيط بالسائل.',lvl:2,a:'أ) يقلّ معدّل التبخّر. ب) يقلّ معدّل التبخّر (دليل المعلم).<br>⭐ التفسير: أ) تقلّ الطاقة المنقولة إلى السائل فيقلّ عدد الجُسيمات القادرة على التحرّر. ب) الهواء الرطب يحمل في الأصل كمّية كبيرة من بخار الماء.'}]);
+const bee=(x,y,a)=>'<g transform="translate('+x+' '+y+') rotate('+a+')"><ellipse cx="-3" cy="-7" rx="8" ry="4" fill="#fff" stroke="#8b97ab" transform="rotate(-25)"/><ellipse cx="5" cy="-7" rx="8" ry="4" fill="#fff" stroke="#8b97ab" transform="rotate(20)"/><ellipse rx="11" ry="6" fill="#e8a317"/><path d="M-4 -5 V5 M1 -6 V6 M6 -5 V5" stroke="#14213d" stroke-width="2"/></g>';
+$('#hive').innerHTML=frame(440,230)+'<path d="M40 126 H190 Q184 196 115 196 Q46 196 40 126Z" fill="#c3cbd6" stroke="#5b6785" stroke-width="2.500"/><ellipse cx="115" cy="128" rx="75" ry="12" fill="#7db8ec"/><path d="M115 30 V110 M98 26 H132" stroke="#5b6785" stroke-width="8" stroke-linecap="round"/><path d="M115 58 H150 V42 H176" stroke="#8a6a45" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M115 104 q-26 20 -12 40 h24 q14 -20 -12 -40 M115 104 V144" fill="none" stroke="#5b6785" stroke-width="3"/>'+T(60,60,'خلّاط يدوي',{s:14})+T(115,186,'ماء',{s:14})+T(115,220,'(أ)',{w:700})+'<path d="M250 196 Q240 176 256 168 Q250 146 270 140 Q268 116 290 112 Q300 88 324 88 Q348 88 358 112 Q380 116 378 140 Q398 146 392 168 Q408 176 398 196Z" fill="#f2c14e" stroke="#c9932a" stroke-width="2.500"/><path d="M256 168 H392 M270 140 H378 M290 112 H358" stroke="#c9932a" stroke-width="2"/><path d="M370 196 a13 13 0 0 1 26 0Z" fill="#6b4a1c"/>'+bee(290,156,10)+bee(330,128,-15)+bee(350,172,15)+bee(300,184,-8)+therm(324,20,120,.85,10)+therm(412,40,150,.55,10)+T(324,220,'(ب) خليّة نحل',{w:700});
+LX.open('#u3b',[{q:'<b>1.</b> إحدى الوسائل التي يتّبعها النحل كي يضبط درجة الحرارة داخل الخليّة، على نحو ما هو مبيّن في الشكل (ب)، هي أن يضرب بأجنحته بشدّة. أصف أثر ذلك في كلّ من: أ) حركة جُسيمات الهواء في الخليّة. ب) درجة حرارة الهواء داخل الخليّة.',lvl:2,a:'أ) تزداد سرعة جُسيمات الهواء داخل الخليّة.<br>ب) تزداد درجة الحرارة؛ بسبب زيادة متوسّط الطاقة الحركية لجُسيمات الهواء (دليل المعلم).'},{q:'<b>2. أفسّر:</b> يسخن الماء قليلًا عند تحريكه بشدّة، على نحو ما هو مبيّن في الشكل (أ).',lvl:3,a:'التحريك ينقل طاقة إلى جُزيئات المادّة، فتزداد طاقتها الحركية، ولأنّ درجة الحرارة تمثّل متوسّط الطاقة الحركية للجُزيئات، فإنّ درجة الحرارة تزداد (دليل المعلم).'},{q:'<b>3. أستنتج:</b> ما العامل الذي أدّى إلى ارتفاع درجة حرارة كلّ من: الهواء في خليّة النحل والماء في الوعاء؟',lvl:2,a:'العامل المشترك في الحالتين هو الحركة؛ ففي الحالتين تزيد الحركة سرعة جُسيمات المادّة (دليل المعلم).'}]);
+let u3D=false; LX.addTask(); $('#u3C').onclick=()=>{ const a=num($('#u3x').value), b=num($('#u3y').value); if(isNaN(a)||isNaN(b)){ LX.toast('اكتب الناتجين أوّلًا'); return; } const x=Math.abs(a-1945.4)<=.15, y=Math.abs(b+297.4)<=.15; $('#u3x').className='nin '+(x?'ok':'no'); $('#u3y').className='nin '+(y?'ok':'no'); say('#u3F',x&&y,x&&y?'<b>صحيح.</b> أ) '+B('1063 × 1.8 + 32 = 1945.4 °F')+'. ب) '+B('90.15 − 273.15 = −183 °C')+' ثم '+B('−183 × 1.8 + 32 = −297.4 °F')+'.<br>⭐ كُتب ناتج (أ) في دليل المعلم '+B('1945.5')+'، وناتج الضرب الدقيق '+B('1945.4')+'.':(x?'':'أ) استخدم '+B('°F = (°C × 1.8) + 32')+'. ')+(y?'':'ب) حوّل من '+B('K')+' إلى '+B('°C')+' أوّلًا، ثم إلى '+B('°F')+'، وانتبه للإشارة.')); if(x&&y&&!u3D){ u3D=true; LX.scored(); } };
+$('#g4').innerHTML=(()=>{ const X=t=>70+(t-0)*20.5, Y=v=>300-(v-20)*1.55; let s=frame(560,350); for(let t=2;t<=22;t+=2) s+='<path d="M'+X(t)+' 40 V300" stroke="#dbe1ec"/>'+T(X(t),320,t,{s:14}); for(let v=40;v<=180;v+=20) s+='<path d="M70 '+Y(v)+' H530" stroke="#dbe1ec"/>'+T(62,Y(v)+5,v,{a:'end',s:14}); return s+'<path d="M70 36 V300 H536" stroke="#5b6785" stroke-width="2" fill="none"/>'+T(300,342,'الزمن (min)')+T(74,24,'درجة الحرارة (°C)',{a:'start'})+'<polyline points="'+pts([[2,32],[5,70],[9.3,70],[13.4,140],[20,140],[22.6,180]].map(p=>[X(p[0]),Y(p[1])]))+'" fill="none" stroke="#1ba4df" stroke-width="4"/>'+[[2.9,58,'أ'],[7.2,80,'ب'],[10.7,112,'ج'],[16.7,150,'د'],[20.6,166,'هـ']].map(q=>T(X(q[0]),Y(q[1]),q[2],{w:700,s:19})).join(''); })();
+const U4=[['1. تكون المادّة خلال المرحلة (أ) في الحالة','الصُّلبة',['الصُّلبة','السائلة','الغازية']],['2. يُسمّى التحوّل الذي يحدث للمادّة خلال المرحلة (ب)','انصهار',['غليان','انصهار','تجمّد']],['3. بعد مرور <bdi>12 min</bdi> من بدء التجربة تكون المادّة في الحالة','السائلة',['الصُّلبة','السائلة','الغازية']],['4. درجة غليان المادّة تساوي','140 °C',['70 °C','100 °C','140 °C','180 °C']],['5. تكون المادّة مزيجًا من الحالتين السائلة والغازية خلال المرحلة','د',['ب','ج','د','هـ']],['6. تكون المادّة خلال المرحلة (هـ) في الحالة','الغازية',['الصُّلبة','السائلة','الغازية']]];
+$('#u4T').innerHTML=U4.map(r=>'<tr><td style="text-align:start">'+r[0]+'</td><td>'+pick(r[2],'الإجابة')+'</td></tr>').join(''); picks('#u4T','#u4C','#u4F',U4.map(r=>r[1]),'<b>تحليل صحيح كلّه</b>، كما في دليل المعلم.');
+$('#g5').innerHTML=frame(440,270)+'<path d="M80 36 V230 H410" stroke="#5b6785" stroke-width="2.500" fill="none"/><path d="M80 62 L128 126 Q142 142 164 142 H258 Q280 142 294 160 L336 214" stroke="#14213d" stroke-width="3" fill="none"/><path d="M80 142 H160" stroke="#8b97ab" stroke-dasharray="6 5" stroke-width="2"/>'+T(72,147,'80',{a:'end',w:700})+T(120,92,'س',{w:700,s:18})+T(212,132,'ص',{w:700,s:18})+T(328,180,'ع',{w:700,s:18})+T(86,26,'درجة الحرارة (°C)',{a:'start',s:14})+T(360,254,'الزمن (s)',{s:14});
+LX.open('#u5',[{q:'أ) أحدّد الحالة الفيزيائية للنفثالين في المراحل المشار إليها بالرموز (س، ص، ع).<br>ب) ماذا تمثّل درجة الحرارة <bdi>(80 °C)</bdi>؟',lvl:3,a:'أ) (س): سائل. (ص): سائل + صُلب. (ع): صُلب.<br>ب) درجة تجمّد النفثالين (دليل المعلم).<br>⭐ وهي نفسها درجة انصهاره. وفي المرحلة (ص) يفقد النفثالين طاقة ودرجة حرارته ثابتة: الطاقة تأتي من عودة قوى الترابط بين الجُسيمات.'}]);
+LX.open('#kwl',[{q:'ماذا تعلّمت في وحدة الحرارة؟',lvl:1,a:'من الأمثلة في دليل المعلم: تُقاس درجة الحرارة بوحدات السلسيوس والفهرنهايت والكلفن. التبخّر يحدث عند درجات حرارة مختلفة، والغليان يحدث عند درجة حرارة محدّدة. يمكن الاستفادة من ضغط البخار في طهو الطعام، وتجفيف الملابس، وصناعة الزجاج.'}]);
+
+/* ---------- TIMSS ---------- */
+$('#t1g').innerHTML=frame(440,190)+'<path d="M120 20 V160 H340" stroke="#14213d" stroke-width="2.500" fill="none"/><path d="M120 120 L190 50 H300" stroke="#2f6fd6" stroke-width="4" fill="none"/>'+T(190,40,'A',{w:700,s:18})+T(300,40,'B',{w:700,s:18})+T(230,182,'الزمن')+T(112,34,'درجة الحرارة',{a:'end',s:14});
+LX.quiz('#t1',[mc('1) 1. يبيّن الشكل المجاور التغيّر في درجة حرارة الماء في أثناء تسخينه. تُسمّى العملية التي تحدث خلال الفترة <bdi>(A–B)</bdi>:',['غليانًا','انصهارًا','تبخّرًا','تكاثفًا'],0,'الإجابة (د) (دليل المعلم). ثبتت الدرجة رغم استمرار التسخين، والمادّة كانت ماءً سائلًا.',1)]);
+$('#t2g').innerHTML=frame(440,280)+[[90,10,10,4,'A'],[220,50,5,37,'B'],[350,100,10,45,'C']].map(q=>{ const Y=v=>210-v/q[1]*170; let s='<rect x="'+(q[0]-11)+'" y="26" width="22" height="196" rx="11" fill="#eef1f6" stroke="#14213d" stroke-width="2.500"/><rect x="'+(q[0]-6)+'" y="'+Y(q[3])+'" width="12" height="'+(224-Y(q[3]))+'" fill="#6b7690"/><circle cx="'+q[0]+'" cy="230" r="20" fill="#6b7690" stroke="#14213d" stroke-width="2.500"/>'+T(q[0],272,q[4],{w:700,s:17}); for(let i=0;i<=10;i++){ const v=q[1]*i/10, M=q[4]==='C'||(q[4]==='B'?i%2===0:i%10===0); s+='<path d="M'+(q[0]-12)+' '+Y(v)+' h-'+(M?14:9)+'" stroke="#14213d" stroke-width="'+(M?2:1.200)+'"/>'+(M?T(q[0]-30,Y(v)+5,v,{a:'end',s:14}):''); } return s; }).join('');
+LX.quiz('#t2',[mc('2. يبيّن الشكل ثلاثة مقاييس درجة حرارة مختلفة مدرّجة بالسلسيوس. فأيّ العبارات الآتية صحيحة؟',['<bdi>(C)</bdi> يقرأ أعلى درجة حرارة و<bdi>(A)</bdi> يقرأ أقلّ درجة حرارة','<bdi>(B)</bdi> يقرأ أعلى درجة حرارة و<bdi>(A)</bdi> يقرأ أقلّ درجة حرارة','<bdi>(B)</bdi> يقرأ أعلى درجة حرارة و<bdi>(A، C)</bdi> قراءتاهما متساوية','<bdi>(C)</bdi> يقرأ أعلى درجة حرارة و<bdi>(B)</bdi> يقرأ أقلّ درجة حرارة'],0,'القراءات: <bdi>A = 4</bdi>، و<bdi>B = 37</bdi>، و<bdi>C = 45</bdi>. الإجابة الصحيحة (ب) في كتاب الأنشطة.<br>⭐ كُتبت الإجابة في ملحق دليل المعلم (د)، لكنّ قراءة الشكل تبيّن أنّ <bdi>A</bdi> هو الأقلّ. لا تنخدع بارتفاع السائل: اقرأ التدريج!',2)]);
+$('#t3g').innerHTML=frame(440,110)+[[90,'A','99.8'],[220,'B','100.1'],[350,'C','103.2']].map(q=>'<rect x="'+(q[0]-48)+'" y="14" width="96" height="82" fill="#fff" stroke="#14213d" stroke-width="2"/><rect x="'+(q[0]-48)+'" y="14" width="96" height="26" fill="#e3e6ec" stroke="#14213d" stroke-width="2"/>'+T(q[0],33,q[1],{w:700})+T(q[0],78,q[2],{s:26})).join('');
+LX.open('#t3',[{q:'2) لدى طالب ثلاثة أجهزة إلكترونية لقياس درجة الحرارة بوحدة السلسيوس، يريد أن يختبر أيّها أكثر دقّة، فوضعها في ماء نقي قد وصل إلى درجة الغليان، والشكل يبيّن قراءة المقاييس الثلاثة. <b>أتوقّع:</b> أيّ المقاييس الأقلّ دقّة؟ <b>أعطي دليلًا</b> يدعم صحّة توقّعي.',lvl:2,a:'المقياس <bdi>(C)</bdi> الأقلّ دقّة؛ لأنّ درجة غليان الماء النقي ثابتة وتساوي <bdi>(100 °C)</bdi> (دليل المعلم).<br>⭐ هذا صحيح عند مستوى سطح البحر. أمّا في الطفيلة فالقراءة الصحيحة نحو <bdi>97 °C</bdi>، فيجب أن نعرف أين أُجريت التجربة.'}]);
+$('#t4g').innerHTML=frame(300,300)+'<path d="M84 134 V262 Q84 276 150 276 Q216 276 216 262 V134Z" fill="#c3cbd6" stroke="#5b6785" stroke-width="2.500"/>'+Array.from({length:14},(_,i)=>'<path d="M'+(92+i*9)+' 146 V268" stroke="#8b97ab" stroke-width="1.500"/>').join('')+'<ellipse cx="150" cy="134" rx="66" ry="14" fill="#9fd0f5" stroke="#5b6785" stroke-width="2.500"/><path d="M150 70 V160" stroke="#8b97ab" stroke-width="7"/><rect x="100" y="24" width="100" height="48" rx="8" fill="#d5dbe5" stroke="#5b6785" stroke-width="2.500"/><rect x="110" y="34" width="80" height="28" fill="#fff"/>'+T(150,54,'67.5 °C',{w:700,s:17})+T(252,54,'مقياس',{s:14})+T(240,116,'ماء ساخن',{s:14})+T(44,116,'علبة فلزّية',{s:14})+T(258,206,'طبقات',{s:14})+T(258,224,'ورق جرائد',{s:14});
+$('#t5g').innerHTML=(()=>{ const X=v=>48+v*6.8, Y=v=>250-(v-8)*16; let s=frame(300,300); for(let v=0;v<=35;v+=5) s+='<path d="M'+X(v)+' 58 V250" stroke="#dbe1ec"/>'+T(X(v),268,v,{s:13}); for(let v=8;v<=20;v+=2) s+='<path d="M48 '+Y(v)+' H286" stroke="#dbe1ec"/>'+T(42,Y(v)+5,v,{a:'end',s:13}); return s+'<path d="M48 54 V250 H290" stroke="#5b6785" stroke-width="2" fill="none"/>'+[[0,18],[8,14],[16,11],[24,9],[32,8]].map(p=>'<path d="M'+(X(p[0])-5)+' '+(Y(p[1])-5)+' l10 10 m0 -10 l-10 10" stroke="#d6453d" stroke-width="3"/>').join('')+T(168,290,'عدد طبقات الورق',{s:14})+T(150,22,'النقصان في درجة حرارة الماء',{s:14})+T(150,42,'بعد 5 min بوحدة (°C)',{s:14}); })();
+LX.open('#t4',[{q:'1. أكتب الموادّ والأدوات المستخدمة في التجربة معتمدًا على الشكل.',lvl:1,a:'مقياس درجة حرارة إلكتروني، ماء ساخن، علبة فلزّية، ورق جرائد، لاصق (دليل المعلم).'},{q:'2. أ. ما سؤال الاستقصاء الذي ترغب الطالبة في الإجابة عنه؟',lvl:3,a:'إجابة محتملة: ما العلاقة بين سُمك الطبقة العازلة وكمّية الطاقة المنقولة عبر المادّة؟ (دليل المعلم)'},{q:'ب. أصف بتسلسل خطوات العمل التي مكّنت الطالبة من الحصول على الرسم البياني.',lvl:3,a:'1. أسكب كمّية من الماء في العلبة.<br>2. أقيس درجة حرارة الماء بمقياس درجة الحرارة، ثم أقيس درجة الحرارة بعد مرور <bdi>(5 min)</bdi> وأحسب النقصان في درجة الحرارة.<br>3. ألفّ طبقات من ورق الجرائد حول العلبة وأثبّتها باللاصق، ثم أسجّل عدد الطبقات.<br>4. أقيس درجة حرارة الماء الابتدائية، ثم أقيسها بعد مرور <bdi>(5 min)</bdi>، وأحسب النقصان في درجة الحرارة.<br>5. أكرّر الخطوتين السابقتين بزيادة طبقات ورق الجرائد وقياس درجتي الحرارة وحساب النقصان في درجة الحرارة.<br>6. أمثّل النتائج التي حصلت عليها بيانيًّا (دليل المعلم).<br>⭐ ويجب أن تكون كمّية الماء ودرجة حرارته الابتدائية ثابتتين في كلّ مرّة.'}]);
+LX.quiz('#t4',[mc('⭐ من الرسم: أيّ وصف يناسب أثر إضافة الطبقات؟',['كلّ ثماني طبقات إضافية تقلّل النقصان، لكن بمقدار أصغر من سابقتها','كلّ طبقة تقلّل النقصان بالمقدار نفسه','الورق لا يؤثّر','عند <bdi>32</bdi> طبقة يتوقّف فقد الحرارة'],0,'النقصان: <bdi>18، 14، 11، 9، 8</bdi>. الفروق: <bdi>4، 3، 2، 1</bdi>. تذكّر مختبر عزل البيت!',3)]);
+
+/* ---------- حلقة الرسم ---------- */
+let last=0; const bpe=$('#bp'); let bt=0; function loop(t){ const dt=Math.min(.05,(t-last)/1000||0); last=t; if(seen(PC)) pDraw(dt); if(seen(EC)) evDraw(dt); if(seen(HP)) hpDraw(dt); if(t-bt>60&&seen(bpe)&&+$('#bpS').value>=bpt(PL[bi][1])-.05){ bt=t; bpD(); } requestAnimationFrame(loop); } requestAnimationFrame(loop);
+LX.init();
+</script>
+</body>
+</html>
