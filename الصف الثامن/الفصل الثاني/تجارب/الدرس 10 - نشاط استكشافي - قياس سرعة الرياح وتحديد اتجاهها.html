@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نشاط استكشافي: قياس سرعة الرياح وتحديد اتجاهها | علوم الثامن ف2</title>
+<style>:root{
+  --ink:#14213d; --ink2:#3d4a66; --muted:#6b7690; --line:#dfe4ee; --bg:#f4f6fb; --card:#ffffff;
+  --navy:#0f2742; --teal:#0e9f8e; --teal2:#0b7f72; --gold:#e8a317;
+  --acid:#d6453d; --acid-soft:#fde8e6; --base:#2f6fd6; --base-soft:#e5eefc; --neutral:#7c8597; --neutral-soft:#eef0f4;
+  --ok:#1f9d55; --ok-soft:#e3f6eb; --bad:#d64545; --bad-soft:#fdeaea;
+  --litred:#e0574f; --litblue:#4a7fd8; --litpurple:#9a6fc0;
+  --r:16px; --shadow:0 6px 22px rgba(15,39,66,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.topbar .crumb{font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.topbar .score{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2742 0%,#16406b 55%,#0e9f8e 140%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:6px 0 8px;line-height:1.35}
+.hero p{margin:0;opacity:.92;max-width:720px}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.hero .kicker{font-size:14px;letter-spacing:.3px;opacity:.85}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;opacity:.15;width:260px;height:260px}
+
+/* toc */
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.toc a.done{border-color:var(--teal);color:var(--teal2);background:#e8f7f5}
+
+/* sections */
+section.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:18px 0;scroll-margin-top:72px}
+.sec h2{margin:0 0 6px;font-size:clamp(21px,3.6vw,27px);display:flex;align-items:center;gap:10px}
+.sec h2 .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.sec h3{font-size:19px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin-top:0}
+.note{border-inline-start:4px solid var(--teal);background:#eefaf8;padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{border-inline-start:4px solid var(--acid);background:var(--acid-soft);padding:10px 14px;border-radius:10px;margin:12px 0}
+.elite{border:1.5px dashed var(--gold);background:#fff9ec;padding:12px 14px;border-radius:12px;margin:14px 0}
+.elite>b:first-child{color:#a86f00}
+.kw{background:#fff3c4;padding:0 4px;border-radius:4px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;font-size:.92em;color:var(--muted)}
+.chem{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:nowrap}
+.eq{direction:rtl;text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:"Cambria Math","Times New Roman",serif;font-size:19px;margin:10px 0;overflow-x:auto;line-height:1.9}
+.eq .f,.eq.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s,background .2s;touch-action:manipulation}
+.btn:hover{background:var(--teal2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;touch-action:manipulation}
+.chip.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2);font-weight:700}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fcfdff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .qt .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;margin-inline-end:6px;vertical-align:middle}
+.lvl.l1{background:#e5eefc;color:#2f6fd6}.lvl.l2{background:#e8f7f5;color:#0b7f72}.lvl.l3{background:#fff3d6;color:#a86f00}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;touch-action:manipulation}
+.opt:hover{border-color:#9fb3d6}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#14693a}
+.fb.no{background:var(--bad-soft);color:#9b2c2c}
+.reveal-a{display:none;margin-top:10px;background:#f2f6fb;border-radius:10px;padding:10px 12px}
+.reveal-a.show{display:block}
+textarea.ans{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+
+/* sorter */
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;min-height:54px;background:#fafbfe}
+.sorter .bins{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:10px;margin-top:10px}
+@media (max-width:560px){.sorter .bins{grid-template-columns:1fr}}
+.sorter .bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer;transition:.15s}
+.sorter .bin h4{margin:0 0 6px;font-size:15px}
+.sorter .bin.armed{box-shadow:0 0 0 3px rgba(14,159,142,.25);border-color:var(--teal)}
+.sorter .bin .items{display:flex;flex-wrap:wrap;gap:6px}
+.card-i{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-size:15px;user-select:none;touch-action:manipulation}
+.card-i.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.25)}
+.card-i.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card-i.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* flip / reveal cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;min-height:96px;transition:.2s;position:relative}
+.flip:hover{border-color:#9fb3d6}
+.flip .front{font-weight:700}
+.flip .back{display:none;font-size:15px;color:var(--ink2);margin-top:6px}
+.flip.open .back{display:block}
+.flip .badge{position:absolute;top:10px;inset-inline-end:10px;font-size:12px;border-radius:999px;padding:0 8px}
+.badge.acid{background:var(--acid-soft);color:var(--acid)}.badge.base{background:var(--base-soft);color:var(--base)}.badge.neu{background:var(--neutral-soft);color:var(--neutral)}
+.flip .ic{font-size:28px;line-height:1}
+
+/* lab bits */
+.lab{background:linear-gradient(#f9fbff,#eef3fb);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svgbox{width:100%;display:block}
+.slider{width:100%;accent-color:var(--teal)}
+.readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.readout .m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.readout .m b{font-size:17px}
+table.data{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.data th{background:#f1f4fa;color:var(--navy)}
+.swatch{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)}
+select.pick{border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;max-width:100%}
+select.pick.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.no{border-color:var(--bad);background:var(--bad-soft)}
+
+/* summary */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff}
+.term b{color:var(--navy)}
+.footer{color:var(--muted);text-align:center;font-size:13px;padding:28px 0 40px}
+.credit{margin:0 auto 14px;max-width:420px}
+.credit .cr-line{display:block;width:64px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.credit .cr-k{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+.credit .cr-n{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0}
+.credit .cr-r{font-size:13px;color:var(--ink2)}
+.footer .f-sub{font-size:12px;opacity:.85}
+@media print{.credit .cr-line{background:var(--navy)}}
+.nextnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:20px 0}
+.nextnav a{flex:1 1 240px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.nextnav a small{display:block;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 10px;border-radius:10px;margin:6px 0;background:#f7f9fd;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;right:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--neutral);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps li.cur{border-color:var(--teal);background:#eefaf8}
+.steps li.cur::before{background:var(--teal)}
+.steps li.done::before{background:var(--ok);content:"✓"}
+@media print{.topbar,.toc,.btn,.nextnav,.toast{display:none!important}section.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}
+
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table.data{min-width:100%}
+body{overflow-x:hidden}
+/* part tabs */
+.parttabs{display:flex;gap:8px;margin:16px 0 4px}
+.parttabs button{flex:1;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:700;cursor:pointer;color:var(--ink2);line-height:1.4}
+.parttabs button small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.parttabs button.on{border-color:var(--teal);background:#e8f7f5;color:var(--teal2)}
+.part{display:none}.part.on{display:block}
+.book{display:inline-block;font-size:12px;background:#eef2f8;color:var(--ink2);border-radius:6px;padding:0 8px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.chk{border:1.5px solid #bfe3dd;background:#f3fbf9;border-radius:14px;padding:4px 12px 10px;margin:14px 0}
+.chk>.h{font-weight:800;color:var(--teal2);margin:8px 0 0}
+/* مراجعة 2026-12-08: لمس أسهل عالموبايل + زر الرئيسية */
+input[type=range]{min-height:34px;touch-action:pan-y;cursor:pointer}
+select.pick{min-height:36px}
+.topbar .home{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:18px}
+.topbar .home:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){.sec h2{flex-wrap:wrap;row-gap:4px}.sec h2 .en{overflow-wrap:anywhere}}
+
+/* أزرار الانتقال بين الدروس: التالي أخضر، السابق رمادي مزرق */
+.nextnav a.next{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.nextnav a.next small{color:#e3f6eb}
+.nextnav a.prev{background:#5f7d95;border-color:#5f7d95;color:#fff}
+.nextnav a.prev small{color:#e6edf3}
+.nextnav a.next:hover{background:#178246}.nextnav a.prev:hover{background:#4e6a80}
+
+/* 🏆 تحدّي النخبة */
+.ech{margin:26px 0 18px;border-radius:18px;padding:18px 18px 16px;background:linear-gradient(160deg,#fff7dc 0%,#ffeebe 55%,#ffe39a 100%);border:2px solid #d4a017;box-shadow:0 8px 26px rgba(168,111,0,.18)}
+.ech-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ech-h .cup{font-size:34px;line-height:1}
+.ech-h b{display:block;font-size:21px;color:#7a5200}
+.ech-h small{display:block;color:#7a6331;font-size:14px;line-height:1.6}
+.ech-q{background:#fffdf6;border:1px solid #edd690;border-radius:12px;padding:10px 14px}
+.ech-q p{margin:6px 0}.ech-q .qp b{color:#a86f00}
+.ech-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ech-f label{display:flex;flex-direction:column;font-size:14px;font-weight:600;color:#5c4a1e;gap:4px}
+.ech-f .full{grid-column:1/-1}
+.ech-f input,.ech-f select,.ech-f textarea{font:inherit;font-weight:400;border:1.5px solid #e0c56e;border-radius:10px;padding:8px 10px;background:#fff;width:100%}
+.ech-f textarea{min-height:150px;resize:vertical}
+.ech-f input:focus,.ech-f select:focus,.ech-f textarea:focus{outline:none;border-color:#b8860b;box-shadow:0 0 0 3px rgba(212,160,23,.25)}
+.ech{position:relative}.ech-f .hp{position:absolute;top:0;right:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.ech-send{background:#b8860b}.ech-send:hover{background:#946b06}
+.ech-msg{margin-top:10px;font-size:15px}
+.ech-msg.ok{background:var(--ok-soft);color:#14663a;border-radius:10px;padding:8px 12px}
+.ech-msg.no{background:var(--bad-soft);color:#9c2f2f;border-radius:10px;padding:8px 12px}
+.ech-ok{background:#fff;border:2px solid #b8860b;border-radius:12px;padding:10px 14px}.ech-ok .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ech-note{font-size:13px;color:#7a6331;margin-top:8px}
+@media (max-width:560px){.ech-f{grid-template-columns:1fr}.ech-h b{font-size:19px}}
+@media print{.ech-f,.ech-send,.ech-msg{display:none!important}}
+/*CSS*/
+.lab2,.labgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+.lab2>*,.labgrid>*{min-width:0}
+@media (max-width:760px){.lab2,.labgrid{grid-template-columns:1fr}}
+svg text{font-family:"Segoe UI",Tahoma,sans-serif}
+bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+svg{direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mini{font-size:13px;color:var(--muted)}
+.lab{margin:10px 0}
+canvas.cv{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+.hot{cursor:pointer}
+.figq{max-width:460px;margin:8px auto}
+.fml{font-size:26px;font-weight:800;color:var(--navy)}
+.stp{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:4px 8px;background:#fff;margin:4px 0}
+.stp button{appearance:none;border:0;border-radius:9px;background:#e8f7f5;color:var(--teal2);font-weight:800;font-size:20px;width:42px;height:38px;cursor:pointer;touch-action:manipulation}
+.stp b{min-width:64px;text-align:center}
+.pt{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;direction:ltr;max-width:460px}
+.pt button{appearance:none;border:1.5px solid var(--line);border-radius:8px;background:#fff;min-height:44px;font-weight:700;cursor:pointer;padding:0;touch-action:manipulation;color:var(--ink)}
+.pt button.m{background:#eaf2fe}.pt button.n{background:#fff6da}.pt button.g{background:#f0eaf8}.pt button.s{background:#e6f5ec}
+.pt button.on{outline:3px solid var(--teal);outline-offset:-1px}
+.stepbox{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fff}
+.stepbox p{margin:0 0 6px;font-size:15.5px;line-height:1.7}
+.stepbox.cur{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.15)}
+.stepbox.done{border-color:var(--ok);background:var(--ok-soft)}
+.icard{appearance:none;border:2px solid #9db7dd;background:#eaf2fe;border-radius:10px;padding:8px 12px;font-weight:700;font-size:18px;cursor:pointer;touch-action:manipulation;color:var(--ink);min-width:58px}
+.icard.neg{border-color:#e2c25c;background:#fff6da}
+.icard.sel{box-shadow:0 0 0 3px rgba(14,159,142,.45);border-color:var(--teal)}
+@media (max-width:560px){#w1T select{font-size:12.5px;padding:3px 0;max-width:74px}#w1T td:first-child select{max-width:104px}table.data th,table.data td{font-size:13.5px;padding:5px 3px}}
+.ce{font-family:"Cambria Math","Times New Roman",serif;font-weight:600;white-space:normal;font-size:1.06em}
+.ce>span{white-space:nowrap}.ce i{font-style:normal;color:#1479c9}.ce sub{font-size:.68em;color:#5b6785;font-weight:400}.ce .ar{padding:0 3px}
+.eqb{display:block;text-align:center;direction:ltr;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;font-size:19px}
+.weq{text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;font-weight:700}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;direction:ltr;justify-content:center;margin:6px 0;font-size:15px}.lg span{display:inline-flex;align-items:center;gap:5px}.lg i{width:15px;height:15px;border-radius:50%;display:inline-block}
+.bq{display:flex;flex-wrap:wrap;gap:8px 8px;align-items:center;direction:ltr;justify-content:center;font-size:18px}.bq .t{display:inline-flex;align-items:center;gap:4px}
+.cof{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;justify-content:center;align-items:center}.cof .stp b{min-width:58px;font-size:17px}
+.sgn{font-size:22px;font-weight:800}
+.ptb{border-collapse:collapse;direction:ltr;margin:8px auto}.ptb td,.ptb th{border:1px solid #9fb0c6;width:46px;height:38px;text-align:center;font-weight:700;font-size:14px;padding:0}.ptb th{background:#fff}.ptb .m{background:#cfeafb}.ptb .n{background:#fff27a}.ptb .s{background:#cbe59a}.ptb .x{border:0;background:none;width:18px}
+@media (max-width:560px){.ptb td,.ptb th{width:33px;height:34px;font-size:12px}.ptb .x{width:6px}.eqb{font-size:17px}.cof .stp button{width:38px}.cof .stp b{min-width:50px}}
+@media (max-width:560px){#ob select,#cp select{appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;font-size:12.5px;padding:7px 0;width:100%;max-width:84px;min-width:0}#ob td,#ob th,#cp td,#cp th{padding:5px 2px}}
+</style>
+<script src="/interactive-lessons/track.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><div style="flex:1;min-width:0"><div class="crumb">علوم الثامن · الوحدة 9 · الدرس 10 · أستكشف</div><div class="ttl">قياس سرعة الرياح وتحديد اتجاهها في المدرسة</div></div><div class="score" id="score">✓ 0 / 0</div></div><div class="progress"><i></i></div></header>
+<div class="hero"><div class="wrap">
+  <div class="kicker">نشاط استكشافي · المختبر الافتراضي</div>
+  <h1>قياس سرعة الرياح وتحديد اتجاهها في المدرسة</h1>
+  <p><b>الهدف:</b> أستخدم أجهزة الرياح في قياس سرعة الرياح وتحديد اتجاهها.</p><p style="opacity:.85;font-size:14px">كتاب الطالب ص 131 · كتاب الأنشطة والتمارين ص 53 – 55</p>
+  <div class="tags"><span class="tag">⏱ 30 دقيقة</span><span class="tag">🧭 ريشة رياح</span><span class="tag">🌀 أنيمومتر تعدّ دوراته بنفسك</span><span class="tag">🏫 ثلاثة مواقع في المدرسة</span><span class="tag">🖨 تقرير قابل للطباعة</span></div>
+</div></div>
+<div class="wrap">
+<nav class="toc"><a href="#s1">التحضير</a><a href="#s2">1. أختار المكان</a><a href="#s3">2 – 3. ريشة الرياح</a><a href="#s4">4 – 5. الأنيمومتر</a><a href="#s5">التحليل</a><a href="#s6">على قمّة الجبل</a><a href="#s7">تقريري</a></nav>
+
+<section class="sec" id="s1"><h2><span class="num">1</span>التحضير</h2>
+  <div class="grid2"><div class="term"><b>الموادّ والأدوات:</b> ريشة الرياح، جهاز قياس سرعة الرياح (الأنيمومتر)، ساعة، ورق، قلم.</div><div class="term" style="background:#fff8f7;border-color:#f3c2bd"><b style="color:var(--acid)">⚠ إرشادات السلامة:</b><br>أتّبع إرشادات الأمن والسلامة في المختبر، وأحذر عند الصعود إلى أماكن مرتفعة.<br><span class="mini">ولا أصعد إلى سطح المدرسة إلّا بإذن معلّمي/ معلّمتي وبرفقته.</span></div></div>
+  <div class="grid2"><div class="term"><b>🧭 ريشة الرياح:</b> سهم ذيله عريض يدور بحرّية. تدفع الرياح ذيله، فيشير <b>رأسه إلى الجهة التي تأتي منها الرياح</b>.</div><div class="term"><b>🌀 الأنيمومتر:</b> أنصاف كرات فلزّية مجوّفة تدور حول محور. كلّما أسرعت الرياح زاد عدد دوراتها في الدقيقة.</div></div>
+</section>
+
+<section class="sec" id="s2"><h2><span class="num">2</span>الخطوة 1: أختار المكان المناسب</h2>
+  <p><b>1.</b> أختار مكانًا مناسبًا لكي أحدّد اتجاه الرياح عن طريق ريشة الرياح، على أن يكون واسعًا ومرتفعًا ومكشوفًا وآمنًا. جرّب الأماكن الأربعة وراقب السهم.</p>
+  <div class="lab"><svg id="pl" viewBox="0 0 560 340" class="svgbox" style="max-width:780px;margin:0 auto"></svg><div class="chips" id="plC" style="justify-content:center"><button class="chip on" data-v="0" type="button">بين المباني</button><button class="chip" data-v="1" type="button">تحت الأشجار</button><button class="chip" data-v="2" type="button">على سور السطح دون حاجز</button><button class="chip" data-v="3" type="button">منصّة الرصد المرتفعة المسوّرة</button></div><div class="note" id="plN"></div><div class="btnrow"><button class="btn" id="plG" type="button">📍 أعتمد هذا المكان موقعًا (1)</button></div></div>
+</section>
+
+<section class="sec" id="s3"><h2><span class="num">3</span>الخطوتان 2 و3: ريشة الرياح</h2>
+  <p><b>2. أجرّب:</b> أضع ريشة الرياح على أن يتّجه السهم باتجاه الشمال، ثم أدعها تتحرّك في مهبّ الرياح.<br><b>3. ألاحظ</b> الاتجاه الجغرافي الذي تشير إليه ريشة الرياح، ثم أدوّن ملاحظاتي.</p>
+  <div class="lab2 lab"><svg id="vn" viewBox="0 0 440 420" class="svgbox"></svg><div>
+    <div class="btnrow"><button class="btn sm" id="vnN" type="button">⬆ أوجّه السهم إلى الشمال</button><button class="btn sm" id="vnG" type="button">🌬 أدعها في مهبّ الرياح</button><button class="btn sm ghost" id="vnX" type="button">↺ يوم آخر</button></div>
+    <b>الرياح قادمة من جهة:</b><div class="chips" id="vnC"></div><div class="fb" id="vnF"></div><div class="note" id="vnT"></div></div></div>
+  <p class="mini">🎯 اقرأ الريشة في ثلاثة أيام مختلفة. ونسمّي الرياح باسم الجهة التي <b>تأتي منها</b>: رياح غربية تعني أنّها قادمة من الغرب متّجهة إلى الشرق.</p>
+</section>
+
+<section class="sec" id="s4"><h2><span class="num">4</span>الخطوتان 4 و5: الأنيمومتر في ثلاثة مواقع</h2>
+  <p><b>4.</b> الموقع <bdi>(1)</bdi> هو نفسه الذي استخدمت فيه ريشة الرياح، والموقع <bdi>(2)</bdi> في حديقة المدرسة بين الأشجار، والموقع <bdi>(3)</bdi> في الساحة الأمامية للمدرسة.<br><b>5. أقيس:</b> أعدّ عدد المرّات التي تدور فيها أنصاف الكرات الفلزّية خلال دقيقة واحدة، وأدوّن ما قسته في الجدول.</p>
+  <div class="lab"><div class="chips" id="anC" style="justify-content:center"><button class="chip on" data-v="0" type="button">الموقع (1) المرتفع</button><button class="chip" data-v="1" type="button">الموقع (2) الحديقة</button><button class="chip" data-v="2" type="button">الموقع (3) الساحة</button></div>
+    <svg id="an" viewBox="0 0 560 380" class="svgbox" style="max-width:780px;margin:0 auto"></svg>
+    <div class="btnrow"><button class="btn" id="anG" type="button">⏱ أبدأ العدّ (15 ثانية)</button><button class="btn" id="anT" type="button" style="background:#d6453d">👆 مرّت الكرة الحمراء</button><button class="btn sm ghost" id="anA" type="button">⏩ عدّاد آلي لدقيقة كاملة</button></div>
+    <div class="note" id="anN"></div></div>
+  <p class="mini">طريقة ذكيّة: أعدّ <bdi>15</bdi> ثانية ثم أضرب في <bdi>4</bdi>. واحدة من الكرات حمراء، فكلّ مرور لها أمام العلامة يساوي دورة كاملة.</p>
+  <table class="data"><thead><tr><th>الموقع</th><th>الموقع (1)</th><th>الموقع (2)</th><th>الموقع (3)</th></tr></thead><tbody id="anR"></tbody></table>
+</section>
+
+<section class="sec" id="s5"><h2><span class="num">5</span>التحليل: الأسئلة 6 – 9</h2><div id="aq"></div><div id="rk"></div><div id="qz"></div></section>
+
+<section class="sec" id="s6"><h2><span class="num">6</span>10. التفكير الناقد: على قمّة جبل <span class="book">ص 131</span></h2>
+  <p>ماذا سيحدث لعدد مرّات دوران أنصاف الكرات الفلزّية في الدقيقة الواحدة عند وضع جهاز قياس سرعة الرياح على قمّة جبل؟ توقّع أوّلًا، ثم ارفع الجهاز.</p>
+  <div class="chips" id="mtP"><button class="chip" data-v="1" type="button">سيزداد</button><button class="chip" data-v="0" type="button">سيبقى كما هو</button><button class="chip" data-v="-1" type="button">سيقلّ</button></div>
+  <div class="lab"><svg id="mt" viewBox="0 0 560 320" class="svgbox" style="max-width:780px;margin:0 auto"></svg><b>الارتفاع فوق الوادي: <bdi id="mtV"></bdi></b><input type="range" class="slider" id="mtS" min="0" max="600" step="20" value="0" style="direction:ltr" aria-label="الارتفاع فوق الوادي"><div class="note" id="mtN"></div></div>
+  <div id="mq"></div>
+  <div class="elite"><b>⭐ من هذه الفكرة إلى الكهرباء.</b> لهذا تُبنى توربينات محطّة رياح الطفيلة على المرتفعات المكشوفة: سرعة الرياح هناك أكبر، وقدرة الرياح تتناسب مع <b>مكعّب</b> السرعة. فإذا تضاعفت السرعة تضاعفت القدرة المتاحة ثماني مرّات.</div>
+</section>
+
+<section class="sec" id="s7"><h2><span class="num">7</span>تقريري</h2><div class="term" id="report"></div>
+  <h3>أقيّم نفسي <span class="book">قائمة رصد · دليل المعلم ص 131</span></h3>
+  <table class="data"><thead><tr><th>معايير الأداء</th><th>نعم / لا</th></tr></thead><tbody id="self"></tbody></table><p>علامتي: <b><bdi id="selfN"></bdi></b></p>
+  <div class="btnrow"><button class="btn" id="printBtn" type="button">🖨 اطبع التقرير أو احفظه PDF</button></div>
+  <div class="nextnav"><a href="../دروس/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%2010%20-%20%D8%A7%D9%84%D9%83%D8%AA%D9%84%20%D8%A7%D9%84%D9%87%D9%88%D8%A7%D8%A6%D9%8A%D8%A9%20%D9%88%D8%AA%D8%A3%D8%AB%D9%8A%D8%B1%D9%87%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B7%D9%82%D8%B3.html"><small>الدرس</small><b>الدرس 10: الكتل الهوائية وتأثيرها في الطقس</b></a><a href="../تجارب/%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%2010%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%86%D9%85%D8%B0%D8%AC%D8%A9%20%D8%AD%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D9%83%D8%AA%D9%84%20%D8%A7%D9%84%D9%87%D9%88%D8%A7%D8%A6%D9%8A%D8%A9.html"><small>تجربة الدرس</small><b>نمذجة حركة الكتل الهوائية</b></a></div>
+</section>
+<div class="footer"><div class="credit"><span class="cr-line"></span><div class="cr-k">إعداد وتصميم</div><div class="cr-n">شادي الجرابعة</div><div class="cr-r">فني مختبر العلوم</div></div><div class="f-sub">مدرسة الملك عبدالله الثاني للتميز · الطفيلة — دروس تفاعلية في العلوم</div></div>
+</div>
+<script>(function(){
+const LX = window.LX = {};
+/* زر الرئيسية: بيرجّع لقائمة كل الدروس (بس عالموقع، مش بنسخة اللاب) */
+(function(){ if(location.protocol==='file:') return; const w=document.querySelector('.topbar .wrap'); if(!w||w.querySelector('.home')) return;
+  const a=document.createElement('a'); a.className='home'; a.href='/interactive-lessons/'; a.title='كل الدروس'; a.setAttribute('aria-label','كل الدروس'); a.textContent='🏠'; w.insertBefore(a,w.firstChild); })();
+
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+LX.$=$; LX.$$=$$;
+let total=0, got=0, answered=0;
+function upd(){const s=$('#score'); if(s) s.textContent='✓ '+got+' / '+total;}
+LX.toast=function(msg,ms=2200){let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms);};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+LX.shuffle=shuffle;
+/* مهام إضافية (موازن معادلات، سلّم ترتيب...) تُحسب بالعدّاد */
+LX.addTask=function(){total++;upd();}; LX.scored=function(){got++;upd();};
+const LV={1:['l1','تذكّر'],2:['l2','تطبيق'],3:['l3','تفكير عالٍ']};
+/* MCQ: q={q, o:[..], a:index, why, lvl, noShuffle} */
+LX.quiz=function(host,qs){
+  host=typeof host==='string'?$(host):host;
+  qs.forEach((q)=>{
+    total++; const box=document.createElement('div'); box.className='q';
+    const lv=LV[q.lvl||1];
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=$('.opts',box), fb=$('.fb',box);
+    let order=q.o.map((t,i)=>({t,i})); if(!q.noShuffle) order=shuffle(order);
+    let tries=0, done=false;
+    order.forEach(({t,i})=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.type='button';
+      b.onclick=()=>{ if(done) return; tries++;
+        if(i===q.a){ b.classList.add('ok'); done=true; if(tries===1){got++;} answered++; upd();
+          fb.className='fb show ok'; fb.innerHTML=(tries===1?'<b>إجابة صحيحة. </b>':'<b>صحيح الآن. </b>')+(q.why||'');
+          $$('.opt',opts).forEach(x=>x.disabled=true);
+        } else { b.classList.add('no'); b.disabled=true;
+          fb.className='fb show no'; fb.innerHTML='<b>ليست هذه. </b>'+(q.hint?q.hint:'فكّر مرة أخرى وجرّب خيارًا آخر.');
+        }
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(box);
+  });
+  upd();
+};
+/* open question with model answer */
+LX.open=function(host,items){
+  host=typeof host==='string'?$(host):host;
+  items.forEach(it=>{
+    const lv=LV[it.lvl||3];
+    const box=document.createElement('div'); box.className='q';
+    box.innerHTML='<div class="qt"><span class="lvl '+lv[0]+'">'+lv[1]+'</span>'+it.q+'</div><textarea class="ans" placeholder="اكتب إجابتك هنا أولًا..."></textarea><div class="btnrow"><button class="btn sm ghost" type="button">اعرض الإجابة النموذجية</button></div><div class="reveal-a"></div>';
+    const ta=$('textarea',box), b=$('button',box), ra=$('.reveal-a',box);
+    ra.innerHTML=it.a;
+    b.onclick=()=>{ if(ta.value.trim().length<8 && !ra.classList.contains('show')){LX.toast('اكتب محاولتك أولًا، ثم قارنها بالإجابة النموذجية');ta.focus();return;} ra.classList.toggle('show'); b.textContent=ra.classList.contains('show')?'أخفِ الإجابة':'اعرض الإجابة النموذجية';};
+    host.appendChild(box);
+  });
+};
+/* sorter: cfg={bins:[{id,label,color}], items:[{t,bin}], title} */
+LX.sorter=function(host,cfg){
+  host=typeof host==='string'?$(host):host;
+  total++; let firstTry=true;
+  host.classList.add('sorter'); host.style.setProperty('--cols',cfg.bins.length);
+  host.innerHTML=(cfg.title?'<p class="lead">'+cfg.title+'</p>':'')+'<div class="pool"></div><div class="bins"></div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button><button class="btn sm ghost" type="button">أعد الترتيب</button></div><div class="fb"></div>';
+  const pool=$('.pool',host), bins=$('.bins',host), fb=$('.fb',host); const [chk,rst]=$$('.btnrow button',host);
+  let sel=null;
+  const binEls={};
+  cfg.bins.forEach(b=>{const d=document.createElement('div'); d.className='bin'; d.style.borderColor=b.color||''; d.innerHTML='<h4 style="color:'+(b.color||'inherit')+'">'+b.label+'</h4><div class="items"></div>'; d.onclick=(e)=>{ if(e.target.classList.contains('card-i')) return; if(sel){ $('.items',d).appendChild(sel); sel.classList.remove('sel','ok','no'); sel.dataset.in=b.id; sel=null; arm(); }}; binEls[b.id]=d; bins.appendChild(d);});
+  pool.onclick=(e)=>{ if(e.target!==pool) return; if(sel){pool.appendChild(sel); sel.classList.remove('sel'); sel.dataset.in=''; sel=null; arm();}};
+  function arm(){ Object.values(binEls).forEach(b=>b.classList.toggle('armed',!!sel)); }
+  function build(){ pool.innerHTML=''; Object.values(binEls).forEach(b=>$('.items',b).innerHTML=''); shuffle(cfg.items).forEach(it=>{const c=document.createElement('span'); c.className='card-i'; c.innerHTML=it.t; c.dataset.bin=it.bin; c.dataset.in=''; c.onclick=(e)=>{e.stopPropagation(); if(sel===c){c.classList.remove('sel'); sel=null;} else { if(sel) sel.classList.remove('sel'); sel=c; c.classList.add('sel'); } arm();}; pool.appendChild(c);}); fb.className='fb';}
+  build();
+  chk.onclick=()=>{ const cards=$$('.card-i',host); const left=cards.filter(c=>!c.dataset.in).length; if(left){LX.toast('بقي '+left+' بطاقات لم تُصنَّف بعد');return;}
+    let bad=0; cards.forEach(c=>{const ok=c.dataset.in===c.dataset.bin; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(!ok) bad++;});
+    if(!bad){ fb.className='fb show ok'; fb.innerHTML='<b>ممتاز! التصنيف كله صحيح.</b> '+(cfg.why||''); if(firstTry){got++;upd();} firstTry=false; }
+    else { firstTry=false; fb.className='fb show no'; fb.innerHTML='<b>'+bad+' بطاقات في المكان الخطأ</b> (باللون الأحمر). انقر البطاقة ثم انقر الصندوق الصحيح.'; }
+  };
+  rst.onclick=build;
+  host.insertAdjacentHTML('afterbegin','<p class="en" style="margin:0 0 6px;color:var(--muted);direction:rtl">طريقة اللعب: انقر بطاقة لتحديدها، ثم انقر الصندوق المناسب.</p>');
+  upd();
+};
+/* flip cards */
+LX.flips=function(){ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open')); };
+/* toc + progress */
+LX.init=function(){
+  LX.flips();
+  $$('table.data').forEach(t=>{ if(t.parentElement.classList.contains('tscroll')) return; const d=document.createElement('div'); d.className='tscroll'; t.parentNode.insertBefore(d,t); d.appendChild(t); });
+  const bar=$('.progress>i');
+  const onS=()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); if(bar) bar.style.width=Math.min(100,p*100)+'%'; };
+  addEventListener('scroll',onS,{passive:true}); onS();
+  const links=$$('.toc a');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(a) a.classList.add('done'); }}),{rootMargin:'0px 0px -60% 0px'}); $$('section.sec[id]').forEach(s=>io.observe(s)); }
+  upd();
+};
+/* موبايل: تكبير الكتابة الصغيرة جدًا داخل الرسومات */
+function svgFit(){ const small=innerWidth<640;
+  $$('svg text').forEach(t=>{ const s=t.ownerSVGElement; const m=s&&s.getScreenCTM&&s.getScreenCTM(); if(!m||!m.a) return;
+    if(t.dataset.fs===undefined) t.dataset.fs=parseFloat(getComputedStyle(t).fontSize)||0;
+    const fs=+t.dataset.fs; if(!fs) return;
+    const rot=/rotate/.test((t.getAttribute('transform')||'')+(t.parentNode.getAttribute&&t.parentNode.getAttribute('transform')||''));
+    const dense=s.querySelectorAll('text').length>14;
+    if(small && !rot && !dense && fs*m.a<10){ t.style.fontSize=Math.min(10/m.a,fs*1.2).toFixed(2)+'px'; t.dataset.big=1; }
+    else if(t.dataset.big){ t.style.fontSize=''; delete t.dataset.big; } }); }
+let svgT=0; const svgLater=()=>{ clearTimeout(svgT); svgT=setTimeout(svgFit,60); };
+addEventListener('load',svgLater); addEventListener('resize',svgLater);
+document.addEventListener('click',svgLater,true); document.addEventListener('input',svgLater,true); document.addEventListener('pointerup',svgLater,true);
+LX.lerp=(a,b,t)=>a+(b-a)*t;
+LX.mix=function(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const a=p(c1),b=p(c2); return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+
+/* 🏆 تحدّي النخبة: السؤال بالصفحة، والإجابة بتروح لشيت خاص (الإجابة النموذجية مش موجودة هون أبدًا) */
+LX.echURL='https://script.google.com/macros/s/AKfycby_iQioW9zjI9Vx9KlTgKqRunjJ0JhaPG5vCS72Gj248NyVoiO-IhiGc2QA8srl7mj9zw/exec';
+function ech(){
+  $$('.ech[data-key]').forEach(box=>{ if(box.dataset.ready) return; box.dataset.ready=1;
+    const key=box.dataset.key, g=box.dataset.grade||'';
+    const grades=['السابع','الثامن','التاسع','العاشر'];
+    box.insertAdjacentHTML('afterbegin','<div class="ech-h"><span class="cup">🏆</span><div><b>تحدّي النخبة</b><small>سؤال واحد صعب لطلبة التميّز من معلومات هذا الدرس. فكّر جيدًا واكتب إجابة كاملة مع التعليل والحسابات. الإجابة لا تظهر هنا؛ تصل إلى معلّمك ليراجعها.</small></div></div>');
+    box.insertAdjacentHTML('beforeend','<form class="ech-f" novalidate>'+
+      '<label class="full">إجابتي<textarea name="ans" maxlength="3000" placeholder="اكتب إجابتك هنا بالتفصيل: (أ) ... (ب) ... (ج) ..."></textarea></label>'+
+      '<label class="full">الاسم الثلاثي<input name="nm" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد العمري"></label>'+
+      '<label>الصف<select name="gr">'+grades.map(x=>'<option'+(x===g?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
+      '<label>الشعبة<select name="sc"><option value="">اختر الشعبة</option>'+['أ','ب','ج'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
+      '<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+      '<div class="full ech-ok" hidden></div><div class="full"><button class="btn ech-send" type="submit">أرسل إجابتي</button><div class="ech-msg" aria-live="polite"></div><div class="ech-note">تُرسَل إجابتك مع اسمك وصفّك وشعبتك إلى معلّمك فقط، ولا تظهر لأحد على الموقع.</div></div></form>');
+    const f=$('form',box), msg=$('.ech-msg',box), btn=$('.ech-send',box);
+    const say=(t,ok)=>{msg.className='ech-msg '+(ok?'ok':'no'); msg.textContent=t;};
+    f.addEventListener('input',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.addEventListener('change',()=>{ const ok=$('.ech-ok',f); if(!ok.hidden){ ok.hidden=true; btn.hidden=false; delete f.dataset.ok; } });
+    f.onsubmit=e=>{ e.preventDefault();
+      const ans=f.ans.value.trim(), sc=f.sc.value, gr=f.gr.value;
+      const nm=f.nm.value.replace(/[\u064B-\u0652\u0640]/g,'').trim().replace(/\s+/g,' ');
+      if(f.web.value) return;
+      if(ans.length<20){ say('اكتب إجابة أكمل قبل الإرسال.'); f.ans.focus(); return; }
+      if(!/^[\u0621-\u064A ]+$/.test(nm)){ say('اكتب اسمك بالحروف العربية فقط، بدون أرقام أو رموز أو حروف إنجليزية.'); f.nm.focus(); return; }
+      const parts=nm.split(' ');
+      if(parts.length<3){ say('اكتب اسمك الثلاثي كاملًا: اسمك، ثم اسم أبيك، ثم اسم العائلة.'); f.nm.focus(); return; }
+      if(parts.some(w=>w.length<2)){ say('كل جزء من الاسم يجب أن يكون حرفين أو أكثر. تأكّد من كتابة اسمك صحيحًا.'); f.nm.focus(); return; }
+      if(!sc){ say('اختر شعبتك من القائمة.'); f.sc.focus(); return; }
+      f.nm.value=nm;
+      if(!f.dataset.ok){ const ok=$('.ech-ok',f);
+        ok.innerHTML='<b>تأكّد من بياناتك قبل الإرسال:</b><div>الاسم: <b class="v1"></b></div><div>الصف: <b class="v2"></b> · الشعبة: <b class="v3"></b></div><div class="btnrow"><button type="button" class="btn sm ech-yes">نعم، بياناتي صحيحة، أرسل</button><button type="button" class="btn sm ghost ech-no">لا، سأعدّلها</button></div>';
+        $('.v1',ok).textContent=nm; $('.v2',ok).textContent=gr; $('.v3',ok).textContent=sc; ok.hidden=false; msg.className='ech-msg'; msg.textContent=''; btn.hidden=true;
+        $('.ech-yes',ok).onclick=()=>{ f.dataset.ok=1; ok.hidden=true; btn.hidden=false; f.requestSubmit?f.requestSubmit():btn.click(); };
+        $('.ech-no',ok).onclick=()=>{ ok.hidden=true; btn.hidden=false; f.nm.focus(); };
+        ok.scrollIntoView({block:'nearest'}); return; }
+      delete f.dataset.ok;
+      let last=0; try{ last=+(sessionStorage.getItem('ech_t_'+key)||0); }catch(_){}
+      if(Date.now()-last<30000){ say('انتظر قليلًا قبل إرسال إجابة أخرى.'); return; }
+      if(navigator.onLine===false){ say('لا يوجد اتصال بالإنترنت. اتصل ثم أعد الإرسال (إجابتك ما زالت مكتوبة).'); return; }
+      btn.disabled=true; btn.textContent='جارٍ الإرسال...';
+      const d={ev:'elite',key:key,title:document.title.split('|')[0].trim(),url:/^https?:/.test(location.protocol)?location.href.split('#')[0]:'',name:nm,grade:gr,section:sc,answer:ans};
+      fetch(LX.echURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+        .then(()=>{ try{sessionStorage.setItem('ech_t_'+key,Date.now());}catch(_){}
+          say('✅ وصلت إجابتك يا '+nm.split(' ')[0]+'. سيراجعها معلّمك. يمكنك تعديلها وإرسالها من جديد، وتُعتمد آخر إجابة.',true);
+          btn.disabled=false; btn.textContent='أرسل إجابة معدّلة'; })
+        .catch(()=>{ say('تعذّر الإرسال. تأكّد من الاتصال بالإنترنت ثم حاول مرة أخرى.'); btn.disabled=false; btn.textContent='أرسل إجابتي'; });
+    };
+  });
+}
+/* رابط لقسم داخل جزء مخفي (مثل ...#b4): افتح الجزء ثم انزل للقسم */
+function deepLink(){ let h=''; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(_){ return; }
+  if(!h||/^p\d$/.test(h)) return; const el=document.getElementById(h); if(!el) return;
+  const p=el.closest('.part'); if(p && !p.classList.contains('on')){ const b=document.querySelector('.parttabs button[data-p="'+p.id+'"]'); if(b) b.click(); }
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),400); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ech); else ech();
+addEventListener('load',deepLink);
+})();
+</script>
+<script>/* أدوات مشتركة لدرس الروابط الكيميائية (الوحدة 7) وصفحتَي نشاطه وتجربته */
+const {$,$$}=LX;
+function chips(sel,cb){ $$(sel+' .chip').forEach(c=>c.onclick=()=>{ $$(sel+' .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); cb(c.dataset.v); }); }
+const rnd=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const seen=el=>{ const r=el.getBoundingClientRect(); return r.width>0&&r.bottom>0&&r.top<innerHeight; };
+const frame=(w,h)=>'<rect width="'+w+'" height="'+h+'" rx="12" fill="#fbfcfe"/>';
+const fx=(v,d=1)=>{ let s=(Math.abs(v)<.5*Math.pow(10,-d)?0:v).toFixed(d); if(s.includes('.')) s=s.replace(/\.?0+$/,''); return s.replace('-','−'); };
+const B=t=>'<bdi>'+t+'</bdi>';
+const mc=(q,o,a,why,lvl)=>({q,o,a,why,lvl:lvl||1});
+const say=(id,ok,h)=>{ const f=$(id); f.className='fb show '+(ok?'ok':'no'); f.innerHTML=h; };
+/* نص عربي داخل الرسم: يثبّت اتجاه الصيغ والأرقام */
+const AR=t=>/[ء-ي]/.test(t=String(t))?'\u2067'+t.replace(/\([^)ء-ي]*\)(?![₀-₉])|[+−-]?\d[\d.]*( ?(?:°C|cm|mL|pm|g|V|s)(?![a-zA-Z]))?|\(?[A-Za-z][A-Za-z₀-₉⁺⁻²³()]*/g,m=>'\u2066'+m+'\u2069')+'\u2069':t;
+const T=(x,y,t,o={})=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.s||16)+'" font-weight="'+(o.w||400)+'" fill="'+(o.c||'#14213d')+'"'+(o.x||'')+'>'+AR(t)+'</text>';
+const SUBN=n=>n>1?String(n).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join(''):'';
+const CHG=q=>(Math.abs(q)>1?'⁰¹²³⁴'[Math.abs(q)]:'')+(q>0?'⁺':'⁻');
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* العناصر العشرون الأولى: العدد الذرّي، الاسم */
+const EL={H:[1,'الهيدروجين'],He:[2,'الهيليوم'],Li:[3,'الليثيوم'],Be:[4,'البيريليوم'],B:[5,'البورون'],C:[6,'الكربون'],N:[7,'النيتروجين'],O:[8,'الأكسجين'],F:[9,'الفلور'],Ne:[10,'النيون'],Na:[11,'الصوديوم'],Mg:[12,'المغنيسيوم'],Al:[13,'الألمنيوم'],Si:[14,'السيليكون'],P:[15,'الفسفور'],S:[16,'الكبريت'],Cl:[17,'الكلور'],Ar:[18,'الأرغون'],K:[19,'البوتاسيوم'],Ca:[20,'الكالسيوم']};
+const conf=z=>{ const r=[]; for(const c of [2,8,8,2]){ if(z<=0) break; r.push(Math.min(c,z)); z-=c; } return r; };
+const ECOL={H:'#5aa9e6',C:'#3d4a66',N:'#4a6fd8',O:'#e0574f',F:'#3aa88f',Cl:'#3f9d4e',S:'#c9a227',Li:'#b06ac9',Na:'#8a63c9',K:'#7a4fb5',Mg:'#7c8597',Ca:'#6b7a94',Al:'#8c93a3',Br:'#a8502f'};
+/* موضع الإلكترون i في مستوى k */
+const RK=(k,s)=>(22+12*k)*s;
+function slot(k,i,s){ const r=RK(k,s), d=k?Math.min(.3,5.5*s/r+.02):0, a=k?[-Math.PI/2-d,-d,Math.PI/2-d,Math.PI-d,-Math.PI/2+d,d,Math.PI/2+d,Math.PI+d][i%8]:[-Math.PI/2,Math.PI/2][i]; return [r*Math.cos(a),r*Math.sin(a)]; }
+const dot=(x,y,c='#2f6fd6',r=4)=>'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1"/>';
+/* ذرّة بمستويات الطاقة: cf التوزيع الإلكتروني، o.oc لون إلكترونات التكافؤ، o.fade شفافية المستوى الأخير */
+function shells(cx,cy,s,cf,sym,o={}){ let h='<g transform="translate('+cx+' '+cy+')">'; const er=clamp(3.8*s,3.2,5.5);
+  cf.forEach((n,k)=>{ const last=k===cf.length-1; h+='<circle r="'+RK(k,s)+'" fill="none" stroke="#8b97ab" stroke-width="1.500" opacity="'+(last&&o.fade!==undefined?o.fade:1)+'"/>'; for(let i=0;i<n;i++){ const p=slot(k,i,s); h+=dot(p[0],p[1],last?(o.oc||'#d6453d'):'#5b8fd8',er); } });
+  return h+'<circle r="'+14*s+'" fill="'+(ECOL[sym]||'#6b7a94')+'"/>'+T(0,5*s,sym,{s:14*s,w:700,c:'#fff'})+'</g>'; }
+/* تركيب لويس: رمز ونقاط على الجهات الأربع. n[أعلى، يمين، أسفل، يسار] */
+const DR=[[0,-1],[1,0],[0,1],[-1,0]];
+function lew(x,y,sym,n,o={}){ const R=o.r||24, c=o.c||'#d6453d'; let h=T(x,y+9,sym,{s:o.s||28,w:700,c:o.tc}); n.forEach((k,d)=>{ const [dx,dy]=DR[d], g=6; for(let i=0;i<k;i++){ const f=k===1?0:(i?g:-g); h+=dot(x+dx*R+(dy?f:0),y+dy*R+(dx?f:0),c,4.2); } }); return h; }
+const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+/* الأيونات */
+const ION={Li:['Li',1,'الليثيوم'],Na:['Na',1,'الصوديوم'],K:['K',1,'البوتاسيوم'],NH4:['NH₄',1,'الأمونيوم',1],Mg:['Mg',2,'المغنيسيوم'],Ca:['Ca',2,'الكالسيوم'],Al:['Al',3,'الألمنيوم'],
+ F:['F',-1,'فلوريد'],Cl:['Cl',-1,'كلوريد'],Br:['Br',-1,'بروميد'],OH:['OH',-1,'هيدروكسيد',1],NO3:['NO₃',-1,'نترات',1],HCO3:['HCO₃',-1,'بايكربونات',1],O:['O',-2,'أكسيد'],S:['S',-2,'كبريتيد'],SO4:['SO₄',-2,'كبريتات',1],CO3:['CO₃',-2,'كربونات',1],PO4:['PO₄',-3,'فوسفات',1]};
+const ionS=k=>ION[k][0]+CHG(ION[k][1]);
+const part=(k,n)=>ION[k][3]&&n>1?'('+ION[k][0]+')'+SUBN(n):ION[k][0]+SUBN(n);
+const formula=(c,a,n,m)=>part(c,n)+part(a,m);
+const ratio=(c,a)=>{ const p=ION[c][1], q=-ION[a][1], g=gcd(p,q); return [q/g,p/g]; };
+const cname=(c,a)=>ION[a][2]+' '+ION[c][2];
+const flame=(x,y,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')"><path d="M-18 0 C-24 -22 -6 -26 0 -46 C8 -26 24 -20 18 0Z" fill="#4a90e2" opacity=".85"/><path d="M-8 0 C-10 -12 0 -14 0 -26 C5 -14 10 -10 8 0Z" fill="#cfe6ff"/></g>';
+function bulb(x,y,l,s=1){ const c=LX.mix('#e6eaf1','#ffd84a',clamp(l,0,1)); return '<g transform="translate('+x+' '+y+') scale('+s+')">'+(l>.02?'<circle r="46" cy="-22" fill="#ffd84a" opacity="'+(.42*l).toFixed(2)+'"/><g stroke="#f2b21c" stroke-width="3" stroke-linecap="round" opacity="'+Math.min(1,l*1.2).toFixed(2)+'"><path d="M-36 -22 h-12 M36 -22 h12 M0 -58 v-12 M-26 -48 l-8 -8 M26 -48 l8 -8"/></g>':'')+'<path d="M-10 0 C-10 -10 -22 -12 -22 -26 A22 22 0 1 1 22 -26 C22 -12 10 -10 10 0Z" fill="'+c+'" stroke="#6b7a94" stroke-width="2.500"/><path d="M-6 0 V-18 L-3 -24 L0 -18 L3 -24 L6 -18 V0" fill="none" stroke="'+(l>.02?'#d9661f':'#8b97ab')+'" stroke-width="2"/><rect x="-12" y="0" width="24" height="16" rx="3" fill="#8b97ab"/><path d="M-12 5 H12 M-12 10 H12" stroke="#5b6785" stroke-width="1.500"/></g>'; }
+/* حلقة رسم واحدة: تعمل فقط حين يكون العنصر ظاهرًا */
+const LOOPS=[]; let lpT=0; function loop(el,fn){ LOOPS.push([el,fn]); if(LOOPS.length===1) requestAnimationFrame(function f(t){ const d=Math.min(.05,(t-(lpT||t))/1000); lpT=t; LOOPS.forEach(l=>seen(l[0])&&l[1](d)); requestAnimationFrame(f); }); }
+function tween(ms,f,end){ const t0=performance.now(); let dead=false; (function s(t){ if(dead) return; const k=clamp((t-t0)/ms,0,1); f(k); if(k<1) requestAnimationFrame(s); else end&&end(); })(t0); return ()=>{ dead=true; }; }
+</script>
+<script>/* أدوات مشتركة لدرس التفاعلات الكيميائية (الدرس 7) وصفحات تجاربه: معادلات، نماذج جُزيئات، موازنة، جداول اختيار */
+Object.assign(ECOL,{Fe:'#b0643a',Cu:'#c9803f',I:'#7b3fa6',Zn:'#8fa3b8',H:'#9fc6e6',Si:'#a89c74',P:'#e08a2e'});
+const sub=s=>s.replace(/([A-Za-z)])(\d+)/g,(m,a,n)=>a+[...n].map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join(''));
+/* معادلة نصّية "2H2(g) + O2(g) -> 2H2O(l)" إلى HTML: المعاملات بالأزرق والحالة رمز سفلي */
+const EQ=(s,c)=>'<bdi class="ce'+(c?' '+c:'')+'">'+s.split(' ').map(t=>t==='->'?'<span class="ar">→</span>':t==='+'?'+':'<span>'+t.replace(/^(\d+)(?=[A-Z(])/,'<i>$1</i>').replace(/\((s|l|g|aq)\)$/,'<sub>($1)</sub>').replace(/([A-Za-z)])(\d+)/g,(m,a,n)=>sub(a+n))+'</span>').join(' ')+'</bdi>';
+const eqAll=(r=document)=>$$('[data-e]',r).forEach(x=>{ x.innerHTML=EQ(x.dataset.e); });
+/* عدد الذرّات في صيغة واحدة */
+function atoms(f){ f=f.replace(/^\d+/,'').replace(/\((s|l|g|aq)\)$/,''); const o={}; let m; const add=(p,k)=>{ const R=/([A-Z][a-z]?)(\d*)/g; while(m=R.exec(p)) o[m[1]]=(o[m[1]]||0)+(+m[2]||1)*k; }; f=f.replace(/\(([^)]+)\)(\d*)/g,(_,g,n)=>{ add(g,+n||1); return ''; }); add(f,1); return o; }
+const sides=e=>e.split(' -> ').map(x=>x.split(' + '));
+function tally(e,c){ const [L,R]=sides(e), l={}, r={}; [...L,...R].forEach((t,i)=>{ const a=atoms(t), o=i<L.length?l:r; for(const k in a) o[k]=(o[k]||0)+a[k]*c[i]; }); return {l,r,els:Object.keys(l),ok:Object.keys(l).every(k=>l[k]===r[k])}; }
+/* نماذج الجُزيئات ووحدات الصيغ */
+const ER={H:9,C:13,N:13,O:13,F:12,Cl:16,Br:17,I:18,S:15,Al:15}, er=e=>ER[e]||16;
+const duo=(a,b,d)=>[[a,-d,0],[b,d,0]], tri=(a,b,d)=>[[a,-d,0],[b,0,0],[a,d,0]];
+const SH={H2:duo('H','H',8),O2:duo('O','O',11),N2:duo('N','N',11),Cl2:duo('Cl','Cl',14),Br2:duo('Br','Br',15),I2:duo('I','I',16),HCl:[['H',-15,0],['Cl',4,0]],HBr:[['H',-16,0],['Br',4,0]],CO:duo('C','O',10),NO:duo('N','O',10),
+ H2O:[['H',-13,8],['H',13,8],['O',0,-3]],H2O2:[['H',-21,-10],['H',21,10],['O',-10,0],['O',10,0]],NH3:[['H',-15,6],['H',15,6],['N',0,-3],['H',0,12]],CO2:tri('O','C',20),SO2:[['O',-17,9],['O',17,9],['S',0,-5]],NO2:[['O',-16,9],['O',16,9],['N',0,-4]],SO3:[['O',0,-19],['O',-19,13],['O',19,13],['S',0,2]],
+ CH4:[['H',0,-17],['H',-16,9],['H',16,9],['C',0,0],['H',0,14]],C3H8:[['H',-38,3],['H',-24,-17],['H',-24,19],['H',0,-21],['H',0,17],['H',24,-17],['H',24,19],['H',38,3],['C',-20,0],['C',20,0],['C',0,-3]],
+ NaCl:duo('Na','Cl',15),KCl:duo('K','Cl',15),NaI:duo('Na','I',16),NaBr:duo('Na','Br',15),MgO:duo('Mg','O',14),CaO:duo('Ca','O',14),CuO:duo('Cu','O',14),AlBr3:[['Br',0,-26],['Br',-24,14],['Br',24,14],['Al',0,0]],MgCl2:tri('Cl','Mg',28),FeCl2:tri('Cl','Fe',28),Na2O:tri('Na','O',25),Li2O:tri('Li','O',25),
+ Al2O3:[['O',-40,8],['Al',-20,-5],['O',0,8],['Al',20,-5],['O',40,8]],Fe2O3:[['O',-40,8],['Fe',-20,-5],['O',0,8],['Fe',20,-5],['O',40,8]],KClO3:[['K',38,-10],['O',0,-22],['O',-20,12],['O',20,12],['Cl',0,0]],KOH:[['K',-26,0],['H',15,-10],['O',0,0]],'Mg(OH)2':[['H',-42,-8],['O',-28,0],['H',42,-8],['O',28,0],['Mg',0,0]]};
+const shp=f=>SH[f]||[[f,0,0]];
+function box(f){ const s=shp(f), X=s.map(a=>[a[1]-er(a[0]),a[1]+er(a[0])]).flat(), Y=s.map(a=>[a[2]-er(a[0]),a[2]+er(a[0])]).flat(); return [Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y)]; }
+const atomB=(e,x,y,r,t)=>'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+(ECOL[e]||'#6b7a94')+'" stroke="#fff" stroke-width="1.500"/><circle cx="'+(x-r*.35).toFixed(1)+'" cy="'+(y-r*.35).toFixed(1)+'" r="'+(r*.22).toFixed(1)+'" fill="#fff" opacity=".5"/>'+(t?T(x,y+r*.38,e,{s:Math.max(12,r*.95),w:700,c:e==='H'?'#14213d':'#fff'}):'');
+const mol=(f,x,y,s=1,t)=>shp(f).map(a=>atomB(a[0],x+a[1]*s,y+a[2]*s,er(a[0])*s,t)).join('');
+/* مجموعة جُزيئات داخل مستطيل */
+function pack(f,n,x,y,w,h,mx=1.6,t){ const b=box(f), bw=b[2]-b[0]+7, bh=b[3]-b[1]+7; let best=[0,1]; for(let c=1;c<=Math.min(n,4);c++){ const s=Math.min(mx,w/c/bw,h/Math.ceil(n/c)/bh); if(s>best[0]) best=[s,c]; } const [s,c]=best, r=Math.ceil(n/c); let o=''; for(let i=0;i<n;i++){ const row=Math.floor(i/c), inr=row===r-1?n-row*c:c, cx=x+w/2+((i%c)-(inr-1)/2)*bw*s, cy=y+h/2+(row-(r-1)/2)*bh*s; o+=mol(f,cx-(b[0]+b[2])/2*s,cy-(b[1]+b[3])/2*s,s,t); } return o; }
+const arrow=(x,y,w=34,c='#14213d')=>'<path d="M'+x+' '+y+' h'+(w-10)+'" stroke="'+c+'" stroke-width="4"/><path d="M'+(x+w-12)+' '+(y-8)+' L'+(x+w)+' '+y+' L'+(x+w-12)+' '+(y+8)+'Z" fill="'+c+'"/>';
+/* صورة معادلة كاملة بالنماذج */
+function eqPic(e,c,W=560,H=190,t){ const [L,R]=sides(e), F=[...L,...R].map(x=>x.replace(/\((s|l|g|aq)\)$/,'')), k=F.length, g=26, a=44, cw=(W-16-a-(k-2)*g)/k; let x=8, h=frame(W,H); F.forEach((f,i)=>{ h+=pack(f,c[i],x+2,8,cw-4,H-46,1.5,t)+T(x+cw/2,H-14,(c[i]>1?c[i]+' ':'')+sub(f),{s:19,w:700}); x+=cw; if(i===L.length-1){ h+=arrow(x+5,(H-38)/2+4); x+=a; } else if(i<k-1){ h+=T(x+g/2,(H-38)/2+13,'+',{s:28,w:700}); x+=g; } }); return h; }
+const legend=els=>'<div class="lg">'+els.map(e=>'<span><i style="background:'+(ECOL[e]||'#6b7a94')+'"></i><bdi>'+e+'</bdi></span>').join('')+'</div>';
+/* عدّاد + و− */
+function stepper(id,get,set){ const [m,p]=$$(id+' button'); m.onclick=()=>set(get()-1); p.onclick=()=>set(get()+1); }
+/* قائمة اختيار، وتصحيح مجموعة قوائم */
+const sl=(L,lab,ltr,f=x=>x)=>'<select class="pick"'+(ltr?' dir="ltr"':'')+' aria-label="'+lab+'"><option value="">؟</option>'+L.map(o=>'<option value="'+o+'">'+f(o)+'</option>').join('')+'</select>';
+function grade(sel,ans,fb,ok,no,done){ let first=true; LX.addTask(); return ()=>{ const S=$$(sel+' select'), n=S.filter(s=>!s.value).length; if(n){ LX.toast('بقي '+n+' من الخانات'); return; } let bad=0; S.forEach((s,i)=>{ const g=[].concat(ans[i]).includes(s.value); s.classList.toggle('ok',g); s.classList.toggle('no',!g); if(!g) bad++; }); say(fb,!bad,bad?'<b>'+bad+' من الخانات تحتاج إلى مراجعة</b> (بالأحمر). '+no:'<b>ممتاز!</b> '+ok); if(!bad){ done&&done(); if(first){ first=false; LX.scored(); } } }; }
+/* أسئلة «أزن المعادلة»: معامل لكلّ مادّة */
+function balq(host,L){ host=$(host); L.forEach(q=>{ LX.addTask(); let first=true; const [A,Z]=sides(q.e), F=[...A,...Z], d=document.createElement('div'); d.className='q'; d.innerHTML='<div class="qt"><span class="lvl l2">تطبيق</span>'+q.q+'</div><div class="bq">'+F.map((f,i)=>'<span class="t">'+sl([1,2,3,4,5,6,7,8],'معامل '+f,1)+EQ(f)+'</span>'+(i===A.length-1?'<b>→</b>':i<F.length-1?'<b>+</b>':'')).join('')+'</div><div class="btnrow"><button class="btn sm" type="button">تحقّق</button></div><div class="fb"></div>'; host.appendChild(d); const fb=$('.fb',d);
+  $('button',d).onclick=()=>{ const S=$$('select',d); if(S.some(s=>!s.value)){ LX.toast('اختر المعاملات كلّها، واختر 1 حيث لا يُكتب معامل'); return; } const c=S.map(s=>+s.value), r=tally(q.e,c), g=c.reduce(gcd), ok=r.ok&&g===1; S.forEach(s=>{ s.classList.toggle('ok',ok); s.classList.toggle('no',!ok); }); fb.className='fb show '+(ok?'ok':'no');
+   if(ok){ let i=0; fb.innerHTML='<b>موزونة.</b> '+EQ(q.e.split(' ').map(t=>/^[+\-]/.test(t)?t:(c[i++]>1?c[i-1]:'')+t).join(' '))+(q.n?'<br>'+q.n:''); if(first) LX.scored(); first=false; } else { fb.innerHTML=r.ok?'أعداد الذرّات متساوية، لكنّها ليست <b>أبسط نسبة</b>. اقسم المعاملات كلّها على '+B(g)+'.':'غير موزونة: '+r.els.filter(k=>r.l[k]!==r.r[k]).map(k=>'ذرّات '+B(k)+' قبل السهم '+B(r.l[k])+' وبعده '+B(r.r[k])).join('، ')+'.'; first=false; } }; }); }
+/* رقم شبه عشوائي ثابت بين 0 و1 */
+const hs=(i,k=0)=>{ const v=Math.sin(i*127.1+k*311.7+7)*43758.5453; return v-Math.floor(v); };
+/* تقرير: قائمة تقدير ذاتي n مستويات */
+function rubric(id,out,L,n){ $(id).innerHTML=L.map(s=>'<tr><td style="text-align:start">'+s+'</td><td><div class="chips" style="justify-content:center;flex-wrap:nowrap">'+Array.from({length:n},(_,i)=>'<button type="button" class="chip" data-n="'+(n-i)+'">'+(n-i)+'</button>').join('')+'</div></td></tr>').join(''); $(id).onclick=e=>{ const b=e.target.closest('.chip'); if(!b) return; [...b.parentElement.children].forEach(x=>x.classList.toggle('on',x===b)); $(out).textContent=$$(id+' .on').reduce((a,x)=>a+ +x.dataset.n,0)+' / '+L.length*n; }; $(out).textContent='0 / '+L.length*n; }
+/* نص عربي في الرسم فيه صيغ بين [[ ]]: الصيغة كلّها من اليسار إلى اليمين */
+const TI=(x,y,t,o)=>T(x,y,'',o).replace('></text>','>\u2067'+t.replace(/\[\[(.*?)\]\]/g,'\u2066$1\u2069')+'\u2069</text>');
+/* خطوات تجربة متتابعة: L=[[نص الخطوة، نص الزر، ما لاحظته]]، run(رقم الخطوة، عند الانتهاء) */
+function flow(id,L,run,upd,rs){ let k=0, busy=false; const el=$(id); const F={get k(){ return k; },go(){ if(busy||k>=L.length) return; busy=true; draw(); run(k,()=>{ k++; busy=false; draw(); upd(); }); },reset(){ k=0; busy=false; rs(); draw(); upd(); }};
+  function draw(){ el.innerHTML=L.map((x,i)=>'<div class="stepbox '+(i<k?'done':i===k?'cur':'')+'"><p>'+x[0]+'</p>'+(i<k&&x[2]?'<p class="mini" style="font-size:14.5px;color:#0b6b5f">👁 '+x[2]+'</p>':'')+(i===k?(busy?'<p class="mini">⏳ راقب الرسم...</p>':'<button class="btn sm" type="button" data-go>'+x[1]+'</button>'):'')+'</div>').join('')+'<button class="btn sm ghost" type="button" data-re>↺ أعد من البداية</button>'; const g=$('[data-go]',el); if(g) g.onclick=F.go; $('[data-re]',el).onclick=F.reset; }
+  draw(); return F; }
+const bunsen=(x,y,on,k=1.3)=>'<path d="M'+(x-34)+' '+(y+70)+' L'+(x-22)+' '+(y+54)+' H'+(x+22)+' L'+(x+34)+' '+(y+70)+'Z" fill="#7a8aa5"/><rect x="'+(x-10)+'" y="'+y+'" width="20" height="56" fill="#9aa5b5"/><rect x="'+(x-14)+'" y="'+(y+30)+'" width="28" height="9" fill="#5b6785"/>'+(on?flame(x,y,k):'');
+</script>
+<script>/* أدوات مشتركة لدرس المجال المغناطيسي (الدرس 8) وصفحتَي نشاطه وتجربته: مغانط، خطوط مجال، بوصلة، برادة، سحب */
+const RAD=Math.PI/180, RED='#d8302f', BLU='#2477c2';
+/* مغناطيس مستقيم: a اتجاه القطب الشمالي بالدرجات. ومغناطيس U: فتحته باتجاه a */
+const magB=(x,y,a=0,L=170,w=46)=>({t:'b',x,y,a,L,w}), magU=(x,y,a=0,L=150,g=46,w=36)=>({t:'u',x,y,a,L,g,w});
+const loc=(m,u,v)=>{ const c=Math.cos(m.a*RAD), s=Math.sin(m.a*RAD); return [m.x+u*c-v*s,m.y+u*s+v*c]; };
+const poles=ms=>ms.flatMap(m=>m.t==='b'?[[...loc(m,m.L*.43,0),1],[...loc(m,-m.L*.43,0),-1]]:[[...loc(m,m.L/2-8,-m.g),1],[...loc(m,m.L/2-8,m.g),-1]]);
+const inMag=(m,x,y,p=0)=>{ const c=Math.cos(m.a*RAD), s=Math.sin(m.a*RAD), dx=x-m.x, dy=y-m.y, u=dx*c+dy*s, v=Math.abs(-dx*s+dy*c); if(m.t==='b') return Math.abs(u)<m.L/2+p&&v<m.w/2+p; const k=-m.L/2+m.g+m.w/2; return u<m.L/2+p&&(u>k?Math.abs(v-m.g)<m.w/2+p:Math.abs(Math.hypot(u-k,v)-m.g)<m.w/2+p); };
+/* المجال الناتج عن الأقطاب */
+function fld(P,x,y){ let a=0,b=0; for(const q of P){ const dx=x-q[0], dy=y-q[1], r=Math.max(6,Math.hypot(dx,dy)), k=q[2]/(r*r*r); a+=k*dx; b+=k*dy; } return [a,b]; }
+const fAng=(P,x,y)=>{ const f=fld(P,x,y); return Math.atan2(f[1],f[0])/RAD; }, fMag=(P,x,y)=>Math.hypot(...fld(P,x,y));
+function trace(P,x,y,s,W,H){ const p=[[x,y]]; let ox=0, oy=0; for(let i=0;i<1500;i++){ const a=fld(P,x,y), n=Math.hypot(a[0],a[1]); if(n<3e-7) return [p,'z']; const b=fld(P,x+s*2.5*a[0]/n,y+s*2.5*a[1]/n), m=Math.hypot(b[0],b[1])||1, dx=s*b[0]/m, dy=s*b[1]/m; if(i&&dx*ox+dy*oy<-.2) return [p,'z']; ox=dx; oy=dy; x+=5*dx; y+=5*dy; p.push([x,y]); if(P.some(q=>q[2]*s<0&&Math.hypot(q[0]-x,q[1]-y)<7)) return [p,'e']; if(x<-600||y<-600||x>W+600||y>H+600) return [p,'o']; } return [p,'o']; }
+const ahead=(x,y,a,c,k=1)=>'<path transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+a.toFixed(1)+') scale('+k+')" d="M8 0 L-6 -6.500 L-3 0 L-6 6.500Z" fill="'+c+'"/>';
+/* رسم خطوط المجال */
+function flines(ms,W,H,o={}){ const P=poles(ms), n=o.n||16, c=o.c||'#3e6fb0', sw=o.sw||2, out=[]; let i=0;
+  ms.forEach(m=>[1,-1].forEach(q=>{ const c0=P[i++], base=m.t==='b'?(q>0?m.a:m.a+180):m.a; for(let k=0;k<n;k++){ if(m.t==='b'?k===n/2:Math.abs(k-n/2)<n*.14) continue; const an=(base+k*360/n)*RAD, [p,e]=trace(P,c0[0]+8*Math.cos(an),c0[1]+8*Math.sin(an),q,W,H); if(q<0&&e==='e') continue; if(e==='e'&&m.t==='b'&&p.filter(z=>!inMag(m,z[0],z[1],7)).length<p.length*.45) continue; out.push([p,q,e]); } }));
+  let h=''; out.forEach(([p,q,e])=>{ h+='<path d="M'+p.filter((_,i)=>i%2===0||i===p.length-1).map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L')+'" fill="none" stroke="'+c+'" stroke-width="'+sw+'"/>';
+    if(o.arr===0) return; const v=p.map((a,i)=>i).filter(i=>{ const a=p[i]; return i>3&&i<p.length-3&&a[0]>14&&a[0]<W-14&&a[1]>14&&a[1]<H-14&&!ms.some(m=>inMag(m,a[0],a[1],6)); }); if(v.length<7) return; const i=v[Math.floor(v.length*(e==='e'?.5:.55))], A=p[i-2], Z=p[i+2]; h+=ahead(p[i][0],p[i][1],Math.atan2(q*(Z[1]-A[1]),q*(Z[0]-A[0]))/RAD,c,o.ak||1); }); return h; }
+/* رسم المغناطيس، والحرفان يبقيان معتدلين */
+function drawMag(m,o={}){ const f=o.fs||24, op=o.op===undefined?1:o.op, N=o.N||'N', S=o.S||'S', g='<g opacity="'+op+'"><g transform="translate('+m.x.toFixed(1)+' '+m.y.toFixed(1)+') rotate('+m.a.toFixed(2)+')">', lt=(u,v,t)=>{ const p=loc(m,u,v); return '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+f*.36).toFixed(1)+'" text-anchor="middle" font-size="'+f+'" font-weight="800" fill="#fff">'+t+'</text>'; }, r=o.cN||RED, b=o.cS||BLU;
+  if(m.t==='b') return g+'<rect x="'+(-m.L/2)+'" y="'+(-m.w/2)+'" width="'+m.L+'" height="'+m.w+'" rx="5" fill="'+b+'"/><path d="M0 '+(-m.w/2)+' H'+(m.L/2-5)+' q5 0 5 5 V'+(m.w/2-5)+' q0 5 -5 5 H0Z" fill="'+r+'"/><rect x="'+(-m.L/2+4)+'" y="'+(Math.cos(m.a*RAD)<-.01?m.w/2-3-m.w*.16:-m.w/2+3)+'" width="'+(m.L-8)+'" height="'+m.w*.16+'" rx="3" fill="#fff" opacity=".25"/></g>'+(o.nl?'':lt(m.L/2-f*.8,0,N)+lt(-m.L/2+f*.8,0,S))+'</g>';
+  const k=-m.L/2+m.g+m.w/2, A=(c,s)=>'<path d="M'+m.L/2+' '+(-s*m.g)+' H'+k+' A'+m.g+' '+m.g+' 0 0 '+(s>0?0:1)+' '+(k-m.g)+' 0" fill="none" stroke="'+c+'" stroke-width="'+m.w+'"/>'; return g+A(b,-1)+A(r,1)+'</g>'+lt(m.L/2-f*.8,-m.g,N)+lt(m.L/2-f*.8,m.g,S)+'</g>'; }
+/* بوصلة: a اتجاه القطب الشمالي للإبرة (الأحمر) */
+const comp=(x,y,a,r=22,o={})=>'<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><circle r="'+r+'" fill="'+(o.f||'#fff')+'" stroke="'+(o.c||'#5b6785')+'" stroke-width="'+(o.sw||3)+'"/>'+(o.e?'':'<g transform="rotate('+a.toFixed(1)+')"><path d="M'+r*.82+' 0 L0 '+(-r*.26)+' V'+r*.26+'Z" fill="'+RED+'"/><path d="M'+(-r*.82)+' 0 L0 '+(-r*.26)+' V'+r*.26+'Z" fill="#3d4a66"/></g><circle r="'+r*.11+'" fill="#fff"/>')+'</g>';
+/* برادة الحديد: سلاسل صغيرة على امتداد المجال، تنتظم مع الطَّرق */
+function filings(ms,W,H,n=520){ const P=poles(ms), F=[]; const chain=(x,y)=>{ let pts=[[x,y]], a=x,b=y; const z=Math.random()<.5?-1:1; for(let i=0;i<4;i++){ const f=fld(P,a,b), m=Math.hypot(...f)||1; a+=z*7.5*f[0]/m; b+=z*7.5*f[1]/m; pts.push([a,b]); } pts.forEach(p=>{ const d=Math.random()*6.28, r=8+64*Math.random(); F.push([p[0]+r*Math.cos(d),p[1]+r*Math.sin(d),Math.random()*180-90,p[0],p[1],fAng(P,p[0],p[1]),.4+Math.random()*.6]); }); };
+  let k=0, g=0; while(k<n&&g++<n*30){ const x=Math.random()*W, y=Math.random()*H; if(Math.random()<.07+Math.min(.93,Math.pow(fMag(P,x,y)*4200,.6))){ chain(x,y); k++; } } P.forEach(q=>{ for(let i=0;i<34;i++){ const d=Math.random()*6.28, r=30*Math.sqrt(Math.random()); chain(q[0]+r*Math.cos(d),q[1]+r*Math.sin(d)); } }); return F; }
+const filPath=(F,t,W,H)=>{ let s=''; for(const f of F){ const k=clamp(t/f[6],0,1); const x=f[0]+(f[3]-f[0])*k, y=f[1]+(f[4]-f[1])*k; let d=((f[5]-f[2])%180+270)%180-90; const a=(f[2]+d*k)*RAD, c=3.6*Math.cos(a), z=3.6*Math.sin(a); if(x>3&&y>3&&x<W-3&&y<H-3) s+='M'+(x-c).toFixed(1)+' '+(y-z).toFixed(1)+'l'+(2*c).toFixed(1)+' '+(2*z).toFixed(1); } return '<path d="'+s+'" stroke="#2b2f3a" stroke-width="1.500" fill="none"/>'; };
+/* سحب داخل الرسم: hs() مواضع القابلة للسحب [x,y,نصف القطر]، mv(رقم، نقطة)، tap(نقطة) */
+function dragOn(id,hs,mv,tap,up){ const el=$(id); let k=-1, s0; const P=e=>{ const r=el.getBoundingClientRect(), v=el.viewBox.baseVal; return [(e.clientX-r.left)*v.width/r.width,(e.clientY-r.top)*v.height/r.height]; }, hit=p=>{ let b=-1, bd=16; hs(p).forEach((h,i)=>{ const d=Math.hypot(h[0]-p[0],h[1]-p[1])-(h[2]||20); if(d<bd){ bd=d; b=i; } }); return b; };
+  el.addEventListener('touchstart',e=>{ if(e.cancelable&&hit(P(e.touches[0]))>=0) e.preventDefault(); },{passive:false}); el.style.touchAction='pan-y'; el.style.userSelect='none';
+  el.addEventListener('pointerdown',e=>{ const p=P(e); k=hit(p); s0=p; if(k>=0){ try{ el.setPointerCapture(e.pointerId); }catch(_){} mv(k,p,1); } });
+  el.addEventListener('pointermove',e=>{ if(k>=0) mv(k,P(e),0); }); const end=e=>{ if(k<0&&s0&&tap&&e.type==='pointerup'){ const p=P(e); if(Math.hypot(p[0]-s0[0],p[1]-s0[1])<12) tap(p); } if(k>=0&&up) up(k); k=-1; s0=null; }; el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end); }
+/* يُبقي البوصلة داخل الرسم وخارج المغانط */
+const keepOut=(ms,p,old,W,H,r=22)=>{ const q=[clamp(p[0],r+3,W-r-3),clamp(p[1],r+3,H-r-3)]; return ms.some(m=>inMag(m,q[0],q[1],r+2))?old:q; };
+const lvl=b=>{ const v=clamp((Math.log10(b)+5.3)/2.4,0,1); return [v,v>.8?'قويّ جدًّا':v>.58?'قويّ':v>.36?'متوسّط':v>.14?'ضعيف':'ضعيف جدًّا']; };
+const meter=v=>'<div style="height:12px;border-radius:8px;background:#e4e9f2;overflow:hidden;direction:ltr"><i style="display:block;height:100%;width:'+(v*100).toFixed(0)+'%;background:linear-gradient(90deg,#7fb2e5,#7a4fb5)"></i></div>';
+/* اتجاه بالكلام */
+const dirW=a=>['اليمين','أسفل اليمين','الأسفل','أسفل اليسار','اليسار','أعلى اليسار','الأعلى','أعلى اليمين'][Math.round(((a%360)+360)%360/45)%8];
+const wrapA=a=>((a+180)%360+360)%360-180;
+/* مشبك ورق */
+const clip=(x,y,s=1,a=0)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')"><path d="M-5 8 V28 a5 5 0 0 0 10 0 V6 a7 7 0 0 0 -14 0 V30" transform="translate(0 0)" fill="none" stroke="#6b7690" stroke-width="2.600" stroke-linecap="round"/></g>';
+const ynRubric=(id,out,L)=>{ $(id).innerHTML=L.map(s=>'<tr><td style="text-align:start">'+s+'</td><td><div class="chips" style="justify-content:center;flex-wrap:nowrap"><button type="button" class="chip" data-n="1">نعم</button><button type="button" class="chip" data-n="0">لا</button></div></td></tr>').join(''); $(id).onclick=e=>{ const b=e.target.closest('.chip'); if(!b) return; [...b.parentElement.children].forEach(x=>x.classList.toggle('on',x===b)); $(out).textContent=$$(id+' .on').reduce((a,x)=>a+ +x.dataset.n,0)+' / '+L.length; }; $(out).textContent='0 / '+L.length; };
+</script>
+<script>/* أدوات مشتركة لدرس الكتل الهوائية (الدرس 10) وصفحتَي نشاطه وتجربته. حدود اليابسة مبسّطة من Natural Earth (ملكية عامة) */
+const LAND='M1432 120l32 70 68 70 -3 54 -34 64 -31 13 -50 -7 -33 -42 -12 10 9 -26 -22 23 -14 -24 -31 -10 -146 35 -15 -7 7 -26 -24 -55 7 -43 70 -23 51 -56 35 11 10 -27 21 -3 -7 -9 45 8 -10 29 47 28 23 -70zM226 -586l7 1 -13 5 2 -2 -3 -3zM216 -786l33 8 -24 5 -16 -2 8 -4 -15 -6zM503 -809l14 2 -36 6 -15 -2zM239 -355l18 2 1 2 5 -2 -1 3 -14 1 -12 -4 0 -2zM234 -390l7 4 5 6 -4 -1 -13 -8zM345 -356l-6 3 2 3 -14 4 -4 -5zM191 -578l-3 1 1 3 -7 4 -1 -6zM126 -558l-7 10 -8 -8 5 -4 2 3 4 -4 4 0zM106 -556l2 5 -8 -1 -1 -3zM1450 408l32 1 -5 22 -17 4zM965 -811l14 4 -63 4 15 -7zM977 -802l24 4 -11 5 9 3 -11 2 -57 -7zM1029 -793l-5 5 14 -3 15 5 -60 6 23 -13zM1401 -758l53 3 -33 -2 7 8 -59 -4zM1733 349l28 27 24 1 -28 37 -19 -20 11 -23zM1731 413l13 -2 -13 28 -49 25 -17 -6zM1260 -93l6 21 -4 9 -5 -10 -2 16 -13 -5 0 -12 -7 -4 -16 7 15 -16 4 7 17 -10 0 -8zM1211 -186l12 1 2 14 -11 18 4 11 20 4 3 12 -4 -3 -12 -10 1 7 -8 -7 -12 1 3 -8 -8 -3 -3 -14 6 2 2 -24zM1335 7l16 26 28 -18 66 23 64 64 -71 -22 -27 12 -22 -10 -16 -33 -35 -18 -9 10 -9 -13 19 -7 -29 -7zM1249 -10l-46 6 4 18 27 -6 -20 11 15 25 -20 -8 -13 20 -8 -29 15 -37zM965 -52l10 0 84 81 -1 28 -12 2 -94 -115zM1168 -67l4 -2 3 10 18 7 -10 2 -12 14 19 26 -37 49 -50 -9 -14 -39 66 -41zM678 -762l-64 9 -48 20 -28 -5 16 -6 11 -6 -6 -2 53 -11 77 -4zM553 -733l11 1 -11 13 23 12 -40 -3 6 -1 -28 -8 20 -13zM1428 -544l19 56 -17 -3 3 25 -15 1zM1438 -441l20 7 -54 9 7 7 -13 -6 19 -30zM1412 -414l8 20 -16 42 -36 1 -11 16 -17 -10 -31 5 74 -32zM1210 -226l-2 7 -7 -13 7 -15 11 -4zM1109 -200l-9 16 -13 -3 6 -12zM800 -98l19 25 -12 13 -8 -8 -2 -14 7 -13zM495 124l10 30 -35 96 -30 0 -1 -41 5 -47zM-452 788l22 10 -114 10 27 -8 26 -20 53 3zM-701 692l18 17 -9 16 -59 -9 52 -5 -22 -20zM-692 527l40 20 -67 -2 10 -1 19 0 -15 -12zM-818 -232l77 30 -28 3 -49 -28 -31 8zM209 -802l63 3 -43 7 -50 -9zM168 -799l46 12 -22 3 -25 18 -27 -9 29 -4 -32 -1 35 -4 -5 -2 -36 4 -24 -16 30 -1 -11 3 14 3 6 -5 17 8 -5 -7zM96 -409l2 4 -2 13 -5 0 -1 2 -4 1 -2 -3 1 -6 -3 -11 4 0 6 -4zM95 -428l1 6 -4 8 -4 -2 -1 -4 0 -6 6 -1 1 -3zM156 -382l-5 7 2 4 -2 4 -23 -9 -4 -2 3 -4 11 2zM-720 -197l37 11 -28 5 -34 -3zM-31 -585l-10 9 23 1 -15 11 6 1 -11 2 17 2 20 18 2 5 -8 -1 10 4 -3 4 17 4 -13 10 10 1 -4 5 -67 8 33 -16 -15 1 -14 -3 12 -4 0 -6 -6 1 4 -3 16 -2 -9 -13 6 -4 -19 3 3 -12 -5 -3 -6 9 5 -15 -9 1 11 -19zM-72 -551l11 -1 6 7 -8 5 0 18 -34 7 -7 -6 6 -2 10 -4 -11 1 10 -6 -12 -2 5 -4 -5 -5zM-1800 -690l59 28 44 1 -31 4 -4 14 -59 -21 -15 16 -49 1 37 3 9 21 -87 23 -67 0 -17 19 13 19 -66 52 -7 -58 94 -57 -52 19 1 -13 -32 2 -28 19 9 6 -126 0 -73 43 20 14 25 -8 17 21 -14 38 -46 46 -37 5 -42 35 16 46 -27 9 1 -35 -19 -3 -3 -19 -32 13 6 -23 -40 19 13 19 36 -2 -35 26 27 30 -19 -1 19 10 -17 7 19 3 -25 45 -93 51 -17 -16 -19 9 -11 20 38 64 -43 40 -51 -48 -7 41 39 40 10 39 -29 -15 -30 -53 -6 -84 -35 6 -2 -34 -34 -42 -4 18 -23 -6 -76 67 -5 54 -23 22 -42 -84 -5 -57 -23 14 -15 -15 15 -8 -41 -25 -86 -1 -11 -14 -51 -8 -15 -23 -21 2 33 57 28 1 23 -22 2 19 32 22 -47 53 -112 44 -16 -48 -77 -107 4 -15 -8 18 -17 -21 70 144 39 31 -9 9 24 11 59 -16 6 16 -34 59 -88 92 14 108 -60 42 8 45 -26 14 -28 57 -44 27 -71 3 -32 -70 -35 -93 20 -69 -7 -52 -44 -53 13 -8 -3 -39 -36 -2 -24 -23 -114 22 -90 -80 13 -11 -21 -13 15 -31 -9 -40 40 -60 32 -22 5 -25 33 -32 40 7 116 -22 14 4 -8 32 86 34 27 -26 75 21 54 -8 17 -52 -87 1 -13 -33 72 -20 80 6 0 -13 -48 -25 26 -21 -40 9 12 13 -25 7 -21 -28 -43 47 15 15 -64 5 14 24 -8 17 -36 -54 -60 -40 -12 16 61 40 -16 -3 -8 26 -4 -21 -69 -44 -55 12 -55 65 -34 7 -34 -10 -5 -17 3 -45 72 -1 15 -17 -42 -35 51 -9 51 -39 43 -3 -12 -35 20 -6 -7 32 47 9 66 -13 5 -27 27 3 -9 -19 66 -7 -87 -7 1 -26 39 -18 -30 -9 -50 34 -2 18 18 9 -28 12 1 19 -21 13 -36 -44 -31 18 -24 -12 19 -13 -19 9 -1 -14 26 -2 -25 -10 57 -13 -12 -2 87 -58 64 -15 163 33 -23 16 -68 -11 55 34 -5 -14 72 -8 -8 -27 26 2 8 7 -18 4 16 6 73 -22 59 6 12 -14 76 15 -19 -28 49 -18 13 2 -9 12 17 30 -46 17 31 5 30 -26 38 13 -51 -16 -7 -22 17 -14 9 15 74 -4 0 16 4 -16 -29 -19 61 5 9 -7 -18 -8 12 -6 125 -6 -7 -7 54 -12 97 18 -88 31 194 -10 46 7 -14 7 33 17 17 -12 73 4 -9 -8 17 -6 179 20 22 24 23 -12 73 9 0 -13zM1800 -690l59 28 44 1 -31 4 -4 14 -59 -21 -15 16 -49 1 37 3 9 21 -87 23 -67 0 -17 19 13 19 -66 52 -7 -58 94 -57 -52 19 1 -13 -32 2 -28 19 9 6 -126 0 -73 43 61 16 -10 43 -53 55 -33 2 -42 35 -2 6 22 31 -23 16 -10 -2 5 -12 -6 -9 8 -1 -4 -9 -19 -3 9 -6 -2 -8 -17 -4 -25 12 11 -18 -5 -5 -28 18 -12 1 -1 7 12 4 2 8 17 -6 19 4 -25 12 -10 14 11 5 15 24 -18 0 18 8 -16 9 19 3 -6 4 5 0 -4 12 -20 15 3 5 -8 2 5 7 -31 25 -22 6 -8 -8 0 9 -31 9 -1 10 -6 -6 2 -6 -13 -4 -19 9 -11 20 32 36 6 28 -4 13 -24 8 0 6 -5 -3 4 6 -7 -4 4 6 -14 8 2 -15 -18 -8 -6 -13 -17 -5 1 -7 -10 0 -7 41 5 0 6 21 28 19 10 39 -37 -36 -9 -24 -14 -10 7 -33 -12 -49 -9 -8 -14 17 -7 -2 0 -6 -5 5 4 -16 -6 -17 -5 -1 5 0 -17 -14 -4 -15 -10 -3 -3 -10 -4 18 -2 -7 -4 7 -1 -5 -1 6 -8 -4 -5 5 -2 -8 -11 21 -16 5 -29 32 -20 9 -5 54 -9 7 5 4 -10 1 -9 10 -9 -8 -33 -76 -5 -57 -21 15 -17 -16 15 -8 -17 0 0 -8 -12 0 -12 -17 -45 5 -46 -7 -3 -11 -6 -3 -16 7 -11 -2 -12 -9 -10 -3 -14 -23 -5 2 -6 -5 -2 5 -8 0 1 4 -4 2 4 0 7 17 14 10 -1 7 7 12 2 -12 3 -2 2 3 1 8 -3 8 8 3 20 -2 23 -22 0 14 2 5 6 6 16 4 10 12 -13 19 -3 -2 -3 4 -1 12 -10 2 -4 8 -9 2 -4 8 -10 0 -15 5 -4 3 0 5 -6 4 -22 7 -7 5 -30 8 -7 5 -15 1 -6 -22 -2 -3 0 -15 -10 -13 -9 -18 -11 -6 -4 -6 -3 -9 1 -7 -6 -11 -10 -6 -3 -10 -20 -27 -6 -1 4 -15 -8 18 -10 -8 -7 -13 -1 3 3 7 8 10 5 13 12 21 6 6 -3 1 2 9 12 9 4 9 2 23 11 7 12 30 1 -4 3 5 10 4 12 14 7 4 2 8 -8 5 19 11 64 -16 6 16 -28 49 -94 102 16 101 -62 49 8 45 -26 14 -28 57 -52 29 -64 0 -66 -162 20 -62 -7 -59 -44 -53 13 -8 -3 -39 -43 -10 1 -5 -18 -10 -52 16 -76 -1 -34 -23 -12 -25 -17 -13 3 -8 -17 -5 1 -9 13 -1 -10 1 -11 -14 9 -9 6 -22 -9 -40 40 -60 15 -5 17 -17 5 -25 23 -14 10 -18 40 7 32 -14 40 -1 12 -5 14 2 18 -4 1 2 4 -1 2 5 6 -4 1 2 -6 6 6 11 -10 10 2 5 7 1 2 4 11 3 10 0 19 5 5 10 21 5 11 6 7 -1 4 -4 -1 -10 2 -4 16 -7 14 3 2 4 16 2 3 5 16 0 23 7 20 -8 8 1 2 2 -2 -2 -1 2 3 2 1 -2 4 2 13 -1 8 -7 9 -23 4 -3 -2 -18 4 -5 -8 2 -7 -2 -10 6 -9 2 -16 -8 -6 -1 -2 6 -7 1 -7 -5 -15 0 7 -3 -9 0 2 -2 -4 -5 1 -3 -9 -3 1 -3 3 3 4 -2 -3 -2 2 -2 -3 -4 2 -3 -8 1 1 -5 5 -4 23 0 -2 -1 10 -2 -7 -2 0 -3 22 1 21 -9 16 -1 3 4 8 0 3 4 20 4 10 -2 9 1 11 -4 4 -4 -4 -9 -27 -16 -21 -9 3 -2 7 0 3 -6 6 -1 -7 -5 7 -1 -1 -1 9 -2 -1 -3 -34 7 -8 5 2 -3 -3 2 1 5 5 4 11 -1 -2 3 -9 0 -16 7 -5 -2 2 -5 -11 -3 12 -5 -1 -2 -18 -2 2 -1 -4 -2 10 0 -6 0 -2 -6 1 5 -11 1 -6 7 -6 2 0 9 -6 0 -1 -2 -3 15 -5 1 -2 7 -4 2 7 9 9 4 -1 2 -15 0 -13 9 6 -5 -23 -3 -7 2 5 6 -6 -2 2 3 -5 -3 2 4 -7 -7 -3 1 0 5 7 8 -4 -1 2 3 -5 1 14 6 1 5 -6 -2 -5 1 5 4 -3 2 -5 -2 5 11 -5 -4 -2 4 -4 -6 -2 3 -2 -2 0 -5 -6 -5 7 -4 11 3 3 -2 -8 -2 -13 0 -3 -5 3 -1 -8 -3 -10 -11 3 -14 -10 -6 -16 -6 7 1 -8 -5 -9 -1 -8 -7 3 -1 -10 -10 -2 0 -4 5 -4 -7 3 -1 -2 -2 -13 4 2 4 -3 3 2 5 12 6 4 9 5 5 7 3 10 0 -3 4 21 8 5 5 -2 4 -4 -5 -10 -2 -4 8 6 3 1 4 -6 2 -5 9 -5 -1 6 -9 -5 -11 -8 -2 -1 -5 -5 1 2 -1 -5 -1 -3 -4 -7 -1 -14 -10 -5 -1 -6 -6 -5 -10 -12 -4 -23 12 -7 1 -7 -3 -18 2 -1 13 -25 11 -10 13 5 7 -23 20 -35 8 -13 -13 -21 3 2 -21 -7 3 8 -35 -5 -9 15 -6 57 5 9 -22 6 5 -16 -19 4 -3 -26 -6 -4 -7 33 -2 -5 -10 23 3 14 -15 24 -5 -7 -1 8 0 -4 -3 12 -12 10 -4 11 1 -1 -2 2 -2 7 0 5 3 1 -5 12 3 -12 -7 4 -2 -3 -3 -1 -6 -5 -2 1 -10 5 1 5 -2 1 -3 -8 3 -2 -1 1 -2 22 -7 -3 11 6 2 -5 1 -8 8 -1 5 5 3 -1 2 11 1 -1 4 5 1 12 -6 4 1 16 8 -8 -5 6 2 37 -9 7 1 -4 0 4 3 6 0 6 -5 7 -2 4 -5 -5 6 6 1 -2 -17 7 -10 9 -1 10 7 8 -3 1 -11 -7 0 -3 -8 20 -4 24 2 2 -4 21 -2 -16 -4 -1 -3 -20 3 1 -2 -8 3 -28 5 2 -2 -3 -2 -4 2 1 -4 -12 -2 2 -10 -3 -4 2 -12 38 -17 -7 -10 -22 0 -10 6 1 9 -36 15 -5 9 1 3 -4 1 1 9 8 1 10 8 -10 4 6 1 -3 2 -21 5 7 1 -2 1 -2 13 -5 9 -12 0 -6 4 0 4 -9 1 -4 -1 1 -3 -5 -6 3 0 -1 -1 2 -2 -17 -18 -1 -6 3 -1 -6 -1 -2 -6 -4 8 -6 -1 1 1 -15 9 -15 0 -11 -5 0 -4 8 0 -5 -1 5 -4 -12 3 0 -4 10 -2 -5 -1 13 -6 -8 2 -11 7 1 -5 5 0 -6 -3 5 -3 -5 1 -1 -4 18 -1 2 1 6 -2 -2 -2 -1 2 -20 1 -3 -2 3 -2 -2 -4 16 0 -15 -1 29 -7 -11 -3 16 2 -4 -4 4 -4 28 -2 -18 1 33 -16 -8 0 7 -8 12 -2 -8 -3 25 -9 -9 -3 28 -6 -11 -1 18 -10 20 -4 -2 6 26 -11 7 4 14 -10 10 2 -8 7 31 -9 1 8 6 -7 22 6 -22 2 9 4 23 -3 15 6 -4 3 28 -1 51 15 2 9 -25 7 -68 -11 28 12 3 16 24 6 7 -3 -15 -7 3 -4 29 6 6 -2 -6 -8 24 -9 19 5 1 -23 -9 -4 26 2 8 7 -18 4 16 6 73 -22 7 0 -12 7 58 -7 6 6 12 -6 -7 -6 7 -2 76 15 6 -7 -22 -6 4 -11 -7 -4 17 -6 11 -13 21 1 13 2 -9 12 8 5 -1 20 10 5 -21 18 -25 -1 31 5 27 -15 -4 -6 7 -5 14 -1 7 12 17 2 -13 -2 1 -11 -39 -3 5 -14 -12 -8 19 -7 -2 -7 8 2 -3 12 4 1 33 4 -30 -10 22 0 -8 -2 11 -3 46 7 -9 11 8 -3 1 8 6 -4 -5 -6 3 -6 -27 -8 -2 -11 63 -3 -11 5 9 3 -8 -3 17 -4 -18 -8 17 -4 -5 -2 72 -8 -13 0 4 -1 62 3 3 -3 -10 -4 28 1 -7 -5 31 -8 21 3 -19 3 32 2 -10 4 47 -2 28 8 -14 1 12 3 -8 5 -78 22 58 -9 -12 -1 6 -2 27 1 7 13 -5 -2 9 -8 84 7 20 -9 35 4 14 12 -16 -1 34 16 15 -12 73 4 -9 -8 16 -6 83 6 104 15 15 23 23 -12 73 9 0 -13zM507 -469l-14 4 -6 4 0 2 -12 2 -8 12 6 4 2 5 1 -3 -1 9 2 3 18 19 9 5 -8 1 -2 9 -4 2 1 14 27 11 22 -2 -1 -21 -6 -4 -1 -3 4 1 -1 -4 -5 -1 0 2 -2 -3 1 -9 10 4 5 -1 3 -4 -9 -10 -8 1 -1 8 -4 -7 1 -9 -13 -4 -5 -10 -5 -2 1 -2 11 1 -5 -4 4 -5 18 1 -4 -3 4 -11 -3 -3 -8 2 -9 -3zM-155 -662l9 -2 -5 3 15 10 -47 16 -57 -14 16 -3 -21 -3zM538 -126l7 0 -8 3 -4 -2zM229 -588l-4 1 -4 -2 5 -2zM278 -359l-1 -3 2 -1 3 -1zM264 -393l1 3 -3 0 0 -2 -4 0zM137 -544l-3 2 -2 -4 2 -1zM114 -549l3 1 -1 1 -6 -1zM-866 -710l18 0 -11 -10 16 -8 -12 -3 39 -6 7 18 93 4 -10 7 59 15 -26 4 80 23 -23 17 -18 -9 10 -5 -38 4 35 30 -42 -8 26 18 -70 -27 -45 2 56 -29 -68 -33 -89 3 -16 -8 24 1 -29 -9 50 -19 -17 10 17 14zM-695 -830l83 7 -209 50 41 4 -13 5 -103 -1 70 -15 -27 2 11 -4 -34 0 58 -8 -47 -13 60 7 -25 -7 61 -11 -82 9 -15 -1 33 -5 -84 -5zM-943 -718l69 46 25 -16 -6 -10 42 11 -13 3 11 13 -36 2 12 7 -75 3 44 7 -11 10 -56 1 30 8 -41 28 20 36 104 18 6 29 25 14 9 -15 -13 -24 32 -17 -20 -23 12 -13 -8 -23 44 -2 42 15 -12 10 23 13 -6 8 45 -24 39 52 32 5 -29 13 29 -9 17 20 -44 19 -64 1 -78 47 88 -38 12 8 -24 5 57 27 -45 18 -6 -10 27 -9 -54 8 -22 23 11 6 -56 19 -4 26 0 -23 -4 14 -7 -8 15 31 -12 -4 3 14 -50 36 9 60 -35 -49 -40 -6 -23 4 11 13 -46 -10 -28 13 -13 61 20 38 44 3 11 -25 34 -6 -19 57 55 7 -5 39 18 24 30 -6 23 16 14 -27 38 -18 0 34 16 -32 19 17 62 -2 -8 6 40 37 75 23 13 29 -28 28 18 -7 13 18 23 -21 26 11 0 15 47 -3 50 35 -2 25 -37 39 -21 92 -77 34 -1 32 -54 61 -36 -2 -4 -20 15 45 -56 18 -1 21 -27 -1 8 22 -33 31 18 18 -32 21 6 24 -29 15 -11 -5 12 -6 -19 4 16 -6 -25 0 15 -3 -26 -16 13 2 -8 -29 12 1 -23 -14 30 -21 -10 -73 22 -46 14 -129 -58 -52 -53 -87 15 -33 -12 -15 38 -50 -10 -46 -13 -5 -14 18 -48 -27 -19 -35 -159 -49 -115 -136 49 90 -50 -48 10 -7 -35 -49 -31 -13 -19 -29 10 -6 -22 -8 -8 -39 13 -34 -15 -22 21 13 -3 -23 -48 -18 7 -16 -11 10 -4 -21 -18 2 7 -18 -25 -1 -18 -29 -139 -27 -41 19 23 -22 -89 54 -48 13 58 -27 7 -16 -53 5 2 -21 -20 9 -15 -7 18 -4 -26 -8 53 -31 -72 -9 79 -7 -66 -20 103 -30 212 27 73 -19 179 26 28 16 -7 -14 23 -8 -26 0 111 9 -6 -8 18 3 2 16 24 -28 -31 -17zM-1000 -739l36 13 -28 12 -35 -14zM-849 -653l46 15 -33 -3 -36 5zM-919 -811l69 18 -56 11 -62 -19zM-943 -769l149 20 -37 3 -85 -1 -15 -17 -38 -4zM-1083 -761l28 4 -100 6 -21 -2 26 -12zM-932 -742l28 3 -36 19 -16 -17zM-1145 -726l45 -4 22 14 -4 -16 17 0 56 33 -21 5 12 3 -113 6 -41 -16 56 -2 -74 -15zM-1197 -741l43 6 -86 18 -18 -3 20 -18 -9 -5zM-555 -515l-13 19 32 3 7 23 -64 -7zM-300 -836l42 3 -62 3 105 4 -84 5 88 2 -20 11 35 -8 82 1 -51 12 -34 2 9 9 -27 14 24 2 -5 3 15 2 -43 4 27 6 4 9 -27 1 22 1 7 7 -80 9 53 5 -47 2 52 22 -56 -11 14 3 -34 9 69 3 -180 45 -14 13 11 6 -24 10 -4 28 -51 -13 -31 -26 14 -9 -20 4 10 -15 -21 2 20 -13 -24 7 12 -7 -14 -5 32 -1 -31 0 34 -17 -42 -15 38 3 -24 -9 13 -4 -38 1 9 -13 -38 -28 -98 -4 -29 -10 49 -4 -64 -9 69 -8 16 -9 -30 -2 68 -16zM-1800 844l235 8 -177 -24 208 -2 -36 -13 89 -4 -25 -5 25 -5 -101 -27 125 3 -40 -11 143 -17 208 -8 5 11 131 4 24 -2 -42 -16 39 0 -45 -8 346 3 20 -10 -19 -27 17 -2 -5 -21 103 -39 -49 21 11 10 -45 11 45 38 -13 8 23 10 -20 1 10 14 -163 22 44 9 -11 5 -76 -3 37 9 -59 -7 76 14 -35 6 46 9 143 14 -19 2 32 10 359 -35 -127 -14 180 -32 80 -45 368 1 70 -23 54 15 148 -43 35 7 -10 7 134 5 -5 21 -18 4 19 1 -19 29 60 -35 112 -27 286 -13 25 10 -16 6 297 -5 185 41 82 4 -20 10 11 7 -86 22 31 29 31 5 -54 -2 -31 19 51 18 -24 3 183 18z';
+/* خريطة: box=[غرب، جنوب، شرق، شمال] والعرض w. ترجع {h الارتفاع، g الرسم، p(طول،عرض)} */
+let mapN=0; function geo(box,w,o={}){ const k=w/(box[2]-box[0]), H=Math.round((box[3]-box[1])*k), id='mc'+(++mapN); return {h:H,k,p:(a,b)=>[(a-box[0])*k,(box[3]-b)*k],g:'<clipPath id="'+id+'"><rect width="'+w+'" height="'+H+'" rx="12"/></clipPath><g clip-path="url(#'+id+')"><rect width="'+w+'" height="'+H+'" fill="'+(o.sea||'#cfe6f5')+'"/><path transform="translate('+(-box[0]*k).toFixed(2)+' '+(box[3]*k).toFixed(2)+') scale('+(k/10).toFixed(4)+')" d="'+LAND+'" fill="'+(o.land||'#e9dfc3')+'" stroke="#b7a87c" stroke-width="'+(8/k).toFixed(1)+'"/></g>'}; }
+/* لون درجة الحرارة */
+const TC=[[-40,'#3b2a8c'],[-25,'#3458c4'],[-10,'#4f94e0'],[0,'#8cc9ee'],[10,'#a9dcb4'],[20,'#f4dc74'],[30,'#f29a3e'],[42,'#d8402f']];
+function tcol(t){ if(t<=-40) return TC[0][1]; for(let i=1;i<TC.length;i++) if(t<=TC[i][0]) return LX.mix(TC[i-1][1],TC[i][1],(t-TC[i-1][0])/(TC[i][0]-TC[i-1][0])); return TC[7][1]; }
+/* كثافة بخار الماء المشبع g/m³، والضغط مع الارتفاع hPa، ودرجة غليان الماء */
+const satv=t=>{ const e=6.112*Math.exp(17.62*t/(243.12+t)); return 216.7*e/(t+273.15); };
+const pAlt=h=>h<11000?1013.25*Math.pow(1-2.25577e-5*h,5.25588):226.3;
+const boilT=p=>1/(1/373.15-8.314*Math.log(p/1013.25)/40700)-273.15;
+/* أنواع الكتل: الاسم، اللون، الوصف، الرمز */
+const AM={cP:['قطبية قارّية','#3b4fa8','باردة وجافّة'],mP:['قطبية بحرية','#2f9d57','باردة ورطبة'],cT:['مدارية قارّية','#e0602a','دافئة وجافّة'],mT:['مدارية بحرية','#e0559b','دافئة ورطبة']};
+const cloud=(x,y,s=1,c='#ffffff',op=1)=>'<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+s.toFixed(2)+')" opacity="'+op.toFixed(2)+'"><path d="M-44 14 C-60 14 -60 -8 -42 -8 C-42 -28 -14 -34 -6 -18 C4 -34 34 -28 32 -8 C52 -10 54 14 38 14Z" fill="'+c+'" stroke="#8d9ab0" stroke-width="1.500"/></g>';
+const sun=(x,y,r=20,op=1)=>'<g opacity="'+op.toFixed(2)+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#ffd23f"/><g stroke="#f2b21c" stroke-width="3.500" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>'<path d="M'+(x+(r+6)*Math.cos(a*RAD)).toFixed(1)+' '+(y+(r+6)*Math.sin(a*RAD)).toFixed(1)+' L'+(x+(r+14)*Math.cos(a*RAD)).toFixed(1)+' '+(y+(r+14)*Math.sin(a*RAD)).toFixed(1)+'"/>').join('')+'</g></g>';
+/* مطر أو ثلج متحرّك داخل مستطيل */
+const fall=(x,y,w,h,n,ph,snow,op=1)=>{ let s=''; for(let i=0;i<n;i++){ const a=x+hs(i,1)*w, v=snow?.35+hs(i,3)*.2:1+hs(i,3)*.4, b=y+((hs(i,2)*h+ph*v)%h); s+=snow?'<circle cx="'+(a+4*Math.sin(ph/14+i)).toFixed(1)+'" cy="'+b.toFixed(1)+'" r="2.600" fill="#fff" stroke="#9fb3cc" stroke-width=".8"/>':'<path d="M'+a.toFixed(1)+' '+b.toFixed(1)+' l-3 11" stroke="#3f7fc4" stroke-width="2"/>'; } return '<g opacity="'+op+'">'+s+'</g>'; };
+/* نصّ لاتيني/أرقام صرف */
+const TL=(x,y,t,o={})=>'<text x="'+x+'" y="'+y+'" direction="ltr" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.s||16)+'" font-weight="'+(o.w||400)+'" fill="'+(o.c||'#14213d')+'"'+(o.x||'')+'>'+t+'</text>';
+const halo=' paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"';
+/* منحنى أملس يمرّ بالنقاط */
+function smooth(P){ let d='M'+P[0].map(v=>v.toFixed(1)).join(' '); for(let i=0;i<P.length-1;i++){ const a=P[i-1]||P[i], b=P[i], c=P[i+1], e=P[i+2]||c; d+=' C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,c[0],c[1]].map(v=>v.toFixed(1)).join(' '); } return d; }
+const deg=t=>fx(t,0)+' °C';
+</script>
+<script>
+const D8=['الشمال','الشمال الشرقي','الشرق','الجنوب الشرقي','الجنوب','الجنوب الغربي','الغرب','الشمال الغربي'];
+let site=false, vDays=[], rec=[null,null,null], mtA=null, mtDone=false, tS=0;
+/* ريشة من الأعلى: a اتجاه الرأس (0 = شمال، مع عقارب الساعة) */
+const vane=(x,y,a,s=1)=>'<g transform="translate('+x+' '+y+') rotate('+a.toFixed(1)+') scale('+s+')"><path d="M0 62 V-52" stroke="#14213d" stroke-width="7"/><path d="M0 -86 L17 -48 H-17Z" fill="#d6453d"/><path d="M-5 66 L-26 88 V46 L-5 24Z M5 66 L26 88 V46 L5 24Z" fill="#2477c2"/><circle r="9" fill="#e8a317" stroke="#14213d" stroke-width="2.500"/></g>';
+/* ---------- 1: المكان ---------- */
+const PL=[[192,232,'الرياح تدور بين الجدران، فتدور الريشة في كلّ اتجاه.',0],[340,236,'الأشجار تحجب الرياح، فتهتزّ الريشة ببطء ولا تستقرّ.',0],[96,112,'القراءة جيّدة، لكنّ حافّة السطح بلا حاجز <b>خطر سقوط</b>! المكان يجب أن يكون آمنًا.',0],[478,112,'واسع ومرتفع ومكشوف وآمن: الريشة مستقرّة والقراءة واضحة.',1]]; let pi_=0; LX.addTask();
+function plD(){ const P=PL[pi_], a=pi_===0?tS*190%360+40*Math.sin(tS*5):pi_===1?300+75*Math.sin(tS*1.3)+30*Math.sin(tS*3.1):285+5*Math.sin(tS*3); let g='<rect width="560" height="340" rx="12" fill="#d9ecf8"/>'; for(let i=0;i<9;i++){ const x=(tS*95+i*71)%640-50, y=24+i%4*19; g+='<path d="M'+x.toFixed(0)+' '+y+' q12 -8 24 0 t24 0" stroke="#8fb3cc" stroke-width="2.500" fill="none"/>'; }
+  g+='<rect y="262" width="560" height="78" fill="#a9c47f"/>'; [[40,128,110,136],[232,150,70,114]].forEach(b=>{ g+='<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" fill="#e6d6b4" stroke="#a08c5e" stroke-width="2"/>'; for(let r=0;r<3;r++) for(let c=0;c<Math.floor(b[2]/34);c++) g+='<rect x="'+(b[0]+12+c*34)+'" y="'+(b[1]+16+r*34)+'" width="18" height="18" fill="#7fb0d0"/>'; });
+  [[325,1.1],[362,1.3],[398,1]].forEach(t=>g+='<rect x="'+(t[0]-4)+'" y="216" width="8" height="48" fill="#7a5a36"/><ellipse cx="'+t[0]+'" cy="'+(204-t[1]*12)+'" rx="'+26*t[1]+'" ry="'+34*t[1]+'" fill="#5c9448"/>');
+  g+='<path d="M446 264 L456 146 H500 L510 264" fill="none" stroke="#5b6785" stroke-width="5"/><path d="M452 200 L506 236 M504 200 L450 236" stroke="#5b6785" stroke-width="3"/><rect x="440" y="140" width="76" height="9" fill="#5b6785"/><path d="M442 140 V118 H514 V140" fill="none" stroke="#e8a317" stroke-width="3.500"/>'; PL.forEach((p,i)=>{ if(i!==pi_) g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#fff" stroke="#14213d" stroke-width="2"/>'; }); g+='<circle cx="'+P[0]+'" cy="'+P[1]+'" r="43" fill="#fff" opacity=".88" stroke="'+(P[3]?'#1f9d55':'#14213d')+'" stroke-width="2.500"/>'+vane(P[0],P[1],a,.42); $('#pl').innerHTML=g; }
+chips('#plC',v=>{ pi_=+v; $('#plN').innerHTML=PL[pi_][2]; plD(); }); $('#plN').innerHTML=PL[0][2]; $('#plG').onclick=()=>{ const ok=PL[pi_][3]; $('#plN').innerHTML=(ok?'✔ <b>اختيار موفّق.</b> ':'✖ <b>ليس مناسبًا.</b> ')+PL[pi_][2]; if(ok&&!site){ site=true; LX.scored(); report(); } }; plD();
+/* ---------- 2 و3: الريشة ---------- */
+const VQ=[6,5,7,0,3,1]; let vi=0, va=70, vv=0, vm=0, vOk=false; LX.addTask();
+$('#vnC').innerHTML=D8.map((d,i)=>'<button type="button" class="chip" data-v="'+i+'">'+d+'</button>').join('');
+function vnD(){ let g=frame(440,420); if(vm===2){ const w=VQ[vi]*45; g+='<g transform="rotate('+(w+180)+' 220 210)">'; for(let i=0;i<14;i++){ const y=420-((tS*120+i*61)%440), x=60+i*25; g+='<path d="M'+x+' '+y.toFixed(0)+' v-26" stroke="#9cc3dd" stroke-width="3" stroke-linecap="round"/>'; } g+='</g>'; } g+='<circle cx="220" cy="210" r="150" fill="none" stroke="#5b6785" stroke-width="2.500"/>'; for(let i=0;i<8;i++){ const a=i*45*RAD, s=Math.sin(a), c=-Math.cos(a); g+='<path d="M'+(220+138*s).toFixed(1)+' '+(210+138*c).toFixed(1)+' L'+(220+150*s).toFixed(1)+' '+(210+150*c).toFixed(1)+'" stroke="#14213d" stroke-width="3"/>'+T((220+(i%4===2?182:i%2?183:0)*s).toFixed(1),(216+(i%2?170:172)*c).toFixed(1),D8[i].replace('الشمال ','ش. ').replace('الجنوب ','ج. '),{s:i%2?13:16,w:i%2?400:800}); } g+=vane(220,210,va,1.15); $('#vn').innerHTML=g; }
+const vnT=t=>$('#vnT').innerHTML=t; vnT('ابدأ بتوجيه السهم إلى الشمال مستعينًا بالبوصلة.');
+$('#vnN').onclick=()=>{ vm=1; vv=0; vnT('السهم يتّجه إلى الشمال. الآن أدعها تتحرّك بحرّية.'); }; $('#vnG').onclick=()=>{ if(vm!==1&&vm!==2) va=0; vm=2; vnT('الرياح تدفع الذيل العريض، فيدور الرأس. انتظر حتى تستقرّ الريشة، ثم اختر الجهة.'); };
+$('#vnX').onclick=()=>{ vi=(vi+1)%VQ.length; vm=0; $$('#vnC .chip').forEach(x=>x.classList.remove('on')); $('#vnF').className='fb'; vnT('يوم جديد. وجّه السهم إلى الشمال، ثم أطلق الريشة.'); };
+$('#vnC').onclick=e=>{ const b=e.target.closest('.chip'); if(!b) return; if(vm!==2){ LX.toast('أطلق الريشة في مهبّ الرياح أوّلًا'); return; } $$('#vnC .chip').forEach(x=>x.classList.toggle('on',x===b)); const ok=+b.dataset.v===VQ[vi], op=(VQ[vi]+4)%8===+b.dataset.v; say('#vnF',ok,ok?'<b>صحيح.</b> تشير الريشة إلى '+D8[VQ[vi]]+'، فالرياح قادمة من '+D8[VQ[vi]]+' ومتّجهة إلى '+D8[(VQ[vi]+4)%8]+'.':op?'<b>خطأ شائع!</b> هذه الجهة التي تذهب <b>إليها</b> الرياح. رأس السهم يشير إلى الجهة التي تأتي <b>منها</b>.':'<b>ليست هذه.</b> انظر إلى رأس السهم الأحمر.'); if(ok&&!vDays.includes(VQ[vi])){ vDays.push(VQ[vi]); if(vDays.length===3&&!vOk){ vOk=true; LX.scored(); LX.toast('🧭 قرأت الريشة في ثلاثة أيام'); } report(); } }; vnD();
+/* ---------- 4 و5: الأنيمومتر ---------- */
+const RPM=[52,14,32], SN=['الموقع (1): مرتفع ومكشوف','الموقع (2): الحديقة بين الأشجار','الموقع (3): الساحة الأمامية']; let ai=0, aA=0, aM=0, aT=0, aC=0, aR=0, aF=0, anOk=false; LX.addTask();
+function anem(x,y,a,s=1){ let back='', front=''; [0,1,2,3].forEach(i=>{ const q=a+i*Math.PI/2, cx=Math.cos(q)*118, cy=Math.sin(q)*34, k=1+Math.sin(q)*.16, c=i?'#9fb0c6':'#e0352b', f=Math.cos(q); const h='<path d="M0 0 L'+cx.toFixed(1)+' '+cy.toFixed(1)+'" stroke="#5b6785" stroke-width="5"/><g transform="translate('+cx.toFixed(1)+' '+cy.toFixed(1)+') scale('+k.toFixed(2)+')"><ellipse rx="'+(9+15*Math.abs(Math.sin(q))).toFixed(1)+'" ry="24" fill="'+c+'" stroke="#14213d" stroke-width="2"/><ellipse cx="'+(f*-4).toFixed(1)+'" rx="'+(14*Math.abs(Math.sin(q))).toFixed(1)+'" ry="17" fill="#14213d" opacity=".3"/></g>'; if(Math.sin(q)<0) back+=h; else front+=h; }); return '<g transform="translate('+x+' '+y+') scale('+s+')">'+back+'<rect x="-7" y="-14" width="14" height="28" rx="5" fill="#14213d"/>'+front+'</g>'; }
+function anD(){ let g='<rect width="560" height="380" rx="12" fill="'+['#cfe6f5','#d7ead0','#e4edf5'][ai]+'"/>'; const v=RPM[ai]*.094; for(let i=0;i<8;i++){ const x=(tS*v*34+i*83)%660-60, y=40+i*37; g+='<path d="M'+x.toFixed(0)+' '+y+' q14 -9 28 0 t28 0" stroke="#8fb3cc" stroke-width="2.500" fill="none"/>'; }
+  if(ai===1) [[60,1.5],[150,1.2],[440,1.3],[515,1.6]].forEach(t=>g+='<rect x="'+(t[0]-6)+'" y="250" width="12" height="90" fill="#7a5a36"/><ellipse cx="'+t[0]+'" cy="'+(232-t[1]*16)+'" rx="'+34*t[1]+'" ry="'+44*t[1]+'" fill="#5c9448"/>'); if(ai===2) g+='<rect x="390" y="130" width="170" height="210" fill="#e6d6b4" stroke="#a08c5e" stroke-width="2"/>'+[0,1,2,3,4,5].map(i=>'<rect x="'+(412+i%3*48)+'" y="'+(156+Math.floor(i/3)*60)+'" width="26" height="30" fill="#7fb0d0"/>').join('');
+  g+='<rect y="336" width="560" height="44" fill="'+['#8a95a8','#8fb36b','#b9bfc9'][ai]+'"/>'; if(ai===0) g+='<path d="M0 336 V304 H560 V336" fill="none" stroke="#e8a317" stroke-width="5"/>'; g+='<rect x="273" y="180" width="14" height="158" fill="#5b6785"/>'+anem(280,180,aA)+'<path d="M280 252 l-11 20 h22Z" fill="#14213d"/>'+T(280,362,SN[ai],{s:17,w:800}); if(aM) g+='<rect x="14" y="12" width="126" height="58" rx="10" fill="#14213d"/>'+TL(77,50,(aM===1?fx(Math.max(0,15-aT),0):fx(Math.min(60,aT),0))+' s',{s:27,w:800,c:'#ffd84a'})+'<rect x="420" y="12" width="126" height="58" rx="10" fill="#14213d"/>'+TL(483,50,aM===1?aC:aR,{s:30,w:800,c:'#7fe0b0'}); $('#an').innerHTML=g; }
+function anL(){ $('#anR').innerHTML='<tr><td>عدد مرّات دوران أنصاف الكرات الفلزّية خلال دقيقة واحدة</td>'+rec.map(r=>'<td><b>'+(r===null?'—':B(r))+'</b></td>').join('')+'</tr><tr><td>⭐ سرعة الرياح التقريبية <bdi>(m/s)</bdi></td>'+rec.map(r=>'<td>'+(r===null?'—':B(fx(r*.094)))+'</td>').join('')+'</tr>'; if(rec.every(r=>r!==null)&&!anOk){ anOk=true; LX.scored(); LX.toast('🌀 اكتمل جدول القياس'); } report(); }
+function anE(n,how){ const t=RPM[ai], ok=Math.abs(n-t)<=8; if(ok) rec[ai]=n; $('#anN').innerHTML=(ok?'✔ <b>سُجّل:</b> '+how+B(n)+' دورة في الدقيقة.':'العدّ '+how+B(n)+' بعيد عن دوران الجهاز. راقب الكرة الحمراء وأعد المحاولة.'); anL(); }
+$('#anG').onclick=()=>{ aM=1; aT=0; aC=0; $('#anN').innerHTML='اضغط الزرّ الأحمر في كلّ مرّة تمرّ فيها الكرة الحمراء من الأمام فوق العلامة ▲.'; }; $('#anT').onclick=()=>{ if(aM!==1){ LX.toast('اضغط «أبدأ العدّ» أوّلًا'); return; } aC++; }; $('#anA').onclick=()=>{ aM=2; aT=0; aR=0; aF=aA; $('#anN').innerHTML='العدّاد الآلي يعرض دقيقة كاملة مسرّعة <bdi>8</bdi> مرّات.'; }; chips('#anC',v=>{ ai=+v; aM=0; $('#anN').innerHTML='اختر طريقة العدّ، ثم سجّل قراءة هذا الموقع.'; anD(); });
+$('#anN').innerHTML='راقب الكرة الحمراء أوّلًا، ثم ابدأ العدّ.'; anL(); anD();
+loop($('#pl'),d=>{ tS+=d; plD(); }); loop($('#vn'),d=>{ tS+=d; if(vm===1){ const e=wrapA(-va); va+=e*Math.min(1,d*6); } else if(vm===2){ const t=VQ[vi]*45+3*Math.sin(tS*2.6), e=wrapA(t-va); vv+=(Math.sin(clamp(e,-90,90)*RAD)*900+(Math.abs(e)>170?60:0)-vv*2.6)*d; va+=vv*d; } vnD(); });
+loop($('#an'),d=>{ tS+=d; const k=aM===2?8:1, w=RPM[ai]/60*2*Math.PI*(1+.05*Math.sin(tS*1.7)); aA+=w*d*k; if(aM){ aT+=d*k; if(aM===2){ aR=Math.min(RPM[ai],Math.floor((aA-aF)/2/Math.PI)); if(aT>=60){ aM=0; anE(RPM[ai],''); } } else if(aT>=15){ aM=0; anE(aC*4,B(aC+' × 4')+' = '); } } anD(); });
+/* ---------- التحليل ---------- */
+LX.open('#aq',[{q:'<b>6. أستنتج</b> اتجاه الرياح في الموقع الأوّل.',lvl:1,a:'ستختلف الإجابات بحسب الاتجاه الذي قاسه الطالب/ الطالبة، فقد يكون على سبيل المثال باتجاه الغرب، وقد يكون جنوب غرب أو غيره (دليل المعلم).'},{q:'<b>7. أفسّر</b> لماذا اخترتُ مكانًا واسعًا ومرتفعًا لتحديد اتجاه الرياح.',lvl:2,a:'للحصول على رؤية أوضح ونتائج أدقّ بعيدًا عن البنايات المرتفعة والأشجار التي تحجب الرياح المتحرّكة (دليل المعلم).'},{q:'<b>8. أصف</b> العلاقة بين عدد مرّات دوران أنصاف الكرات الفلزّية وبين سرعة الرياح.',lvl:1,a:'علاقة طردية، كلّما ازداد عدد مرّات دوران أنصاف الكرات الفلزّية، ازدادت سرعة الرياح (دليل المعلم).'}]);
+$('#rk').innerHTML='<p><b>9. أقارن</b> بين سرعة الرياح في المواقع الثلاثة:</p><table class="data"><tbody id="rkT"><tr><td>الأسرع</td><td>'+sl(['الموقع 1','الموقع 2','الموقع 3'],'الأسرع')+'</td></tr><tr><td>الوسطى</td><td>'+sl(['الموقع 1','الموقع 2','الموقع 3'],'الوسطى')+'</td></tr><tr><td>الأبطأ</td><td>'+sl(['الموقع 1','الموقع 2','الموقع 3'],'الأبطأ')+'</td></tr></tbody></table><div class="btnrow"><button class="btn sm" id="rkC" type="button">تحقّق</button></div><div class="fb" id="rkF"></div>'; $('#rkC').onclick=grade('#rkT',['الموقع 1','الموقع 3','الموقع 2'],'#rkF','سرعة الرياح في الموقع (1) أكبر منها في الموقع (3)، وفي الموقع (3) أكبر منها في الموقع (2) (دليل المعلم).','ارجع إلى جدول القياس.');
+LX.quiz('#qz',[mc('يشير رأس ريشة الرياح إلى الشمال الغربي. إلى أين يتحرّك كيس ورقي تحمله الرياح؟',['نحو الجنوب الشرقي','نحو الشمال الغربي','نحو الشمال الشرقي','نحو الأعلى فقط'],0,'رأس السهم يشير إلى مصدر الرياح، والكيس يسير معها في الاتجاه المعاكس.',2),
+ mc('عدّ أحمد <bdi>9</bdi> دورات في <bdi>15</bdi> ثانية، وعدّت سارة <bdi>70</bdi> دورة في دقيقتين، في موقعين مختلفين. أيّ الموقعين رياحه أسرع؟',['موقع أحمد: <bdi>36</bdi> دورة في الدقيقة مقابل <bdi>35</bdi>، والفرق صغير لا يكفي للحسم','موقع سارة، لأنّ <bdi>70</bdi> أكبر من <bdi>9</bdi>','موقع سارة بفرق كبير','لا يمكن المقارنة أبدًا'],0,'نوحّد الزمن أوّلًا. والعدّ مدّة <bdi>15</bdi> ثانية قد يخطئ بدورة، أي <bdi>4</bdi> دورات في الدقيقة، فالفرق بين <bdi>36</bdi> و<bdi>35</bdi> أصغر من خطأ القياس.',3),
+ mc('لماذا تدور أنصاف الكرات دائمًا في الاتجاه نفسه مهما تغيّر اتجاه الرياح؟',['لأنّ الهواء يدفع الجانب المقعّر أكثر ممّا يدفع الجانب المحدّب','لأنّ فيها محرّكًا صغيرًا','لأنّ الأرض تدور','لأنّ الكرات فلزّية'],0,'⭐ هكذا يقيس الأنيمومتر السرعة دون أن نوجّهه نحو الرياح.',3)]);
+/* ---------- الجبل ---------- */
+LX.addTask(); let mA=0; const mtR=h=>Math.round(20*Math.pow((h+20)/20,.45));
+function mtD(){ const h=+$('#mtS').value, x=70+h/600*210, y=282-h*.37; let g='<rect width="560" height="320" rx="12" fill="#d3e8f6"/>'; for(let i=0;i<9;i++){ const q=30+i*30, v=.5+(9-i)*.35, a=(tS*v*60+i*90)%640-60; g+='<path d="M'+a.toFixed(0)+' '+q+' h'+(14+v*12).toFixed(0)+'" stroke="#8fb3cc" stroke-width="3" stroke-linecap="round"/>'; } g+='<path d="M0 320 V292 H60 L170 196 L282 62 L370 170 L450 206 L560 280 V320Z" fill="#8c7a5c"/><path d="M0 320 V298 H560 V320Z" fill="#a9c47f"/>'; const yy=h<1?290:(()=>{ const P=[[60,292],[170,196],[282,62]]; const i=x<170?0:1; return P[i][1]+(x-P[i][0])/(P[i+1][0]-P[i][0])*(P[i+1][1]-P[i][1]); })(); g+='<path d="M'+x+' '+yy.toFixed(1)+' v-26" stroke="#14213d" stroke-width="4"/>'+anem(x,(yy-28).toFixed(1),mA,.3)+'<rect x="396" y="18" width="146" height="70" rx="10" fill="#14213d"/>'+TL(469,54,mtR(h),{s:32,w:800,c:'#7fe0b0'})+T(469,77,'دورة في الدقيقة',{s:14,c:'#fff'}); $('#mt').innerHTML=g; $('#mtV').textContent=h+' m'; }
+$('#mtS').oninput=()=>{ mtD(); const h=+$('#mtS').value; $('#mtN').innerHTML=mtA===null?'سجّل توقّعك أوّلًا من الأزرار أعلاه.':h<600?'ارفع الجهاز حتى القمّة.':(mtA===1?'✔ <b>توقّعك صحيح.</b> ':'<b>النتيجة تخالف توقّعك.</b> ')+'سيزداد عدد مرّات دوران أنصاف الكرات الفلزّية في الدقيقة الواحدة (دليل المعلم)، لأنّ القمّة مكشوفة وبعيدة عن احتكاك الهواء بالأرض والمباني والأشجار.'; if(h===600&&mtA!==null&&!mtDone){ mtDone=true; LX.scored(); report(); } }; chips('#mtP',v=>{ mtA=+v; $('#mtS').oninput(); }); loop($('#mt'),d=>{ tS+=d; mA+=mtR(+$('#mtS').value)/60*6.283*d; mtD(); }); $('#mtN').textContent='سجّل توقّعك أوّلًا.'; mtD();
+LX.quiz('#mq',[mc('⭐ قاس فريق سرعة الرياح على قمّة جبل صباحًا، وفي الوادي مساءً، واستنتج أنّ الارتفاع يزيد السرعة. ما الخلل في التصميم؟',['تغيّر عاملان معًا: المكان والزمن، فيجب القياس في الموقعين في الوقت نفسه','كان يجب القياس في الوادي فقط','كان يجب استخدام ريشة الرياح','لا خلل في التصميم'],0,'الاختبار العادل يغيّر عاملًا واحدًا ويثبّت الباقي.',3)]);
+/* ---------- التقرير ---------- */
+function report(){ const r=$('#report'); if(!r) return; r.innerHTML='<b>نشاط: قياس سرعة الرياح وتحديد اتجاهها في المدرسة</b><br>موقع الريشة: '+(site?'منصّة مرتفعة ومكشوفة وآمنة ✔':'لم أعتمده بعد')+'.<br>اتجاهات الرياح التي قرأتها: '+(vDays.length?vDays.map(i=>D8[i]).join('، '):'لا قراءات بعد')+'.<br>عدد الدورات في الدقيقة: '+rec.map((x,i)=>'الموقع '+B('('+(i+1)+')')+': '+(x===null?'—':B(x))).join('، ')+'.<br><b>الاستنتاج:</b> كلّما ازداد عدد الدورات ازدادت سرعة الرياح. والأماكن المرتفعة المكشوفة رياحها أسرع، والأشجار والمباني تحجب الرياح.'+(mtDone?'<br>على قمّة الجبل: ازداد عدد الدورات.':''); }
+ynRubric('#self','#selfN',['تنفيذ خطوات النشاط بدقّة.','تفسير سبب اختيار مكان واسع ومرتفع لتحديد اتجاه الرياح.','وصف العلاقة بين عدد مرّات دوران أنصاف الكرات الفلزّية وبين سرعة الرياح.']);
+$('#printBtn').onclick=()=>window.print(); report(); LX.init();
+</script>
+</body>
+</html>
